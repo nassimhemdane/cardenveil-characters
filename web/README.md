@@ -125,7 +125,8 @@ petites cases E (éveil), C (couleur), A (arme), lettres au-dessus et réduction
 l'intérieur. L'incantation conserve sa colonne dédiée.
 
 Le bouton « Vider la fiche » efface les caractéristiques, les compétences entraînées, les
-valeurs de combat, les armes, les ressources et les maîtrises uniquement dans l'aperçu imprimable.
+valeurs de combat et les armes uniquement dans l'aperçu imprimable. Les rubriques de progression,
+tokens, cartes, ressources et maîtrises conservent leurs libellés et des champs vides à remplir.
 Le narratif et les descriptions des capacités sont conservés. Le coût conserve seulement sa base,
 alignée à gauche pour compléter les réductions à la main, et les cases E/C/A sont vides.
 Un cadre de dons à remplir occupe l'espace restant au bas du recto. « Restaurer la fiche »

@@ -106,6 +106,7 @@ def test_all_printable_sheets_in_browser(tmp_path, language):
         assert row["unwantedHeadings"] == 0, row
         assert not row["currentHp"], row
         assert row["validParry"], row
-        assert row["blankValues"] == row["blankSkills"] == row["blankResources"] == 0, row
+        assert row["blankValues"] == row["blankSkills"] == 0, row
+        assert row["blankResources"], row
         assert row["validFeats"], row
         assert row["unchangedSource"] and row["toggleWorks"], row

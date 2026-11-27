@@ -49,11 +49,11 @@ document.querySelector('iframe').onload=async function(){
       const currentHp=combat.some(e=>e.firstElementChild.textContent===(prefix?'Current HP':'PV actuels'));
       const parries=combat.filter(e=>e.firstElementChild.textContent===(prefix?'Parry':'Parade'));
       const validParry=parries.length===1&&!parries[0].lastElementChild.textContent.trim();
-      const blankValues=blank?[...doc.querySelectorAll('.stat-score b,.combat-fields .value,.modifier-square')].filter(e=>e.textContent.trim()).length:0;
+      const blankValues=blank?[...doc.querySelectorAll('.stat-score b,.combat-fields .value,.modifier-square,.writing-value')].filter(e=>e.textContent.trim()).length:0;
       const blankSkills=blank?[...doc.querySelectorAll('.skill')].filter(e=>e.textContent.includes('●')).length:0;
       const feats=doc.querySelector('.blank-feats');
       const validFeats=!blank||(feats&&Math.abs(feats.getBoundingClientRect().bottom-sides[0].getBoundingClientRect().bottom)<2);
-      const blankResources=blank?doc.querySelectorAll('.page-body>.box .cards').length:0;
+      const blankResources=!blank||(doc.querySelector('.mechanics')&&doc.querySelectorAll('.blank-mechanic').length>=3&&doc.querySelectorAll('.mechanics .writing-value').length>=20&&doc.querySelector('.mechanics').textContent.includes('Progression')&&doc.querySelector('.mechanics').textContent.includes('Tokens'));
       const unchangedSource=source===JSON.stringify(c);
       let toggleWorks=true;
       if(blank&&c.id==='continuation-test'){

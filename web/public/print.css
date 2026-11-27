@@ -84,4 +84,13 @@ h1,h2,h3,p{margin:0}h1{font-family:Georgia,serif;font-size:22pt;overflow-wrap:an
 .page-body>*{flex-shrink:0}
 .blank-feats{flex:1;min-height:18mm;display:flex;flex-direction:column}
 .blank-feats .box-body{flex:1;background:repeating-linear-gradient(white 0,white 5.7mm,#ccc 5.7mm,#ccc 6mm);background-clip:content-box}
+/* Transparent headings preserve the continuous outline around rounded category boxes. */
+.box:not(.ability-row){border:2px solid #111}
+.box:not(.ability-row)>h3{background:transparent;border-bottom:1.5px solid #111;border-radius:calc(2mm - 2px) calc(2mm - 2px) 0 0}
+.portrait{border-radius:calc(2mm - 2px)}
+.blank-property{display:inline-flex;align-items:baseline;gap:1mm;max-width:100%;flex-wrap:wrap}
+.writing-value{display:inline-block;width:9mm;min-height:3.5mm;border-bottom:1px solid #555}
+.blank-property-group{display:block}
+.blank-mechanic{font-size:7.5pt}
+.blank-mechanic .blank-property+.blank-property{margin-left:1mm}
 @media print{html,body{background:white}.print-toolbar,.language-switch{display:none!important}#sheets{padding:0;overflow:visible}.a4{margin:0;box-shadow:none;break-after:page}.a4:last-child{break-after:auto}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}

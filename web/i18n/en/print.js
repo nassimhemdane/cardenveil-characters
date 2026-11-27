@@ -33,6 +33,26 @@ function element(html){const t=document.createElement('template');t.innerHTML=ht
 function values(obj){return Object.entries(obj||{}).filter(([,v])=>has(v)).map(([k,v])=>`<div class="field"><small>${escapeText(label(k))}</small><div class="value">${typeof v==='object'&&!Array.isArray(v)?values(v):rich(v)}</div></div>`).join('');}
 /** Compact labeled properties for inventory and mechanics. */
 function compact(obj){return Object.entries(obj||{}).filter(([,v])=>has(v)).map(([k,v])=>`<span class="pair"><b>${escapeText(label(k))} :</b> ${typeof v==='object'&&!Array.isArray(v)?compact(v):rich(v)}</span>`).join(' ');}
+/** Keep resource labels and writing spaces while omitting all stored values. */
+function blankProperties(obj){
+  return Object.entries(obj).map(([k,v])=>v&&typeof v==='object'&&!Array.isArray(v)
+    ?`<span class="blank-property-group"><b>${escapeText(label(k))} :</b> ${blankProperties(v)}</span>`
+    :`<span class="blank-property"><b>${escapeText(label(k))} :</b><span class="writing-value">&nbsp;</span></span>`).join(' ');
+}
+/** Preserve every mechanics category in the blank printable template. */
+function blankMechanics(c){
+  const fields=[
+    ['Progression',{xpDepenses:'',xpDisponibles:'',...c.progression}],
+    ['Cards and abilities',{cardMin:'',cardMax:'',knownAbilities:'',maxPreparedAbilities:'',...c.abilityControls,colorReductions:{spade:'',heart:'',diamond:'',club:'',...c.abilityControls.colorReductions}}],
+    ['Tokens',{force:'',agilite:'',esprit:'',social:'',...c.resources.tokens}],
+    ['Weapon Masteries',{family:'',perfection:''}],
+    ['Elemental Masteries',{element:'',level:''}],
+    ['Provisions',{or:'',rations:''}],
+    ['Cards and tokens',{cartesEtTokens:''}],
+    ['Actions',{actions:''}],['Reactions',{reactions:''}],['Free tokens',{tokens:''}]
+  ];
+  return fields.map(([title,fields])=>`<div class="narrative-card blank-mechanic"><b>${title}</b><div>${blankProperties(fields)}</div></div>`).join('');
+}
 /** Standard framed section with a detachable body for overflow pagination. */
 function box(title,body,cls=''){return element(`<section class="box ${cls}"><h3>${escapeText(plain(title))}</h3><div class="box-body rich">${body}</div></section>`);}
 
@@ -120,7 +140,7 @@ function layout(c,size,blank=false){
   for(const [title,obj] of [['Progression',c.progression],['Cards and abilities',c.abilityControls],['Tokens',c.resources.tokens]])if(has(obj))mechanics.push(`<div class="narrative-card"><b>${title}</b><div>${compact(obj)}</div></div>`);
   for(const [title,items] of [['Weapon Masteries',c.weaponMasteries],['Elemental Masteries',c.elementalMasteries],['Feats',c.feats]])if(items.length)mechanics.push(`<div class="narrative-card"><b>${title}</b>${items.map(compact).join('<br>')}</div>`);
   for(const [title,v] of [['Cards and tokens',c.resources.cartesEtTokens],['Actions',c.actions],['Reactions',c.reactions],['Free tokens',c.tokens]])if(has(v))mechanics.push(`<div class="narrative-card"><b>${title}</b>${rich(v)}</div>`);
-  if(!blank&&mechanics.length)content.append(box('Resources and masteries',`<div class="cards">${mechanics.join('')}</div>`));
+  if(blank||mechanics.length)content.append(box('Resources and masteries',`<div class="cards">${blank?blankMechanics(c):mechanics.join('')}</div>`,'mechanics'));
   const inventory=[];
   for(const [slot,item] of Object.entries(c.equipment))if(has(item))inventory.push(box(label(slot),compact(item)));
   for(const item of c.inventoryItems)if(has(item))inventory.push(box(item.name||item.weaponName||'Item',compact(item)));
