@@ -1,11 +1,12 @@
 /* Read-only two-page A4 renderer. Layout measures the actual DOM at print dimensions. */
 'use strict';
 const sheets=document.querySelector('#sheets');
+let activeCharacter=null,blankMode=false;
 const escapeText=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const has=v=>v!==null&&v!==undefined&&v!==''&&(typeof v==='string'?v.replace(/<[^>]*>|&nbsp;/g,'').trim().length>0:Array.isArray(v)?v.some(has):typeof v==='object'?Object.values(v).some(has):true);
-const names={nom:'Name',joueur:'Player',niveau:'Level',race:'Race',alignement:'Alignment',age:'Age',taille:'Height',poids:'Weight',yeux:'Eyes',peau:'Skin',cheveux:'Hair',force:'Strength',agilite:'Agility',esprit:'Spirit',social:'Social',pvMax:'Max HP',pvActuels:'Current HP',pvTemporaires:'Temporary HP',bonusPv:'HP bonus',initiative:'Initiative',mouvement:'Movement',perceptionPassive:'Passive Perception',seuilSauvegarde:'Save DC',seuilMiss:'Miss Threshold',volonte:'Willpower',deflexion:'Deflection',parade:'Parry',armure:'Armor',gardeBonus:'Guard bonus',bonus:'Bonus',bonusAttaque:"Attack bonus",initiativeBonus:'Initiative bonus',mouvementBonus:'Movement bonus',canalisation:'Channeling',inspiration:'Inspiration',fatigue:'Fatigue',mort:'Death',background:'Background',objectif:'Goal',liens:'Bonds',traitsSpeciaux:'Special traits',personnalite:'Personality',reputation:'Reputation',education:'Education',croyances:'Beliefs',cicatrices:'Scars',pulsion:'Drive',maniesEtTics:'Habits and tics',instinct:'Instinct',cardMin:'Min cards',cardMax:'Max cards',knownAbilities:'Known abilities',maxPreparedAbilities:'Max prepared',colorReductions:'Suit reductions',spade:'Spades',heart:'Hearts',club:'Clubs',diamond:'Diamonds',xpDepenses:'XP spent',xpDisponibles:'Available XP',de:'Die',forceAgi:'Strength / Agility',critique:'Critical',avantage:'Advantage',perfection:'Perfection',notes:'Notes',family:'Family',element:'Element',level:'Level',title:'Name',description:'Description',raretePrix:'Rarity / Price',enchantement:'Enchantment',vitesse:'Speed',weaponName:'Weapon',name:'Name',degats:'Damage',attributs:'Attributes',familySummary:'Family properties',catalystColor:'Focus suit',equipmentData:'Equipment properties',equipement:'Equipment',inventaire:'Inventory',or:'Gold',rations:'Rations',athletisme:'Athletics',resilience:'Resilience',discretion:'Stealth',representation:'Performance',perspicacite:'Insight'};
+const names={nom:'Name',joueur:'Player',niveau:'Level',race:'Race',alignement:'Alignment',age:'Age',taille:'Height',poids:'Weight',yeux:'Eyes',peau:'Skin',cheveux:'Hair',force:'Strength',agilite:'Agility',esprit:'Spirit',social:'Social',pvMax:'Max HP',pvActuels:'Current HP',pvTemporaires:'Temporary HP',bonusPv:'HP bonus',initiative:'Initiative',mouvement:'Movement',perceptionPassive:'Passive Perception',seuilSauvegarde:'Save DC',seuilMiss:'Miss Threshold',volonte:'Willpower',deflexion:'Deflection',parade:'Parry',armure:'Armor',gardeBonus:'Guard bonus',bonus:'Bonus',bonusAttaque:"Attack bonus",initiativeBonus:'Initiative bonus',mouvementBonus:'Movement bonus',canalisation:'Channeling',inspiration:'Inspiration',fatigue:'Fatigue',mort:'Death',background:'Background',objectif:'Goal',liens:'Bonds',traitsSpeciaux:'Special traits',personnalite:'Personality',reputation:'Reputation',education:'Education',croyances:'Beliefs',cicatrices:'Scars',pulsion:'Drive',maniesEtTics:'Habits and tics',instinct:'Instinct',cardMin:'Min cards',cardMax:'Max cards',knownAbilities:'Known abilities',maxPreparedAbilities:'Max prepared',colorReductions:'Reductions',spade:'Spades',heart:'Hearts',club:'Clubs',diamond:'Diamonds',xpDepenses:'XP spent',xpDisponibles:'Available XP',de:'Die',forceAgi:'Strength / Agility',critique:'Critical',avantage:'Advantage',perfection:'Perfection',notes:'Notes',family:'Family',element:'Element',level:'Level',title:'Name',description:'Description',raretePrix:'Rarity / Price',enchantement:'Enchantment',vitesse:'Speed',weaponName:'Weapon',name:'Name',degats:'Damage',attributs:'Attributes',familySummary:'Family properties',catalystColor:'Focus suit',equipmentData:'Equipment properties',equipement:'Equipment',inventaire:'Inventory',or:'Gold',rations:'Rations',athletisme:'Athletics',resilience:'Resilience',discretion:'Stealth',representation:'Performance',perspicacite:'Insight'};
 Object.assign(names,{acrobaties:'Acrobatics',escamotage:'Sleight of Hand',arcanes:'Arcana',culture:'Knowledge',survie:'Survival',nature:'Nature',tromperie:'Deception',dressage:'Animal Handling'});
-const label=k=>names[k]||k.replace(/([a-z])([A-Z])/g,'$1 $2').replace(/^./,s=>s.toUpperCase());
+const label=k=>k==='colorReductions'?'Reductions':names[k]||k.replace(/([a-z])([A-Z])/g,'$1 $2').replace(/^./,s=>s.toUpperCase());
 const groups={force:['athletisme','resilience'],agilite:['acrobaties','discretion','escamotage'],esprit:['arcanes','investigation','perception','culture','survie','nature'],social:['persuasion','tromperie','intimidation','representation','perspicacite','dressage']};
 const suits={spade:'♠',heart:'♥',diamond:'♦',club:'♣'};
 
@@ -61,15 +62,21 @@ function referenceFields(c,keys){return keys.map(k=>`<div class="field"><small>$
 /** Compare duplicate legacy totem text without typography or HTML differences. */
 function sameProse(a,b){return plain(a).toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')===plain(b).toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');}
 /** Build the reference-style three-column overview with stored game values. */
-function overview(c){
+function overview(c,blank){
   const layout=element('<div class="overview"><div class="stack"></div><div class="stack"></div><div class="stack"></div></div>');
   const [left,center,right]=layout.children;
   if(c.portrait)left.append(element(`<div class="box">${picture(c.portrait,'portrait')}</div>`));
-  left.append(box('Attributes',Object.entries(groups).map(([stat,keys])=>`<div class="stat"><div class="stat-score"><b>${escapeText(c.stats[stat])}</b><small>${label(stat)}</small>${has(c.statBonuses?.[stat])?`<small>Bonus ${escapeText(c.statBonuses[stat])}</small>`:''}</div><div class="skills">${keys.filter(k=>c.skills[k]).map(k=>`<div class="skill"><span>${c.skills[k].trained?'●':'○'} ${label(k)}</span><i>${escapeText(c.skills[k].bonus)}</i></div>`).join('')}</div></div>`).join('')));
+  left.append(box('Attributes',Object.entries(groups).map(([stat,keys])=>`<div class="stat"><div class="stat-score"><b>${blank?'&nbsp;':escapeText(c.stats[stat])}</b><small>${label(stat)}</small>${!blank&&has(c.statBonuses?.[stat])?`<small>Bonus ${escapeText(c.statBonuses[stat])}</small>`:''}</div><div class="skills">${keys.filter(k=>c.skills[k]).map(k=>`<div class="skill"><span>${!blank&&c.skills[k].trained?'●':'○'} ${label(k)}</span></div>`).join('')}</div></div>`).join('')));
   center.append(box('Identity',`<div class="fields">${referenceFields(c.identity,['niveau','race','alignement','joueur'])}</div>`));
-  center.append(box('Combat',`<div class="combat-fields">${values(Object.fromEntries(Object.entries(c.derived).filter(([k])=>k!=='instinct')))}${values(c.defense)}</div>`));
-  const weapons=c.weapons.filter(has);
-  center.append(box('Weapons',Array.from({length:Math.max(2,weapons.length)},(_,i)=>{
+  const combat=Object.fromEntries(Object.entries(c.derived).filter(([k])=>k!=='instinct').map(([k,v])=>k==='pvActuels'?['parade','']:[k,v]));
+  if(!Object.hasOwn(combat,'parade'))combat.parade='';
+  Object.assign(combat,Object.fromEntries(Object.entries(c.defense).filter(([k])=>k!=='parade')));
+  combat.parade='';
+  const combatKeys=Object.keys(combat).filter(k=>has(combat[k])||k==='parade');
+  if(blank)for(const k of ['pvMax','initiative','mouvement','seuilMiss','canalisation','volonte','deflexion'])if(!combatKeys.includes(k))combatKeys.push(k);
+  center.append(box('Combat',`<div class="combat-fields">${referenceFields(blank?{}:combat,combatKeys)}</div>`));
+  const weapons=blank?[]:c.weapons.filter(has);
+  center.append(box('Weapons',Array.from({length:Math.max(3,weapons.length)},(_,i)=>{
     const w=weapons[i];
     return `<div class="weapon-slot"><b>${w?escapeText(plain(w.nom||w.name)):'Weapon '+(i+1)}</b><div>${w?compact(Object.fromEntries(Object.entries(w).filter(([k])=>!['nom','name'].includes(k)))):'&nbsp;'}</div></div>`;
   }).join(''),'weapons'));
@@ -81,14 +88,16 @@ function overview(c){
   return layout;
 }
 /** Render a non-editable, seven-column ability row based on htmls/verso.html. */
-function ability(a){
+function ability(a,blank){
   const cost=a.cost||{},color=cost.color||'';
-  const total=Math.max(0,Number(cost.base||0)-Number(cost.incantationReduction||0));
+  const base=Number(cost.base||0),incantation=Number(cost.incantationReduction||0);
+  const total=Math.max(0,base-incantation);
+  const displayCost=blank?`${base}`:`${base} − ${incantation} = ${total}`;
   return element(`<section class="box ability ability-row" role="row">
     <div class="ability-visual" role="cell">${picture(a.image)}</div>
-    <div class="ability-description" role="cell"><h3>${escapeText(plain(a.name))}</h3><div class="box-body rich">${rich(a.description)}</div><small class="prepared">Prepared: ${a.prepared?'Yes':'No'}</small></div>
+    <div class="ability-description" role="cell"><h3>${escapeText(plain(a.name))}</h3><div class="box-body rich">${rich(a.description)}</div>${blank?'':`<small class="prepared">Prepared: ${a.prepared?'Yes':'No'}</small>`}</div>
     <div class="ability-value rich" role="cell">${rich(a.value.main)}${has(a.value.bonus)?`<small>Bonus : ${rich(a.value.bonus)}</small>`:''}</div>
-    <div class="ability-cost" role="cell"><span class="cost ${['heart','diamond'].includes(color)?'red':''}">${escapeText(suits[color]||color)} ${escapeText(total)}</span><div class="cost-modifiers">${[['E','awakeningReduction'],['C','colorReduction'],['A','weaponMasteryReduction']].map(([letter,key])=>`<div class="cost-modifier"><span>${letter}</span><span class="modifier-square">${Number(cost[key])?escapeText(cost[key]):'&nbsp;'}</span></div>`).join('')}</div></div>
+    <div class="ability-cost ${blank?'blank-cost':''}" role="cell"><span class="cost ${['heart','diamond'].includes(color)?'red':''}">${escapeText(suits[color]||color)} ${escapeText(displayCost)}</span><div class="cost-modifiers">${[['E','awakeningReduction'],['C','colorReduction'],['A','weaponMasteryReduction']].map(([letter,key])=>`<div class="cost-modifier"><span>${letter}</span><span class="modifier-square">${!blank&&Number(cost[key])?escapeText(cost[key]):'&nbsp;'}</span></div>`).join('')}</div></div>
     <div class="rich" role="cell">${rich(a.incantation)}</div>
     <div class="rich" role="cell">${rich(a.save)}</div>
     <div class="rich" role="cell">${rich(a.usage)}</div>
@@ -101,28 +110,30 @@ function abilityTable(content){
   content.append(table);return table;
 }
 /** Recto: character and inventory. Verso: all abilities. */
-function layout(c,size){
+function layout(c,size,blank=false){
   sheets.replaceChildren();sheets.style.setProperty('--body-size',`${size}pt`);
-  let content=page();content.append(element(`<header class="sheet-heading"><h1>${escapeText(plain(c.identity.nom))}</h1><small>Cardenveil · Character sheet</small></header>`));
-  content.append(overview(c));
+  let content=page();
+  content.append(overview(c,blank));
   if(has(c.totem))content.append(box(`Totem — ${plain(c.totem.nom)}`,picture(c.totem.image)+rich(c.totem.description),'totem'));
   if(has(c.inventory.totem)&&!sameProse(c.inventory.totem,c.totem.description))content.append(box('Totem — notes',rich(c.inventory.totem)));
   const mechanics=[];
   for(const [title,obj] of [['Progression',c.progression],['Cards and abilities',c.abilityControls],['Tokens',c.resources.tokens]])if(has(obj))mechanics.push(`<div class="narrative-card"><b>${title}</b><div>${compact(obj)}</div></div>`);
   for(const [title,items] of [['Weapon Masteries',c.weaponMasteries],['Elemental Masteries',c.elementalMasteries],['Feats',c.feats]])if(items.length)mechanics.push(`<div class="narrative-card"><b>${title}</b>${items.map(compact).join('<br>')}</div>`);
   for(const [title,v] of [['Cards and tokens',c.resources.cartesEtTokens],['Actions',c.actions],['Reactions',c.reactions],['Free tokens',c.tokens]])if(has(v))mechanics.push(`<div class="narrative-card"><b>${title}</b>${rich(v)}</div>`);
-  if(mechanics.length)content.append(box('Resources and masteries',`<div class="cards">${mechanics.join('')}</div>`));
+  if(!blank&&mechanics.length)content.append(box('Resources and masteries',`<div class="cards">${mechanics.join('')}</div>`));
   const inventory=[];
   for(const [slot,item] of Object.entries(c.equipment))if(has(item))inventory.push(box(label(slot),compact(item)));
   for(const item of c.inventoryItems)if(has(item))inventory.push(box(item.name||item.weaponName||'Item',compact(item)));
   for(const [title,v] of [['Equipment',c.inventory.equipement],['Inventory',c.inventory.inventaire]])if(has(v))inventory.push(box(title,rich(v)));
-  if(has(c.resources.or)||has(c.resources.rations))inventory.unshift(box('Provisions',values({or:c.resources.or,rations:c.resources.rations})));
+  if(!blank&&(has(c.resources.or)||has(c.resources.rations)))inventory.unshift(box('Provisions',values({or:c.resources.or,rations:c.resources.rations})));
   if(inventory.length){const grid=element('<div class="cards inventory"></div>');grid.append(...inventory);content.append(grid);}
   if(has(c.notes))content.append(box('Personal notes',rich(c.notes)));
+  if(blank)content.append(box('Feats','','blank-feats'));
   fitPage(content);
-  content=page('Abilities — reverse');
+  if(blank)content.firstElementChild.style.minHeight=`${content.clientHeight/Number(content.dataset.scale)}px`;
+  content=page();
   const table=abilityTable(content);
-  for(const a of c.capacities)table.append(ability(a));
+  for(const a of c.capacities)table.append(ability(a,blank));
   fitPage(content);
   [...sheets.children].forEach((sheet,i)=>{sheet.lastElementChild.innerHTML=`<span>${escapeText(plain(c.identity.nom))}</span><span>${i+1} / ${sheets.children.length}</span>`;});
   return sheets.children.length;
@@ -134,17 +145,28 @@ async function loadImages(c){
   await document.fonts.ready;
 }
 /** Public entry point also used by the browser regression audit. */
-async function renderSheet(c){
+async function renderSheet(c,blank=false){
   await loadImages(c);
-  let count=layout(c,9);
+  const count=layout(c,9,blank);
+  activeCharacter=c;blankMode=blank;
 
   const overflow=[...document.querySelectorAll('.page-content')].some(p=>!fits(p));
   if(overflow)throw Error('A sheet exceeds the A4 page size.');
   document.title=`${plain(c.identity.nom)} — A4 sheet`;
   document.querySelector('#print-status').textContent=`${count} A4 sheets`;
   document.querySelector('#print-button').disabled=false;
+  const blankButton=document.querySelector('#blank-button');
+  blankButton.disabled=false;blankButton.setAttribute('aria-pressed',String(blank));
+  blankButton.textContent=blank?'Restore sheet':'Clear sheet';
+  document.body.dataset.blank=String(blank);
   document.body.dataset.ready='true';return count;
 }
+document.querySelector('#blank-button').addEventListener('click',async()=>{
+  const button=document.querySelector('#blank-button');button.disabled=true;
+  try{await renderSheet(activeCharacter,!blankMode);}
+  catch(error){document.querySelector('#print-status').textContent=error.message;}
+  finally{button.disabled=false;}
+});
 document.querySelector('#print-button').addEventListener('click',()=>window.print());
 if(!new URLSearchParams(location.search).has('audit'))fetch('/data/characters.json').then(r=>{if(!r.ok)throw Error('Catalogue unavailable');return r.json();}).then(data=>{
   const id=new URLSearchParams(location.search).get('character');const c=data.find(c=>c.id===id);if(!c)throw Error('Character not found');return renderSheet(c);

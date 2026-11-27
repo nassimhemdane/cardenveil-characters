@@ -87,7 +87,7 @@ def test_all_printable_sheets_in_browser(tmp_path, language):
     assert match and match[1] != "RUNNING", result.stderr[-2000:]
     rows = json.loads(html.unescape(match[1]))
     (tmp_path / "print-audit.json").write_text(json.dumps(rows, indent=2), encoding="utf-8")
-    assert len(rows) == len(list((ROOT / "Final").glob("*.zip"))) + 1
+    assert len(rows) == 2 * (len(list((ROOT / "Final").glob("*.zip"))) + 1)
     for row in rows:
         assert "error" not in row, row
         assert not row["missing"], row
@@ -100,6 +100,12 @@ def test_all_printable_sheets_in_browser(tmp_path, language):
         assert row["wrongSide"] == 0, row
         assert row["invalidCosts"] == 0, row
         assert row["emptyNarrative"] == 0, row
-        assert row["weaponSlots"] >= 2, row
+        assert row["weaponSlots"] >= 3, row
         assert row["overflow"] == 0, row
         assert row["legacyInstinct"], row
+        assert row["unwantedHeadings"] == 0, row
+        assert not row["currentHp"], row
+        assert row["validParry"], row
+        assert row["blankValues"] == row["blankSkills"] == row["blankResources"] == 0, row
+        assert row["validFeats"], row
+        assert row["unchangedSource"] and row["toggleWorks"], row

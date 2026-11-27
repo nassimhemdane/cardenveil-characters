@@ -56,7 +56,7 @@ h1,h2,h3,p{margin:0}h1{font-family:Georgia,serif;font-size:22pt;overflow-wrap:an
 .ability-row .ability-description{text-align:left}.ability-description>h3{font-size:9pt;margin-bottom:1mm}
 .ability-row .box-body{padding:0;display:block}.ability-row .ability-visual{padding:.5mm}
 .ability-row img{float:none;width:100%;height:auto;max-height:24mm;object-fit:contain;margin:0}
-.ability-row .cost{font-size:11pt}.ability-row small{display:block;font-size:7pt;white-space:normal}
+.ability-row .cost{font-size:9pt}.ability-row small{display:block;font-size:7pt;white-space:normal}
 .ability-row .prepared{margin-top:1mm;color:#444}.ability-row .formula{font-size:7pt}
 .ability-row p{margin-bottom:1mm}.writing-lines{height:27mm;background:repeating-linear-gradient(white 0,white 5.7mm,#bbb 5.7mm,#bbb 6mm)}
 .blank-notes{margin-top:2mm}.blank-notes>h3{font-style:italic;font-weight:normal}
@@ -74,8 +74,14 @@ h1,h2,h3,p{margin:0}h1{font-family:Georgia,serif;font-size:22pt;overflow-wrap:an
 .weapon-slot:last-child{border-bottom:0}
 .weapon-slot>b{display:block;margin-bottom:1mm}
 .ability-columns,.ability-row{grid-template-columns:8% 42% 10% 11% 9% 10% 10%}
-.ability-cost .cost{display:block;border:1px solid #333;padding:1mm .5mm;min-width:11mm}
+.ability-columns>div:nth-child(5){font-size:7pt}
+.ability-cost .cost{display:block;border:1px solid #333;padding:1mm .5mm;min-width:11mm;font-size:8pt;white-space:normal}
 .cost-modifiers{display:flex;justify-content:center;gap:.6mm;margin-top:1mm}
 .cost-modifier{display:flex;flex-direction:column;align-items:center;gap:.5mm;font:6pt Arial,sans-serif}
 .modifier-square{display:flex;align-items:center;justify-content:center;width:3.5mm;height:3.5mm;border:1px solid #444}
+.blank-cost .cost{text-align:left;min-height:8mm}
+.combat-fields .value{min-width:7mm;min-height:3.5mm}
+.page-body>*{flex-shrink:0}
+.blank-feats{flex:1;min-height:18mm;display:flex;flex-direction:column}
+.blank-feats .box-body{flex:1;background:repeating-linear-gradient(white 0,white 5.7mm,#ccc 5.7mm,#ccc 6mm);background-clip:content-box}
 @media print{html,body{background:white}.print-toolbar,.language-switch{display:none!important}#sheets{padding:0;overflow:visible}.a4{margin:0;box-shadow:none;break-after:page}.a4:last-child{break-after:auto}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}

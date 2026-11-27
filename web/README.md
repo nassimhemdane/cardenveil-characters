@@ -117,11 +117,19 @@ le verso reprend le tableau à sept colonnes de `htmls/verso.html` (visuel, desc
 coût, incantation, sauvegarde, utilisation). Ces exemples sont des captures de Toupou : le rendu
 les reconstruit en vrai HTML, sans réutiliser leur image de fond ni leurs champs modifiables.
 Seuls les aspects narratifs renseignés sont imprimés, dont l'instinct. Le physique utilise un
-cadre compact et deux emplacements d'armes figurent sous le combat. L'équipement, l'inventaire,
+cadre compact et trois emplacements d'armes figurent sous le combat. L'équipement, l'inventaire,
 les ressources et les notes personnelles restent au recto ; toutes les capacités occupent le
-verso. Le coût affiche uniquement le coût de base moins la réduction d'incantation, avec trois
+verso. Les titres en début de page et les bonus chiffrés des compétences sont retirés ; une
+parade vide remplace les PV actuels. Le coût affiche la formule « base − incantation = final », avec trois
 petites cases E (éveil), C (couleur), A (arme), lettres au-dessus et réductions connues à
 l'intérieur. L'incantation conserve sa colonne dédiée.
+
+Le bouton « Vider la fiche » efface les caractéristiques, les compétences entraînées, les
+valeurs de combat, les armes, les ressources et les maîtrises uniquement dans l'aperçu imprimable.
+Le narratif et les descriptions des capacités sont conservés. Le coût conserve seulement sa base,
+alignée à gauche pour compléter les réductions à la main, et les cases E/C/A sont vides.
+Un cadre de dons à remplir occupe l'espace restant au bas du recto. « Restaurer la fiche »
+rétablit l'aperçu rempli sans modifier les données du personnage.
 
 Le rendu attend les images et les polices puis ajuste séparément l'échelle de chaque face pour
 tenir sur deux pages, sans tronquer le texte ni les images. Les marges latérales et supérieure
