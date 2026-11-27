@@ -1,4 +1,4 @@
-/* Read-only A4 sheet renderer. Pagination measures the actual DOM at print dimensions. */
+/* Read-only two-page A4 renderer. Layout measures the actual DOM at print dimensions. */
 'use strict';
 const sheets=document.querySelector('#sheets');
 const escapeText=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -44,42 +44,15 @@ function page(title=''){
 /** Check measured layout, never hide or crop overflowing text. */
 function fits(content){return content.scrollHeight<=content.clientHeight+1;}
 
-/** Clone either side of a text offset while retaining nested bold and paragraphs. */
-function fragmentAt(body,offset,before){
-  const walker=document.createTreeWalker(body,NodeFilter.SHOW_TEXT);let node,remaining=offset;
-  while((node=walker.nextNode())){if(remaining<=node.length)break;remaining-=node.length;}
-  const range=document.createRange();range.selectNodeContents(body);
-  if(node){if(before)range.setEnd(node,remaining);else range.setStart(node,remaining);}
-  else if(!before)range.collapse(false);
-  return range.cloneContents();
-}
-/** Split oversized prose at a word boundary; each continuation keeps its heading. */
-function splitBlock(block,content){
-  const original=block.querySelector('.box-body').cloneNode(true),text=original.textContent;
-  const body=block.querySelector('.box-body');let low=0,high=text.length;
-  while(low<high){const mid=Math.ceil((low+high)/2);body.replaceChildren(fragmentAt(original,mid,true));if(fits(content))low=mid;else high=mid-1;}
-  let cut=low;while(cut>0&&cut<text.length&&!/\s/.test(text[cut-1]))cut--;
-  if(cut===0)cut=low;
-  if(cut<1){body.replaceChildren(...original.cloneNode(true).childNodes);return null;}
-  body.replaceChildren(fragmentAt(original,cut,true));
-  const rest=block.cloneNode(true);rest.querySelectorAll('img').forEach(img=>img.remove());
-  rest.querySelector('.box-body').replaceChildren(fragmentAt(original,cut,false));
-  rest.querySelector('.box-body').querySelectorAll('img').forEach(img=>img.remove());
-  const heading=rest.querySelector('h3');if(heading&&!heading.textContent.endsWith(' (suite)'))heading.append(' (suite)');
-  return rest;
-}
-/** Append prose, splitting only when it cannot fit or when totem continuation is requested. */
-function flow(block,content,splitHere=false){
-  content.append(block);if(fits(content))return content;
-  if(!splitHere&&content.children.length>1){block.remove();content=page('Fiche — suite');content.append(block);if(fits(content))return content;}
-  let guard=0;
-  while(!fits(content)){
-    if(++guard>50)throw Error('Texte trop volumineux pour la pagination.');
-    const rest=splitBlock(block,content);
-    if(!rest){block.remove();content=page('Fiche — suite');content.append(block);if(!fits(content)&&block.textContent.length===0)throw Error('Bloc impossible à paginer.');continue;}
-    content=page('Fiche — suite');block=rest;content.append(block);
+/** Fit each side independently, preserving all text and images on its assigned page. */
+function fitPage(content){
+  const body=element('<div class="page-body"></div>');
+  body.append(...content.childNodes);content.append(body);
+  for(let percent=100;percent>=10;percent--){
+    body.style.zoom=percent/100;
+    if(fits(content)){content.dataset.scale=String(percent/100);return;}
   }
-  return content;
+  throw Error('Contenu trop volumineux pour deux pages A4.');
 }
 
 /** Keep the reference's empty writing boxes visible without inserting invented values. */
@@ -93,23 +66,28 @@ function overview(c){
   if(c.portrait)left.append(element(`<div class="box">${picture(c.portrait,'portrait')}</div>`));
   left.append(box('Caractéristiques',Object.entries(groups).map(([stat,keys])=>`<div class="stat"><div class="stat-score"><b>${escapeText(c.stats[stat])}</b><small>${label(stat)}</small>${has(c.statBonuses?.[stat])?`<small>Bonus ${escapeText(c.statBonuses[stat])}</small>`:''}</div><div class="skills">${keys.filter(k=>c.skills[k]).map(k=>`<div class="skill"><span>${c.skills[k].trained?'●':'○'} ${label(k)}</span><i>${escapeText(c.skills[k].bonus)}</i></div>`).join('')}</div></div>`).join('')));
   center.append(box('Identité',`<div class="fields">${referenceFields(c.identity,['niveau','race','alignement','joueur'])}</div>`));
-  center.append(box('Combat',`<div class="combat-fields">${values(c.derived)}${values(c.defense)}</div>`));
-  if(c.weapons.some(w=>has(w)))center.append(box('Armes',c.weapons.filter(has).map(w=>`<div class="narrative-card"><b>${escapeText(plain(w.nom))}</b><div>${compact(Object.fromEntries(Object.entries(w).filter(([k])=>k!=='nom')))}</div></div>`).join('')));
-  right.append(box('Physique',`<div class="fields">${referenceFields(c.identity,['age','taille','poids','yeux','peau','cheveux'])}</div>`));
+  center.append(box('Combat',`<div class="combat-fields">${values(Object.fromEntries(Object.entries(c.derived).filter(([k])=>k!=='instinct')))}${values(c.defense)}</div>`));
+  const weapons=c.weapons.filter(has);
+  center.append(box('Armes',Array.from({length:Math.max(2,weapons.length)},(_,i)=>{
+    const w=weapons[i];
+    return `<div class="weapon-slot"><b>${w?escapeText(plain(w.nom||w.name)):'Arme '+(i+1)}</b><div>${w?compact(Object.fromEntries(Object.entries(w).filter(([k])=>!['nom','name'].includes(k)))):'&nbsp;'}</div></div>`;
+  }).join(''),'weapons'));
+  right.append(box('Physique',`<div class="fields">${referenceFields(c.identity,['age','taille','poids','yeux','peau','cheveux'])}</div>`,'physical'));
   const narrative=box('Narratif','');
-  for(const [k,v] of Object.entries(c.narrative))narrative.lastElementChild.append(element(`<div class="narrative-card"><b>${label(k)}</b><div>${has(v)?rich(v):'<span class="empty-rule"></span>'}</div></div>`));
+  const narrativeValues={...c.narrative,instinct:has(c.narrative.instinct)?c.narrative.instinct:c.derived.instinct};
+  for(const [k,v] of Object.entries(narrativeValues).filter(([,v])=>has(v)))narrative.lastElementChild.append(element(`<div class="narrative-card"><b>${label(k)}</b><div>${rich(v)}</div></div>`));
   if(narrative.lastElementChild.children.length)right.append(narrative);
   return layout;
 }
 /** Render a non-editable, seven-column ability row based on htmls/verso.html. */
 function ability(a){
   const cost=a.cost||{},color=cost.color||'';
-  const reductions=[['incantation',cost.incantationReduction],['couleur',cost.colorReduction],['éveil',cost.awakeningReduction],['maîtrise',cost.weaponMasteryReduction]].filter(([,v])=>Number(v));
+  const total=Math.max(0,Number(cost.base||0)-Number(cost.incantationReduction||0));
   return element(`<section class="box ability ability-row" role="row">
     <div class="ability-visual" role="cell">${picture(a.image)}</div>
     <div class="ability-description" role="cell"><h3>${escapeText(plain(a.name))}</h3><div class="box-body rich">${rich(a.description)}</div><small class="prepared">Préparée : ${a.prepared?'Oui':'Non'}</small></div>
     <div class="ability-value rich" role="cell">${rich(a.value.main)}${has(a.value.bonus)?`<small>Bonus : ${rich(a.value.bonus)}</small>`:''}</div>
-    <div class="ability-cost" role="cell"><span class="cost ${['heart','diamond'].includes(color)?'red':''}">${escapeText(suits[color]||color)} ${escapeText(cost.total)}</span><div class="formula">${escapeText(cost.base)}${reductions.map(([,v])=>` − ${escapeText(v)}`).join('')} = ${escapeText(cost.total)}</div>${reductions.map(([k,v])=>`<small>${escapeText(k)} : −${escapeText(v)}</small>`).join('')}</div>
+    <div class="ability-cost" role="cell"><span class="cost ${['heart','diamond'].includes(color)?'red':''}">${escapeText(suits[color]||color)} ${escapeText(total)}</span><div class="cost-modifiers">${[['E','awakeningReduction'],['C','colorReduction'],['A','weaponMasteryReduction']].map(([letter,key])=>`<div class="cost-modifier"><span>${letter}</span><span class="modifier-square">${Number(cost[key])?escapeText(cost[key]):'&nbsp;'}</span></div>`).join('')}</div></div>
     <div class="rich" role="cell">${rich(a.incantation)}</div>
     <div class="rich" role="cell">${rich(a.save)}</div>
     <div class="rich" role="cell">${rich(a.usage)}</div>
@@ -121,86 +99,30 @@ function abilityTable(content){
   table.append(element('<div class="ability-columns" role="row">'+['Visuel','Description','Valeur','Coût','Incantation','Sauvegarde','Utilisation'].map(t=>`<div role="columnheader">${t}</div>`).join('')+'</div>'));
   content.append(table);return table;
 }
-/** Keep ordinary rows together; exceptionally long descriptions continue across A4 sheets. */
-function abilityPages(c){
-  let content=page('Capacités — verso');
-  if(has(c.abilityControls.colorReductions))content.append(box('Réduction des capacités',compact(c.abilityControls.colorReductions),'reductions'));
-  let table=abilityTable(content);
-  for(const a of c.capacities){
-    let row=ability(a);table.append(row);
-    if(fits(content))continue;
-    row.remove();
-    if(table.children.length===1)table.remove();
-    content=page('Capacités — suite');table=abilityTable(content);table.append(row);
-    let guard=0;
-    while(!fits(content)){
-      if(++guard>50)throw Error('Capacité trop volumineuse pour la pagination.');
-      const rest=splitBlock(row,content);
-      if(!rest)throw Error('Les propriétés de cette capacité dépassent une feuille A4.');
-      content=page('Capacités — suite');table=abilityTable(content);row=rest;table.append(row);
-    }
-  }
-  if(has(c.notes))content=flow(box('Notes personnelles',rich(c.notes)),content);
-  // Blank ruled space is only decorative: never create a sheet just for empty lines.
-  const notes=box('Notes personnelles','<div class="writing-lines"></div>','blank-notes');
-  content.append(notes);if(!fits(content)||has(c.notes))notes.remove();
-  return content;
-}
-/** Fill a two-column page with unbroken cards; oversize cards use full width then continuation. */
-function cards(blocks,content){
-  const title=content.textContent.includes('inventaire')?'Équipement & inventaire — suite':'Capacités — suite';
-  const newGrid=()=>{const g=element('<div class="cards"><div class="stack"></div><div class="stack"></div></div>');content.append(g);return g;};
-  let grid=newGrid();
-  for(const block of blocks){
-    let placed=false;
-    for(const column of [...grid.children].sort((a,b)=>a.offsetHeight-b.offsetHeight)){
-      column.append(block);if(fits(content)){placed=true;break;}block.remove();
-    }
-    if(placed)continue;
-    if(!grid.textContent.trim()&&!grid.querySelector('img'))grid.remove();
-    content=page(title);grid=newGrid();grid.firstElementChild.append(block);
-    if(!fits(content)){
-      block.remove();grid.remove();content=flow(block,content,true);grid=newGrid();
-    }
-  }
-  if(!grid.textContent.trim()&&!grid.querySelector('img'))grid.remove();
-  return content;
-}
-
-/** Lay out the whole sheet. Inventory begins on page three or later after core content. */
+/** Recto: character and inventory. Verso: all abilities. */
 function layout(c,size){
   sheets.replaceChildren();sheets.style.setProperty('--body-size',`${size}pt`);
   let content=page();content.append(element(`<header class="sheet-heading"><h1>${escapeText(plain(c.identity.nom))}</h1><small>Cardenveil · Fiche de personnage</small></header>`));
-  const main=overview(c);content.append(main);const deferred=[];
-  // Move narrative paragraphs out of an oversized overview before moving whole sections.
-  const narrative=main.querySelector('.stack:last-child .box:last-child');
-  if(narrative?.querySelector('h3')?.textContent==='Narratif'){
-    while((!fits(content)||main.offsetHeight>650)&&narrative.lastElementChild.children.length){const item=narrative.lastElementChild.lastElementChild;deferred.unshift(box(item.firstElementChild.textContent,item.lastElementChild.innerHTML));item.remove();}
-    if(!narrative.lastElementChild.children.length)narrative.remove();
-  }
-  while(!fits(content)){
-    const stack=[...main.children].sort((a,b)=>b.offsetHeight-a.offsetHeight)[0];
-    if(!stack.lastElementChild)throw Error('Première page trop chargée.');
-    const block=stack.lastElementChild;block.remove();deferred.unshift(block);
-  }
-  if(has(c.totem))content=flow(box(`Totem — ${plain(c.totem.nom)}`,picture(c.totem.image)+rich(c.totem.description),'totem'),content,true);
-  if(has(c.inventory.totem)&&!sameProse(c.inventory.totem,c.totem.description))content=flow(box('Totem — notes',rich(c.inventory.totem)),content,true);
-  for(const block of deferred)content=flow(block,content,true);
+  content.append(overview(c));
+  if(has(c.totem))content.append(box(`Totem — ${plain(c.totem.nom)}`,picture(c.totem.image)+rich(c.totem.description),'totem'));
+  if(has(c.inventory.totem)&&!sameProse(c.inventory.totem,c.totem.description))content.append(box('Totem — notes',rich(c.inventory.totem)));
   const mechanics=[];
   for(const [title,obj] of [['Progression',c.progression],['Cartes et capacités',c.abilityControls],['Tokens',c.resources.tokens]])if(has(obj))mechanics.push(`<div class="narrative-card"><b>${title}</b><div>${compact(obj)}</div></div>`);
   for(const [title,items] of [['Maîtrises d’armes',c.weaponMasteries],['Maîtrises élémentaires',c.elementalMasteries],['Dons',c.feats]])if(items.length)mechanics.push(`<div class="narrative-card"><b>${title}</b>${items.map(compact).join('<br>')}</div>`);
   for(const [title,v] of [['Cartes et tokens',c.resources.cartesEtTokens],['Actions',c.actions],['Réactions',c.reactions],['Tokens libres',c.tokens]])if(has(v))mechanics.push(`<div class="narrative-card"><b>${title}</b>${rich(v)}</div>`);
-  if(mechanics.length)content=flow(box('Ressources et maîtrises',`<div class="cards">${mechanics.join('')}</div>`),content,true);
-  content=abilityPages(c);
+  if(mechanics.length)content.append(box('Ressources et maîtrises',`<div class="cards">${mechanics.join('')}</div>`));
   const inventory=[];
   for(const [slot,item] of Object.entries(c.equipment))if(has(item))inventory.push(box(label(slot),compact(item)));
   for(const item of c.inventoryItems)if(has(item))inventory.push(box(item.name||item.weaponName||'Objet',compact(item)));
   for(const [title,v] of [['Équipement',c.inventory.equipement],['Inventaire',c.inventory.inventaire]])if(has(v))inventory.push(box(title,rich(v)));
   if(has(c.resources.or)||has(c.resources.rations))inventory.unshift(box('Provisions',values({or:c.resources.or,rations:c.resources.rations})));
-  if(inventory.length){
-    content=page('Équipement & inventaire');const inventoryPage=content.parentElement;content=cards(inventory,content);
-    if([...sheets.children].indexOf(inventoryPage)>2)sheets.insertBefore(inventoryPage,sheets.children[2]);
-  }
+  if(inventory.length){const grid=element('<div class="cards inventory"></div>');grid.append(...inventory);content.append(grid);}
+  if(has(c.notes))content.append(box('Notes personnelles',rich(c.notes)));
+  fitPage(content);
+  content=page('Capacités — verso');
+  const table=abilityTable(content);
+  for(const a of c.capacities)table.append(ability(a));
+  fitPage(content);
   [...sheets.children].forEach((sheet,i)=>{sheet.lastElementChild.innerHTML=`<span>${escapeText(plain(c.identity.nom))}</span><span>${i+1} / ${sheets.children.length}</span>`;});
   return sheets.children.length;
 }

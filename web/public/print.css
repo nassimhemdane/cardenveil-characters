@@ -61,4 +61,21 @@ h1,h2,h3,p{margin:0}h1{font-family:Georgia,serif;font-size:22pt;overflow-wrap:an
 .ability-row p{margin-bottom:1mm}.writing-lines{height:27mm;background:repeating-linear-gradient(white 0,white 5.7mm,#bbb 5.7mm,#bbb 6mm)}
 .blank-notes{margin-top:2mm}.blank-notes>h3{font-style:italic;font-weight:normal}
 .empty-rule{display:block;min-height:1mm;border-bottom:1px solid #aaa}.overview>.stack:last-child .narrative-card{display:flex;flex-direction:column-reverse;min-height:6mm;padding:.7mm 1mm;margin-bottom:.6mm}.overview>.stack:last-child .narrative-card>b{text-align:center;margin:.5mm 0 0;font-weight:normal;line-height:1.1}
-@media print{html,body{background:white}.print-toolbar{display:none!important}#sheets{padding:0;overflow:visible}.a4{margin:0;box-shadow:none;break-after:page}.a4:last-child{break-after:auto}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+/* Two-page layout with narrow margins and compact writing fields. */
+.a4{padding:4mm 4mm 8mm}
+.page-content{height:285mm;display:block}
+.page-body{display:flex;flex-direction:column;gap:2mm}
+.page-footer{left:4mm;right:4mm;bottom:3mm;padding-top:1mm}
+.physical .fields{grid-template-columns:repeat(3,minmax(0,1fr));gap:1mm}
+.physical .box-body{padding:1mm}
+.physical .field{min-height:7mm;padding:.5mm}
+.physical .field small{margin-top:.5mm;font-size:6.5pt}
+.weapon-slot{min-height:11mm;padding:1mm 0;border-bottom:1px solid #aaa;font-size:7.5pt}
+.weapon-slot:last-child{border-bottom:0}
+.weapon-slot>b{display:block;margin-bottom:1mm}
+.ability-columns,.ability-row{grid-template-columns:8% 42% 10% 11% 9% 10% 10%}
+.ability-cost .cost{display:block;border:1px solid #333;padding:1mm .5mm;min-width:11mm}
+.cost-modifiers{display:flex;justify-content:center;gap:.6mm;margin-top:1mm}
+.cost-modifier{display:flex;flex-direction:column;align-items:center;gap:.5mm;font:6pt Arial,sans-serif}
+.modifier-square{display:flex;align-items:center;justify-content:center;width:3.5mm;height:3.5mm;border:1px solid #444}
+@media print{html,body{background:white}.print-toolbar,.language-switch{display:none!important}#sheets{padding:0;overflow:visible}.a4{margin:0;box-shadow:none;break-after:page}.a4:last-child{break-after:auto}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}

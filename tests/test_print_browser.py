@@ -15,8 +15,9 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_all_printable_sheets_in_browser(tmp_path):
-    """Check every built sheet plus a long rich-text continuation without a cloud service."""
+@pytest.mark.parametrize("language", ["fr", "en"])
+def test_all_printable_sheets_in_browser(tmp_path, language):
+    """Check every built sheet and a dense fixture in a real browser."""
     browser = next(
         (
             str(path)
@@ -37,11 +38,12 @@ def test_all_printable_sheets_in_browser(tmp_path):
         def do_GET(self):
             """Route the audit assets without adding them to the production directory."""
             if self.path == "/audit":
+                prefix = "/en" if language == "en" else ""
                 body = (
-                    b'<meta charset="utf-8"><pre id="result">RUNNING</pre>'
-                    b'<iframe src="/print.html?audit=1" style="width:900px;height:1200px">'
-                    b'</iframe><script src="/audit.js"></script>'
-                )
+                    '<meta charset="utf-8"><pre id="result">RUNNING</pre>'
+                    f'<iframe src="{prefix}/print.html?audit=1" style="width:900px;height:1200px">'
+                    '</iframe><script src="/audit.js"></script>'
+                ).encode("utf-8")
             elif self.path == "/audit.js":
                 body = (ROOT / "tests/print-browser-audit.js").read_bytes()
             else:
@@ -84,6 +86,7 @@ def test_all_printable_sheets_in_browser(tmp_path):
     match = re.search(r'<pre id="result">(.*?)</pre>', result.stdout, re.S)
     assert match and match[1] != "RUNNING", result.stderr[-2000:]
     rows = json.loads(html.unescape(match[1]))
+    (tmp_path / "print-audit.json").write_text(json.dumps(rows, indent=2), encoding="utf-8")
     assert len(rows) == len(list((ROOT / "Final").glob("*.zip"))) + 1
     for row in rows:
         assert "error" not in row, row
@@ -93,7 +96,10 @@ def test_all_printable_sheets_in_browser(tmp_path):
         assert row["editable"] == 0, row
         assert row["invalidTables"] == 0, row
         assert row["nonA4"] == 0, row
-        assert row["inventoryPage"] in (-1, 2), row
-        if row["id"] != "continuation-test":
-            # Table rows may need more sheets; never shrink or crop to force a page count.
-            assert row["pages"] >= 2, row
+        assert row["pages"] == 2, row
+        assert row["wrongSide"] == 0, row
+        assert row["invalidCosts"] == 0, row
+        assert row["emptyNarrative"] == 0, row
+        assert row["weaponSlots"] >= 2, row
+        assert row["overflow"] == 0, row
+        assert row["legacyInstinct"], row

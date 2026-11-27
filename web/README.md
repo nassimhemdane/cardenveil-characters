@@ -116,18 +116,19 @@ narratif et totem pleine largeur. Le recto reprend les cadres des exemples `html
 le verso reprend le tableau à sept colonnes de `htmls/verso.html` (visuel, description, valeur,
 coût, incantation, sauvegarde, utilisation). Ces exemples sont des captures de Toupou : le rendu
 les reconstruit en vrai HTML, sans réutiliser leur image de fond ni leurs champs modifiables.
-Les cadres d'identité et narratifs vides restent disponibles pour l'annotation sur papier.
-L'équipement et
-l'inventaire, lorsqu'ils sont renseignés, occupent la troisième feuille ; les continuations
-éventuelles suivent. Les métadonnées éditoriales ne sont pas imprimées.
+Seuls les aspects narratifs renseignés sont imprimés, dont l'instinct. Le physique utilise un
+cadre compact et deux emplacements d'armes figurent sous le combat. L'équipement, l'inventaire,
+les ressources et les notes personnelles restent au recto ; toutes les capacités occupent le
+verso. Le coût affiche uniquement le coût de base moins la réduction d'incantation, avec trois
+petites cases E (éveil), C (couleur), A (arme), lettres au-dessus et réductions connues à
+l'intérieur. L'incantation conserve sa colonne dédiée.
 
-La pagination attend les images et les polices, mesure les blocs et conserve le texte riche
-lors des continuations. La police principale est de 9 pt, celle du tableau de 8,5 pt. Le nombre
-de lignes et leur hauteur suivent les capacités du personnage, sans limite arbitraire de pages.
-Chaque continuation répète les en-têtes du tableau. Une description trop longue se poursuit sur
-une nouvelle feuille A4 sans être tronquée ; une zone de notes lignées est ajoutée s'il reste de
-la place. Les copies identiques du texte du totem dans l'ancien champ d'inventaire ne sont pas
-imprimées deux fois. Aucune donnée de l'archive n'est modifiée.
+Le rendu attend les images et les polices puis ajuste séparément l'échelle de chaque face pour
+tenir sur deux pages, sans tronquer le texte ni les images. Les marges latérales et supérieure
+sont de 4 mm ; 8 mm sont réservés en bas pour le pied de page. Les polices de départ sont de
+9 pt pour le corps et 8,5 pt pour le tableau. Les copies identiques du texte du totem dans
+l'ancien champ d'inventaire ne sont pas imprimées deux fois. Les métadonnées éditoriales ne
+sont pas imprimées. Aucune donnée de l'archive n'est modifiée.
 
 Le navigateur assure l'impression et l'enregistrement PDF : sélectionner A4, échelle 100 % et
 désactiver ses en-têtes/pieds de page. Les navigateurs Chromium sont utilisés pour la validation.
