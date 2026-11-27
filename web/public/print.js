@@ -38,19 +38,16 @@ function blankProperties(obj){
     ?`<span class="blank-property-group"><b>${escapeText(label(k))} :</b> ${blankProperties(v)}</span>`
     :`<span class="blank-property"><b>${escapeText(label(k))} :</b><span class="writing-value">&nbsp;</span></span>`).join(' ');
 }
-/** Preserve every mechanics category in the blank printable template. */
+/** Keep the essential blank resource fields in compact, independent columns. */
 function blankMechanics(c){
   const fields=[
     ['Progression',{xpDepenses:'',xpDisponibles:'',...c.progression}],
-    ['Cartes et capacités',{cardMin:'',cardMax:'',knownAbilities:'',maxPreparedAbilities:'',...c.abilityControls,colorReductions:{spade:'',heart:'',diamond:'',club:'',...c.abilityControls.colorReductions}}],
+    ['Cartes et capacités',{cardMin:'',cardMax:'',colorReductions:{spade:'',heart:'',diamond:'',club:'',...c.abilityControls.colorReductions}}],
     ['Tokens',{force:'',agilite:'',esprit:'',social:'',...c.resources.tokens}],
     ['Maîtrises d’armes',{family:'',perfection:''}],
-    ['Maîtrises élémentaires',{element:'',level:''}],
-    ['Provisions',{or:'',rations:''}],
-    ['Cartes et tokens',{cartesEtTokens:''}],
-    ['Actions',{actions:''}],['Réactions',{reactions:''}],['Tokens libres',{tokens:''}]
+    ['Provisions',{or:'',rations:''}]
   ];
-  return fields.map(([title,fields])=>`<div class="narrative-card blank-mechanic"><b>${title}</b><div>${blankProperties(fields)}</div></div>`).join('');
+  return [[0,2,4],[1,3]].map(indices=>`<div class="stack">${indices.map(i=>{const [title,properties]=fields[i];return `<div class="narrative-card blank-mechanic"><b>${title}</b><div>${blankProperties(properties)}</div></div>`;}).join('')}</div>`).join('');
 }
 /** Standard framed section with a detachable body for overflow pagination. */
 function box(title,body,cls=''){return element(`<section class="box ${cls}"><h3>${escapeText(plain(title))}</h3><div class="box-body rich">${body}</div></section>`);}

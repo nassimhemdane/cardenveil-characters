@@ -53,7 +53,9 @@ document.querySelector('iframe').onload=async function(){
       const blankSkills=blank?[...doc.querySelectorAll('.skill')].filter(e=>e.textContent.includes('●')).length:0;
       const feats=doc.querySelector('.blank-feats');
       const validFeats=!blank||(feats&&Math.abs(feats.getBoundingClientRect().bottom-sides[0].getBoundingClientRect().bottom)<2);
-      const blankResources=!blank||(doc.querySelector('.mechanics')&&doc.querySelectorAll('.blank-mechanic').length>=3&&doc.querySelectorAll('.mechanics .writing-value').length>=20&&doc.querySelector('.mechanics').textContent.includes('Progression')&&doc.querySelector('.mechanics').textContent.includes('Tokens'));
+      const mechanics=doc.querySelector('.mechanics');
+      const removedLabels=prefix?['Cards and tokens','Actions','Reactions','Free tokens','Known abilities','Max prepared','Elemental Masteries']:['Cartes et tokens','Actions','Réactions','Tokens libres','Capacités connues','Préparées max','Maîtrises élémentaires'];
+      const blankResources=!blank||(mechanics&&mechanics.querySelectorAll('.writing-value').length===16&&mechanics.textContent.includes('Progression')&&mechanics.textContent.includes('Tokens')&&!removedLabels.some(t=>mechanics.textContent.includes(t)));
       const unchangedSource=source===JSON.stringify(c);
       let toggleWorks=true;
       if(blank&&c.id==='continuation-test'){

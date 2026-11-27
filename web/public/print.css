@@ -93,4 +93,6 @@ h1,h2,h3,p{margin:0}h1{font-family:Georgia,serif;font-size:22pt;overflow-wrap:an
 .blank-property-group{display:block}
 .blank-mechanic{font-size:7.5pt}
 .blank-mechanic .blank-property+.blank-property{margin-left:1mm}
+.mechanics .stack:has(.blank-mechanic){gap:1mm}
+.blank-mechanic{margin-bottom:0;padding-bottom:1mm}
 @media print{html,body{background:white}.print-toolbar,.language-switch{display:none!important}#sheets{padding:0;overflow:visible}.a4{margin:0;box-shadow:none;break-after:page}.a4:last-child{break-after:auto}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
