@@ -16,7 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 @pytest.mark.parametrize("language", ["fr", "en"])
-def test_all_printable_sheets_in_browser(tmp_path, language):
+@pytest.mark.parametrize("view", ["sheet", "cards"])
+def test_all_printable_sheets_in_browser(tmp_path, language, view):
     """Check every built sheet and a dense fixture in a real browser."""
     browser = next(
         (
@@ -45,7 +46,8 @@ def test_all_printable_sheets_in_browser(tmp_path, language):
                     '</iframe><script src="/audit.js"></script>'
                 ).encode("utf-8")
             elif self.path == "/audit.js":
-                body = (ROOT / "tests/print-browser-audit.js").read_bytes()
+                audit = "cards-browser-audit.js" if view == "cards" else "print-browser-audit.js"
+                body = (ROOT / "tests" / audit).read_bytes()
             else:
                 return super().do_GET()
             self.send_response(200)
@@ -87,6 +89,12 @@ def test_all_printable_sheets_in_browser(tmp_path, language):
     assert match and match[1] != "RUNNING", result.stderr[-2000:]
     rows = json.loads(html.unescape(match[1]))
     (tmp_path / "print-audit.json").write_text(json.dumps(rows, indent=2), encoding="utf-8")
+    if view == "cards":
+        assert len(rows) == len(list((ROOT / "Final").glob("*.zip"))) + 5
+        for row in rows:
+            assert "error" not in row, row
+            assert not row["errors"], row
+        return
     assert len(rows) == 2 * (len(list((ROOT / "Final").glob("*.zip"))) + 1)
     for row in rows:
         assert "error" not in row, row

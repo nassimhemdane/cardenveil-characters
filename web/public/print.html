@@ -5,15 +5,22 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Fiche A4 — Cardenveil</title>
   <link rel="stylesheet" href="/print.css">
+  <link rel="stylesheet" href="/ability-cards.css">
+  <script src="/ability-cards.js" defer></script>
   <script src="/print.js" defer></script>
 <link rel="alternate" hreflang="fr" href="/print.html"><link rel="alternate" hreflang="en" href="/en/print.html"><script src="/atelier-entry.js" defer></script></head>
 <body><!-- language-switch --><nav class="language-switch" aria-label="Langue"><a href="/print.html" lang="fr" hreflang="fr" data-language="fr" aria-label="Français" aria-current="true"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#002395" d="M0 0h10v20H0z"/><path fill="#ed2939" d="M20 0h10v20H20z"/></svg> FR</a><a href="/en/print.html" lang="en" hreflang="en" data-language="en" aria-label="English"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="5" d="m0 0 30 20M30 0 0 20"/><path stroke="#c8102e" stroke-width="2" d="m0 0 30 20M30 0 0 20"/><path stroke="#fff" stroke-width="7" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="4" d="M15 0v20M0 10h30"/></svg> EN</a></nav><!-- /language-switch -->
   <nav class="print-toolbar">
     <a href="/">← Catalogue</a>
+    <label>Format <select id="print-view"><option value="sheet">Fiche A4</option><option value="cards">Cartes de capacités</option></select></label>
+    <div id="card-options" class="card-toolbar-options" hidden>
+      <label>Taille des cartes <select id="card-format"><option value="auto">Automatique · privilégier la lisibilité</option><option value="compact">9 cartes · 63 × 88 mm</option><option value="large">4 grandes cartes · 94 × 132 mm</option></select></label>
+    </div>
     <button id="print-button" disabled>Imprimer / Enregistrer en PDF</button>
     <button id="blank-button" aria-pressed="false" disabled>Vider la fiche</button>
     <span id="print-status" role="status">Préparation de la fiche…</span>
     <small>A4 · Taille réelle / 100 % · Désactiver les en-têtes et pieds de page du navigateur.</small>
+    <small id="card-print-hint" hidden>Cartes : recto verso sur bord long · Imprimer les arrière-plans · Découper le contour des cartes. Les versos sont déjà alignés.</small>
   </nav>
   <main id="sheets" aria-label="Feuilles A4"></main>
 </body>

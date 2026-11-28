@@ -163,20 +163,35 @@ async function loadImages(c){
 /** Public entry point also used by the browser regression audit. */
 async function renderSheet(c,blank=false){
   await loadImages(c);
-  const count=layout(c,9,blank);
+  const cardMode=document.querySelector('#print-view').value==='cards';
+  document.querySelector('#card-options').hidden=!cardMode;
+  document.querySelector('#card-print-hint').hidden=!cardMode;
+  const deck=cardMode?AbilityCards.render(c,{format:document.querySelector('#card-format').value,blank}):null;
+  if(deck&&document.querySelector('#card-format').value!=='auto')document.querySelector('#card-format').value=deck.format;
+  const count=deck?deck.pages:layout(c,9,blank);
+  document.body.dataset.view=cardMode?'cards':'sheet';
+  if(deck)document.body.dataset.cardFormat=deck.format;
   activeCharacter=c;blankMode=blank;
 
   const overflow=[...document.querySelectorAll('.page-content')].some(p=>!fits(p));
   if(overflow)throw Error('Une feuille dépasse le format A4.');
   document.title=`${plain(c.identity.nom)} — Fiche A4`;
   document.querySelector('#print-status').textContent=`${count} feuilles A4`;
-  document.querySelector('#print-button').disabled=false;
+  if(deck)document.querySelector('#print-status').textContent+=` · ${deck.format==='compact'?'9':'4'} cartes / recto`;
+  document.querySelector('#print-button').disabled=count===0;
   const blankButton=document.querySelector('#blank-button');
   blankButton.disabled=false;blankButton.setAttribute('aria-pressed',String(blank));
   blankButton.textContent=blank?'Restaurer la fiche':'Vider la fiche';
   document.body.dataset.blank=String(blank);
   document.body.dataset.ready='true';return count;
 }
+document.querySelector('#print-view').value=new URLSearchParams(location.search).get('view')==='cards'?'cards':'sheet';
+for(const id of ['print-view','card-format'])document.querySelector('#'+id).addEventListener('change',async()=>{
+  if(!activeCharacter)return;
+  document.querySelector('#print-button').disabled=true;
+  try{await renderSheet(activeCharacter,blankMode);}
+  catch(error){document.querySelector('#print-status').textContent=error.message;}
+});
 document.querySelector('#blank-button').addEventListener('click',async()=>{
   const button=document.querySelector('#blank-button');button.disabled=true;
   try{await renderSheet(activeCharacter,!blankMode);}

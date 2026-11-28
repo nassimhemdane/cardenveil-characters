@@ -146,6 +146,22 @@ désactiver ses en-têtes/pieds de page. Les navigateurs Chromium sont utilisés
 Le build du site ne produit plus de fichiers PDF et ne nécessite plus les dépendances PDF.
 L'ancien exporteur Python reste disponible pour les consommateurs existants du core.
 
+Le menu « Format → Cartes de capacités » de l'aperçu A4 ouvre les planches de cartes
+(`print.html?character=<identifiant>&view=cards`). Le mode automatique choisit 9 cartes de
+63 × 88 mm par recto, ou 4 grandes cartes de 94 × 132 mm si les descriptions l'exigent.
+La hauteur de l'illustration et le texte s'ajustent sans passer sous 7 pt pour les règles.
+Le format compact bascule sur le grand format si une capacité ne peut pas y tenir.
+Chaque recto conserve l'illustration, la description complète, la valeur et son bonus,
+l'utilisation, l'incantation, la sauvegarde, la préparation, la formule du coût et les réductions
+E/C/A. « Vider la fiche » affiche le coût de base et vide les cases de réductions sur les cartes.
+
+Chaque planche de rectos est suivie de sa planche de versos à enseignes (pique, cœur,
+trèfle, carreau). Les colonnes des versos sont inversées pour l'impression recto verso sur
+bord long, y compris les emplacements vides de la dernière planche. Imprimer en A4 à 100 %,
+avec les arrière-plans activés et sans en-têtes/pieds de page du navigateur, puis découper
+le contour des cartes. Les fichiers partagés `ability-cards.js` et `ability-cards.css` utilisent
+la langue de la page et les données de son catalogue français ou anglais.
+
 ## Éditions française et anglaise
 
 Le français conserve ses URL ; l'anglais utilise `/en/`. Le sélecteur conserve l'URL de la

@@ -1,0 +1,60 @@
+/* A4 playing-card sheets, identical front/back geometry at actual print size. */
+.card-toolbar-options{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card-toolbar-options[hidden]{display:none}
+.card-toolbar-options select{font:inherit;padding:7px;border-radius:4px}
+.print-toolbar>label{display:flex;align-items:center;gap:8px}
+.print-toolbar>label select{font:inherit;padding:7px;border-radius:4px}
+.print-toolbar small[hidden]{display:none}
+.card-toolbar-options label{display:flex;align-items:center;gap:8px}
+.card-sheet{padding:0;font-family:Georgia,'Times New Roman',serif;--card-width:63mm;--card-height:88mm;--card-art:22mm}
+.card-sheet .page-footer{left:7.5mm;right:7.5mm;bottom:5mm}
+.card-grid{position:absolute;top:13.5mm;left:7.5mm;display:grid;grid-template-columns:repeat(3,var(--card-width));grid-auto-rows:var(--card-height);gap:3mm}
+.format-large{--card-width:94mm;--card-height:132mm;--card-art:39mm}
+.format-large .card-grid{grid-template-columns:repeat(2,var(--card-width));gap:4mm;left:9mm;top:14.5mm}
+.ability-card{width:var(--card-width);height:var(--card-height);border:1.5px solid #292820;border-radius:3mm;position:relative;min-width:0;break-inside:avoid;--suit-ink:#263a40;--card-text:9pt}
+.suit-red{--suit-ink:#9e2535}
+.card-front{background:#faf7ef;display:flex;flex-direction:column;padding:2mm;gap:1mm;color:#201e19}
+.card-title{display:flex;align-items:center;gap:1mm;min-width:0;flex-shrink:0;padding-bottom:.8mm;border-bottom:1px solid #ac9a71}
+.card-title h3{flex:1;font-size:9.5pt;line-height:1.05;overflow-wrap:anywhere;margin:0}
+.card-price{flex-shrink:0;background:var(--suit-ink);color:#fff;border:1px solid #28251c;border-radius:50%;padding:1.3mm .9mm;font:bold 10pt Georgia,serif;min-width:9mm;text-align:center}
+.card-art{height:var(--card-art);flex-shrink:0;border:1px solid #938566;background:#e9e3d6;display:flex;align-items:center;justify-content:center;border-radius:1mm}
+.card-art img{display:block;max-width:100%;width:100%;height:100%;object-fit:contain}
+.card-art>span{font-size:24pt;color:var(--suit-ink)}
+.card-type{display:flex;justify-content:space-between;gap:1mm;align-items:center;font-size:6.5pt;line-height:1.1;border-bottom:1px solid #c4b797;padding-bottom:.7mm;flex-shrink:0}
+.card-type>span:first-child{font-weight:bold;overflow-wrap:anywhere}
+.card-type>span:last-child{white-space:nowrap;font-size:6pt;color:#585044}
+.card-type p{display:inline;margin:0}
+.card-copy{flex:1;min-height:0}
+.card-copy-body{font-size:var(--card-text);line-height:1.14;overflow-wrap:anywhere}
+.card-rules{white-space:normal;margin-bottom:1mm}
+.card-rules p{margin:0 0 .7mm}
+.card-rules ul,.card-rules ol{padding-left:3mm;margin:.5mm 0}
+.card-value{background:#e9e2d2;border:1px solid #b5a583;border-radius:1mm;padding:.8mm;margin-bottom:1mm}
+.card-detail>b{font-size:.85em;text-transform:uppercase;letter-spacing:.025em;color:#514a3d}
+.card-detail>div{white-space:pre-wrap}
+.card-detail p{margin:0}
+.card-details{display:grid;grid-template-columns:1fr 1fr;gap:1.5mm;margin-bottom:1mm}
+.card-cost-line{display:flex;align-items:baseline;justify-content:space-between;gap:1mm;border-top:1px solid #b5a583;padding-top:.8mm;color:var(--suit-ink)}
+.card-formula{font-weight:bold}
+.card-reductions{display:flex;justify-content:space-between;gap:.5mm;margin-top:1mm;font-size:.85em}
+.card-reductions>span{display:flex;align-items:center;gap:.5mm}
+.card-reductions i{font-style:normal;border:1px solid #857c69;min-width:3mm;height:3mm;display:inline-flex;align-items:center;justify-content:center}
+.card-reference{display:flex;justify-content:space-between;gap:1mm;font:5.5pt Arial,sans-serif;color:#655b4a;flex-shrink:0;border-top:1px solid #c4b797;padding-top:.6mm}
+.card-reference>span:first-child{overflow-wrap:anywhere}
+.card-back{background:repeating-linear-gradient(45deg,#202c31 0,#202c31 2mm,#243338 2mm,#243338 2.3mm);padding:3mm;color:#e5d8ae;display:flex}
+.card-back.suit-red{background:repeating-linear-gradient(45deg,#5d202a 0,#5d202a 2mm,#692531 2mm,#692531 2.3mm)}
+.back-frame{border:1px solid #d3bd86;border-radius:1.8mm;flex:1;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;position:relative;box-shadow:inset 0 0 0 1.2mm #0002}
+.back-brand{font:bold 9pt Georgia,serif;letter-spacing:.15em}
+.back-suit{font:58pt Georgia,'Times New Roman',serif;line-height:1;text-shadow:0 1px 3px #0008}
+.back-suit-name{font:italic 12pt Georgia,serif}
+.back-caption{font:6.5pt Arial,sans-serif;letter-spacing:.25em}
+.back-ornament{font-size:12pt;color:#c9ae71}
+.format-large .card-title h3{font-size:14pt}
+.format-large .card-price{font-size:15pt;min-width:12mm}
+.format-large .card-type{font-size:8pt}
+.format-large .back-suit{font-size:90pt}
+.format-large .back-brand{font-size:14pt}
+.format-large .back-suit-name{font-size:17pt}
+.card-empty{border:1px dashed #aaa;border-radius:3mm}
+.card-empty-message{margin:30px;text-align:center}
+@media print{.card-sheet{break-inside:avoid}.card-empty{border-color:#ddd}}
