@@ -28,8 +28,8 @@ export class LocalSocket {
       if(!container.hasAttribute("data-offline"))this.dispatch("encounter updated",{Combatants:[],RoundCounter:0,ActiveCombatantId:null});
       container.setAttribute("data-offline","Vue indisponible · reconnexion…");
     } finally {
-      // Relecture chaque seconde ; un onglet joueur masqué ralentit pour ménager le quota Cloudflare.
-      window.setTimeout(()=>this.refresh(),document.hidden?5000:1000);
+      // Relecture toutes les 5 secondes, pour ménager le quota de requêtes Cloudflare.
+      window.setTimeout(()=>this.refresh(),5000);
     }
   }
 
