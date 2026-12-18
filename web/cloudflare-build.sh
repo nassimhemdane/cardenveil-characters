@@ -1,6 +1,8 @@
 #!/bin/sh
 set -eu
 export PYTHONPATH="${PYTHONPATH:-}:src"
+# Le bestiaire exporte ses fiches PDF avec PyMuPDF et Pillow, comme en local.
+python -m pip install --quiet --disable-pip-version-check ".[pdf-assets]"
 # Pages pas encore publiées : leurs liens disparaissent et leurs URL renvoient à l'accueil.
 # Retirer un identifiant de cette liste pour publier la page. Le site local reste complet.
 export CARDENVEIL_HIDDEN_PAGES="${CARDENVEIL_HIDDEN_PAGES-combat,aventures,gm}"
