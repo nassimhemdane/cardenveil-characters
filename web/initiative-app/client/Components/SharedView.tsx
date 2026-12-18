@@ -6,6 +6,8 @@ let url = "";
 let message = "";
 let scheduled = 0;
 let inflight: Promise<void>;
+// Délai de regroupement des modifications du MJ avant publication.
+const PUBLISH_DELAY = 300;
 const notify = () => window.dispatchEvent(new Event("initiative-sharing"));
 
 async function publish() {
@@ -28,11 +30,11 @@ async function publish() {
   } finally {
     inflight = undefined;
     notify();
-    if (writer && (snapshot !== latest || message)) schedule(message ? 8000 : 1500);
+    if (writer && (snapshot !== latest || message)) schedule(message ? 8000 : PUBLISH_DELAY);
   }
 }
 
-function schedule(delay = 1500) {
+function schedule(delay = PUBLISH_DELAY) {
   if (!scheduled && !inflight && writer) scheduled = window.setTimeout(() => {
     scheduled = 0;
     inflight = publish();
