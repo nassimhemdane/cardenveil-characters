@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "templateId": "cardenveil-npc",
+  "id": "tiamat",
+  "portrait": "/bestiaire-assets/tiamat.png",
+  "identity": {
+    "nom": "Tiamat — Reine des dragons chromatiques",
+    "niveau": 25,
+    "tier": 6,
+    "taille": "Gigantesque",
+    "typeCreature": "Fiélon draconique"
+  },
+  "stats": { "force": 24, "agilite": 10, "esprit": 18, "social": 18 },
+  "derived": {
+    "pvMax": 750,
+    "mouvement": 18,
+    "initiative": 0,
+    "zoneControle": 4.5,
+    "seuilMiss": 1,
+    "seuilCritique": 4,
+    "seuilPerception": 14
+  },
+  "skills": { "maitrisees": ["arcanes", "perception"] },
+  "defense": {
+    "armure": 6,
+    "resistancesMineures": [],
+    "resistancesMajeures": ["tranchant non magique", "percant non magique", "contondant non magique"],
+    "immunites": ["feu", "glace", "foudre", "toxique", "aveugle", "assourdi", "charme", "effraye", "empoisonne", "stun"],
+    "vulnerabilitesMineures": [],
+    "vulnerabilitesMajeures": []
+  },
+  "legendaryBreaks": { "nombre": 5, "sacrificeSupplementaire": null },
+  "resources": { "actions": 5, "bonusActions": 1, "reactions": 2 },
+  "weapons": [
+    { "id": "griffes", "nom": "Griffes", "de": 10, "caracteristique": "force", "bonusDegats": 2, "typeDegats": ["tranchant"], "proprietes": ["Magique"] },
+    { "id": "queue", "nom": "Queue", "de": 12, "caracteristique": "force", "bonusDegats": 2, "typeDegats": ["percant"], "proprietes": ["Magique"] },
+    { "id": "machoires", "nom": "Mâchoires", "de": 12, "caracteristique": "force", "bonusDegats": 3, "typeDegats": ["tranchant"], "proprietes": ["Magique"] }
+  ],
+  "equipment": { "armes": [], "armure": null, "autres": [] },
+  "directive": {
+    "description": "Tiamat privilégie les attaques de zone lorsqu'elle peut atteindre plusieurs adversaires simultanément. Elle adapte ses souffles aux résistances élémentaires des adversaires qu'elle a identifiées. Elle utilise sa Parole divine contre les créatures affaiblies.",
+    "prioritesCiblage": [
+      "Groupes d'adversaires pouvant être atteints simultanément par une attaque de zone.",
+      "Adversaires dont les résistances élémentaires identifiées permettent d'orienter le choix du souffle.",
+      "Créatures affaiblies pouvant être affectées par la Parole divine."
+    ],
+    "conditionsDefaite": "Lorsque ses PV atteignent 0, son corps physique est détruit et son essence retourne dans son domaine des Neuf Enfers."
+  },
+  "passives": {
+    "pioche": 5,
+    "modesDeplacement": ["Marche : 18 m", "Vol : 36 m"],
+    "sens": ["Vision nocturne : 72 m", "Vision véritable : 36 m"],
+    "effetsRegionaux": [],
+    "traits": [
+      { "nom": "Vol draconique", "description": "Tiamat possède un mouvement de vol de 36 m." },
+      { "nom": "Vision nocturne", "description": "Tiamat peut voir dans l'obscurité jusqu'à 72 m." },
+      { "nom": "Vision véritable", "description": "Tiamat possède une vision véritable de 36 m. Elle peut percevoir les créatures invisibles, déceler les illusions visuelles et reconnaître la véritable apparence des créatures transformées." },
+      { "nom": "Régénération divine", "description": "Au début de chaque round, Tiamat récupère 40 PV, sans dépasser ses points de vie maximaux." },
+      { "nom": "Résistance divine à la magie", "description": "Tiamat bénéficie d'un avantage à ses jets de sauvegarde contre les capacités magiques." },
+      { "nom": "Les cinq têtes", "description": "Tiamat possède cinq têtes draconiques, chacune associée à un élément.\n\n- Tête noire : Toxique (Acide).\n- Tête bleue : Foudre.\n- Tête verte : Toxique (Poison).\n- Tête rouge : Feu.\n- Tête blanche : Glace.\n\nChaque tête peut effectuer une morsure ou un souffle. Une tête ayant effectué l'une de ces capacités ne peut plus effectuer de morsure ni de souffle jusqu'au début du round suivant.\n\nCette restriction ne concerne pas ses griffes, sa queue ou ses autres capacités.\n\nTiamat bénéficie également d'un avantage aux jets visant à résister à une perte de conscience." }
+    ]
+  },
+  "totem": null,
+  "capacities": [
+    { "id": "laceration", "name": "Lacération", "description": "Tiamat frappe une créature avec ses griffes.\n\nArme : Griffes.\nDégâts : 2,5 DB tranchants.\nPortée : 4,5 m.\nMonocible.", "usage": "Action", "code": "AT", "cost": { "color": null, "total": 0 }, "resourceCost": { "actions": 1, "bonusActions": 0, "reactions": 0 }, "damage": [{ "mode": "DB", "value": 2.5, "weaponId": "griffes", "damageType": "tranchant" }], "save": null, "concentration": false },
+    { "id": "empalement-caudal", "name": "Empalement caudal", "description": "Tiamat utilise sa queue pour transpercer une créature à distance.\n\nArme : Queue.\nDégâts : 3 DB perçants.\nPortée : 7,5 m.\nMonocible.", "usage": "Action", "code": "R1", "cost": { "color": "red", "total": 2 }, "resourceCost": { "actions": 1, "bonusActions": 0, "reactions": 0 }, "damage": [{ "mode": "DB", "value": 3, "weaponId": "queue", "damageType": "percant" }], "save": null, "concentration": false },
+    { "id": "morsure-chromatique", "name": "Morsure chromatique", "description": "Tiamat attaque une créature avec l'une de ses cinq mâchoires chargées d'énergie élémentaire.\n\nArme : Mâchoires.\nDégâts : 2 DB tranchants + 4d6 VB élémentaires.\nPortée : 6 m.\nMonocible.\nNécessite une tête disponible et consomme sa disponibilité jusqu'au début du round suivant.\n\nLe type des dégâts supplémentaires dépend de la tête utilisée :\n- Noire : Toxique.\n- Bleue : Foudre.\n- Verte : Toxique.\n- Rouge : Feu.\n- Blanche : Glace.", "usage": "Action", "code": "R1", "cost": { "color": "red", "total": 2 }, "resourceCost": { "actions": 1, "bonusActions": 0, "reactions": 0 }, "damage": [{ "mode": "DB", "value": 2, "weaponId": "machoires", "damageType": "tranchant" }, { "mode": "VB", "value": 4, "damageType": "elementaire" }], "save": null, "concentration": false },
+    { "id": "souffle-acide", "name": "Souffle acide", "description": "La tête noire projette un torrent d'acide.\n\nDégâts : 21d6 VB toxiques.\nZone : Ligne de 36 m de long et 3 m de large.\nSauvegarde : Acrobaties (DC 18).\nRéussite : Moitié des dégâts.\nNécessite la disponibilité de la tête noire et consomme sa disponibilité jusqu'au début du round suivant.", "usage": "Action", "code": "R3", "cost": { "color": "red", "total": 9 }, "resourceCost": { "actions": 1, "bonusActions": 0, "reactions": 0 }, "damage": [{ "mode": "VB", "value": 21, "damageType": "toxique" }], "save": { "skill": "acrobaties", "dc": 18, "effectOnSuccess": "Moitié des dégâts" }, "concentration": false },
+    { "id": "souffle-de-foudre", "name": "Souffle de foudre", "description": "La tête bleue projette un éclair dévastateur.\n\nDégâts : 21d6 VB de foudre.\nZone : Ligne de 36 m de long et 3 m de large.\nSauvegarde : Acrobaties (DC 18).\nRéussite : Moitié des dégâts.\nNécessite la disponibilité de la tête bleue et consomme sa disponibilité jusqu'au début du round suivant.", "usage": "Action", "code": "R3", "cost": { "color": "red", "total": 9 }, "resourceCost": { "actions": 1, "bonusActions": 0, "reactions": 0 }, "damage": [{ "mode": "VB", "value": 21, "damageType": "foudre" }], "save": { "skill": "acrobaties", "dc": 18, "effectOnSuccess": "Moitié des dégâts" }, "concentration": false },
+    { "id": "souffle-empoisonne", "name": "Souffle empoisonné", "description": "La tête verte libère un immense nuage de gaz toxique.\n\nDégâts : 21d6 VB toxiques.\nZone : Cône de 27 m.\nSauvegarde : Résilience (DC 18).\nRéussite : Moitié des dégâts.\nNécessite la disponibilité de la tête verte et consomme sa disponibilité jusqu'au début du round suivant.", "usage": "Action", "code": "R3", "cost": { "color": "red", "total": 9 }, "resourceCost": { "actions": 1, "bonusActions": 0, "reactions": 0 }, "damage": [{ "mode": "VB", "value": 21, "damageType": "toxique" }], "save": { "skill": "resilience", "dc": 18, "effectOnSuccess": "Moitié des dégâts" }, "concentration": false },
+    { "id": "souffle-de-feu", "name": "Souffle de feu", "description": "La tête rouge libère un torrent de flammes.\n\nDégâts : 21d6 VB de feu.\nZone : Cône de 27 m.\nSauvegarde : Acrobaties (DC 18).\nRéussite : Moitié des dégâts.\nNécessite la disponibilité de la tête rouge et consomme sa disponibilité jusqu'au début du round suivant.", "usage": "Action", "code": "R3", "cost": { "color": "red", "total": 9 }, "resourceCost": { "actions": 1, "bonusActions": 0, "reactions": 0 }, "damage": [{ "mode": "VB", "value": 21, "damageType": "feu" }], "save": { "skill": "acrobaties", "dc": 18, "effectOnSuccess": "Moitié des dégâts" }, "concentration": false },
+    { "id": "souffle-de-glace", "name": "Souffle de glace", "description": "La tête blanche projette un souffle glacial.\n\nDégâts : 21d6 VB de glace.\nZone : Cône de 27 m.\nSauvegarde : Acrobaties (DC 18).\nRéussite : Moitié des dégâts.\nNécessite la disponibilité de la tête blanche et consomme sa disponibilité jusqu'au début du round suivant.", "usage": "Action", "code": "R3", "cost": { "color": "red", "total": 9 }, "resourceCost": { "actions": 1, "bonusActions": 0, "reactions": 0 }, "damage": [{ "mode": "VB", "value": 21, "damageType": "glace" }], "save": { "skill": "acrobaties", "dc": 18, "effectOnSuccess": "Moitié des dégâts" }, "concentration": false },
+    { "id": "coup-de-griffes", "name": "Coup de griffes", "description": "Tiamat effectue une attaque rapide avec ses griffes.\n\nArme : Griffes.\nDégâts : 1,5 DB tranchants.\nPortée : 4,5 m.", "usage": "Bonus Action", "code": "AT", "cost": { "color": null, "total": 0 }, "resourceCost": { "actions": 0, "bonusActions": 1, "reactions": 0 }, "damage": [{ "mode": "DB", "value": 1.5, "weaponId": "griffes", "damageType": "tranchant" }], "save": null, "concentration": false },
+    { "id": "presence-terrifiante", "name": "Présence terrifiante", "description": "Tiamat manifeste sa puissance divine, terrifiant les créatures environnantes.\n\nRayon : 18 m.\nAffecte les créatures choisies par Tiamat ayant conscience de sa présence.\nSauvegarde : Perspicacité (DC 18).\nÉchec : Effrayé pendant 1 round.\nRéussite : Aucun effet.\nAucun dégât.", "usage": "Bonus Action", "code": "N2", "cost": { "color": "black", "total": 5 }, "resourceCost": { "actions": 0, "bonusActions": 1, "reactions": 0 }, "damage": [], "save": { "skill": "perspicacite", "dc": 18, "effectOnSuccess": "Aucun effet" }, "concentration": false },
+    { "id": "parole-divine", "name": "Parole divine", "description": "Tiamat prononce une parole imprégnée de puissance divine, affectant les créatures affaiblies.\n\nRayon : 9 m.\nAffecte les créatures choisies par Tiamat pouvant l'entendre.\nSauvegarde : Perspicacité (DC 18).\nRéussite : Aucun effet.\n\nEn cas d'échec, la créature subit un effet dépendant de son pourcentage de PV restants :\n- Plus de 50 % : Aucun effet.\n- 50 % ou moins : Assourdi.\n- 40 % ou moins : Assourdi et Aveuglé.\n- 30 % ou moins : Assourdi, Aveuglé et Stun.\n- 10 % ou moins : Réduit à 0 PV.\n\nLes conditions durent 1 round.\nSeul le palier le plus sévère applicable est utilisé.\n\nLes créatures extraplanaires se trouvant en dehors de leur plan d'origine sont temporairement bannies pendant 1 round en cas d'échec à la sauvegarde.\n\nAucun dégât direct.", "usage": "Bonus Action", "code": "N3", "cost": { "color": "black", "total": 9 }, "resourceCost": { "actions": 0, "bonusActions": 1, "reactions": 0 }, "damage": [], "save": { "skill": "perspicacite", "dc": 18, "effectOnSuccess": "Aucun effet" }, "concentration": false },
+    { "id": "attaque-dopportunite", "name": "Attaque d'opportunité", "description": "Tiamat frappe une créature avec sa queue lorsqu'une attaque d'opportunité est déclenchée.\n\nArme : Queue.\nDégâts : 2 DB perçants.\nZone de contrôle : 4,5 m.", "usage": "Réaction", "code": "AT", "cost": { "color": null, "total": 0 }, "resourceCost": { "actions": 0, "bonusActions": 0, "reactions": 1 }, "damage": [{ "mode": "DB", "value": 2, "weaponId": "queue", "damageType": "percant" }], "save": null, "concentration": false, "trigger": "Une attaque d'opportunité est déclenchée." },
+    { "id": "morsure-reflexive", "name": "Morsure réflexive", "description": "Lorsqu'une créature attaque Tiamat à portée de l'une de ses mâchoires, elle peut riposter.\n\nArme : Mâchoires.\nDégâts : 2 DB tranchants + 3d6 VB élémentaires.\nPortée : 6 m.\nNécessite une tête disponible et consomme sa disponibilité jusqu'au début du round suivant.\n\nLe type des dégâts supplémentaires dépend de la tête utilisée :\n- Noire : Toxique.\n- Bleue : Foudre.\n- Verte : Toxique.\n- Rouge : Feu.\n- Blanche : Glace.", "usage": "Réaction", "code": "R1", "cost": { "color": "red", "total": 2 }, "resourceCost": { "actions": 0, "bonusActions": 0, "reactions": 1 }, "damage": [{ "mode": "DB", "value": 2, "weaponId": "machoires", "damageType": "tranchant" }, { "mode": "VB", "value": 3, "damageType": "elementaire" }], "save": null, "concentration": false, "trigger": "Une créature attaque Tiamat à portée de l'une de ses mâchoires disponibles." }
+  ],
+  "phases": [],
+  "loot": { "feats": [] },
+  "abstract": { "budgetCaracteristiques": 70 },
+  "narrative": {
+    "nature": "Tiamat est la déesse des dragons chromatiques. Elle possède cinq têtes, chacune représentant une famille de dragons chromatiques. Son corps physique peut être détruit, mais sa véritable essence survit et retourne dans son domaine des Neuf Enfers."
+  },
+  "notes": "Aucun équipement matériel. L'Armure 6 de Tiamat provient de ses écailles divines. Toutes ses armes naturelles sont magiques."
+}

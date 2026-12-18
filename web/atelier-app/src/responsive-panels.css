@@ -30,7 +30,6 @@
  .hand-dock .plugin-hand:has(.plugin-token-backdrop){min-height:230px}
 }
 .compact-bubble.native-compact-window{width:min(460px,calc(100% - 72px))}
-.dice-overlay{width:min(360px,calc(100% - 24px))}
 /* Keep catalogue/rules navigation visible without using the old 72px header. */
 .sandbox-header{position:sticky;top:0;z-index:130;min-height:52px;padding-block:12px;gap:16px;background:#fff;box-shadow:0 1px 6px #00000006}
 .sandbox-header .brand{font-size:14px}.sandbox-header nav{font-size:12px;gap:20px}

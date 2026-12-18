@@ -1,0 +1,98 @@
+{
+  "Source": "Cardenveil / SRD 5.1 (2014)",
+  "Type": "M Humanoïde",
+  "HP": {
+    "Value": 29,
+    "Notes": ""
+  },
+  "AC": {
+    "Value": 2,
+    "Notes": "Armure passive Cardenveil"
+  },
+  "InitiativeModifier": 2,
+  "InitiativeAdvantage": false,
+  "Speed": [
+    "walk 10 m"
+  ],
+  "Abilities": {
+    "Str": 12,
+    "Dex": 13,
+    "Int": 11,
+    "Cha": 10,
+    "Con": 0,
+    "Wis": 0
+  },
+  "DamageVulnerabilities": [],
+  "DamageResistances": [],
+  "DamageImmunities": [],
+  "ConditionImmunities": [],
+  "Saves": [],
+  "Skills": [],
+  "Senses": [],
+  "Languages": [
+    "any one language (usually Common)"
+  ],
+  "Challenge": "Minion",
+  "Traits": [
+    {
+      "Name": "Seuil de Miss",
+      "Content": "1"
+    },
+    {
+      "Name": "Seuil de Critique",
+      "Content": "Maximum du dé DB; aucun critique sur VB."
+    },
+    {
+      "Name": "Ruptures legendaires (0/Day)",
+      "Content": ""
+    },
+    {
+      "Name": "Ressources",
+      "Content": "1 Actions, 0 Bonus Actions, 0 Reactions."
+    },
+    {
+      "Name": "Profil",
+      "Content": "Niveau 1; rang Minion; équivalent 0.15 PJ; Pioche (0)."
+    },
+    {
+      "Name": "Perception et zone de contrôle",
+      "Content": "Seuil de perception 10; zone de contrôle 2 m."
+    },
+    {
+      "Name": "Budget (notes MJ)",
+      "Content": "Vitalité 30 → 29 PV; offensif 3d6; unités A 3d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+    },
+    {
+      "Name": "Arme / attaque naturelle — Cimeterre",
+      "Content": "d6+3 Tranchant; A (13); Finesse; Fluide."
+    },
+    {
+      "Name": "Arme / attaque naturelle — Arbalète légère",
+      "Content": "d8+3 Perçant; A (13); Perforant."
+    },
+    {
+      "Name": "Équipement source",
+      "Content": "Leather Armor. Armure passive 2; Déflexion 1. Les armes matérielles de la fiche sont récupérables; les attaques naturelles ne le sont pas."
+    }
+  ],
+  "Actions": [
+    {
+      "Name": "AT (0) — Cimeterre",
+      "Content": "1 DB Tranchant (d6+3; critique 6; Finesse; Fluide). Portée 2 m."
+    },
+    {
+      "Name": "AT (0) — Arbalète légère",
+      "Content": "1 DB Perçant (d8+3; critique 8; Perforant). Portée 18 m."
+    }
+  ],
+  "BonusActions": [],
+  "Reactions": [],
+  "LegendaryActions": [],
+  "MythicActions": [],
+  "Description": "Bandit (Bandit). Niveau 1, Minion. Source SRD 5.1, CR 0.125. CONVERSION ÉDITORIALE V0.1.",
+  "Player": "",
+  "Version": "3.16.2",
+  "ImageURL": "",
+  "LastUpdateMs": 1797420387759,
+  "CustomFields": []
+}

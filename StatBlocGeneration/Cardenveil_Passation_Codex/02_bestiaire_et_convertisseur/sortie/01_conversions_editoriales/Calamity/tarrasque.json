@@ -1,0 +1,159 @@
+{
+  "Source": "Cardenveil / SRD 5.1 (2014)",
+  "Type": "Gig Monstruosité",
+  "HP": {
+    "Value": 645,
+    "Notes": ""
+  },
+  "AC": {
+    "Value": 7,
+    "Notes": "Armure passive Cardenveil"
+  },
+  "InitiativeModifier": 10,
+  "InitiativeAdvantage": false,
+  "Speed": [
+    "walk 13 m"
+  ],
+  "Abilities": {
+    "Str": 24,
+    "Dex": 21,
+    "Int": 14,
+    "Cha": 21,
+    "Con": 0,
+    "Wis": 0
+  },
+  "DamageVulnerabilities": [],
+  "DamageResistances": [],
+  "DamageImmunities": [
+    "Feu",
+    "Toxique",
+    "Contondant non magiques",
+    "Perçant non magiques",
+    "Tranchant non magiques"
+  ],
+  "ConditionImmunities": [
+    "Charme",
+    "Effraye",
+    "Paralyse",
+    "Empoisonne"
+  ],
+  "Saves": [],
+  "Skills": [],
+  "Senses": [
+    "Perception aveugle 40 m"
+  ],
+  "Languages": [],
+  "Challenge": "Calamity",
+  "Traits": [
+    {
+      "Name": "Seuil de Miss",
+      "Content": "1"
+    },
+    {
+      "Name": "Seuil de Critique",
+      "Content": "Maximum du dé DB; aucun critique sur VB."
+    },
+    {
+      "Name": "Ruptures legendaires (3/Day)",
+      "Content": "1 2 3"
+    },
+    {
+      "Name": "Ressources",
+      "Content": "5 Actions, 2 Bonus Actions, 2 Reactions."
+    },
+    {
+      "Name": "Profil",
+      "Content": "Niveau 35; rang Calamity; équivalent 6.5 PJ; Pioche (5)."
+    },
+    {
+      "Name": "Perception et zone de contrôle",
+      "Content": "Seuil de perception 12; zone de contrôle 6 m."
+    },
+    {
+      "Name": "Budget (notes MJ)",
+      "Content": "Vitalité 1220 → 645 PV; offensif 130d6; unités A 17.42d6 / BA 11.7d6 / R 19.5d6 (pondération R 50%)."
+    },
+    {
+      "Name": "Sens particuliers",
+      "Content": "Perception aveugle 40 m."
+    },
+    {
+      "Name": "Arme / attaque naturelle — Morsure / Cornes / Morsure réflexe",
+      "Content": "d12+18 Perçant; F (24); "
+    },
+    {
+      "Name": "Arme / attaque naturelle — Griffes / Griffe réflexe",
+      "Content": "d12+18 Tranchant; F (24); "
+    },
+    {
+      "Name": "Arme / attaque naturelle — Queue",
+      "Content": "d12+18 Contondant; F (24); "
+    },
+    {
+      "Name": "Résistance magique",
+      "Content": "Avantage aux sauvegardes contre la magie."
+    },
+    {
+      "Name": "Carapace réfléchissante",
+      "Content": "Immunisé aux projectiles magiques directs et sorts en ligne qui le ciblent. Sur 6 au d6, renvoie en outre l’effet vers son lanceur."
+    },
+    {
+      "Name": "Siège",
+      "Content": "Dégâts doublés contre objets et structures."
+    }
+  ],
+  "Actions": [
+    {
+      "Name": "AT (0) — Morsure",
+      "Content": "2 DB Perçant (d12+18; critique 12). Portée 3 m."
+    },
+    {
+      "Name": "N2 (5) — Morsure agrippante",
+      "Content": "Cible à 3 m : Athlétisme DC 24 ou Agrippe et Immobilise. Ne peut mordre une autre cible tant qu’elle est agrippée."
+    },
+    {
+      "Name": "AT (0) — Griffes",
+      "Content": "2 DB Tranchant (d12+18; critique 12). Portée 5 m."
+    },
+    {
+      "Name": "AT (0) — Cornes",
+      "Content": "2 DB Perçant (d12+18; critique 12). Portée 3 m."
+    },
+    {
+      "Name": "R1 (2) — Queue",
+      "Content": "1.5 DB Contondant (d12+18; critique 12). Portée 6 m. Athlétisme DC 24 ou ATerre."
+    },
+    {
+      "Name": "N3 (9) — Avaler",
+      "Content": "Cible G ou moins déjà agrippée : avalée, Aveugle et Immobilise, couvert total vis-à-vis de l’extérieur. Début de chacun des 2 prochains rounds : 8d6 VB Toxique. Si subit au moins 60 dégâts dans un round de l’intérieur, Résilience DC 24 ou régurgite les victimes (ATerre à 3 m). À sa mort, elles sortent après 10 m de déplacement."
+    }
+  ],
+  "BonusActions": [
+    {
+      "Name": "N2 (5) — Présence terrifiante",
+      "Content": "Ennemis choisis à 20 m : Perspicacité DC 21 ou Effraye 1 round. Nouveau jet à la fin du tour, avec désavantage si la tarrasque est visible. Réussite ou fin de l’effet : immunité 24 h."
+    },
+    {
+      "Name": "N1 (2) — Déplacement légendaire",
+      "Content": "Se déplace de la moitié de son mouvement."
+    }
+  ],
+  "Reactions": [
+    {
+      "Name": "AT (0) — Griffe réflexe",
+      "Content": "2.5 DB Tranchant (d12+18; critique 12). Portée 5 m. Quand une créature à portée termine une action ou quitte la zone de contrôle."
+    },
+    {
+      "Name": "R2 (5) — Morsure réflexe",
+      "Content": "4 DB Perçant (d12+18; critique 12). Portée 3 m. Quand une créature à portée termine une action."
+    }
+  ],
+  "LegendaryActions": [],
+  "MythicActions": [],
+  "Description": "Tarrasque (Tarrasque). Niveau 35, Calamity. Source SRD 5.1, CR 30. CONVERSION ÉDITORIALE V0.1.",
+  "Player": "",
+  "Version": "3.16.2",
+  "ImageURL": "",
+  "LastUpdateMs": 1797420387784,
+  "CustomFields": []
+}

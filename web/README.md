@@ -1,11 +1,35 @@
 # Site Cardenveil
 
+> Mise à jour Initiative : `/initiative/` embarque désormais la source complète
+> d'Improved Initiative 3.17.4, avec son format JSON générique natif. Aucun
+> personnage Cardenveil n'est injecté. La documentation technique à jour est
+> dans [`initiative-app/CARDENVEIL.md`](initiative-app/CARDENVEIL.md).
+
+La page `/initiative/` fournit un tracker de combat local compatible avec les
+fiches Cardenveil : bibliothèque des personnages publiés, import JSON/ZIP,
+initiative, tours et rounds, PV, conditions, réactions, sauvegardes de
+rencontres et écran joueurs synchronisé entre onglets. Elle conserve ses
+données dans le navigateur et ne nécessite aucun backend. Ses sources et tests
+vivent dans `web/initiative-app`.
+
 La page `/atelier/` est un espace local avec fiche éditable, import JSON/ZIP,
 jets simples et commandes MJ. Elle conserve les données dans IndexedDB sans compte
 ni serveur. Le lien Atelier est ajouté après les règles dans la navigation ; les fiches
 proposent de l’ouvrir directement. Les sources vivent dans `web/atelier-app`.
 Node.js 22.12+ est requis pour compiler cette page ; `site.cmd build` et le build
 Cloudflare exécutent aussi sa compilation. Voir `web/atelier-app/README.md`.
+
+La page `/forge/` gère les personnages joueurs : brouillons et personnages validés, création,
+import/export de fiches `*.rpsheet.json`, conservation dans IndexedDB. Ses sources vivent dans
+`web/atelier-app/src/forge` (entrée Vite `forge.html`, copiée vers `web/public/forge/`). La fiche
+vierge et les types qu'elle valide sont générés depuis `cardenveil-core` par
+`py -3.11 scripts/export_forge_schema.py`. Les textes des règles (races et illustrations,
+compétences, aspects, malus), l'index des pictogrammes et l'analyse de la banque des capacités
+publiées (coûts médians, profils) sont générés par `scripts/export_forge_reference.py`,
+`scripts/export_forge_pictos.py`, `scripts/export_forge_capacity_bank.py` et, pour l'onglet
+Créatures (format `cardenveil-npc` du bestiaire et du tracker), `scripts/export_forge_creature_bank.py` ;
+`tests/test_forge_schema.py` signale un fichier généré périmé.
+Conception : [`docs/character-builder/fondations.md`](../docs/character-builder/fondations.md).
 
 Le site est statique. Ses données sont générées depuis les archives canoniques de `Final/` avec
 le parseur officiel de `cardenveil-core`.
@@ -16,6 +40,20 @@ web\site.cmd preview
 ```
 
 Ouvrir ensuite `http://localhost:8000/`.
+
+Les tests Initiative se lancent séparément, sans reconstruire le site :
+
+```powershell
+web\site.cmd test-initiative
+```
+
+`build`, `preview` et `gm` compilent Initiative sans exécuter ses tests.
+Pour vérifier les interactions dans Chrome sur le site local déjà lancé :
+
+```powershell
+cd web/initiative-app
+npm run test:static -- chrome http://127.0.0.1:8000/initiative/
+```
 
 Le module optionnel Agent MJ se lance avec `web\site.cmd gm` après installation de
 `.[gm-gemini]`. Il ajoute un chatbot de règles au même site ; voir [le guide](../docs/rules-chat.md).
@@ -105,8 +143,9 @@ Dossier de sortie : web/public
 Répertoire racine : laisser vide
 ```
 
-Le site est entièrement statique : les archives et images sont intégrées au déploiement. Aucun
-serveur applicatif ni secret n'est nécessaire pour cette première version.
+Les archives et les images sont intégrées au déploiement. Pour activer le partage
+d’Initiative entre ordinateurs, lier une base Cloudflare D1 au projet Pages
+sous le nom `INITIATIVE` puis redéployer. Voir le [guide de partage](../plans/GUIDE_CARDENVEIL_INITIATIVE.md#partager-avec-un-autre-ordinateur).
 
 ## Fiches HTML A4 imprimables
 
@@ -188,3 +227,20 @@ Après actualisation, `py web/build.py --collect-translations` recense les libel
 restants dans `web/i18n/ui-pending.json`. Compléter le dictionnaire, relancer le build complet,
 puis vérifier `tests/test_localization.py`, `tests/test_translation_browser.py` et les tests
 des assistants. Le document `docs/translation-progress.md` indique l'état de validation.
+
+
+### Fiches imprimables du bestiaire
+
+Sur chaque créature, **Fiche PDF** ouvre la page d’impression des personnages avec
+l’aperçu A4 du PDF, le téléchargement, la version vierge et les cartes de capacités.
+Le catalogue regroupe les PDF individuels
+dans **Fiches PDF · ZIP**. La génération par `py -X utf8 web/build.py` utilise les dépendances
+de l’export PJ, à installer une fois avec `py -m pip install -e ".[pdf-assets]"`.
+Les fichiers se trouvent dans `web/public/pdfs/bestiaire/`. Le commentaire de l’archive
+conserve les empreintes des sources et des PDF pour éviter de les recalculer à chaque lancement.
+
+Le rendu A4 garde les textes de combat sur une seule page et vérifie les marges.
+Les pictogrammes proviennent de `web/public/pictos/`. Le rapprochement local utilise les
+concepts visuels V0.4, les associations déjà calculées pour les PJ et les synonymes du bestiaire.
+Il fonctionne hors ligne, sans exécuter CLIP. Le test dédié se lance avec
+`py -m pytest tests/test_bestiary_pdf.py`.

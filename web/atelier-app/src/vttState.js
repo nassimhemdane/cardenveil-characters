@@ -108,3 +108,12 @@ export function reorderItem(items, id, direction) {
   const target = direction === 'front' ? next.length - 1 : direction === 'back' ? 0 : Math.max(0, Math.min(next.length - 1, index + direction));
   const [item] = next.splice(index, 1); next.splice(target, 0, item); return next;
 }
+
+/** Camera-only framing: physical scale and token sizes are never changed. */
+export function frameTableItems(items,width,height,{insets={},padding=128,maxZoom=1.35}={}){
+  if(!items.length||width<=0||height<=0)return{x:0,y:0,zoom:1};
+  const safe={left:insets.left||24,top:insets.top||24,right:width-(insets.right||24),bottom:height-(insets.bottom||24)};
+  const left=Math.min(...items.map(i=>i.x-i.w/2)),right=Math.max(...items.map(i=>i.x+i.w/2)),top=Math.min(...items.map(i=>i.y-i.h/2)),bottom=Math.max(...items.map(i=>i.y+i.h/2));
+  const zoom=Math.max(.05,Math.min(maxZoom,Math.max(120,safe.right-safe.left)/(right-left+padding*2),Math.max(100,safe.bottom-safe.top)/(bottom-top+padding*2)));
+  return{x:-(left+right)/2+((safe.left+safe.right)/2-width/2)/zoom,y:-(top+bottom)/2+((safe.top+safe.bottom)/2-height/2)/zoom,zoom};
+}

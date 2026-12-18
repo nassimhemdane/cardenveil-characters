@@ -1,0 +1,269 @@
+.statblock-editor {
+  flex: 1;
+}
+
+.c-statblock-editor {
+  * {
+    max-height: unset;
+  }
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow-y: scroll;
+
+  input,
+  textarea,
+  select {
+    padding: @medium-spacer;
+    margin: @small-spacer 0;
+    border: 1px solid var(--red);
+    border-radius: @border-radius;
+    font-size: 1rem;
+  }
+
+  input {
+    width: 12rem;
+    height: 3rem;
+    flex-grow: 1;
+  }
+
+  input[type="number"] {
+    width: 6rem;
+    flex-grow: 0;
+  }
+
+  input[name="SaveAs"] {
+    margin: @medium-spacer @large-spacer @medium-spacer @small-spacer;
+  }
+
+  .inline-names-and-modifiers {
+    flex-flow: column;
+
+    > div {
+      flex-direction: row;
+      align-items: center;
+      padding: @medium-spacer 0;
+    }
+  }
+
+  .fa-clickable {
+    padding: @medium-spacer;
+  }
+}
+
+.inline {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+
+  .c-button {
+    margin: @extra-small-spacer;
+  }
+
+  .c-statblock-editor__label,
+  .label {
+    flex-basis: 20%;
+  }
+
+  input {
+    &:first-child {
+      margin-right: @medium-spacer;
+    }
+  }
+}
+
+.inline-names-and-modifiers {
+  input {
+    &:first-of-type {
+      margin-right: @medium-spacer;
+    }
+    &:last-of-type {
+      margin-left: @medium-spacer;
+    }
+  }
+}
+
+.c-statblock-editor__path-and-name {
+  .inline();
+
+  .label {
+    flex-basis: 20%;
+  }
+}
+
+.autohide-field__open-button,
+.autohide-field__drop-button {
+  margin-bottom: 0.75rem;
+}
+
+.c-statblock-editor__save-as {
+  margin: @medium-spacer 0;
+
+  .c-button-with-label {
+    display: flex;
+    flex-flow: row;
+  }
+}
+
+.c-statblock-editor__mode-toggle {
+  .inline();
+
+  label {
+    padding: @small-spacer;
+  }
+}
+
+.c-text-field {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+
+  .label {
+    flex-basis: 20%;
+    flex-grow: 1;
+  }
+
+  input {
+    flex-basis: 80%;
+  }
+}
+
+.c-statblock-editor__label,
+.c-text-field > .label,
+.c-statblock-editor__identity .label {
+  padding: @extra-small-spacer @small-spacer;
+  font-size: @font-size-h4;
+  font-family: @font-family-headers;
+  color: var(--red);
+
+  .c-add-button {
+    width: 50px;
+    margin-left: @medium-spacer;
+  }
+}
+
+.c-statblock-editor__description {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.c-add-button {
+  margin: @medium-spacer 0;
+  padding: @medium-spacer;
+  border: 1px dashed var(--red);
+  color: var(--red);
+  cursor: pointer;
+
+  &:hover {
+    border-style: solid;
+    border-color: var(--dark-red);
+    color: var(--dark-red);
+  }
+}
+
+.c-statblock-editor__abilityscores,
+.c-statblock-editor__description,
+.c-statblock-editor__headers,
+.c-statblock-editor__identity,
+.c-statblock-editor__json-section,
+.c-statblock-editor__custom-fields,
+.c-statblock-editor__keywords,
+.c-statblock-editor__powers,
+.c-statblock-editor__saves,
+.c-statblock-editor__skills,
+.c-statblock-editor__stats {
+  margin: @medium-spacer;
+  padding: 1rem;
+  background-color: var(--text-inverted);
+  border: 1px solid var(--accent-white);
+}
+
+.c-statblock-editor__json-section {
+  flex-grow: 1;
+
+  .c-statblock-editor__text {
+    align-items: stretch;
+  }
+}
+
+.c-statblock-editor__json-textarea {
+  flex-grow: 1;
+  font-family: "Courier New", Courier, monospace;
+}
+
+.c-statblock-editor__title-row {
+  flex-direction: row;
+  justify-content: stretch;
+  align-items: flex-start;
+}
+
+.c-statblock-editor__title {
+  flex-grow: 1;
+}
+
+.c-statblock-editor__buttons {
+  flex-direction: row;
+  justify-content: flex-end;
+}
+
+.c-statblock-editor__text {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  flex-grow: 1;
+  align-items: center;
+}
+
+.c-statblock-editor__error {
+  margin: @small-spacer;
+  text-decoration: underline var(--red);
+}
+
+.c-statblock-editor__identity {
+  .fa-clickable {
+    align-self: flex-end;
+  }
+}
+
+.c-statblock-editor__initiative-special-roll {
+  padding-left: @medium-spacer;
+  vertical-align: baseline;
+}
+
+.c-statblock-editor__abilityscores {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+
+  input {
+    text-align: center;
+  }
+}
+
+.c-statblock-editor__ability {
+  margin: 0 @small-spacer;
+  align-items: center;
+}
+
+.c-statblock-editor__textarea {
+  width: 18rem;
+  height: 100px;
+  flex-grow: 1;
+}
+
+.grab-handle {
+  padding: 0.75rem;
+  cursor: grab;
+}
+
+.drop-zone--can-drop {
+  height: 1rem;
+  margin-bottom: -1rem;
+  z-index: 10;
+}
+
+.drop-zone--is-over--can-drop {
+  height: 2.6rem;
+  border: 1px dashed var(--red);
+}

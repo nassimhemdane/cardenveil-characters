@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "templateId": "cardenveil-npc",
+  "id": "artichaut",
+  "portrait": "/bestiaire-assets/artichaut.jpg",
+  "identity": { "nom": "Artichaut", "niveau": 13 },
+  "stats": { "force": 14, "agilite": 20, "esprit": 16, "social": 8 },
+  "derived": { "pvMax": 360, "mouvement": 15, "initiative": 10, "zoneControle": 1.5, "seuilMiss": 1, "seuilCritique": 6, "seuilPerception": 13 },
+  "defense": { "armure": 2, "parade": 7, "resistancesMineures": [], "resistancesMajeures": [], "immunites": [], "vulnerabilitesMineures": [], "vulnerabilitesMajeures": [] },
+  "legendaryBreaks": { "nombre": 1 },
+  "resources": { "actions": 2, "bonusActions": 1, "reactions": 1 },
+  "weapons": [
+    { "id": "epees", "nom": "Épées", "de": 6, "caracteristique": "agilite", "bonusDegats": 1, "typeDegats": ["physique"], "proprietes": ["Finesse"] }
+  ],
+  "directive": {
+    "description": "Artichaut attaque prioritairement la créature attaquée par son frère. Il privilégie également la créature qui lui semble la plus puissante.",
+    "prioritesCiblage": ["Créature attaquée par son frère.", "Créature lui semblant la plus puissante."]
+  },
+  "passives": { "pioche": 2, "traits": [] },
+  "totem": {
+    "nom": "Arsenal doré",
+    "description": "Artichaut peut bloquer une carte pour invoquer une épée dorée qui flotte autour de lui.\n\n- Concentration.\n- Une carte bloquée par épée invoquée.\n- Nombre maximal d'épées : Mod. Esprit (3).\n- Type de dégâts des épées : Physiques.\n\nLes épées dorées accompagnent Artichaut et renforcent certaines de ses capacités.\n\nSi Artichaut perd sa Concentration, toutes les épées dorées disparaissent."
+  },
+  "capacities": [
+    { "id": "frappe-synchronisee", "name": "Frappe synchronisée", "description": "Artichaut frappe une créature avec ses épées. Les épées dorées actives accompagnent son attaque.\n\nDégâts de base : 3 DB.\nDégâts supplémentaires : +1 DB par épée dorée.\n\n- 0 épée : 3 DB.\n- 1 épée : 4 DB.\n- 2 épées : 5 DB.\n- 3 épées : 6 DB.", "usage": "Action", "code": "AT", "cost": { "color": null, "total": 0 }, "resourceCost": { "actions": 1, "bonusActions": 0, "reactions": 0 }, "damage": [{ "mode": "DB", "value": 3, "weaponId": "epees", "damageType": "physique" }] },
+    { "id": "danse-des-lames", "name": "Danse des lames", "description": "Artichaut effectue une attaque circulaire avec l'ensemble de ses épées. Les épées dorées actives participent à l'attaque.\n\nRayon : 5 m.\nDégâts de base : 4 DB.\nDégâts supplémentaires : +2 DB par épée dorée.\n\n- 0 épée : 4 DB.\n- 1 épée : 6 DB.\n- 2 épées : 8 DB.\n- 3 épées : 10 DB.", "usage": "Action", "code": "R2", "cost": { "color": "red", "total": 5 }, "resourceCost": { "actions": 1, "bonusActions": 0, "reactions": 0 }, "damage": [{ "mode": "DB", "value": 4, "weaponId": "epees", "damageType": "physique" }] },
+    { "id": "empalement-dore", "name": "Empalement doré", "description": "Artichaut projette une ou plusieurs de ses épées dorées pour empaler ses adversaires.\n\nDégâts : 2 DB par épée projetée.\nEffet : Immobilisation pendant 1 round.\nNécessite au moins une épée dorée active.\n\nArtichaut choisit le nombre d'épées projetées. Les épées utilisées par cette capacité ne sont pas consommées.\n\n- 1 épée : 2 DB.\n- 2 épées : 4 DB.\n- 3 épées : 6 DB.", "usage": "Action", "code": "N3", "cost": { "color": "black", "total": 9 }, "resourceCost": { "actions": 1, "bonusActions": 0, "reactions": 0 }, "damage": [{ "mode": "DB", "value": 2, "weaponId": "epees", "damageType": "physique" }] },
+    { "id": "frappe-secondaire", "name": "Frappe secondaire", "description": "Artichaut effectue une attaque rapide avec l'une de ses épées.\n\nDégâts : 1,5 DB.", "usage": "Bonus Action", "code": "AT", "cost": { "color": null, "total": 0 }, "resourceCost": { "actions": 0, "bonusActions": 1, "reactions": 0 }, "damage": [{ "mode": "DB", "value": 1.5, "weaponId": "epees", "damageType": "physique" }] },
+    { "id": "propulsion-doree", "name": "Propulsion dorée", "description": "Artichaut s'agrippe à l'une de ses épées dorées pour se propulser et frapper les créatures sur son passage.\n\nDistance : 10 m.\nDégâts : 1 DB.\nNécessite au moins une épée dorée active.", "usage": "Bonus Action", "code": "N1", "cost": { "color": "black", "total": 2 }, "resourceCost": { "actions": 0, "bonusActions": 1, "reactions": 0 }, "damage": [{ "mode": "DB", "value": 1, "weaponId": "epees", "damageType": "physique" }] },
+    { "id": "attaque-dopportunite", "name": "Attaque d'opportunité", "description": "Artichaut frappe une créature lorsqu'une attaque d'opportunité est déclenchée.\n\nDégâts : 2,5 DB.", "usage": "Réaction", "code": "AT", "cost": { "color": null, "total": 0 }, "resourceCost": { "actions": 0, "bonusActions": 0, "reactions": 1 }, "damage": [{ "mode": "DB", "value": 2.5, "weaponId": "epees", "damageType": "physique" }], "trigger": "Une attaque d'opportunité est déclenchée." },
+    { "id": "parade-synchronisee", "name": "Parade synchronisée", "description": "Artichaut utilise ses épées pour parer une attaque entrante. Ses épées dorées renforcent sa parade.\n\nRéduction de base : 7.\nRéduction supplémentaire : +3 par épée dorée.\n\n- 0 épée : réduction de 7.\n- 1 épée : réduction de 10.\n- 2 épées : réduction de 13.\n- 3 épées : réduction de 16.", "usage": "Réaction", "cost": { "color": null, "total": 0 }, "resourceCost": { "actions": 0, "bonusActions": 0, "reactions": 1 }, "damage": [], "trigger": "Artichaut reçoit une attaque." },
+    { "id": "sacrifice-dore", "name": "Sacrifice doré", "description": "Artichaut sacrifie une épée dorée pour se protéger d'une attaque entrante.\n\n- Réduit de moitié les dégâts reçus.\n- Consomme une épée dorée.\n- Défausse la carte associée à cette épée.\n- Nécessite au moins une épée dorée active.", "usage": "Réaction", "code": "N2", "cost": { "color": "black", "total": 5 }, "resourceCost": { "actions": 0, "bonusActions": 0, "reactions": 1 }, "damage": [], "trigger": "Artichaut reçoit une attaque." }
+  ],
+  "abstract": {
+    "equivalentPj": 1.5,
+    "budgetCaracteristiques": 58,
+    "budgetOffensif": { "global": 33, "action": 12, "bonusAction": 5, "reaction": 8 }
+  },
+  "notes": "Budget offensif : 2 × 12d6 + 5d6 + 8d6 × 0,5 = 33d6 par round.\n\nLes multiplicateurs de DB et la valeur de parade doivent être ajustés manuellement selon le nombre d'épées dorées actives."
+}

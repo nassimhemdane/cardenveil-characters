@@ -1,0 +1,444 @@
+{
+  "schemaVersion": 1,
+  "id": "camille",
+  "templateId": "cardenveil-standard",
+  "createdAt": "2026-11-15T22:31:29.561Z",
+  "updatedAt": "2026-11-15T23:04:31.006Z",
+  "identity": {
+    "nom": "Camille",
+    "joueur": "",
+    "niveau": 1,
+    "race": "Demi-Elfe",
+    "alignement": "",
+    "age": "37",
+    "taille": "1m75",
+    "poids": "62",
+    "yeux": "Noirs",
+    "peau": "Blanche",
+    "cheveux": "Noir Longs"
+  },
+  "portrait": "/assets/camille/portrait.09a4adfca4279857.png",
+  "stats": {
+    "force": 12,
+    "agilite": 18,
+    "esprit": 16,
+    "social": 6
+  },
+  "progression": {
+    "xpDepenses": 0,
+    "xpDisponibles": 0
+  },
+  "derived": {
+    "pvMax": 120,
+    "bonusPv": "",
+    "pvActuels": 120,
+    "pvTemporaires": 0,
+    "mouvement": 14,
+    "initiative": 8,
+    "perceptionPassive": 16,
+    "seuilSauvegarde": "",
+    "seuilMiss": 1,
+    "canalisation": 3,
+    "bonusAttaque": "",
+    "inspiration": "",
+    "fatigue": "",
+    "mort": "",
+    "volonte": 1
+  },
+  "defense": {
+    "parade": "0",
+    "armure": "",
+    "deflexion": 0,
+    "gardeBonus": "",
+    "bonus": ""
+  },
+  "resources": {
+    "or": "",
+    "rations": "",
+    "cartesEtTokens": "",
+    "tokens": {
+      "force": 2,
+      "agilite": 5,
+      "esprit": 4,
+      "social": 0
+    }
+  },
+  "skills": {
+    "athletisme": {
+      "trained": false,
+      "bonus": 1
+    },
+    "resilience": {
+      "trained": false,
+      "bonus": 1
+    },
+    "acrobaties": {
+      "trained": true,
+      "bonus": 8
+    },
+    "discretion": {
+      "trained": true,
+      "bonus": 8
+    },
+    "escamotage": {
+      "trained": true,
+      "bonus": 8
+    },
+    "arcanes": {
+      "trained": true,
+      "bonus": 6
+    },
+    "investigation": {
+      "trained": false,
+      "bonus": 3
+    },
+    "perception": {
+      "trained": true,
+      "bonus": 6
+    },
+    "culture": {
+      "trained": false,
+      "bonus": 3
+    },
+    "survie": {
+      "trained": false,
+      "bonus": 3
+    },
+    "persuasion": {
+      "trained": false,
+      "bonus": -2
+    },
+    "tromperie": {
+      "trained": false,
+      "bonus": -2
+    },
+    "intimidation": {
+      "trained": false,
+      "bonus": -2
+    },
+    "representation": {
+      "trained": false,
+      "bonus": -2
+    },
+    "perspicacite": {
+      "trained": false,
+      "bonus": -2
+    },
+    "dressage": {
+      "trained": false,
+      "bonus": -2
+    }
+  },
+  "weapons": [],
+  "inventory": {
+    "equipement": "",
+    "inventaire": "",
+    "totem": ""
+  },
+  "totem": {
+    "nom": "A Murder of Crows",
+    "description": "Transformation : Bloquez une carte pour vous transformer en une nuée de corbeaux. Sous cette forme, vous pouvez flotter, votre mouvement est multiplié par 1,5 et la portée de vos capacités de mêlée est multipliée par 1,5. Si vous êtes hors du champ de vision d’une créature ennemie, vous êtes automatiquement considérée comme cachée.\n\nEsquive : Sous forme de corbeaux, vous pouvez défausser une carte et utiliser votre Réaction ainsi que votre prochaine Action pour esquiver une attaque ciblée ou réduire de moitié les dégâts d’une attaque de zone (AOE).",
+    "image": "/assets/camille/totem.24a5536ccb99f706.png"
+  },
+  "narrative": {
+    "background": "",
+    "objectif": "",
+    "liens": "",
+    "traitsSpeciaux": [
+      "Canalisation libre : Lorsque vous utilisez une arme (attaque, parade, etc.), vous canalisez automatiquement pendant 1 round, avec une valeur égale à la parade de l’arme.",
+      "Canalisation flexible : Vous choisissez librement la couleur de canalisation, indépendamment de l’arme utilisée.",
+      "Catalyseur défensif : Vous pouvez utiliser un catalyseur pour parer, en utilisant sa valeur de canalisation à la place de la parade d’une arme.",
+      "Érudition mixte : +1 compétence maîtrisée."
+    ],
+    "personnalite": "",
+    "reputation": "",
+    "education": "",
+    "croyances": "",
+    "cicatrices": "",
+    "pulsion": "",
+    "maniesEtTics": "",
+    "instinct": ""
+  },
+  "actions": [],
+  "reactions": [],
+  "tokens": [],
+  "capacities": [
+    {
+      "name": "Raven's Passage",
+      "prepared": true,
+      "image": "/assets/camille/capacity-1.2a9b788b855ac583.png",
+      "description": "Foncez en ligne droite sur 10 m, infligeant 2,5 × dégâts de base à toutes les créatures traversées.\n\nForme de Corbeaux : La distance passe à 15 m.",
+      "value": {
+        "main": "2,5 × dégâts de base",
+        "bonus": ""
+      },
+      "cost": {
+        "color": "diamond",
+        "base": 18,
+        "incantationReduction": 8,
+        "colorReduction": 0,
+        "awakeningReduction": 0,
+        "weaponMasteryReduction": 0,
+        "total": 10
+      },
+      "incantation": "Agilité",
+      "save": "Acrobaties (moitié des dégâts)",
+      "usage": "Action"
+    },
+    {
+      "name": "Murderous Waltz",
+      "prepared": true,
+      "image": "/assets/camille/capacity-2.6126a238831e1f7b.png",
+      "description": "Attaquez une créature, puis bondissez de 7 m en arrière. Au round suivant, utilisez votre Réaction pour bondir sur cette même créature et lui infliger une seconde attaque dévastatrice.\n\nPremière attaque : 1 × dégâts de base. Seconde attaque : 3 × dégâts de base.\n\nForme de Corbeaux : La distance de recul passe à 10,5 m.\nLa cible doit etre a moins de 20m pour pouvoir etre ciblée, et il n'est pas possible de faire quoi que ce soit avant la réaction.",
+      "value": {
+        "main": "1 × dégâts de base + 3 × dégâts de base",
+        "bonus": ""
+      },
+      "cost": {
+        "color": "diamond",
+        "base": 20,
+        "incantationReduction": 8,
+        "colorReduction": 0,
+        "awakeningReduction": 0,
+        "weaponMasteryReduction": 0,
+        "total": 12
+      },
+      "incantation": "Agilité",
+      "save": "",
+      "usage": "Bonus Action / Réaction"
+    },
+    {
+      "name": "Crimson Talons",
+      "prepared": true,
+      "image": "/assets/camille/capacity-3.5333cb89729349ef.png",
+      "description": "Enchantez vos armes pendant 3 rounds. Chaque attaque réussie inflige 0,5 × Mod Esprit d6 dégâts supplémentaires.",
+      "value": {
+        "main": "0,5 × Mod Esprit d6",
+        "bonus": ""
+      },
+      "cost": {
+        "color": "heart",
+        "base": 16,
+        "incantationReduction": 6,
+        "colorReduction": 0,
+        "awakeningReduction": 0,
+        "weaponMasteryReduction": 0,
+        "total": 10
+      },
+      "incantation": "Esprit",
+      "save": "",
+      "usage": "Bonus Action"
+    },
+    {
+      "name": "Twisted Fate",
+      "prepared": true,
+      "image": "/assets/camille/capacity-4.5203a92d515fcbf7.png",
+      "description": "En Réaction à une attaque dans votre zone de contrôle, vous pouvez la dévier selon sa nature. Les dégâts de l’attaque déviée sont toujours divisés par deux.\n\nProjectile physique : Renvoyez le projectile vers une autre créature à portée si possible.\n\nAttaque de mêlée : Redirigez l’attaque vers une autre créature dans votre zone de contrôle.\n\nAttaque de zone (AOE) : Choisissez un nouveau point d’impact pour l’attaque a 3m autours de vous. Les dégâts sont divisés par deux.\n\nForme de Corbeaux : La portée passe à 5 m au lieu de votre zone de contrôle habituelle.",
+      "value": {
+        "main": "0,5 × dégâts de l’attaque déviée",
+        "bonus": ""
+      },
+      "cost": {
+        "color": "heart",
+        "base": 19,
+        "incantationReduction": 8,
+        "colorReduction": 0,
+        "awakeningReduction": 0,
+        "weaponMasteryReduction": 0,
+        "total": 11
+      },
+      "incantation": "Agilité",
+      "save": "",
+      "usage": "Réaction"
+    },
+    {
+      "name": "Blackout",
+      "prepared": true,
+      "image": "/assets/camille/capacity-5.0d8b4e8b0b82b586.png",
+      "description": "Concentrez-vous pour que vos oiseaux aveuglent toutes les créatures ennemies entrant tant qu'ils sont dans votre zone de contrôle\n\nL’effet vous accompagne dans vos déplacements : les ennemis traversant votre zone de contrôle sont également affectés.\n\nLorsque vous effectuez une attaque contre une créature dans votre zone de contrôle, l’aveuglement est appliqué avant la résolution de l’attaque.\n\nChaque créature ne peut effectuer qu’une seule sauvegarde par round contre cet effet.\n\nForme de Corbeaux : La portée est multipliée par 1,5.",
+      "value": {
+        "main": "Aveuglement",
+        "bonus": ""
+      },
+      "cost": {
+        "color": "club",
+        "base": 18,
+        "incantationReduction": 6,
+        "colorReduction": 0,
+        "awakeningReduction": 0,
+        "weaponMasteryReduction": 0,
+        "total": 12
+      },
+      "incantation": "Esprit",
+      "save": "Résilience (aucun effet en cas de réussite)",
+      "usage": "Bonus Action / Concentration"
+    },
+    {
+      "name": "Raven's Grasp",
+      "prepared": true,
+      "image": "/assets/camille/capacity-6.64dfaa6664352127.png",
+      "description": "Envoyez vos corbeaux sur une créature située à 20 m pour la soulever dans les airs (3m de hauteur). La cible entre en lévitation pendant 1 round.\n\nForme de Corbeaux : Lorsque votre totem est actif, vous pouvez utiliser cette capacité en AOE, affectant toutes les créatures ennemies dans un rayon de 5 m autour de vous.",
+      "value": {
+        "main": "Lévitation pendant 1 round",
+        "bonus": ""
+      },
+      "cost": {
+        "color": "club",
+        "base": 17,
+        "incantationReduction": 6,
+        "colorReduction": 0,
+        "awakeningReduction": 0,
+        "weaponMasteryReduction": 0,
+        "total": 11
+      },
+      "incantation": "Esprit",
+      "save": "Athlétisme (aucun effet en cas de réussite)",
+      "usage": "Action"
+    },
+    {
+      "name": "Death Omen",
+      "prepared": true,
+      "image": "/assets/camille/capacity-7.d6c6e24aa321e721.png",
+      "description": "Marquez une créature. Vous obtenez immédiatement, sans jet, une analyse de la cible ainsi qu’une information sur son seuil de PV. Vous avez avantage à vos attaques contre cette cible.\n\nSi la cible meurt, vous gagnez immédiatement une Action gratuite.\n\nLors des rounds suivants, vous pouvez utiliser votre Bonus Action pour propager la marque à toutes les créatures situées sur une ligne entre vous et la cible initialement marquée. Chaque nouvelle créature marquée fait l’objet d’une analyse gratuite.",
+      "value": {
+        "main": "",
+        "bonus": ""
+      },
+      "cost": {
+        "color": "spade",
+        "base": 14,
+        "incantationReduction": 8,
+        "colorReduction": 0,
+        "awakeningReduction": 0,
+        "weaponMasteryReduction": 0,
+        "total": 6
+      },
+      "incantation": "Agilité",
+      "save": "",
+      "usage": "Bonus Action / Concentration"
+    },
+    {
+      "name": "Shadow Echoes",
+      "prepared": true,
+      "image": "/assets/camille/capacity-8.4ddda22a3d361ced.png",
+      "description": "Invoquez un double de vous-même qui reproduit votre apparence. Il persiste jusqu’à sa destruction, pour une durée maximale de 3 rounds.\n\nLe double disparaît immédiatement lorsqu’il est attaqué. Lorsqu’une créature attaque votre double au corps a corps, vous pouvez effectuer une attaque d’opportunité avec avantage contre elle.\n\nForme de Corbeaux : Vous pouvez placer votre double n’importe où dans un rayon de 5 m autour de vous et invoquer un deuxième double.",
+      "value": {
+        "main": "1 double (2 sous forme de corbeaux), 3 rounds maximum",
+        "bonus": ""
+      },
+      "cost": {
+        "color": "spade",
+        "base": 16,
+        "incantationReduction": 6,
+        "colorReduction": 0,
+        "awakeningReduction": 0,
+        "weaponMasteryReduction": 0,
+        "total": 10
+      },
+      "incantation": "Esprit",
+      "save": "",
+      "usage": "Bonus Action"
+    },
+    {
+      "name": "Featherstep",
+      "prepared": true,
+      "image": "/assets/camille/capacity-9.1ef2227d26e44f41.png",
+      "description": "Utilisez votre Bonus Action pour vous téléporter à un emplacement de votre choix situé à 18 m maximum.\n\nForme de Corbeaux : Vous pouvez également utiliser cette capacité en Réaction pour esquiver une attaque ciblée. Dans ce cas, vous vous téléportez à un emplacement aléatoire dans un rayon de 18 m.",
+      "value": {
+        "main": "Téléportation de 18 m",
+        "bonus": ""
+      },
+      "cost": {
+        "color": "spade",
+        "base": 15,
+        "incantationReduction": 6,
+        "colorReduction": 0,
+        "awakeningReduction": 0,
+        "weaponMasteryReduction": 0,
+        "total": 9
+      },
+      "incantation": "Esprit",
+      "save": "",
+      "usage": "Bonus Action / Réaction (forme de corbeaux uniquement)"
+    }
+  ],
+  "notes": "",
+  "abilityControls": {
+    "cardMin": "",
+    "cardMax": "",
+    "knownAbilities": "9",
+    "maxPreparedAbilities": "",
+    "colorReductions": {
+      "spade": 0,
+      "heart": 0,
+      "diamond": 0,
+      "club": 0
+    }
+  },
+  "weaponMasteries": [],
+  "elementalMasteries": [],
+  "equipment": {
+    "casque": {
+      "nom": "",
+      "raretePrix": "",
+      "deflexion": "",
+      "volonte": "",
+      "enchantement": "",
+      "description": ""
+    },
+    "plastron": {
+      "nom": "",
+      "raretePrix": "",
+      "deflexion": "",
+      "armure": "",
+      "enchantement": "",
+      "description": ""
+    },
+    "gantelets": {
+      "nom": "",
+      "raretePrix": "",
+      "deflexion": "",
+      "initiative": "",
+      "enchantement": "",
+      "description": ""
+    },
+    "bottes": {
+      "nom": "",
+      "raretePrix": "",
+      "deflexion": "",
+      "vitesse": "",
+      "enchantement": "",
+      "description": ""
+    },
+    "anneau": {
+      "nom": "",
+      "raretePrix": "",
+      "enchantement": "",
+      "description": ""
+    },
+    "amulette": {
+      "nom": "",
+      "raretePrix": "",
+      "enchantement": "",
+      "description": ""
+    },
+    "cape": {
+      "nom": "",
+      "raretePrix": "",
+      "enchantement": "",
+      "description": ""
+    }
+  },
+  "inventoryItems": [],
+  "feats": [],
+  "catalog": {
+    "loreSummary": "Camille est une demi-elfe de 37 ans capable de se transformer en une nuée de corbeaux grâce à son totem A Murder of Crows.",
+    "gameplaySummary": "Ce personnage agile utilise des capacités de mobilité, de téléportation et de contrôle des foules basées sur l'aveuglement et la lévitation pour dominer le champ de bataille.",
+    "difficulty": 4.5,
+    "creator": "",
+    "class": []
+  },
+  "download": "/downloads/camille.zip",
+  "printUrl": "/print.html?character=camille",
+  "pageUrl": "/personnages/camille/"
+}

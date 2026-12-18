@@ -1,0 +1,127 @@
+{
+  "Source": "Cardenveil / SRD 5.1 (2014)",
+  "Type": "G Vase",
+  "HP": {
+    "Value": 113,
+    "Notes": ""
+  },
+  "AC": {
+    "Value": 0,
+    "Notes": "Armure passive Cardenveil"
+  },
+  "InitiativeModifier": 0,
+  "InitiativeAdvantage": false,
+  "Speed": [
+    "walk 3 m",
+    "climb 3 m"
+  ],
+  "Abilities": {
+    "Str": 24,
+    "Dex": 11,
+    "Int": 8,
+    "Cha": 6,
+    "Con": 0,
+    "Wis": 0
+  },
+  "DamageVulnerabilities": [],
+  "DamageResistances": [
+    "Toxique"
+  ],
+  "DamageImmunities": [
+    "Foudre",
+    "Tranchant"
+  ],
+  "ConditionImmunities": [
+    "Aveugle",
+    "Charme",
+    "Fatigue",
+    "Effraye",
+    "ATerre"
+  ],
+  "Saves": [],
+  "Skills": [],
+  "Senses": [
+    "Perception aveugle 20 m (aveugle au-delà)"
+  ],
+  "Languages": [],
+  "Challenge": "Common",
+  "Traits": [
+    {
+      "Name": "Seuil de Miss",
+      "Content": "1"
+    },
+    {
+      "Name": "Seuil de Critique",
+      "Content": "Maximum du dé DB; aucun critique sur VB."
+    },
+    {
+      "Name": "Ruptures legendaires (0/Day)",
+      "Content": ""
+    },
+    {
+      "Name": "Ressources",
+      "Content": "1 Actions, 0 Bonus Actions, 1 Reactions."
+    },
+    {
+      "Name": "Profil",
+      "Content": "Niveau 4; rang Common; équivalent 0.8 PJ; Pioche (1)."
+    },
+    {
+      "Name": "Perception et zone de contrôle",
+      "Content": "Seuil de perception 9; zone de contrôle 2 m."
+    },
+    {
+      "Name": "Budget (notes MJ)",
+      "Content": "Vitalité 150 → 113 PV; offensif 16d6; unités A 13.6d6 / BA 0d6 / R 4.8d6 (pondération R 50%)."
+    },
+    {
+      "Name": "Déplacements spéciaux",
+      "Content": "Escalade 3 m."
+    },
+    {
+      "Name": "Sens particuliers",
+      "Content": "Perception aveugle 20 m (aveugle au-delà)."
+    },
+    {
+      "Name": "Résistances majeures",
+      "Content": "Toxique. Degré majeur choisi pour la conversion; conditions d’origine conservées."
+    },
+    {
+      "Name": "Arme / attaque naturelle — Pseudopode",
+      "Content": "d8+10 Contondant; F (24); "
+    },
+    {
+      "Name": "Amorphe",
+      "Content": "Se faufile dans des interstices de 3 cm sans pénalité."
+    },
+    {
+      "Name": "Escalade arachnéenne",
+      "Content": "Escalade les surfaces difficiles et plafonds sans jet."
+    }
+  ],
+  "Actions": [
+    {
+      "Name": "AT (0) — Pseudopode — attaque simple",
+      "Content": "3 DB Contondant (d8+10; critique 8). Portée 2 m."
+    },
+    {
+      "Name": "R1 (2) — Pseudopode",
+      "Content": "3 DB Contondant (d8+10; critique 8). + 3d6 VB Toxique. Portée 2 m."
+    }
+  ],
+  "BonusActions": [],
+  "Reactions": [
+    {
+      "Name": "AT (0) — Division",
+      "Content": "Quand subit Foudre ou Tranchant, taille M ou plus et au moins 10 PV : se divise en 2 gelées, chacune de taille inférieure et avec la moitié des PV actuels (arrondi inférieur)."
+    }
+  ],
+  "LegendaryActions": [],
+  "MythicActions": [],
+  "Description": "Gelée ocre (Ochre Jelly). Niveau 4, Common. Source SRD 5.1, CR 2. CONVERSION ÉDITORIALE V0.1.",
+  "Player": "",
+  "Version": "3.16.2",
+  "ImageURL": "",
+  "LastUpdateMs": 1797420387777,
+  "CustomFields": []
+}

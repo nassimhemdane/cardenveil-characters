@@ -1,0 +1,49 @@
+﻿name;source_name;source_cr;status;level;rank;equivalent_players;initial_vitality;final_hp;armor;offensive_budget_d6;file
+Dragon bleu adulte;Adult Blue Dragon;16.0;CONVERSION ÉDITORIALE V0.1;25;Boss;4;750;603;6;80.0;01_conversions_editoriales/Boss/dragon-bleu-adulte.json
+Élémentaire d’air;Air Elemental;5.0;CONVERSION ÉDITORIALE V0.1;9;Major;1.35;255;192;0;27.0;01_conversions_editoriales/Major/elementaire-dair.json
+Ankheg;Ankheg;2.0;CONVERSION ÉDITORIALE V0.1;4;Common;0.8;150;143;3;16.0;01_conversions_editoriales/Common/ankheg.json
+Bandit;Bandit;0.125;CONVERSION ÉDITORIALE V0.1;1;Minion;0.15;30;29;2;3.0;01_conversions_editoriales/Minion/bandit.json
+Capitaine bandit;Bandit Captain;2.0;CONVERSION ÉDITORIALE V0.1;4;Common;0.8;150;130;4;16.0;01_conversions_editoriales/Common/capitaine-bandit.json
+Basilic;Basilisk;3.0;CONVERSION ÉDITORIALE V0.1;6;Common;1.0;190;184;2;20.0;01_conversions_editoriales/Common/basilic.json
+Berserker;Berserker;2.0;CONVERSION ÉDITORIALE V0.1;4;Common;0.8;150;143;3;16.0;01_conversions_editoriales/Common/berserker.json
+Pouding noir;Black Pudding;4.0;CONVERSION ÉDITORIALE V0.1;7;Common;1.15;215;150;0;23.0;01_conversions_editoriales/Common/pouding-noir.json
+Ours brun;Brown Bear;1.0;CONVERSION ÉDITORIALE V0.1;3;Minor;0.55;105;103;1;11.0;01_conversions_editoriales/Minor/ours-brun.json
+Gobelinours;Bugbear;1.0;CONVERSION ÉDITORIALE V0.1;3;Minor;0.55;105;98;4;11.0;01_conversions_editoriales/Minor/gobelinours.json
+Cocatrix;Cockatrice;0.5;CONVERSION ÉDITORIALE V0.1;2;Minor;0.4;75;75;0;8.0;01_conversions_editoriales/Minor/cocatrix.json
+Loup sanguinaire;Dire Wolf;1.0;CONVERSION ÉDITORIALE V0.1;3;Minor;0.55;105;100;3;11.0;01_conversions_editoriales/Minor/loup-sanguinaire.json
+Élémentaire de terre;Earth Elemental;5.0;CONVERSION ÉDITORIALE V0.1;9;Major;1.35;255;197;5;27.0;01_conversions_editoriales/Major/elementaire-de-terre.json
+Élémentaire de feu;Fire Elemental;5.0;CONVERSION ÉDITORIALE V0.1;9;Major;1.35;255;192;0;27.0;01_conversions_editoriales/Major/elementaire-de-feu.json
+Géant du feu;Fire Giant;9.0;CONVERSION ÉDITORIALE V0.1;15;Major;2.1;395;324;5;42.0;01_conversions_editoriales/Major/geant-du-feu.json
+Géant du givre;Frost Giant;8.0;CONVERSION ÉDITORIALE V0.1;13;Major;1.9;355;297;4;38.0;01_conversions_editoriales/Major/geant-du-givre.json
+Cube gélatineux;Gelatinous Cube;2.0;CONVERSION ÉDITORIALE V0.1;4;Common;0.8;150;150;0;16.0;01_conversions_editoriales/Common/cube-gelatineux.json
+Blême;Ghast;2.0;CONVERSION ÉDITORIALE V0.1;4;Common;0.8;150;128;0;16.0;01_conversions_editoriales/Common/bleme.json
+Goule;Ghoul;1.0;CONVERSION ÉDITORIALE V0.1;3;Minor;0.55;105;95;0;11.0;01_conversions_editoriales/Minor/goule.json
+Scorpion géant;Giant Scorpion;3.0;CONVERSION ÉDITORIALE V0.1;6;Common;1.0;190;178;4;20.0;01_conversions_editoriales/Common/scorpion-geant.json
+Araignée géante;Giant Spider;1.0;CONVERSION ÉDITORIALE V0.1;3;Minor;0.55;105;100;3;11.0;01_conversions_editoriales/Minor/araignee-geante.json
+Gobelin;Goblin;0.25;CONVERSION ÉDITORIALE V0.1;1;Minion;0.25;45;42;4;5.0;01_conversions_editoriales/Minion/gobelin.json
+Griffon;Griffon;2.0;CONVERSION ÉDITORIALE V0.1;4;Common;0.8;150;150;0;16.0;01_conversions_editoriales/Common/griffon.json
+Garde;Guard;0.125;CONVERSION ÉDITORIALE V0.1;1;Minion;0.15;30;28;4;3.0;01_conversions_editoriales/Minion/garde.json
+Géant des collines;Hill Giant;5.0;CONVERSION ÉDITORIALE V0.1;9;Major;1.35;255;243;3;27.0;01_conversions_editoriales/Major/geant-des-collines.json
+Hobgobelin;Hobgoblin;0.5;CONVERSION ÉDITORIALE V0.1;2;Minor;0.4;75;69;5;8.0;01_conversions_editoriales/Minor/hobgobelin.json
+Chevalier;Knight;3.0;CONVERSION ÉDITORIALE V0.1;6;Common;1.0;190;163;5;20.0;01_conversions_editoriales/Common/chevalier.json
+Kobold;Kobold;0.125;CONVERSION ÉDITORIALE V0.1;1;Minion;0.15;30;30;0;3.0;01_conversions_editoriales/Minion/kobold.json
+Manticore;Manticore;3.0;CONVERSION ÉDITORIALE V0.1;6;Common;1.0;190;181;3;20.0;01_conversions_editoriales/Common/manticore.json
+Momie;Mummy;3.0;CONVERSION ÉDITORIALE V0.1;6;Common;1.0;190;140;1;20.0;01_conversions_editoriales/Common/momie.json
+Gelée ocre;Ochre Jelly;2.0;CONVERSION ÉDITORIALE V0.1;4;Common;0.8;150;113;0;16.0;01_conversions_editoriales/Common/gelee-ocre.json
+Ogre;Ogre;2.0;CONVERSION ÉDITORIALE V0.1;4;Common;0.8;150;148;1;16.0;01_conversions_editoriales/Common/ogre.json
+Orque;Orc;0.5;CONVERSION ÉDITORIALE V0.1;2;Minor;0.4;75;71;3;8.0;01_conversions_editoriales/Minor/orque.json
+Hibours;Owlbear;3.0;CONVERSION ÉDITORIALE V0.1;6;Common;1.0;190;181;3;20.0;01_conversions_editoriales/Common/hibours.json
+Éclaireur;Scout;0.5;CONVERSION ÉDITORIALE V0.1;2;Minor;0.4;75;71;3;8.0;01_conversions_editoriales/Minor/eclaireur.json
+Ombre;Shadow;0.5;CONVERSION ÉDITORIALE V0.1;2;Minor;0.4;75;53;0;8.0;01_conversions_editoriales/Minor/ombre.json
+Squelette;Skeleton;0.25;CONVERSION ÉDITORIALE V0.1;1;Minion;0.25;45;38;3;5.0;01_conversions_editoriales/Minion/squelette.json
+Spectre;Specter;1.0;CONVERSION ÉDITORIALE V0.1;3;Minor;0.55;105;74;0;11.0;01_conversions_editoriales/Minor/spectre.json
+Géant des pierres;Stone Giant;7.0;CONVERSION ÉDITORIALE V0.1;12;Major;1.7;320;295;5;34.0;01_conversions_editoriales/Major/geant-des-pierres.json
+Tarrasque;Tarrasque;30.0;CONVERSION ÉDITORIALE V0.1;35;Calamity;6.5;1220;645;7;130.0;01_conversions_editoriales/Calamity/tarrasque.json
+Troll;Troll;5.0;CONVERSION ÉDITORIALE V0.1;9;Major;1.35;255;194;4;27.0;01_conversions_editoriales/Major/troll.json
+Vétéran;Veteran;3.0;CONVERSION ÉDITORIALE V0.1;6;Common;1.0;190;175;5;20.0;01_conversions_editoriales/Common/veteran.json
+Élémentaire d’eau;Water Elemental;5.0;CONVERSION ÉDITORIALE V0.1;9;Major;1.35;255;192;3;27.0;01_conversions_editoriales/Major/elementaire-deau.json
+Nécrophage;Wight;3.0;CONVERSION ÉDITORIALE V0.1;6;Common;1.0;190;144;3;20.0;01_conversions_editoriales/Common/necrophage.json
+Loup;Wolf;0.25;CONVERSION ÉDITORIALE V0.1;1;Minion;0.25;45;43;3;5.0;01_conversions_editoriales/Minion/loup.json
+Âme-en-peine;Wraith;5.0;CONVERSION ÉDITORIALE V0.1;9;Major;1.35;255;179;0;27.0;01_conversions_editoriales/Major/ame-en-peine.json
+Jeune dragon rouge;Young Red Dragon;10.0;CONVERSION ÉDITORIALE V0.1;16;Boss;2.3;430;352;5;46.0;01_conversions_editoriales/Boss/jeune-dragon-rouge.json
+Zombie;Zombie;0.25;CONVERSION ÉDITORIALE V0.1;1;Minion;0.25;45;40;0;5.0;01_conversions_editoriales/Minion/zombie.json

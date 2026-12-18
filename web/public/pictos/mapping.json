@@ -1,0 +1,3926 @@
+{
+ "generated": "2026-12-17",
+ "model": "picto_model/1.4",
+ "note": "Essai : pictogrammes choisis par picto_model (CLIP, sans LLM) à partir de l’annotation ontologique V0.4.",
+ "license": "Pictogrammes game-icons.net, CC BY 3.0, par aussiesim, caro-asercion, cathelineau, darkzaitzev, delapouite, felbrigg, lorc, lucasms, sbed, seregacthtuf, skoll, willdabeast ; badges Lucide (ISC).",
+ "characters": {
+  "afreaux-shaufeois": {
+   "1": {
+    "name": "Rebuttal",
+    "icon": "/pictos/gi/delapouite--barrier.svg",
+    "badge": "/pictos/badges/user.svg",
+    "credit": "barrier — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Leyline",
+    "icon": "/pictos/gi/lorc--rune-stone.svg",
+    "badge": "/pictos/badges/circle-plus.svg",
+    "credit": "rune stone — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Erase",
+    "icon": "/pictos/gi/delapouite--blindfold.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "blindfold — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Xenoglocy",
+    "icon": "/pictos/gi/delapouite--bolt-spell-cast.svg",
+    "badge": "/pictos/badges/crosshair.svg",
+    "credit": "bolt spell cast — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Arcane II",
+    "icon": "/pictos/gi/lorc--extraction-orb.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "extraction orb — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Arcane I",
+    "icon": "/pictos/gi/lorc--unstable-projectile.svg",
+    "badge": null,
+    "credit": "unstable projectile — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Polyglot",
+    "icon": "/pictos/gi/willdabeast--chain-lightning.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "chain lightning — willdabeast, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Between the lines",
+    "icon": "/pictos/gi/lorc--worried-eyes.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "worried eyes — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "9": {
+    "name": "Enochian",
+    "icon": "/pictos/gi/cathelineau--witch-face.svg",
+    "badge": "/pictos/badges/arrow-big-down.svg",
+    "credit": "witch face — cathelineau, game-icons.net (CC BY 3.0)"
+   },
+   "10": {
+    "name": "Transpose",
+    "icon": "/pictos/gi/lorc--teleport.svg",
+    "badge": "/pictos/badges/user.svg",
+    "credit": "teleport — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem du paradoxe élémentaire",
+    "icon": "/pictos/gi/delapouite--fire-gem.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "fire gem — delapouite, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "agaric": {
+   "1": {
+    "name": "Champipouf",
+    "icon": "/pictos/gi/delapouite--grass-mushroom.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "grass mushroom — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Racines sismiques",
+    "icon": "/pictos/gi/lorc--ground-sprout.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "ground sprout — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Big Shiitake Energy",
+    "icon": "/pictos/gi/delapouite--resize.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "resize — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Truffiflex",
+    "icon": "/pictos/gi/delapouite--meal.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "meal — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Hoplà geiss !",
+    "icon": "/pictos/gi/delapouite--mushrooms-cluster.svg",
+    "badge": "/pictos/badges/hourglass.svg",
+    "credit": "mushrooms cluster — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Putréfaction sporifique",
+    "icon": "/pictos/gi/delapouite--cloud-download.svg",
+    "badge": null,
+    "credit": "cloud download — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Bad trip",
+    "icon": "/pictos/gi/lorc--vomiting.svg",
+    "badge": null,
+    "credit": "vomiting — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Sporelynx",
+    "icon": "/pictos/gi/delapouite--bastet.svg",
+    "badge": null,
+    "credit": "bastet — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "9": {
+    "name": "Kamykose",
+    "icon": "/pictos/gi/delapouite--shambling-mound.svg",
+    "badge": null,
+    "credit": "shambling mound — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem de la mycose",
+    "icon": "/pictos/gi/delapouite--chanterelles.svg",
+    "badge": null,
+    "credit": "chanterelles — delapouite, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "aiden-grim": {
+   "1": {
+    "name": "Dôme de Cristal",
+    "icon": "/pictos/gi/delapouite--base-dome.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "base dome — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Halo de lumière",
+    "icon": "/pictos/gi/lorc--aura.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "aura — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Danse des Etoiles de Glace",
+    "icon": "/pictos/gi/delapouite--double-fish.svg",
+    "badge": null,
+    "credit": "double fish — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Rayon de Soleil",
+    "icon": "/pictos/gi/lorc--ringed-beam.svg",
+    "badge": "/pictos/badges/arrow-big-down.svg",
+    "credit": "ringed beam — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Pluie de Stalactites",
+    "icon": "/pictos/gi/lorc--raining.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "raining — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "TchouTchou l’Eau",
+    "icon": "/pictos/gi/lorc--splashy-stream.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "splashy stream — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Eclair de Marathon",
+    "icon": "/pictos/gi/lorc--harpoon-chain.svg",
+    "badge": null,
+    "credit": "harpoon chain — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Boogie Rebond",
+    "icon": "/pictos/gi/lorc--stomp.svg",
+    "badge": null,
+    "credit": "stomp — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "9": {
+    "name": "Ô Flammy!",
+    "icon": "/pictos/gi/lorc--flaming-claw.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "flaming claw — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Ascendance des éléments",
+    "icon": "/pictos/gi/caro-asercion--archaeopteryx-fossil.svg",
+    "badge": "/pictos/badges/tag.svg",
+    "credit": "archaeopteryx fossil — caro-asercion, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "aldric": {
+   "1": {
+    "name": "Colone de Feu Liquide",
+    "icon": "/pictos/gi/delapouite--ionic-column.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "ionic column — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Fiole Miraculeuse",
+    "icon": "/pictos/gi/caro-asercion--round-potion.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "round potion — caro-asercion, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Sang Renforcé",
+    "icon": "/pictos/gi/delapouite--barrier.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "barrier — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Nuage de Poison",
+    "icon": "/pictos/gi/sbed--poison-cloud.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "poison cloud — sbed, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Pieuvre en Boutielle",
+    "icon": "/pictos/gi/delapouite--kraken-tentacle.svg",
+    "badge": null,
+    "credit": "kraken tentacle — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Flash Flask",
+    "icon": "/pictos/gi/delapouite--steam-blast.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "steam blast — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Poason",
+    "icon": "/pictos/gi/lorc--poison-bottle.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "poison bottle — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Guérison d’Urgence",
+    "icon": "/pictos/gi/lorc--life-in-the-balance.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "life in the balance — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem de Réduction des Jets",
+    "icon": "/pictos/gi/lorc--bubbling-flask.svg",
+    "badge": "/pictos/badges/arrow-big-down.svg",
+    "credit": "bubbling flask — lorc, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "amethyste": {
+   "1": {
+    "name": "Fracture",
+    "icon": "/pictos/gi/lorc--wave-strike.svg",
+    "badge": null,
+    "credit": "wave strike — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Appel Gravitationnel",
+    "icon": "/pictos/gi/delapouite--pull.svg",
+    "badge": "/pictos/badges/skull.svg",
+    "credit": "pull — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Cœur du Néant",
+    "icon": "/pictos/gi/lorc--black-hole-bolas.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "black hole bolas — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Polaris",
+    "icon": "/pictos/gi/lorc--magnet.svg",
+    "badge": "/pictos/badges/crosshair.svg",
+    "credit": "magnet — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Poids du Néant",
+    "icon": "/pictos/gi/sbed--falling.svg",
+    "badge": "/pictos/badges/crosshair.svg",
+    "credit": "falling — sbed, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Arme du Singulier",
+    "icon": "/pictos/gi/delapouite--hand-truck.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "hand truck — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Champ d’Inertie",
+    "icon": "/pictos/gi/delapouite--barrier.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "barrier — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Ascension Gravimétrique",
+    "icon": "/pictos/gi/delapouite--jump-across.svg",
+    "badge": "/pictos/badges/user.svg",
+    "credit": "jump across — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "9": {
+    "name": "Lame Orbitaire",
+    "icon": "/pictos/gi/lorc--spinning-sword.svg",
+    "badge": null,
+    "credit": "spinning sword — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem des Réactions",
+    "icon": "/pictos/gi/lorc--portal.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "portal — lorc, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "anain-proviste": {
+   "1": {
+    "name": "Hache Virevoltante",
+    "icon": "/pictos/gi/lorc--harpoon-chain.svg",
+    "badge": null,
+    "credit": "harpoon chain — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Spirit, HELP!",
+    "icon": "/pictos/gi/lorc--spark-spirit.svg",
+    "badge": "/pictos/badges/arrow-big-down.svg",
+    "credit": "spark spirit — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Nain Sonore",
+    "icon": "/pictos/gi/lorc--wave-strike.svg",
+    "badge": null,
+    "credit": "wave strike — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Nainbulance",
+    "icon": "/pictos/gi/lorc--life-in-the-balance.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "life in the balance — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Naimpregnation",
+    "icon": "/pictos/gi/delapouite--crystal-shrine.svg",
+    "badge": "/pictos/badges/hourglass.svg",
+    "credit": "crystal shrine — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Secousse Tellurique",
+    "icon": "/pictos/gi/lorc--wave-crest.svg",
+    "badge": null,
+    "credit": "wave crest — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Justice de la Confrérie des Nains Puissants !",
+    "icon": "/pictos/gi/lorc--anvil-impact.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "anvil impact — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Inainretable",
+    "icon": "/pictos/gi/delapouite--magic-axe.svg",
+    "badge": "/pictos/badges/user.svg",
+    "credit": "magic axe — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem de l’esprit hazardeux",
+    "icon": "/pictos/gi/skoll--inverted-dice-6.svg",
+    "badge": "/pictos/badges/circle-plus.svg",
+    "credit": "inverted dice 6 — skoll, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "arios-von-nosferatus": {
+   "1": {
+    "name": "Morsure sanguinaire",
+    "icon": "/pictos/gi/lorc--needle-jaws.svg",
+    "badge": "/pictos/badges/circle-plus.svg",
+    "credit": "needle jaws — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Valse écarlate",
+    "icon": "/pictos/gi/delapouite--ballerina-shoes.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "ballerina shoes — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Enchaînement sanglant",
+    "icon": "/pictos/gi/lorc--harpoon-chain.svg",
+    "badge": "/pictos/badges/skull.svg",
+    "credit": "harpoon chain — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Faucheuse écarlate",
+    "icon": "/pictos/gi/lorc--reaper-scythe.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "reaper scythe — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Altération sanguine",
+    "icon": "/pictos/gi/delapouite--medical-drip.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "medical drip — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Sacrifice sanguin",
+    "icon": "/pictos/gi/lorc--pierced-heart.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "pierced heart — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Liens sanglants",
+    "icon": "/pictos/gi/delapouite--bowen-knot.svg",
+    "badge": null,
+    "credit": "bowen knot — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Agrippement ensanglanté",
+    "icon": "/pictos/gi/delapouite--skeletal-hand.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "skeletal hand — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "armes de sang",
+    "icon": "/pictos/gi/lorc--bloody-sword.svg",
+    "badge": null,
+    "credit": "bloody sword — lorc, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "arthurion": {
+   "1": {
+    "name": "Tchak-Klong-Bing",
+    "icon": "/pictos/gi/delapouite--balloon-dog.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "balloon dog — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Zipp-Dakk",
+    "icon": "/pictos/gi/lorc--teleport.svg",
+    "badge": "/pictos/badges/circle-plus.svg",
+    "credit": "teleport — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Projection Zaktuelle",
+    "icon": "/pictos/gi/delapouite--3d-meeple.svg",
+    "badge": "/pictos/badges/crosshair.svg",
+    "credit": "3d meeple — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Stop-La-Tatanne",
+    "icon": "/pictos/gi/lorc--moebius-triangle.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "moebius triangle — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Bam-Bam Ballet",
+    "icon": "/pictos/gi/delapouite--take-my-money.svg",
+    "badge": null,
+    "credit": "take my money — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Tonk-à-Gauche",
+    "icon": "/pictos/gi/delapouite--juggling-seal.svg",
+    "badge": null,
+    "credit": "juggling seal — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Tranche’Spinn du Kaal",
+    "icon": "/pictos/gi/lorc--bowl-spiral.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "bowl spiral — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Zarmageddon",
+    "icon": "/pictos/gi/delapouite--volleyball-ball.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "volleyball ball — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "9": {
+    "name": "ZAAARNATH'ÛÛN",
+    "icon": "/pictos/gi/caro-asercion--blender.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "blender — caro-asercion, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem des armes liées",
+    "icon": "/pictos/gi/delapouite--3d-hammer.svg",
+    "badge": null,
+    "credit": "3d hammer — delapouite, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "azella": {
+   "1": {
+    "name": "Hypnotic Jam",
+    "icon": "/pictos/gi/delapouite--ballerina-shoes.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "ballerina shoes — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Coup de grâce",
+    "icon": "/pictos/gi/lorc--plain-dagger.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "plain dagger — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Bravo l’artiste",
+    "icon": "/pictos/gi/delapouite--theater-curtains.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "theater curtains — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Qui est-ce ?",
+    "icon": "/pictos/gi/lorc--suspicious.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "suspicious — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Pedrospin",
+    "icon": "/pictos/gi/delapouite--tortoise.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "tortoise — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Je te tiens par la barbichette",
+    "icon": "/pictos/gi/lorc--worried-eyes.svg",
+    "badge": null,
+    "credit": "worried eyes — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Pedrododo",
+    "icon": "/pictos/gi/lorc--turtle.svg",
+    "badge": "/pictos/badges/user.svg",
+    "credit": "turtle — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Porté risqué",
+    "icon": "/pictos/gi/skoll--mounted-knight.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "mounted knight — skoll, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem de la tortue",
+    "icon": "/pictos/gi/delapouite--sea-turtle.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "sea turtle — delapouite, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "aziel": {
+   "1": {
+    "name": "Necroflame",
+    "icon": "/pictos/gi/lorc--mine-explosion.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "mine explosion — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Wandering Flame",
+    "icon": "/pictos/gi/lorc--crossed-chains.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "crossed chains — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Wraithshield",
+    "icon": "/pictos/gi/lorc--moebius-trefoil.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "moebius trefoil — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Necroflamier",
+    "icon": "/pictos/gi/lorc--extraction-orb.svg",
+    "badge": "/pictos/badges/hourglass.svg",
+    "credit": "extraction orb — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Lifebound",
+    "icon": "/pictos/gi/delapouite--hand-truck.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "hand truck — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Soulstorm",
+    "icon": "/pictos/gi/lorc--vortex.svg",
+    "badge": null,
+    "credit": "vortex — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "The Warden Takes Hold",
+    "icon": "/pictos/gi/delapouite--dragon-shield.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "dragon shield — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Cinderstep",
+    "icon": "/pictos/gi/lorc--teleport.svg",
+    "badge": "/pictos/badges/user.svg",
+    "credit": "teleport — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "9": {
+    "name": "Watcher's Veil",
+    "icon": "/pictos/gi/delapouite--blindfold.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "blindfold — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "The Watcher",
+    "icon": "/pictos/gi/lorc--spark-spirit.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "spark spirit — lorc, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "baurgalmir-volmerkekya": {
+   "1": {
+    "name": "Bristlehunter",
+    "icon": "/pictos/gi/lorc--templar-heart.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "templar heart — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Orbbelly",
+    "icon": "/pictos/gi/delapouite--perspective-dice-five.svg",
+    "badge": null,
+    "credit": "perspective dice five — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Shadowpunch",
+    "icon": "/pictos/gi/lorc--werewolf.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "werewolf — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Bluntback",
+    "icon": "/pictos/gi/delapouite--eye-of-horus.svg",
+    "badge": "/pictos/badges/circle-plus.svg",
+    "credit": "eye of horus — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Bronzeforce",
+    "icon": "/pictos/gi/lorc--aura.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "aura — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Doomchew",
+    "icon": "/pictos/gi/caro-asercion--barn-owl.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "barn owl — caro-asercion, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Moltenmight",
+    "icon": "/pictos/gi/lorc--ground-sprout.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "ground sprout — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Hellstrength",
+    "icon": "/pictos/gi/lorc--fluffy-trefoil.svg",
+    "badge": null,
+    "credit": "fluffy trefoil — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "9": {
+    "name": "Shadehunter",
+    "icon": "/pictos/gi/delapouite--blindfold.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "blindfold — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Smooth grass",
+    "icon": "/pictos/gi/lorc--owl.svg",
+    "badge": null,
+    "credit": "owl — lorc, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "bigo": {
+   "1": {
+    "name": "Camouflage",
+    "icon": "/pictos/gi/lorc--hidden.svg",
+    "badge": "/pictos/badges/hourglass.svg",
+    "credit": "hidden — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Fouet déplaçant",
+    "icon": "/pictos/gi/lorc--whip.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "whip — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Réflexe Amphibien",
+    "icon": "/pictos/gi/delapouite--leapfrog.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "leapfrog — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Nénuphar",
+    "icon": "/pictos/gi/delapouite--ginkgo-leaf.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "ginkgo leaf — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Furie du Crapeau",
+    "icon": "/pictos/gi/lorc--ice-bolt.svg",
+    "badge": "/pictos/badges/circle-plus.svg",
+    "credit": "ice bolt — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Chant des Crapeaux",
+    "icon": "/pictos/gi/delapouite--silenced.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "silenced — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Digestion Grenouillère",
+    "icon": "/pictos/gi/delapouite--prisoner.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "prisoner — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Cocktail corrosif",
+    "icon": "/pictos/gi/lorc--spray.svg",
+    "badge": "/pictos/badges/skull.svg",
+    "credit": "spray — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem de la Peau Corrosive",
+    "icon": "/pictos/gi/lorc--salamander.svg",
+    "badge": null,
+    "credit": "salamander — lorc, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "biwa": {
+   "1": {
+    "name": "Isolement",
+    "icon": "/pictos/gi/lorc--worried-eyes.svg",
+    "badge": "/pictos/badges/skull.svg",
+    "credit": "worried eyes — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Chant entraînant",
+    "icon": "/pictos/gi/delapouite--musical-notes.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "musical notes — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "égocentrique",
+    "icon": "/pictos/gi/lorc--drama-masks.svg",
+    "badge": "/pictos/badges/user.svg",
+    "credit": "drama masks — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Fou rire",
+    "icon": "/pictos/gi/lorc--imp-laugh.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "imp laugh — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "insupportable",
+    "icon": "/pictos/gi/lorc--lips.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "lips — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Le Bluff",
+    "icon": "/pictos/gi/delapouite--carnival-mask.svg",
+    "badge": null,
+    "credit": "carnival mask — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Luth",
+    "icon": "/pictos/gi/lorc--lyre.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "lyre — lorc, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "brah-him": {
+   "1": {
+    "name": "Gelda’h",
+    "icon": "/pictos/gi/lorc--worried-eyes.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "worried eyes — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Harb’aah",
+    "icon": "/pictos/gi/lorc--teleport.svg",
+    "badge": "/pictos/badges/user.svg",
+    "credit": "teleport — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Bedra’hh",
+    "icon": "/pictos/gi/sbed--death-skull.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "death skull — sbed, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Cupid’ounn",
+    "icon": "/pictos/gi/delapouite--triquetra.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "triquetra — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Wallahma’ana",
+    "icon": "/pictos/gi/lorc--ghost-ally.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "ghost ally — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "ElMarioneee’tist",
+    "icon": "/pictos/gi/lorc--puppet.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "puppet — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Mwess’wess",
+    "icon": "/pictos/gi/delapouite--heart-earrings.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "heart earrings — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Chambr’aah",
+    "icon": "/pictos/gi/delapouite--prisoner.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "prisoner — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "9": {
+    "name": "Lahii’rahmoo",
+    "icon": "/pictos/gi/lorc--nailed-head.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "nailed head — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem des Piques",
+    "icon": "/pictos/gi/aussiesim--card-6-spades.svg",
+    "badge": null,
+    "credit": "card 6 spades — aussiesim, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "camille": {
+   "1": {
+    "name": "Raven's Passage",
+    "icon": "/pictos/gi/delapouite--boulder-dash.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "boulder dash — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Murderous Waltz",
+    "icon": "/pictos/gi/delapouite--ballerina-shoes.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "ballerina shoes — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Crimson Talons",
+    "icon": "/pictos/gi/lorc--bird-claw.svg",
+    "badge": "/pictos/badges/hourglass.svg",
+    "credit": "bird claw — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Twisted Fate",
+    "icon": "/pictos/gi/delapouite--arrow-cursor.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "arrow cursor — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Blackout",
+    "icon": "/pictos/gi/delapouite--blindfold.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "blindfold — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Raven's Grasp",
+    "icon": "/pictos/gi/lorc--bird-twitter.svg",
+    "badge": "/pictos/badges/skull.svg",
+    "credit": "bird twitter — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Death Omen",
+    "icon": "/pictos/gi/lorc--skull-mask.svg",
+    "badge": "/pictos/badges/crosshair.svg",
+    "credit": "skull mask — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Shadow Echoes",
+    "icon": "/pictos/gi/delapouite--double-fish.svg",
+    "badge": "/pictos/badges/hourglass.svg",
+    "credit": "double fish — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "9": {
+    "name": "Featherstep",
+    "icon": "/pictos/gi/lorc--feathered-wing.svg",
+    "badge": "/pictos/badges/user.svg",
+    "credit": "feathered wing — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "A Murder of Crows",
+    "icon": "/pictos/gi/delapouite--swallow.svg",
+    "badge": null,
+    "credit": "swallow — delapouite, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "caspian": {
+   "1": {
+    "name": "Mirage waltz",
+    "icon": "/pictos/gi/delapouite--double-fish.svg",
+    "badge": "/pictos/badges/arrow-big-down.svg",
+    "credit": "double fish — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Mirage focus",
+    "icon": "/pictos/gi/delapouite--meeple-army.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "meeple army — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Mirage Madness",
+    "icon": "/pictos/gi/delapouite--angry-eyes.svg",
+    "badge": "/pictos/badges/skull.svg",
+    "credit": "angry eyes — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Mirage step",
+    "icon": "/pictos/gi/lorc--fire-dash.svg",
+    "badge": "/pictos/badges/user.svg",
+    "credit": "fire dash — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Sirens’s whisper",
+    "icon": "/pictos/gi/lorc--love-song.svg",
+    "badge": "/pictos/badges/skull.svg",
+    "credit": "love song — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Mirage refraction",
+    "icon": "/pictos/gi/delapouite--lock-spy.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "lock spy — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Sirens’s charm",
+    "icon": "/pictos/gi/lorc--music-spell.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "music spell — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem de Syrena",
+    "icon": "/pictos/gi/caro-asercion--tarot-01-the-magician.svg",
+    "badge": null,
+    "credit": "tarot 01 the magician — caro-asercion, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "chillisy": {
+   "1": {
+    "name": "Dôme de Cristal",
+    "icon": "/pictos/gi/delapouite--igloo.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "igloo — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Halo de lumière",
+    "icon": "/pictos/gi/lorc--aura.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "aura — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Danse des Etoiles de Glace",
+    "icon": "/pictos/gi/delapouite--double-fish.svg",
+    "badge": null,
+    "credit": "double fish — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Tubercule de Pomme de Terre",
+    "icon": "/pictos/gi/lorc--ground-sprout.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "ground sprout — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Rayon de Soleil",
+    "icon": "/pictos/gi/caro-asercion--heraldic-sun.svg",
+    "badge": "/pictos/badges/arrow-big-down.svg",
+    "credit": "heraldic sun — caro-asercion, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Pluie de Stalactites",
+    "icon": "/pictos/gi/lorc--raining.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "raining — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "TchouTchou l’Eau",
+    "icon": "/pictos/gi/lorc--splashy-stream.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "splashy stream — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Eclair de Marathon",
+    "icon": "/pictos/gi/willdabeast--chain-lightning.svg",
+    "badge": "/pictos/badges/skull.svg",
+    "credit": "chain lightning — willdabeast, game-icons.net (CC BY 3.0)"
+   },
+   "9": {
+    "name": "Boogie Rebond",
+    "icon": "/pictos/gi/lorc--wave-strike.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "wave strike — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "10": {
+    "name": "Ô Flammy!",
+    "icon": "/pictos/gi/lorc--flaming-claw.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "flaming claw — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem des combinaisons élémentaires",
+    "icon": "/pictos/gi/delapouite--louvre-pyramid.svg",
+    "badge": "/pictos/badges/refresh-cw.svg",
+    "credit": "louvre pyramid — delapouite, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "chud": {
+   "1": {
+    "name": "Bubule",
+    "icon": "/pictos/gi/delapouite--barrier.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "barrier — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Teleportation",
+    "icon": "/pictos/gi/lorc--teleport.svg",
+    "badge": "/pictos/badges/user.svg",
+    "credit": "teleport — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "lancer de hache",
+    "icon": "/pictos/gi/delapouite--axe-in-log.svg",
+    "badge": null,
+    "credit": "axe in log — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "cri qui fait peur",
+    "icon": "/pictos/gi/lorc--worried-eyes.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "worried eyes — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "les illusions",
+    "icon": "/pictos/gi/delapouite--blindfold.svg",
+    "badge": null,
+    "credit": "blindfold — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "ulti",
+    "icon": "/pictos/gi/lorc--fire-axe.svg",
+    "badge": "/pictos/badges/crosshair.svg",
+    "credit": "fire axe — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "gazlight",
+    "icon": "/pictos/gi/seregacthtuf--thought-bubble.svg",
+    "badge": "/pictos/badges/skull.svg",
+    "credit": "thought bubble — seregacthtuf, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "buff",
+    "icon": "/pictos/gi/lorc--aura.svg",
+    "badge": "/pictos/badges/tag.svg",
+    "credit": "aura — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem du Giga Chad",
+    "icon": "/pictos/gi/lorc--minotaur.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "minotaur — lorc, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "claclown": {
+   "1": {
+    "name": "Jonglage défensif",
+    "icon": "/pictos/gi/delapouite--juggling-seal.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "juggling seal — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Acrobatie d'esquive",
+    "icon": "/pictos/gi/delapouite--horizontal-flip.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "horizontal flip — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Bouquet surprise",
+    "icon": "/pictos/gi/lorc--vanilla-flower.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "vanilla flower — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Altération de taille",
+    "icon": "/pictos/gi/delapouite--resize.svg",
+    "badge": "/pictos/badges/arrow-big-down.svg",
+    "credit": "resize — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Carrousel",
+    "icon": "/pictos/gi/skoll--mounted-knight.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "mounted knight — skoll, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Fou Rire",
+    "icon": "/pictos/gi/lorc--imp-laugh.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "imp laugh — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Ballons explosifs",
+    "icon": "/pictos/gi/delapouite--air-balloon.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "air balloon — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Friandises",
+    "icon": "/pictos/gi/delapouite--meal.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "meal — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Tour de passe-passe",
+    "icon": "/pictos/gi/delapouite--ringmaster.svg",
+    "badge": null,
+    "credit": "ringmaster — delapouite, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "craps": {
+   "1": {
+    "name": "Bristlehunter",
+    "icon": "/pictos/gi/lorc--templar-heart.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "templar heart — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Orbbelly",
+    "icon": "/pictos/gi/delapouite--perspective-dice-five.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "perspective dice five — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Bluntback",
+    "icon": "/pictos/gi/delapouite--eye-of-horus.svg",
+    "badge": "/pictos/badges/circle-plus.svg",
+    "credit": "eye of horus — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Bronzeforce",
+    "icon": "/pictos/gi/lorc--triorb.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "triorb — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Moltenmight",
+    "icon": "/pictos/gi/lorc--root-tip.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "root tip — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Doomchew",
+    "icon": "/pictos/gi/delapouite--shoebill-stork.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "shoebill stork — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Hellstrength",
+    "icon": "/pictos/gi/lorc--fluffy-trefoil.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "fluffy trefoil — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Shadehunter",
+    "icon": "/pictos/gi/delapouite--blindfold.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "blindfold — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "9": {
+    "name": "Pack Assault",
+    "icon": "/pictos/gi/lorc--werewolf.svg",
+    "badge": "/pictos/badges/circle-plus.svg",
+    "credit": "werewolf — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem des annimaux blessés",
+    "icon": "/pictos/gi/lorc--monster-grasp.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "monster grasp — lorc, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "darion-blaris": {
+   "1": {
+    "name": "Fracas de Ruine",
+    "icon": "/pictos/gi/delapouite--push.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "push — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Coup-Brut",
+    "icon": "/pictos/gi/lorc--quick-slash.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "quick slash — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Fracture et Fissure",
+    "icon": "/pictos/gi/lorc--cracked-glass.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "cracked glass — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Impact des Cieux",
+    "icon": "/pictos/gi/delapouite--jump-across.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "jump across — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Riposte Reflétée",
+    "icon": "/pictos/gi/delapouite--direction-signs.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "direction signs — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Interférence Rythmique",
+    "icon": "/pictos/gi/delapouite--musical-notes.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "musical notes — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem du Marteau guitare",
+    "icon": "/pictos/gi/delapouite--3d-hammer.svg",
+    "badge": null,
+    "credit": "3d hammer — delapouite, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "edmound": {
+   "1": {
+    "name": "Rosa Iudicium",
+    "icon": "/pictos/gi/lorc--ice-bolt.svg",
+    "badge": null,
+    "credit": "ice bolt — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Rosa Doloris",
+    "icon": "/pictos/gi/lorc--crown-of-thorns.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "crown of thorns — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Rosa Obstrigilis",
+    "icon": "/pictos/gi/delapouite--bowen-knot.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "bowen knot — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Rosa Silentii",
+    "icon": "/pictos/gi/delapouite--grave-flowers.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "grave flowers — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Rosa Devora",
+    "icon": "/pictos/gi/delapouite--butterfly-flower.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "butterfly flower — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Rosa Penitentia",
+    "icon": "/pictos/gi/lorc--flowers.svg",
+    "badge": "/pictos/badges/skull.svg",
+    "credit": "flowers — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Rosa Sanguis",
+    "icon": "/pictos/gi/lorc--spill.svg",
+    "badge": "/pictos/badges/user.svg",
+    "credit": "spill — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Rosa Ferrum",
+    "icon": "/pictos/gi/lorc--vine-flower.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "vine flower — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "9": {
+    "name": "Rosa Incendia",
+    "icon": "/pictos/gi/lorc--fire-silhouette.svg",
+    "badge": "/pictos/badges/hourglass.svg",
+    "credit": "fire silhouette — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem Rosarum",
+    "icon": "/pictos/gi/lorc--vanilla-flower.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "vanilla flower — lorc, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "einhar": {
+   "1": {
+    "name": "Rituel du Sacrifice",
+    "icon": "/pictos/gi/lorc--sacrificial-dagger.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "sacrificial dagger — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Rituel du Bastion",
+    "icon": "/pictos/gi/delapouite--base-dome.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "base dome — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Rituel du soin",
+    "icon": "/pictos/gi/delapouite--roman-shield.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "roman shield — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Rituel de Distorsion",
+    "icon": "/pictos/gi/delapouite--watering-can.svg",
+    "badge": null,
+    "credit": "watering can — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Rituel de Transandance",
+    "icon": "/pictos/gi/delapouite--triquetra.svg",
+    "badge": "/pictos/badges/arrow-big-down.svg",
+    "credit": "triquetra — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Rituel du Feu",
+    "icon": "/pictos/gi/lorc--fire-dash.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "fire dash — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Rituel de l’Orage",
+    "icon": "/pictos/gi/lorc--lightning-storm.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "lightning storm — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Rituel de l’Impact",
+    "icon": "/pictos/gi/lorc--stomp.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "stomp — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "9": {
+    "name": "Rituel de Surcharge",
+    "icon": "/pictos/gi/lorc--energy-breath.svg",
+    "badge": null,
+    "credit": "energy breath — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem du rempart tribal",
+    "icon": "/pictos/gi/sbed--shield.svg",
+    "badge": "/pictos/badges/refresh-cw.svg",
+    "credit": "shield — sbed, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "entrope": {
+   "1": {
+    "name": "Armure Improvisée",
+    "icon": "/pictos/gi/seregacthtuf--armor-blueprint.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "armor blueprint — seregacthtuf, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Déluge d’Armes",
+    "icon": "/pictos/gi/sbed--spikeball.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "spikeball — sbed, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Tempête Métallique",
+    "icon": "/pictos/gi/lorc--vortex.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "vortex — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Désarmement Total",
+    "icon": "/pictos/gi/delapouite--pull.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "pull — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Armure Vivante",
+    "icon": "/pictos/gi/lorc--magic-lamp.svg",
+    "badge": "/pictos/badges/user.svg",
+    "credit": "magic lamp — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Prison de Métal",
+    "icon": "/pictos/gi/delapouite--prisoner.svg",
+    "badge": "/pictos/badges/skull.svg",
+    "credit": "prisoner — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Renforcement Métallique",
+    "icon": "/pictos/gi/delapouite--hand-truck.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "hand truck — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Retour des Lames",
+    "icon": "/pictos/gi/delapouite--volleyball-ball.svg",
+    "badge": null,
+    "credit": "volleyball ball — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Magneto",
+    "icon": "/pictos/gi/lorc--magnet.svg",
+    "badge": null,
+    "credit": "magnet — lorc, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "esterelle": {
+   "1": {
+    "name": "Insectocalypse",
+    "icon": "/pictos/gi/delapouite--flying-beetle.svg",
+    "badge": "/pictos/badges/arrow-big-down.svg",
+    "credit": "flying beetle — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Ruéclair",
+    "icon": "/pictos/gi/delapouite--boulder-dash.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "boulder dash — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Esquiflore",
+    "icon": "/pictos/gi/delapouite--arrow-cursor.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "arrow cursor — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Polleniarol",
+    "icon": "/pictos/gi/caro-asercion--badger.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "badger — caro-asercion, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Pétalidrift",
+    "icon": "/pictos/gi/lorc--raining.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "raining — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Étreinte boisée",
+    "icon": "/pictos/gi/lorc--curling-vines.svg",
+    "badge": "/pictos/badges/skull.svg",
+    "credit": "curling vines — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Mandragouffre",
+    "icon": "/pictos/gi/lorc--vanilla-flower.svg",
+    "badge": null,
+    "credit": "vanilla flower — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Dards à toi",
+    "icon": "/pictos/gi/lorc--insect-jaws.svg",
+    "badge": "/pictos/badges/arrow-big-down.svg",
+    "credit": "insect jaws — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem des Petales",
+    "icon": "/pictos/gi/lorc--flowers.svg",
+    "badge": null,
+    "credit": "flowers — lorc, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "felix": {
+   "1": {
+    "name": "Énergie de la Nature",
+    "icon": "/pictos/gi/lorc--extraction-orb.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "extraction orb — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Boules de feu",
+    "icon": "/pictos/gi/lorc--flaming-claw.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "flaming claw — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "boule de protection",
+    "icon": "/pictos/gi/delapouite--base-dome.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "base dome — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Rations Vitales",
+    "icon": "/pictos/gi/delapouite--meal.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "meal — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Paralysation",
+    "icon": "/pictos/gi/delapouite--solar-time.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "solar time — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Choc Mental",
+    "icon": "/pictos/gi/delapouite--empty-chessboard.svg",
+    "badge": "/pictos/badges/skull.svg",
+    "credit": "empty chessboard — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Chuuuuut",
+    "icon": "/pictos/gi/delapouite--silenced.svg",
+    "badge": "/pictos/badges/ban.svg",
+    "credit": "silenced — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Substitution",
+    "icon": "/pictos/gi/lorc--teleport.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "teleport — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "9": {
+    "name": "Invocation du Loup",
+    "icon": "/pictos/gi/lorc--wolf-head.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "wolf head — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem des Nuits Sans Lune",
+    "icon": "/pictos/gi/lorc--worried-eyes.svg",
+    "badge": "/pictos/badges/skull.svg",
+    "credit": "worried eyes — lorc, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "foist": {
+   "1": {
+    "name": "Mass Verdict",
+    "icon": "/pictos/gi/caro-asercion--spinning-wheel.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "spinning wheel — caro-asercion, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Fool's grace",
+    "icon": "/pictos/gi/lorc--life-in-the-balance.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "life in the balance — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Shatter Guard",
+    "icon": "/pictos/gi/lorc--charged-arrow.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "charged arrow — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Blessing of Protection",
+    "icon": "/pictos/gi/delapouite--barrier.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "barrier — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Injustice Court",
+    "icon": "/pictos/gi/delapouite--sun-priest.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "sun priest — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Divine Projection",
+    "icon": "/pictos/gi/delapouite--discobolus.svg",
+    "badge": null,
+    "credit": "discobolus — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Ascending Hammer",
+    "icon": "/pictos/gi/delapouite--boulder-dash.svg",
+    "badge": null,
+    "credit": "boulder dash — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem du maître d’armes",
+    "icon": "/pictos/gi/delapouite--guards.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "guards — delapouite, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "frimellade": {
+   "1": {
+    "name": "Rage dissonante",
+    "icon": "/pictos/gi/lorc--screaming.svg",
+    "badge": "/pictos/badges/tag.svg",
+    "credit": "screaming — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Fuite panique",
+    "icon": "/pictos/gi/delapouite--jump-across.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "jump across — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Œil scrutateur",
+    "icon": "/pictos/gi/delapouite--eye-target.svg",
+    "badge": "/pictos/badges/crosshair.svg",
+    "credit": "eye target — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Comédie macabre",
+    "icon": "/pictos/gi/sbed--falling.svg",
+    "badge": "/pictos/badges/user.svg",
+    "credit": "falling — sbed, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Dernier recours",
+    "icon": "/pictos/gi/lorc--broken-heart.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "broken heart — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Esbrouffe",
+    "icon": "/pictos/gi/delapouite--theater-curtains.svg",
+    "badge": "/pictos/badges/ban.svg",
+    "credit": "theater curtains — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Fou rire",
+    "icon": "/pictos/gi/lorc--imp-laugh.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "imp laugh — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Langue acérée",
+    "icon": "/pictos/gi/delapouite--tongue.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "tongue — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem du trifouillage du ciboulot",
+    "icon": "/pictos/gi/aussiesim--card-queen-hearts.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "card queen hearts — aussiesim, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "gadolia": {
+   "1": {
+    "name": "Fudohast",
+    "icon": "/pictos/gi/lorc--teleport.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "teleport — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Blahkurst",
+    "icon": "/pictos/gi/lorc--mine-explosion.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "mine explosion — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Rhomnoss",
+    "icon": "/pictos/gi/darkzaitzev--smoke-bomb.svg",
+    "badge": null,
+    "credit": "smoke bomb — darkzaitzev, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Stahsk",
+    "icon": "/pictos/gi/lorc--grab.svg",
+    "badge": null,
+    "credit": "grab — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Liao",
+    "icon": "/pictos/gi/delapouite--invisible.svg",
+    "badge": "/pictos/badges/user.svg",
+    "credit": "invisible — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Ô’krim",
+    "icon": "/pictos/gi/lorc--templar-heart.svg",
+    "badge": "/pictos/badges/circle-plus.svg",
+    "credit": "templar heart — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Blïms",
+    "icon": "/pictos/gi/lorc--rune-stone.svg",
+    "badge": "/pictos/badges/circle-plus.svg",
+    "credit": "rune stone — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Éxswip",
+    "icon": "/pictos/gi/lorc--moebius-triangle.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "moebius triangle — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "9": {
+    "name": "Nèdôrim",
+    "icon": "/pictos/gi/delapouite--barracks-tent.svg",
+    "badge": "/pictos/badges/hourglass.svg",
+    "credit": "barracks tent — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Deskrïsst",
+    "icon": "/pictos/gi/delapouite--shambling-zombie.svg",
+    "badge": null,
+    "credit": "shambling zombie — delapouite, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "gaelfire": {
+   "1": {
+    "name": "Vague de Panique",
+    "icon": "/pictos/gi/lorc--worried-eyes.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "worried eyes — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Demagogie",
+    "icon": "/pictos/gi/lorc--ringing-bell.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "ringing bell — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Boucle Incarnée",
+    "icon": "/pictos/gi/delapouite--arrow-cursor.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "arrow cursor — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Fauve Enragée",
+    "icon": "/pictos/gi/lorc--ice-bolt.svg",
+    "badge": null,
+    "credit": "ice bolt — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Axe Boomerang",
+    "icon": "/pictos/gi/delapouite--axe-in-log.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "axe in log — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Furie de Fragarach",
+    "icon": "/pictos/gi/lorc--fire-axe.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "fire axe — lorc, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "garreth": {
+   "1": {
+    "name": "Télékinésie",
+    "icon": "/pictos/gi/lorc--juggler.svg",
+    "badge": null,
+    "credit": "juggler — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Frappe sismique",
+    "icon": "/pictos/gi/lorc--stomp.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "stomp — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Onde de choc",
+    "icon": "/pictos/gi/lorc--wave-crest.svg",
+    "badge": null,
+    "credit": "wave crest — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Attaque aérienne",
+    "icon": "/pictos/gi/delapouite--jump-across.svg",
+    "badge": null,
+    "credit": "jump across — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Lévitation",
+    "icon": "/pictos/gi/caro-asercion--tarot-12-the-hanged-man.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "tarot 12 the hanged man — caro-asercion, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Interposition",
+    "icon": "/pictos/gi/lorc--moebius-triangle.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "moebius triangle — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Purification",
+    "icon": "/pictos/gi/lorc--life-in-the-balance.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "life in the balance — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Explosion cinétique",
+    "icon": "/pictos/gi/lorc--mine-explosion.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "mine explosion — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "9": {
+    "name": "Projection cinétique",
+    "icon": "/pictos/gi/delapouite--push.svg",
+    "badge": null,
+    "credit": "push — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Absorption cinétique",
+    "icon": "/pictos/gi/aussiesim--card-king-diamonds.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "card king diamonds — aussiesim, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "gawain": {
+   "1": {
+    "name": "Attaque dashée",
+    "icon": "/pictos/gi/delapouite--boulder-dash.svg",
+    "badge": null,
+    "credit": "boulder dash — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Lion Claw",
+    "icon": "/pictos/gi/lorc--flame-spin.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "flame spin — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Fear",
+    "icon": "/pictos/gi/lorc--worried-eyes.svg",
+    "badge": null,
+    "credit": "worried eyes — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "PV temporaires",
+    "icon": "/pictos/gi/delapouite--barrier.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "barrier — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Posséder",
+    "icon": "/pictos/gi/lorc--crown-of-thorns.svg",
+    "badge": "/pictos/badges/skull.svg",
+    "credit": "crown of thorns — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Rekla",
+    "icon": "/pictos/gi/delapouite--discobolus.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "discobolus — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Multi Attaques",
+    "icon": "/pictos/gi/lorc--ice-bolt.svg",
+    "badge": null,
+    "credit": "ice bolt — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Ulti",
+    "icon": "/pictos/gi/caro-asercion--tarot-15-the-devil.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "tarot 15 the devil — caro-asercion, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem du démon sans nom",
+    "icon": "/pictos/gi/delapouite--angry-eyes.svg",
+    "badge": null,
+    "credit": "angry eyes — delapouite, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "gerard": {
+   "1": {
+    "name": "Trébuchet",
+    "icon": "/pictos/gi/delapouite--trebuchet.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "trebuchet — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Mangonneau",
+    "icon": "/pictos/gi/delapouite--volleyball-ball.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "volleyball ball — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Siphon",
+    "icon": "/pictos/gi/delapouite--plague-doctor-profile.svg",
+    "badge": "/pictos/badges/user.svg",
+    "credit": "plague doctor profile — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Ribaudequin",
+    "icon": "/pictos/gi/delapouite--bone-mace.svg",
+    "badge": "/pictos/badges/skull.svg",
+    "credit": "bone mace — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "The Eye",
+    "icon": "/pictos/gi/lorc--worried-eyes.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "worried eyes — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Ender pearl",
+    "icon": "/pictos/gi/lorc--teleport.svg",
+    "badge": "/pictos/badges/user.svg",
+    "credit": "teleport — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Consécration",
+    "icon": "/pictos/gi/lorc--root-tip.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "root tip — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Œil d’Arag’dun",
+    "icon": "/pictos/gi/delapouite--labrador-head.svg",
+    "badge": null,
+    "credit": "labrador head — delapouite, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "goldomus": {
+   "1": {
+    "name": "Cuite de combat",
+    "icon": "/pictos/gi/delapouite--drinking.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "drinking — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Festin du sanglier",
+    "icon": "/pictos/gi/delapouite--meal.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "meal — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Objet défensif",
+    "icon": "/pictos/gi/sbed--shield.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "shield — sbed, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Écrasement ventral",
+    "icon": "/pictos/gi/lorc--quake-stomp.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "quake stomp — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Rot monumental",
+    "icon": "/pictos/gi/delapouite--lungs.svg",
+    "badge": null,
+    "credit": "lungs — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Taupes tunnelières",
+    "icon": "/pictos/gi/lorc--portal.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "portal — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Tourbillon du poivrot",
+    "icon": "/pictos/gi/lorc--bowl-spiral.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "bowl spiral — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Barbe sans fond",
+    "icon": "/pictos/gi/delapouite--hair-strands.svg",
+    "badge": null,
+    "credit": "hair strands — delapouite, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "haykel-the-bone-eater": {
+   "1": {
+    "name": "Brise Os",
+    "icon": "/pictos/gi/delapouite--golf-flag.svg",
+    "badge": null,
+    "credit": "golf flag — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Vol du vautour",
+    "icon": "/pictos/gi/delapouite--jump-across.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "jump across — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Danse des Os",
+    "icon": "/pictos/gi/delapouite--spiked-trunk.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "spiked trunk — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Carapace thoracique",
+    "icon": "/pictos/gi/seregacthtuf--armor-blueprint.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "armor blueprint — seregacthtuf, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Soin des cranes",
+    "icon": "/pictos/gi/lorc--pirate-skull.svg",
+    "badge": "/pictos/badges/user.svg",
+    "credit": "pirate skull — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Brutalisation",
+    "icon": "/pictos/gi/lorc--ice-bolt.svg",
+    "badge": null,
+    "credit": "ice bolt — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Charognard",
+    "icon": "/pictos/gi/delapouite--human-ear.svg",
+    "badge": "/pictos/badges/circle-plus.svg",
+    "credit": "human ear — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Cranes mordeurs",
+    "icon": "/pictos/gi/lorc--sharped-teeth-skull.svg",
+    "badge": null,
+    "credit": "sharped teeth skull — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem du charognard",
+    "icon": "/pictos/gi/lorc--broken-skull.svg",
+    "badge": "/pictos/badges/arrow-big-down.svg",
+    "credit": "broken skull — lorc, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "hemdane-polytechnique": {
+   "1": {
+    "name": "Charge Destructrice",
+    "icon": "/pictos/gi/lorc--fire-dash.svg",
+    "badge": null,
+    "credit": "fire dash — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Jugement du Tonnerre",
+    "icon": "/pictos/gi/delapouite--cloud-download.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "cloud download — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Lance Foudroyante",
+    "icon": "/pictos/gi/lorc--spear-hook.svg",
+    "badge": null,
+    "credit": "spear hook — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Charge Fulgurante",
+    "icon": "/pictos/gi/willdabeast--chain-lightning.svg",
+    "badge": null,
+    "credit": "chain lightning — willdabeast, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Prémonition Guerrière",
+    "icon": "/pictos/gi/delapouite--tired-eye.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "tired eye — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Incarnation de la Foudre",
+    "icon": "/pictos/gi/delapouite--barracks-tent.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "barracks tent — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Rempart Foudroyant",
+    "icon": "/pictos/gi/delapouite--stone-wall.svg",
+    "badge": "/pictos/badges/ban.svg",
+    "credit": "stone wall — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Domaine Magnétique",
+    "icon": "/pictos/gi/lorc--magnet.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "magnet — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "9": {
+    "name": "Déviation Foudroyante",
+    "icon": "/pictos/gi/lorc--bottom-right-3d-arrow.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "bottom right 3d arrow — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "10": {
+    "name": "Ruade Tonitruante",
+    "icon": "/pictos/gi/delapouite--foot-plaster.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "foot plaster — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Élan Destructeur",
+    "icon": "/pictos/gi/delapouite--boulder-dash.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "boulder dash — delapouite, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "hiyuki-didbeud": {
+   "1": {
+    "name": "Régénération vitale",
+    "icon": "/pictos/gi/lorc--life-in-the-balance.svg",
+    "badge": "/pictos/badges/hourglass.svg",
+    "credit": "life in the balance — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Enchantement glacial",
+    "icon": "/pictos/gi/lorc--frozen-block.svg",
+    "badge": "/pictos/badges/arrow-big-down.svg",
+    "credit": "frozen block — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Artefact du Blizzard",
+    "icon": "/pictos/gi/lorc--person-in-blizzard.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "person in blizzard — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Charge glaciale",
+    "icon": "/pictos/gi/delapouite--boulder-dash.svg",
+    "badge": null,
+    "credit": "boulder dash — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Onde de répulsion",
+    "icon": "/pictos/gi/skoll--shield-disabled.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "shield disabled — skoll, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Prémonition",
+    "icon": "/pictos/gi/delapouite--eye-of-horus.svg",
+    "badge": "/pictos/badges/circle-plus.svg",
+    "credit": "eye of horus — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Oiseaux guides",
+    "icon": "/pictos/gi/delapouite--shoebill-stork.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "shoebill stork — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Invocation improvisée",
+    "icon": "/pictos/gi/willdabeast--orb-wand.svg",
+    "badge": "/pictos/badges/hourglass.svg",
+    "credit": "orb wand — willdabeast, game-icons.net (CC BY 3.0)"
+   },
+   "9": {
+    "name": "Hypnose des oiseaux",
+    "icon": "/pictos/gi/lorc--bird-twitter.svg",
+    "badge": "/pictos/badges/skull.svg",
+    "credit": "bird twitter — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Sacrifice vital",
+    "icon": "/pictos/gi/delapouite--barrier.svg",
+    "badge": "/pictos/badges/user.svg",
+    "credit": "barrier — delapouite, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "ivan": {
+   "1": {
+    "name": "Portail",
+    "icon": "/pictos/gi/lorc--portal.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "portal — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Deflect",
+    "icon": "/pictos/gi/delapouite--direction-signs.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "direction signs — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "The Hand",
+    "icon": "/pictos/gi/delapouite--pull.svg",
+    "badge": null,
+    "credit": "pull — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Jump Attack",
+    "icon": "/pictos/gi/delapouite--jump-across.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "jump across — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Requiem",
+    "icon": "/pictos/gi/delapouite--katana.svg",
+    "badge": "/pictos/badges/circle-plus.svg",
+    "credit": "katana — delapouite, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "jean-louis": {
+   "1": {
+    "name": "Racquette",
+    "icon": "/pictos/gi/lorc--grab.svg",
+    "badge": null,
+    "credit": "grab — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Kinnaping",
+    "icon": "/pictos/gi/lorc--plain-dagger.svg",
+    "badge": null,
+    "credit": "plain dagger — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "TP",
+    "icon": "/pictos/gi/delapouite--shop.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "shop — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "On m’appelle l’ovni",
+    "icon": "/pictos/gi/delapouite--musical-notes.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "musical notes — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Akha",
+    "icon": "/pictos/gi/lorc--hidden.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "hidden — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "La Darone",
+    "icon": "/pictos/gi/lorc--minions.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "minions — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem des Homists",
+    "icon": "/pictos/gi/delapouite--shambling-mound.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "shambling mound — delapouite, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "jeek-rin": {
+   "1": {
+    "name": "Polite Salutation",
+    "icon": "/pictos/gi/delapouite--bolt-spell-cast.svg",
+    "badge": null,
+    "credit": "bolt spell cast — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Somedy said they liked feet?",
+    "icon": "/pictos/gi/lorc--nailed-foot.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "nailed foot — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Personnal space enforcement",
+    "icon": "/pictos/gi/lorc--moebius-triangle.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "moebius triangle — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Fearmonger",
+    "icon": "/pictos/gi/lorc--worried-eyes.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "worried eyes — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Time to feast",
+    "icon": "/pictos/gi/delapouite--shrug.svg",
+    "badge": "/pictos/badges/skull.svg",
+    "credit": "shrug — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem de l’Hystérie",
+    "icon": "/pictos/gi/aussiesim--card-king-hearts.svg",
+    "badge": "/pictos/badges/arrow-big-down.svg",
+    "credit": "card king hearts — aussiesim, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "joh-nathan": {
+   "1": {
+    "name": "Triple attaque",
+    "icon": "/pictos/gi/lorc--ice-bolt.svg",
+    "badge": null,
+    "credit": "ice bolt — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Potion de caractéristiques",
+    "icon": "/pictos/gi/caro-asercion--round-potion.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "round potion — caro-asercion, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Potion Flash",
+    "icon": "/pictos/gi/lorc--bubbling-flask.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "bubbling flask — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Sauts repetitifs",
+    "icon": "/pictos/gi/delapouite--jump-across.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "jump across — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Rebond Instinctif",
+    "icon": "/pictos/gi/delapouite--ram-profile.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "ram profile — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Camouflage Naturel",
+    "icon": "/pictos/gi/lorc--hidden.svg",
+    "badge": "/pictos/badges/user.svg",
+    "credit": "hidden — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Boule de poils",
+    "icon": "/pictos/gi/delapouite--heart-necklace.svg",
+    "badge": null,
+    "credit": "heart necklace — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Morsure Frénétique",
+    "icon": "/pictos/gi/lorc--shark-jaws.svg",
+    "badge": "/pictos/badges/skull.svg",
+    "credit": "shark jaws — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "totem des potions",
+    "icon": "/pictos/gi/lorc--potion-ball.svg",
+    "badge": null,
+    "credit": "potion ball — lorc, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "kal-sgeil": {
+   "1": {
+    "name": "Transfert de dégâts",
+    "icon": "/pictos/gi/lorc--moebius-trefoil.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "moebius trefoil — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Échange vital",
+    "icon": "/pictos/gi/lorc--backstab.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "backstab — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Partage mental",
+    "icon": "/pictos/gi/seregacthtuf--thought-bubble.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "thought bubble — seregacthtuf, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Diffusion mentale",
+    "icon": "/pictos/gi/lorc--wave-strike.svg",
+    "badge": "/pictos/badges/skull.svg",
+    "credit": "wave strike — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Attraction / Répulsion",
+    "icon": "/pictos/gi/skoll--fist.svg",
+    "badge": null,
+    "credit": "fist — skoll, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Projection",
+    "icon": "/pictos/gi/lorc--stomp.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "stomp — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Cacophonie mentale",
+    "icon": "/pictos/gi/lorc--wave-crest.svg",
+    "badge": null,
+    "credit": "wave crest — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Double émotionnel",
+    "icon": "/pictos/gi/delapouite--double-fish.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "double fish — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "9": {
+    "name": "Téléportation",
+    "icon": "/pictos/gi/lorc--teleport.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "teleport — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "10": {
+    "name": "Auto-buff",
+    "icon": "/pictos/gi/lorc--aura.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "aura — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Dualités émotionnelles",
+    "icon": "/pictos/gi/delapouite--angry-eyes.svg",
+    "badge": null,
+    "credit": "angry eyes — delapouite, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "kazehira": {
+   "1": {
+    "name": "Joumae",
+    "icon": "/pictos/gi/delapouite--sverd-i-fjell.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "sverd i fjell — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Kemuri Bakuhatsu",
+    "icon": "/pictos/gi/delapouite--fish-smoking.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "fish smoking — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Shishi Sonson",
+    "icon": "/pictos/gi/lorc--quick-slash.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "quick slash — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Kagerou no Kata",
+    "icon": "/pictos/gi/darkzaitzev--smoke-bomb.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "smoke bomb — darkzaitzev, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Tenshou Geki",
+    "icon": "/pictos/gi/delapouite--djed-pillar.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "djed pillar — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Haineiki",
+    "icon": "/pictos/gi/lorc--drowning.svg",
+    "badge": "/pictos/badges/skull.svg",
+    "credit": "drowning — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Kasumi no Eikou",
+    "icon": "/pictos/gi/delapouite--double-fish.svg",
+    "badge": "/pictos/badges/user.svg",
+    "credit": "double fish — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Kemuri no Kumo",
+    "icon": "/pictos/gi/delapouite--cloud-download.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "cloud download — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem de l’Enmutai",
+    "icon": "/pictos/gi/lorc--ink-swirl.svg",
+    "badge": "/pictos/badges/hourglass.svg",
+    "credit": "ink swirl — lorc, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "lilith": {
+   "1": {
+    "name": "Attaque aérienne",
+    "icon": "/pictos/gi/delapouite--jump-across.svg",
+    "badge": null,
+    "credit": "jump across — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Acrobatie defensive",
+    "icon": "/pictos/gi/delapouite--horizontal-flip.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "horizontal flip — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Attaque stun",
+    "icon": "/pictos/gi/lorc--surprised.svg",
+    "badge": null,
+    "credit": "surprised — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "ultimate",
+    "icon": "/pictos/gi/delapouite--3d-meeple.svg",
+    "badge": null,
+    "credit": "3d meeple — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Analyse de l'envrionnement",
+    "icon": "/pictos/gi/delapouite--warlock-eye.svg",
+    "badge": "/pictos/badges/crosshair.svg",
+    "credit": "warlock eye — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Acrosauter",
+    "icon": "/pictos/gi/skoll--mounted-knight.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "mounted knight — skoll, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "L'Oeil du Guerrier",
+    "icon": "/pictos/gi/delapouite--tribal-pendant.svg",
+    "badge": null,
+    "credit": "tribal pendant — delapouite, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "linraj": {
+   "1": {
+    "name": "Croc et Lame",
+    "icon": "/pictos/gi/lorc--claw-slashes.svg",
+    "badge": "/pictos/badges/circle-plus.svg",
+    "credit": "claw slashes — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Danse du Croc Blanc",
+    "icon": "/pictos/gi/delapouite--jump-across.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "jump across — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Ombre du Flanc",
+    "icon": "/pictos/gi/lorc--moebius-triangle.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "moebius triangle — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Chasseur Vertical",
+    "icon": "/pictos/gi/delapouite--leapfrog.svg",
+    "badge": null,
+    "credit": "leapfrog — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Tempête élémentaire",
+    "icon": "/pictos/gi/lorc--gem-pendant.svg",
+    "badge": "/pictos/badges/hourglass.svg",
+    "credit": "gem pendant — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "L’Œil du Chasseur",
+    "icon": "/pictos/gi/delapouite--eye-target.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "eye target — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Lame Hurlante",
+    "icon": "/pictos/gi/delapouite--sound-on.svg",
+    "badge": null,
+    "credit": "sound on — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem des Réactions",
+    "icon": "/pictos/gi/aussiesim--card-6-spades.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "card 6 spades — aussiesim, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "luna": {
+   "1": {
+    "name": "Death Feint",
+    "icon": "/pictos/gi/sbed--death-skull.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "death skull — sbed, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Death Shadow",
+    "icon": "/pictos/gi/lorc--shadow-follower.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "shadow follower — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Death Pulse",
+    "icon": "/pictos/gi/delapouite--centaur-heart.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "centaur heart — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Death Disguise",
+    "icon": "/pictos/gi/delapouite--carnival-mask.svg",
+    "badge": "/pictos/badges/user.svg",
+    "credit": "carnival mask — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Death mark",
+    "icon": "/pictos/gi/lorc--rune-stone.svg",
+    "badge": "/pictos/badges/crosshair.svg",
+    "credit": "rune stone — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Deathmorph",
+    "icon": "/pictos/gi/lorc--frankenstein-creature.svg",
+    "badge": "/pictos/badges/skull.svg",
+    "credit": "frankenstein creature — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Death Beasts",
+    "icon": "/pictos/gi/delapouite--floating-ghost.svg",
+    "badge": null,
+    "credit": "floating ghost — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Death Chimera",
+    "icon": "/pictos/gi/delapouite--spiked-dragon-head.svg",
+    "badge": null,
+    "credit": "spiked dragon head — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "9": {
+    "name": "Death Fusion",
+    "icon": "/pictos/gi/delapouite--griffin-symbol.svg",
+    "badge": "/pictos/badges/circle-plus.svg",
+    "credit": "griffin symbol — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Transformations monstrueuses",
+    "icon": "/pictos/gi/caro-asercion--archaeopteryx-fossil.svg",
+    "badge": null,
+    "credit": "archaeopteryx fossil — caro-asercion, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "ma-skira": {
+   "1": {
+    "name": "Mentalis",
+    "icon": "/pictos/gi/seregacthtuf--thought-bubble.svg",
+    "badge": null,
+    "credit": "thought bubble — seregacthtuf, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Encouragement Masqué",
+    "icon": "/pictos/gi/lorc--crested-helmet.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "crested helmet — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Fouille",
+    "icon": "/pictos/gi/delapouite--meal.svg",
+    "badge": null,
+    "credit": "meal — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Saut d’Agrippe",
+    "icon": "/pictos/gi/delapouite--leapfrog.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "leapfrog — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Masque Psychique",
+    "icon": "/pictos/gi/delapouite--ceremonial-mask.svg",
+    "badge": "/pictos/badges/hourglass.svg",
+    "credit": "ceremonial mask — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Transformation Illusoire",
+    "icon": "/pictos/gi/lorc--hidden.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "hidden — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem des Nuits Sans Lune",
+    "icon": "/pictos/gi/delapouite--carnival-mask.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "carnival mask — delapouite, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "mimyr": {
+   "1": {
+    "name": "Ancrage Polaire",
+    "icon": "/pictos/gi/delapouite--bamboo-fountain.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "bamboo fountain — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Cercle de Ripostes",
+    "icon": "/pictos/gi/delapouite--ring.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "ring — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Onde de Grâce",
+    "icon": "/pictos/gi/lorc--wave-crest.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "wave crest — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Lame Radiante",
+    "icon": "/pictos/gi/lorc--sword-array.svg",
+    "badge": "/pictos/badges/ban.svg",
+    "credit": "sword array — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Chute écrasante",
+    "icon": "/pictos/gi/lorc--quake-stomp.svg",
+    "badge": null,
+    "credit": "quake stomp — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Cône de Jugement",
+    "icon": "/pictos/gi/lorc--quick-slash.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "quick slash — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Éclat Aveuglant",
+    "icon": "/pictos/gi/delapouite--bolt-spell-cast.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "bolt spell cast — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Boule de Lumière",
+    "icon": "/pictos/gi/lorc--extraction-orb.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "extraction orb — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem",
+    "icon": "/pictos/gi/aussiesim--card-2-spades.svg",
+    "badge": "/pictos/badges/tag.svg",
+    "credit": "card 2 spades — aussiesim, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "mors-inferorum": {
+   "1": {
+    "name": "Vision de l'Âme",
+    "icon": "/pictos/gi/delapouite--eye-of-horus.svg",
+    "badge": "/pictos/badges/crosshair.svg",
+    "credit": "eye of horus — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Vol de Vie",
+    "icon": "/pictos/gi/lorc--saphir.svg",
+    "badge": "/pictos/badges/hourglass.svg",
+    "credit": "saphir — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Récolte du Monde Souterrain",
+    "icon": "/pictos/gi/lorc--reaper-scythe.svg",
+    "badge": "/pictos/badges/hourglass.svg",
+    "credit": "reaper scythe — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Frappe d'Ancrage",
+    "icon": "/pictos/gi/delapouite--tally-mark-5.svg",
+    "badge": "/pictos/badges/hourglass.svg",
+    "credit": "tally mark 5 — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Traction Macabre",
+    "icon": "/pictos/gi/delapouite--pull.svg",
+    "badge": null,
+    "credit": "pull — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Interposition Nécromantique",
+    "icon": "/pictos/gi/lorc--monster-grasp.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "monster grasp — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Malédiction d'Entrave",
+    "icon": "/pictos/gi/delapouite--bowen-knot.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "bowen knot — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Emprise d'Ossuaire",
+    "icon": "/pictos/gi/lorc--grab.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "grab — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "9": {
+    "name": "Réincarnation Ossuaire",
+    "icon": "/pictos/gi/skoll--burning-skull.svg",
+    "badge": null,
+    "credit": "burning skull — skoll, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "L'éveil des âmes",
+    "icon": "/pictos/gi/delapouite--shambling-zombie.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "shambling zombie — delapouite, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "n-akhmoc": {
+   "1": {
+    "name": "Bulle de Stase Curative",
+    "icon": "/pictos/gi/delapouite--solar-time.svg",
+    "badge": "/pictos/badges/arrow-big-down.svg",
+    "credit": "solar time — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Distorsion de Masse",
+    "icon": "/pictos/gi/delapouite--weight.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "weight — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Regard de l’Abîme",
+    "icon": "/pictos/gi/delapouite--warlock-eye.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "warlock eye — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Suggestion Illusoire",
+    "icon": "/pictos/gi/lorc--duality-mask.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "duality mask — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Singularité",
+    "icon": "/pictos/gi/lorc--black-hole-bolas.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "black hole bolas — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Encouragements Enivrants",
+    "icon": "/pictos/gi/delapouite--old-microphone.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "old microphone — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Déferlement Gravitationnel",
+    "icon": "/pictos/gi/lorc--wave-crest.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "wave crest — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Désignation Prioritaire",
+    "icon": "/pictos/gi/delapouite--triquetra.svg",
+    "badge": "/pictos/badges/crosshair.svg",
+    "credit": "triquetra — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Trou Blanc",
+    "icon": "/pictos/gi/lorc--vortex.svg",
+    "badge": "/pictos/badges/circle-plus.svg",
+    "credit": "vortex — lorc, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "nerys-vaylith": {
+   "1": {
+    "name": "Potion de Chance",
+    "icon": "/pictos/gi/lorc--bubbling-flask.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "bubbling flask — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Potion Élémentaire",
+    "icon": "/pictos/gi/lorc--mine-explosion.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "mine explosion — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Potion de Gel",
+    "icon": "/pictos/gi/delapouite--ice-golem.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "ice golem — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Altération de Taille",
+    "icon": "/pictos/gi/delapouite--resize.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "resize — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Potion Gravitationnelle",
+    "icon": "/pictos/gi/delapouite--pull.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "pull — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Dissolvant Alchimique",
+    "icon": "/pictos/gi/seregacthtuf--acid-shield.svg",
+    "badge": "/pictos/badges/ban.svg",
+    "credit": "acid shield — seregacthtuf, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Capsule de Secours",
+    "icon": "/pictos/gi/lorc--pill-drop.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "pill drop — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Potion de Renforcement",
+    "icon": "/pictos/gi/caro-asercion--round-potion.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "round potion — caro-asercion, game-icons.net (CC BY 3.0)"
+   },
+   "9": {
+    "name": "Capture Alchimique",
+    "icon": "/pictos/gi/lorc--fizzing-flask.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "fizzing flask — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "10": {
+    "name": "Réaction Toxique",
+    "icon": "/pictos/gi/lorc--poison-bottle.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "poison bottle — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Alchimie instable",
+    "icon": "/pictos/gi/delapouite--perspective-dice-five.svg",
+    "badge": null,
+    "credit": "perspective dice five — delapouite, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "nickolaj": {
+   "1": {
+    "name": "La Courbe",
+    "icon": "/pictos/gi/delapouite--hiking.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "hiking — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "La Retouche",
+    "icon": "/pictos/gi/delapouite--pencil-brush.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "pencil brush — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Coup de Pinceau",
+    "icon": "/pictos/gi/lorc--harpoon-chain.svg",
+    "badge": null,
+    "credit": "harpoon chain — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Apothéose",
+    "icon": "/pictos/gi/lorc--mine-explosion.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "mine explosion — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Interlude",
+    "icon": "/pictos/gi/lorc--teleport.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "teleport — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Le Premier Rôle",
+    "icon": "/pictos/gi/lucasms--cloak.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "cloak — lucasms, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Hystérie",
+    "icon": "/pictos/gi/lorc--worried-eyes.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "worried eyes — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "La Prise",
+    "icon": "/pictos/gi/delapouite--musical-notes.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "musical notes — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Grand Œuvre",
+    "icon": "/pictos/gi/delapouite--theater-curtains.svg",
+    "badge": null,
+    "credit": "theater curtains — delapouite, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "noegwang-ryong": {
+   "1": {
+    "name": "Frappe du Vortex",
+    "icon": "/pictos/gi/skoll--fist.svg",
+    "badge": null,
+    "credit": "fist — skoll, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Triptyque foudroyant",
+    "icon": "/pictos/gi/lorc--ice-bolt.svg",
+    "badge": null,
+    "credit": "ice bolt — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Dragonstrike",
+    "icon": "/pictos/gi/delapouite--spiked-dragon-head.svg",
+    "badge": null,
+    "credit": "spiked dragon head — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Garde fulminante",
+    "icon": "/pictos/gi/delapouite--direction-signs.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "direction signs — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Cuirasse du moine",
+    "icon": "/pictos/gi/lorc--battle-gear.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "battle gear — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Pas fulgurant",
+    "icon": "/pictos/gi/lorc--teleport.svg",
+    "badge": null,
+    "credit": "teleport — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Impact céleste",
+    "icon": "/pictos/gi/delapouite--bolt-spell-cast.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "bolt spell cast — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Champ de rupture",
+    "icon": "/pictos/gi/delapouite--stone-pile.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "stone pile — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Coeur de l'orage",
+    "icon": "/pictos/gi/lorc--lightning-bow.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "lightning bow — lorc, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "nyx": {
+   "1": {
+    "name": "Ruée Tranchante",
+    "icon": "/pictos/gi/lorc--fire-dash.svg",
+    "badge": null,
+    "credit": "fire dash — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Pluie de Plumes",
+    "icon": "/pictos/gi/delapouite--volleyball-ball.svg",
+    "badge": "/pictos/badges/crosshair.svg",
+    "credit": "volleyball ball — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Frappe Ailé",
+    "icon": "/pictos/gi/lorc--curly-wing.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "curly wing — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Bond Ailé",
+    "icon": "/pictos/gi/felbrigg--dodge.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "dodge — felbrigg, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Marque de l’assassin",
+    "icon": "/pictos/gi/darkzaitzev--hooded-assassin.svg",
+    "badge": "/pictos/badges/crosshair.svg",
+    "credit": "hooded assassin — darkzaitzev, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Veilleur du Silence",
+    "icon": "/pictos/gi/caro-asercion--barn-owl.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "barn owl — caro-asercion, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Chevauche-Ombre",
+    "icon": "/pictos/gi/skoll--mounted-knight.svg",
+    "badge": null,
+    "credit": "mounted knight — skoll, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem",
+    "icon": "/pictos/gi/lorc--wing-cloak.svg",
+    "badge": "/pictos/badges/hourglass.svg",
+    "credit": "wing cloak — lorc, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "pipo": {
+   "1": {
+    "name": "Altération de taille",
+    "icon": "/pictos/gi/delapouite--resize.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "resize — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Feux d'artifice",
+    "icon": "/pictos/gi/lorc--dragon-breath.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "dragon breath — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Métamorphose",
+    "icon": "/pictos/gi/lorc--hidden.svg",
+    "badge": "/pictos/badges/user.svg",
+    "credit": "hidden — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Galerie de miroirs",
+    "icon": "/pictos/gi/delapouite--shinto-shrine-mirror.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "shinto shrine mirror — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Cirque animalier",
+    "icon": "/pictos/gi/delapouite--carousel.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "carousel — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Distribution de victuailles",
+    "icon": "/pictos/gi/delapouite--meal.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "meal — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Boite à ressort",
+    "icon": "/pictos/gi/skoll--fist.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "fist — skoll, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Nuée de volatiles",
+    "icon": "/pictos/gi/delapouite--shoebill-stork.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "shoebill stork — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "9": {
+    "name": "Oui, Patron !",
+    "icon": "/pictos/gi/lorc--scroll-unfurled.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "scroll unfurled — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem du Grand Cirque",
+    "icon": "/pictos/gi/lorc--puppet.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "puppet — lorc, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "quota": {
+   "1": {
+    "name": "Garde fulminante",
+    "icon": "/pictos/gi/delapouite--sverd-i-fjell.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "sverd i fjell — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Punition des partisans",
+    "icon": "/pictos/gi/lorc--snowing.svg",
+    "badge": "/pictos/badges/circle-plus.svg",
+    "credit": "snowing — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Ordre tactique",
+    "icon": "/pictos/gi/delapouite--tribunal-jury.svg",
+    "badge": null,
+    "credit": "tribunal jury — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Chaîne offensive cumulative",
+    "icon": "/pictos/gi/lorc--harpoon-chain.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "harpoon chain — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Chute écrasante",
+    "icon": "/pictos/gi/lorc--quake-stomp.svg",
+    "badge": null,
+    "credit": "quake stomp — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Soin rapide",
+    "icon": "/pictos/gi/lorc--life-in-the-balance.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "life in the balance — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Orgasmes",
+    "icon": "/pictos/gi/delapouite--triquetra.svg",
+    "badge": "/pictos/badges/hourglass.svg",
+    "credit": "triquetra — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Token",
+    "icon": "/pictos/gi/delapouite--human-pyramid.svg",
+    "badge": "/pictos/badges/skull.svg",
+    "credit": "human pyramid — delapouite, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "rene-decartes": {
+   "1": {
+    "name": "Liens psychiques",
+    "icon": "/pictos/gi/delapouite--triquetra.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "triquetra — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Ritaline",
+    "icon": "/pictos/gi/lorc--brain.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "brain — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Ping",
+    "icon": "/pictos/gi/lorc--frontal-lobe.svg",
+    "badge": "/pictos/badges/crosshair.svg",
+    "credit": "frontal lobe — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Vague télékinétique",
+    "icon": "/pictos/gi/lorc--wave-crest.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "wave crest — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Lévitation télékinétique",
+    "icon": "/pictos/gi/caro-asercion--tarot-12-the-hanged-man.svg",
+    "badge": null,
+    "credit": "tarot 12 the hanged man — caro-asercion, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Télékinésie corporelle",
+    "icon": "/pictos/gi/lorc--juggler.svg",
+    "badge": null,
+    "credit": "juggler — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Gaslighting",
+    "icon": "/pictos/gi/seregacthtuf--thought-bubble.svg",
+    "badge": null,
+    "credit": "thought bubble — seregacthtuf, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Psychométrie",
+    "icon": "/pictos/gi/delapouite--skeletal-hand.svg",
+    "badge": null,
+    "credit": "skeletal hand — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "9": {
+    "name": "Perception émotionnelle",
+    "icon": "/pictos/gi/delapouite--tired-eye.svg",
+    "badge": null,
+    "credit": "tired eye — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "10": {
+    "name": "Burnout",
+    "icon": "/pictos/gi/lorc--tattered-banner.svg",
+    "badge": "/pictos/badges/ban.svg",
+    "credit": "tattered banner — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Blackjack",
+    "icon": "/pictos/gi/aussiesim--card-6-spades.svg",
+    "badge": "/pictos/badges/tag.svg",
+    "credit": "card 6 spades — aussiesim, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "rousse": {
+   "1": {
+    "name": "Saut d’esquive",
+    "icon": "/pictos/gi/delapouite--jump-across.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "jump across — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Sifflement d’arrêt",
+    "icon": "/pictos/gi/cathelineau--chariot.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "chariot — cathelineau, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Musicothérapie",
+    "icon": "/pictos/gi/delapouite--musical-notes.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "musical notes — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Encouragement sifflé",
+    "icon": "/pictos/gi/delapouite--whistle.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "whistle — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Suggestion",
+    "icon": "/pictos/gi/lorc--fluffy-trefoil.svg",
+    "badge": null,
+    "credit": "fluffy trefoil — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Télékinesie sifflée",
+    "icon": "/pictos/gi/caro-asercion--blender.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "blender — caro-asercion, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Onde psychique",
+    "icon": "/pictos/gi/lorc--wave-crest.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "wave crest — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem du sifflement",
+    "icon": "/pictos/gi/delapouite--flute.svg",
+    "badge": null,
+    "credit": "flute — delapouite, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "sanjkul-the-black-tentacle": {
+   "1": {
+    "name": "Explosion Nécroflamme",
+    "icon": "/pictos/gi/lorc--mine-explosion.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "mine explosion — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Flamme Profanée",
+    "icon": "/pictos/gi/skoll--breaking-chain.svg",
+    "badge": null,
+    "credit": "breaking chain — skoll, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Transfert Vital",
+    "icon": "/pictos/gi/lorc--fizzing-flask.svg",
+    "badge": null,
+    "credit": "fizzing flask — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Malédiction d’Impuissance",
+    "icon": "/pictos/gi/lorc--cursed-star.svg",
+    "badge": "/pictos/badges/arrow-big-down.svg",
+    "credit": "cursed star — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Arme Vampirique",
+    "icon": "/pictos/gi/delapouite--rempart.svg",
+    "badge": "/pictos/badges/hourglass.svg",
+    "credit": "rempart — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Interposition Spectrale",
+    "icon": "/pictos/gi/lorc--moebius-trefoil.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "moebius trefoil — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Avatar Spectral",
+    "icon": "/pictos/gi/lorc--spark-spirit.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "spark spirit — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Aura de Panique",
+    "icon": "/pictos/gi/lorc--aura.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "aura — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "9": {
+    "name": "Rune d’Attraction",
+    "icon": "/pictos/gi/lorc--rune-stone.svg",
+    "badge": "/pictos/badges/skull.svg",
+    "credit": "rune stone — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem de l’invocation",
+    "icon": "/pictos/gi/lorc--harpy.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "harpy — lorc, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "shin": {
+   "1": {
+    "name": "Shadow Bind",
+    "icon": "/pictos/gi/lorc--triorb.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "triorb — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Shadow Strike",
+    "icon": "/pictos/gi/lorc--plain-dagger.svg",
+    "badge": null,
+    "credit": "plain dagger — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Shadow Step",
+    "icon": "/pictos/gi/lorc--teleport.svg",
+    "badge": null,
+    "credit": "teleport — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Shadow Drain",
+    "icon": "/pictos/gi/lorc--saphir.svg",
+    "badge": "/pictos/badges/hourglass.svg",
+    "credit": "saphir — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Shadow Lock",
+    "icon": "/pictos/gi/lorc--ice-bolt.svg",
+    "badge": null,
+    "credit": "ice bolt — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Shadow Mark",
+    "icon": "/pictos/gi/lorc--burst-blob.svg",
+    "badge": "/pictos/badges/crosshair.svg",
+    "credit": "burst blob — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Shadow Veil",
+    "icon": "/pictos/gi/delapouite--cloud-download.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "cloud download — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Shadow Deception",
+    "icon": "/pictos/gi/felbrigg--dodge.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "dodge — felbrigg, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem des dégâts amplifiés",
+    "icon": "/pictos/gi/aussiesim--card-4-spades.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "card 4 spades — aussiesim, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "thelonius": {
+   "1": {
+    "name": "Dissonance cognitive",
+    "icon": "/pictos/gi/caro-asercion--trombone.svg",
+    "badge": null,
+    "credit": "trombone — caro-asercion, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Pogo",
+    "icon": "/pictos/gi/delapouite--shambling-zombie.svg",
+    "badge": "/pictos/badges/circle-plus.svg",
+    "credit": "shambling zombie — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Musicothérapie",
+    "icon": "/pictos/gi/delapouite--saxophone.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "saxophone — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Sonnerie d'alerte",
+    "icon": "/pictos/gi/delapouite--trumpet.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "trumpet — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Chant du Cygne",
+    "icon": "/pictos/gi/lorc--moebius-triangle.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "moebius triangle — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Cacophonie",
+    "icon": "/pictos/gi/lorc--surprised-skull.svg",
+    "badge": null,
+    "credit": "surprised skull — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Soufflante",
+    "icon": "/pictos/gi/lorc--worried-eyes.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "worried eyes — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Slam",
+    "icon": "/pictos/gi/delapouite--discobolus.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "discobolus — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "9": {
+    "name": "Danse fusionnelle",
+    "icon": "/pictos/gi/lorc--frankenstein-creature.svg",
+    "badge": null,
+    "credit": "frankenstein creature — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem de la trompette",
+    "icon": "/pictos/gi/delapouite--trumpet-flag.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "trumpet flag — delapouite, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "tikoun": {
+   "1": {
+    "name": "Module Camouflage",
+    "icon": "/pictos/gi/lorc--ghost-ally.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "ghost ally — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Module Optique",
+    "icon": "/pictos/gi/delapouite--eye-target.svg",
+    "badge": "/pictos/badges/user.svg",
+    "credit": "eye target — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Module Holographique",
+    "icon": "/pictos/gi/lorc--floating-crystal.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "floating crystal — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Propulseurs d’Impact",
+    "icon": "/pictos/gi/lorc--lever.svg",
+    "badge": null,
+    "credit": "lever — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Surcharge Magnétique",
+    "icon": "/pictos/gi/lorc--magnet.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "magnet — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Impulsion Réparatrice",
+    "icon": "/pictos/gi/delapouite--skeletal-hand.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "skeletal hand — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Forge Instantanée",
+    "icon": "/pictos/gi/delapouite--barrier.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "barrier — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Charge à Réacteur",
+    "icon": "/pictos/gi/delapouite--boulder-dash.svg",
+    "badge": null,
+    "credit": "boulder dash — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "9": {
+    "name": "Inversion Gravitationnelle",
+    "icon": "/pictos/gi/caro-asercion--tarot-12-the-hanged-man.svg",
+    "badge": null,
+    "credit": "tarot 12 the hanged man — caro-asercion, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem du Démanteleur",
+    "icon": "/pictos/gi/lorc--cog-lock.svg",
+    "badge": "/pictos/badges/arrow-big-down.svg",
+    "credit": "cog lock — lorc, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "toupou": {
+   "1": {
+    "name": "Mur de la Tisseuse",
+    "icon": "/pictos/gi/delapouite--stone-wall.svg",
+    "badge": null,
+    "credit": "stone wall — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Dôme de terre",
+    "icon": "/pictos/gi/delapouite--base-dome.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "base dome — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Armure de terre",
+    "icon": "/pictos/gi/seregacthtuf--armor-blueprint.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "armor blueprint — seregacthtuf, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Trois Fissures",
+    "icon": "/pictos/gi/lorc--cracked-glass.svg",
+    "badge": null,
+    "credit": "cracked glass — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Grizzly en rage",
+    "icon": "/pictos/gi/delapouite--bear-head.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "bear head — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Enchantement de pierre",
+    "icon": "/pictos/gi/delapouite--hand-truck.svg",
+    "badge": null,
+    "credit": "hand truck — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Soin",
+    "icon": "/pictos/gi/lorc--love-howl.svg",
+    "badge": null,
+    "credit": "love howl — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Transformation en poupée",
+    "icon": "/pictos/gi/lorc--puppet.svg",
+    "badge": null,
+    "credit": "puppet — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem du Grizzly",
+    "icon": "/pictos/gi/cathelineau--polar-bear.svg",
+    "badge": null,
+    "credit": "polar bear — cathelineau, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "waldemar": {
+   "1": {
+    "name": "Voile des ténèbres",
+    "icon": "/pictos/gi/delapouite--blindfold.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "blindfold — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Trait de magie",
+    "icon": "/pictos/gi/delapouite--bolt-spell-cast.svg",
+    "badge": null,
+    "credit": "bolt spell cast — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Terreur démoniaque",
+    "icon": "/pictos/gi/delapouite--angry-eyes.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "angry eyes — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Vol de vie",
+    "icon": "/pictos/gi/lorc--fizzing-flask.svg",
+    "badge": "/pictos/badges/user.svg",
+    "credit": "fizzing flask — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Clone occulte",
+    "icon": "/pictos/gi/delapouite--double-fish.svg",
+    "badge": null,
+    "credit": "double fish — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Prison occulte",
+    "icon": "/pictos/gi/delapouite--skeletal-hand.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "skeletal hand — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Détonation d'invocation",
+    "icon": "/pictos/gi/lorc--mine-explosion.svg",
+    "badge": null,
+    "credit": "mine explosion — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Sacrifice",
+    "icon": "/pictos/gi/lorc--moebius-trefoil.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "moebius trefoil — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "9": {
+    "name": "Chance des Dieux",
+    "icon": "/pictos/gi/delapouite--perspective-dice-six-faces-six.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "perspective dice six faces six — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "",
+    "icon": "/pictos/gi/delapouite--cuauhtli.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "cuauhtli — delapouite, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "willow": {
+   "1": {
+    "name": "Sacrifice temporaire",
+    "icon": "/pictos/gi/delapouite--sword-altar.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "sword altar — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Coup de théatre",
+    "icon": "/pictos/gi/lorc--teleport.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "teleport — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Piege des ombres",
+    "icon": "/pictos/gi/lorc--grab.svg",
+    "badge": null,
+    "credit": "grab — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "le Cri",
+    "icon": "/pictos/gi/delapouite--old-microphone.svg",
+    "badge": null,
+    "credit": "old microphone — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Editeur de script",
+    "icon": "/pictos/gi/delapouite--silenced.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "silenced — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Le voile du phantome",
+    "icon": "/pictos/gi/delapouite--blindfold.svg",
+    "badge": null,
+    "credit": "blindfold — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "La Grande Chorale",
+    "icon": "/pictos/gi/delapouite--double-fish.svg",
+    "badge": null,
+    "credit": "double fish — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Le Pacte",
+    "icon": "/pictos/gi/skoll--pentacle.svg",
+    "badge": null,
+    "credit": "pentacle — skoll, game-icons.net (CC BY 3.0)"
+   },
+   "9": {
+    "name": "L'Echo Spectral",
+    "icon": "/pictos/gi/lorc--wave-crest.svg",
+    "badge": null,
+    "credit": "wave crest — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem Sentinel",
+    "icon": "/pictos/gi/lorc--spark-spirit.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "spark spirit — lorc, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "yoru": {
+   "1": {
+    "name": "Entrave Filaire",
+    "icon": "/pictos/gi/delapouite--sewing-string.svg",
+    "badge": null,
+    "credit": "sewing string — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Illusion transformiste",
+    "icon": "/pictos/gi/lorc--hidden.svg",
+    "badge": null,
+    "credit": "hidden — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Fuite Instinctive",
+    "icon": "/pictos/gi/lorc--worried-eyes.svg",
+    "badge": null,
+    "credit": "worried eyes — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Repli Filé",
+    "icon": "/pictos/gi/delapouite--pull.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "pull — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Traversée Sanglante",
+    "icon": "/pictos/gi/lorc--fire-dash.svg",
+    "badge": null,
+    "credit": "fire dash — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Pluie de dagues",
+    "icon": "/pictos/gi/lorc--raining.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "raining — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem de l'étreinte",
+    "icon": "/pictos/gi/lorc--web-spit.svg",
+    "badge": "/pictos/badges/hourglass.svg",
+    "credit": "web spit — lorc, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "zahaar": {
+   "1": {
+    "name": "Ink Madness",
+    "icon": "/pictos/gi/lorc--quill-ink.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "quill ink — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Scatter Reality",
+    "icon": "/pictos/gi/lorc--cracked-glass.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "cracked glass — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Organic Weave",
+    "icon": "/pictos/gi/delapouite--sewing-string.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "sewing string — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Sketch",
+    "icon": "/pictos/gi/lorc--suspicious.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "suspicious — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Flow",
+    "icon": "/pictos/gi/delapouite--trail.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "trail — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Uncanny Valley",
+    "icon": "/pictos/gi/delapouite--convict.svg",
+    "badge": null,
+    "credit": "convict — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Focal Point",
+    "icon": "/pictos/gi/lorc--vortex.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "vortex — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Draftgänger",
+    "icon": "/pictos/gi/delapouite--double-fish.svg",
+    "badge": "/pictos/badges/hourglass.svg",
+    "credit": "double fish — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "9": {
+    "name": "Mimicry",
+    "icon": "/pictos/gi/lorc--duality-mask.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "duality mask — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "10": {
+    "name": "Greater Design",
+    "icon": "/pictos/gi/caro-asercion--archaeopteryx-fossil.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "archaeopteryx fossil — caro-asercion, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Reality Canvas",
+    "icon": "/pictos/gi/delapouite--shattered-heart.svg",
+    "badge": null,
+    "credit": "shattered heart — delapouite, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "zotarh": {
+   "1": {
+    "name": "Scission Tellurique",
+    "icon": "/pictos/gi/lorc--lightning-saber.svg",
+    "badge": "/pictos/badges/crosshair.svg",
+    "credit": "lightning saber — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Éruption Volcanique",
+    "icon": "/pictos/gi/lorc--eruption.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "eruption — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Ancrage Tellurique",
+    "icon": "/pictos/gi/delapouite--bonsai-tree.svg",
+    "badge": "/pictos/badges/user.svg",
+    "credit": "bonsai tree — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Danse des Astres",
+    "icon": "/pictos/gi/delapouite--bowen-knot.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "bowen knot — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Chute de l'Arrogant",
+    "icon": "/pictos/gi/delapouite--earth-africa-europe.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "earth africa europe — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Érosion Volcanique",
+    "icon": "/pictos/gi/sbed--lava.svg",
+    "badge": "/pictos/badges/arrow-big-down.svg",
+    "credit": "lava — sbed, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Brûlure Rémanente",
+    "icon": "/pictos/gi/lorc--mine-explosion.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "mine explosion — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Incandescence Dévoreuse",
+    "icon": "/pictos/gi/delapouite--moka-pot.svg",
+    "badge": "/pictos/badges/users.svg",
+    "credit": "moka pot — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem de la surcharge",
+    "icon": "/pictos/gi/lorc--charged-arrow.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "charged arrow — lorc, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "zotaru": {
+   "1": {
+    "name": "Danse des Lames",
+    "icon": "/pictos/gi/lorc--vortex.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "vortex — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Grab Person",
+    "icon": "/pictos/gi/lorc--juggler.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "juggler — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Enchant Weapon",
+    "icon": "/pictos/gi/delapouite--hand-truck.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "hand truck — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Orbe Noir",
+    "icon": "/pictos/gi/lorc--extraction-orb.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "extraction orb — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Mains de l’Entrave",
+    "icon": "/pictos/gi/delapouite--skeletal-hand.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "skeletal hand — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Bouclier Télékinaisique",
+    "icon": "/pictos/gi/delapouite--barrier.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "barrier — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "One de Choc",
+    "icon": "/pictos/gi/lorc--wave-crest.svg",
+    "badge": null,
+    "credit": "wave crest — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Attraction",
+    "icon": "/pictos/gi/delapouite--pull.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "pull — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "9": {
+    "name": "Tournoiement Mortel",
+    "icon": "/pictos/gi/lorc--sword-spin.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "sword spin — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "10": {
+    "name": "Empalage",
+    "icon": "/pictos/gi/delapouite--thrust-bend.svg",
+    "badge": null,
+    "credit": "thrust bend — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem du guerrier mage",
+    "icon": "/pictos/gi/delapouite--wizard-face.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "wizard face — delapouite, game-icons.net (CC BY 3.0)"
+   }
+  }
+ }
+}

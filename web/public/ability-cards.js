@@ -3,7 +3,7 @@
 window.AbilityCards=(()=>{
   const english=()=>document.documentElement.lang==='en';
   const text=(fr,en)=>english()?en:fr;
-  const suitNames={spade:['Pique','Spades'],heart:['Cœur','Hearts'],club:['Trèfle','Clubs'],diamond:['Carreau','Diamonds']};
+  const suitNames={red:['Assaut','Assault'],black:['Manœuvre','Maneuver'],spade:['Pique','Spades'],heart:['Cœur','Hearts'],club:['Trèfle','Clubs'],diamond:['Carreau','Diamonds']};
   const formats={compact:{columns:3,rows:3},large:{columns:2,rows:2}};
   const suitName=color=>suitNames[color]?.[english()?1:0]||text('Sans enseigne','No suit');
   const field=(title,value)=>`<div class="card-detail"><b>${title}</b><div>${has(value)?rich(value):'—'}</div></div>`;
@@ -12,10 +12,10 @@ window.AbilityCards=(()=>{
     const cost=a.cost||{},color=cost.color||'',base=Number(cost.base||0),incantation=Number(cost.incantationReduction||0);
     const final=Math.max(0,base-incantation),symbol=suits[color]||'◇';
     const reductions=[['E',text('Éveil','Awakening'),cost.awakeningReduction],['C',text('Couleur','Suit'),cost.colorReduction],['A',text('Arme','Weapon'),cost.weaponMasteryReduction]];
-    return element(`<section class="ability-card card-front ${['heart','diamond'].includes(color)?'suit-red':'suit-black'}" data-ability-index="${index}" data-suit="${escapeText(color)}" aria-label="${escapeText(plain(a.name))}">
+    return element(`<section class="ability-card card-front ${['heart','diamond','red'].includes(color)?'suit-red':'suit-black'}" data-ability-index="${index}" data-suit="${escapeText(color)}" aria-label="${escapeText(plain(a.name))}">
       <header class="card-title"><h3>${escapeText(plain(a.name))}</h3><span class="card-price" title="${text('Coût','Cost')}">${symbol} ${blank?base:final}</span></header>
       <div class="card-art">${a.image?picture(a.image):`<span aria-hidden="true">${symbol}</span>`}</div>
-      <div class="card-type"><span>${has(a.usage)?rich(a.usage):text('Capacité','Ability')}</span><span>${blank?'':text('Préparée','Prepared')+' '+(a.prepared?'●':'○')}</span></div>
+      <div class="card-type"><span>${has(a.usage)?rich(a.usage):text('Capacité','Ability')}</span><span>${blank||c.isCreature?'':text('Préparée','Prepared')+' '+(a.prepared?'●':'○')}</span></div>
       <div class="card-copy"><div class="card-copy-body">
         <div class="card-rules rich">${rich(a.description).replace(/\r?\n(?:[ \t]*\r?\n)*/g,' <br>')}</div>
         <div class="card-value">${field(text('Valeur','Value'),a.value?.main)}${has(a.value?.bonus)?field(text('Bonus','Bonus'),a.value.bonus):''}</div>
@@ -29,7 +29,7 @@ window.AbilityCards=(()=>{
 
   function back(a,index){
     const color=a.cost?.color||'',symbol=suits[color]||'◇';
-    return element(`<section class="ability-card card-back ${['heart','diamond'].includes(color)?'suit-red':'suit-black'}" data-ability-index="${index}" data-suit="${escapeText(color)}" aria-label="${text('Verso','Back')} · ${suitName(color)}"><div class="back-frame"><span class="back-brand">CARDENVEIL</span><span class="back-ornament" aria-hidden="true">✦</span><span class="back-suit" aria-hidden="true">${symbol}</span><span class="back-suit-name">${suitName(color)}</span><span class="back-ornament" aria-hidden="true">✦</span><span class="back-caption">${text('CAPACITÉ','ABILITY')}</span></div></section>`);
+    return element(`<section class="ability-card card-back ${['heart','diamond','red'].includes(color)?'suit-red':'suit-black'}" data-ability-index="${index}" data-suit="${escapeText(color)}" aria-label="${text('Verso','Back')} · ${suitName(color)}"><div class="back-frame"><span class="back-brand">CARDENVEIL</span><span class="back-ornament" aria-hidden="true">✦</span><span class="back-suit" aria-hidden="true">${symbol}</span><span class="back-suit-name">${suitName(color)}</span><span class="back-ornament" aria-hidden="true">✦</span><span class="back-caption">${text('CAPACITÉ','ABILITY')}</span></div></section>`);
   }
 
   function sheet(format,side,batch){

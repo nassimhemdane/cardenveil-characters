@@ -1,0 +1,924 @@
+{
+ "source": "docs/rules/fragmented/creation.md (scripts/export_forge_reference.py)",
+ "races": [
+  {
+   "id": "humain",
+   "label": "Humain",
+   "heading": "Humain",
+   "traits": [
+    {
+     "title": "",
+     "text": "+2 compétences supplémentaires. Elles peuvent dépasser le quota de compétences normalement autorisé par caractéristique."
+    },
+    {
+     "title": "",
+     "text": "Sa réserve maximale de tokens de Social vaut max(0, Mod Social + 1) + 2."
+    }
+   ],
+   "image": "/assets/rules/21cdcf401951c0d15731.webp"
+  },
+  {
+   "id": "haut-elfe",
+   "label": "Haut-Elfe",
+   "heading": "Haut-Elfe",
+   "traits": [
+    {
+     "title": "",
+     "text": "Votre limite de main normale passe de 3 à 4 cartes."
+    },
+    {
+     "title": "",
+     "text": "Vous maîtrisez 1 capacité supplémentaire, même si cela dépasse votre nombre maximal normal de capacités connues."
+    }
+   ],
+   "image": "/assets/rules/0806ee1321d93ab71756.webp"
+  },
+  {
+   "id": "elfe-des-bois",
+   "label": "Elfe des Bois",
+   "heading": "Elfe des Bois",
+   "traits": [
+    {
+     "title": "",
+     "text": "Quand vous utilisez votre Réaction, vous pouvez vous déplacer de 5 m après sa résolution. Si vous réagissez à une capacité non ciblée, ce déplacement a lieu avant la capacité. Ces 5 m sont déduits de votre mouvement disponible et déclenchent normalement les attaques d’opportunité."
+    },
+    {
+     "title": "",
+     "text": "Vous avez avantage à tous vos jets d’initiative."
+    }
+   ],
+   "image": "/assets/rules/7c9332063bcd18e8cb9f.webp"
+  },
+  {
+   "id": "elfe-noir",
+   "label": "Elfe Noir",
+   "heading": "Elfe Noir",
+   "traits": [
+    {
+     "title": "",
+     "text": "Si vous êtes hors du champ de vision de tous les ennemis au moment de son utilisation, vous pouvez utiliser 1 Réaction supplémentaire par round."
+    },
+    {
+     "title": "",
+     "text": "Avantage aux jets de Discrétion."
+    }
+   ],
+   "image": "/assets/rules/95f8f2fcf186b3093c8b.webp"
+  },
+  {
+   "id": "demi-elfe",
+   "label": "Demi-Elfe",
+   "heading": "Demi-Elfe",
+   "traits": [
+    {
+     "title": "Canalisation Libre",
+     "text": "Lorsque vous utilisez une arme (attaque, parade, etc.), vous canalisez automatiquement pendant 1 round, avec une valeur égale à votre score d’Esprit."
+    },
+    {
+     "title": "Canalisation Flexible",
+     "text": "Vous choisissez la couleur de canalisation, indépendamment de l’arme utilisée."
+    },
+    {
+     "title": "Catalyseur Défensif",
+     "text": "Vous pouvez utiliser un catalyseur pour parer, en utilisant sa valeur de canalisation à la place de la parade d’une arme. Parer avec un catalyseur ne déclenche pas Canalisation Libre et ne crée aucune nouvelle canalisation."
+    },
+    {
+     "title": "Érudition Mixte",
+     "text": "+1 compétence."
+    }
+   ],
+   "image": "/assets/rules/45b12f8ca83420a83bf5.webp"
+  },
+  {
+   "id": "tieffelin",
+   "label": "Tieffelin",
+   "heading": "Tieffelin",
+   "traits": [
+    {
+     "title": "",
+     "text": "Un tour sur deux, lorsque vous piochez, vous pouvez choisir de piocher spécifiquement du Pique. Après avoir utilisé cette option, elle est indisponible durant votre tour suivant, puis redevient disponible. Si vous ne l’utilisez pas, elle reste disponible jusqu’à ce que vous choisissiez une pioche Pique."
+    },
+    {
+     "title": "",
+     "text": "Résistance majeure aux dégâts de feu."
+    }
+   ],
+   "image": "/assets/rules/49819c60e76503d6d2d6.webp"
+  },
+  {
+   "id": "aasimar",
+   "label": "Aasimar",
+   "heading": "Aasimar",
+   "traits": [
+    {
+     "title": "",
+     "text": "Chaque fois que vous utilisez un token, piochez aléatoirement une carte de Cœur dans votre main normale ; elle reste soumise à la limite de main. Pour un token d’Esprit, cet effet se déclenche à l’ouverture de l’Emplacement d’Esprit, pas lors de sa consommation."
+    },
+    {
+     "title": "",
+     "text": "Résistance majeure aux dégâts radiants."
+    }
+   ],
+   "image": "/assets/rules/8778dbf560105f9746c0.webp"
+  },
+  {
+   "id": "demi-orque",
+   "label": "Demi-Orque",
+   "heading": "Demi-Orque",
+   "traits": [
+    {
+     "title": "",
+     "text": "Pour chaque créature distincte qui vous a attaqué pendant le round, votre prochaine attaque ajoute une fois le modificateur lié à son jet d’attaque de dégâts de base. Ce bonus est ajouté après le calcul de la valeur brute et n’entre pas dans ce calcul. Un Add ne fournit que la moitié de ce modificateur, arrondie à l’inférieur. Tous les ajouts sont consommés par cette prochaine attaque."
+    },
+    {
+     "title": "",
+     "text": "Votre Armure double quand vous avez moins de 50 % de vos PV. Ce doublement ignore le plafond d’Armure lié à la Force, mais la réduction finale reste limitée à 50 % des dégâts restants."
+    }
+   ],
+   "image": "/assets/rules/72644668b0584dde8d57.webp"
+  },
+  {
+   "id": "nain",
+   "label": "Nain",
+   "heading": "Nain",
+   "traits": [
+    {
+     "title": "",
+     "text": "Vous gagnez un nombre de PV égal à 2 × votre score de Force."
+    },
+    {
+     "title": "",
+     "text": "Chaque créature distincte qui vous a attaqué compte une seule fois par round pour réduire de 1 le coût de vos capacités de Trèfle. Un Add compte comme une demi-créature ; additionnez-les puis arrondissez le total à l’inférieur. La réduction acquise est cumulative et reste active pendant tout le combat."
+    }
+   ],
+   "image": "/assets/rules/07b08fff917845f4faf2.webp"
+  },
+  {
+   "id": "gobelin",
+   "label": "Gobelin",
+   "heading": "Gobelin",
+   "traits": [
+    {
+     "title": "",
+     "text": "Réduisez le seuil de critique de 1 (par exemple, 5 ou 6 au lieu de 6 sur un d6). Atteindre ce seuil déclenche un critique complet et toutes ses règles normales, même si le dé n’affiche pas sa valeur maximale."
+    },
+    {
+     "title": "",
+     "text": "Une attaque entière ne peut cumuler que 3 critiques, quel que soit son nombre de cibles."
+    },
+    {
+     "title": "",
+     "text": "Avec Brutalité, une paire ou deux dés présentant un écart de 1 déclenchent un critique."
+    }
+   ],
+   "image": "/assets/rules/01d7c84ef4f65f97c25a.webp"
+  },
+  {
+   "id": "gnome",
+   "label": "Gnome",
+   "heading": "Gnome",
+   "traits": [
+    {
+     "title": "",
+     "text": "Les malus liés à une Force faible s’appliquent seulement à partir de 4 ou moins."
+    },
+    {
+     "title": "",
+     "text": "Lorsque vous lancez une capacité, son surcoût est égal à la valeur totale des cartes payées moins le coût final réellement dû, après toutes les réductions. Vous stockez ce surcoût comme réduction pour une capacité ultérieure."
+    },
+    {
+     "title": "",
+     "text": "La réduction stockée est conservée jusqu’au prochain repos court et ne peut pas dépasser max(0, 2 × Mod Esprit)."
+    },
+    {
+     "title": "",
+     "text": "Lorsqu’elle sert à compléter une carte pour payer une capacité, la nouvelle réserve vaut : ancienne réserve + (coût final de la capacité − valeur de la carte), dans la limite de son plafond. Exemple : avec une réserve de 5 et une capacité coûtant 3 payée par une carte de valeur X, la nouvelle réserve vaut 5 + (3 − X)."
+    }
+   ],
+   "image": "/assets/rules/51c0221915d4afee12df.webp"
+  },
+  {
+   "id": "halflin",
+   "label": "Halflin",
+   "heading": "Halflin",
+   "traits": [
+    {
+     "title": "",
+     "text": "Lors d’une pioche normale ou d’une pioche accordée par un token de Force, piochez deux cartes révélées, choisissez-en une et défaussez l’autre. Ce trait ne s’applique à aucun autre type de pioche."
+    },
+    {
+     "title": "",
+     "text": "Une fois par repos court, après avoir vu le résultat d’un dé, vous pouvez le relancer."
+    }
+   ],
+   "image": "/assets/rules/5f4440017180e79d0378.webp"
+  },
+  {
+   "id": "goliath",
+   "label": "Goliath",
+   "heading": "Goliath",
+   "traits": [
+    {
+     "title": "Force Colossale",
+     "text": "Vous pouvez utiliser deux armes polyvalentes en dual wield ; chacune utilise alors son profil d10, et toutes les règles normales du dual wield s’appliquent. Vous pouvez également manier une arme à deux mains avec une seule main, mais vous ne pouvez pas en dual wield deux : l’autre main doit porter une arme Secondaire ou Légère. Les épées longues gagnent la propriété Agile sans perdre leurs autres propriétés."
+    },
+    {
+     "title": "Endurance des Cimes",
+     "text": "Vous avez avantage aux jets d’Athlétisme et une Résistance majeure à la Glace."
+    }
+   ],
+   "image": "/assets/rules/c02d66e4659192df84c7.webp"
+  },
+  {
+   "id": "drakeide",
+   "label": "Drakéide",
+   "heading": "Drakéide",
+   "traits": [
+    {
+     "title": "Héritage Draconique",
+     "text": "Choisissez Feu, Foudre, Glace ou Toxique. Vous obtenez une Résistance majeure à ce type de dégâts et pouvez générer cet élément pour interagir avec l’environnement."
+    },
+    {
+     "title": "Écailles Draconiques",
+     "text": "Armure naturelle de 1, cumulable avec d'autres sources."
+    },
+    {
+     "title": "Souffle Draconique",
+     "text": "À volonté, par une Bonus Action, vous produisez un cône de 5 m infligeant un nombre de d6 de dégâts élémentaires égal à votre modificateur de caractéristique le plus élevé. Une sauvegarde d’Acrobaties réussie réduit les dégâts de moitié. À la place, vous pouvez retenir ce souffle pour canaliser automatiquement les capacités liées à cet élément avec une valeur égale à votre Mod Esprit ; cela ne demande aucune concentration."
+    },
+    {
+     "title": "Résonance Élémentaire",
+     "text": "Si vous entrez en contact avec une source de votre élément non générée par vous, vous le canalisez automatiquement jusqu’à la fin du round."
+    }
+   ],
+   "image": "/assets/rules/ebcdef723aac6278c877.webp"
+  },
+  {
+   "id": "sporelins",
+   "label": "Sporelins",
+   "heading": "Sporelins",
+   "traits": [
+    {
+     "title": "",
+     "text": "Vous avez une Résistance majeure aux dégâts toxiques et une Immunité aux effets de saignement."
+    },
+    {
+     "title": "",
+     "text": "Vous avez une Vulnérabilité majeure aux dégâts de glace."
+    },
+    {
+     "title": "",
+     "text": "Si vous ne vous déplacez pas pendant votre tour, vous activez l’état Sporaissance. Tant que Sporaissance est actif : À la fin de chaque round, vous regagnez un nombre de PV égal au mouvement qu’il vous reste. Tout déplacement volontaire ou forcé met immédiatement fin à Sporaissance. Si un ou plusieurs alliés restent pendant un round complet à moins de 3 mètres de vous, vous pouvez échanger gratuitement une carte avec chacun d’eux à la fin de leur tour."
+    }
+   ],
+   "image": "/assets/rules/ee61677cfcb1f1b6c583.webp"
+  },
+  {
+   "id": "mort-vivant",
+   "label": "Mort vivant",
+   "heading": "Mort vivant",
+   "traits": [
+    {
+     "title": "",
+     "text": "Résistance majeure aux dégâts nécrotiques."
+    },
+    {
+     "title": "",
+     "text": "Avantage aux jets de sauvegarde contre les effets restraignants."
+    },
+    {
+     "title": "Vous êtes insensible aux coups critiques",
+     "text": "ils infligent des dégâts normaux."
+    },
+    {
+     "title": "",
+     "text": "Vous ignorez uniquement la réduction de valeur des cartes causée par la Fatigue et vous ne mourez qu’à 5 niveaux de Fatigue."
+    },
+    {
+     "title": "",
+     "text": "Les sorts de soin vous infligent des dégâts au lieu de vous soigner, mais les potions et vos effets d’auto-soin fonctionnent normalement. Vous avez une Vulnérabilité majeure aux dégâts radiants."
+    }
+   ],
+   "image": "/assets/rules/35a0fa6e7ed434eae899.webp"
+  },
+  {
+   "id": "khajiit",
+   "label": "Khajiit",
+   "heading": "Khajiit",
+   "traits": [
+    {
+     "title": "Griffes félines",
+     "text": "Vous possédez une attaque naturelle avec vos griffes (1d6, Agile). Les griffes sont une arme Légère maîtrisée. Si l’une de vos mains est libre ou équipée d’un catalyseur à une main, vous pouvez effectuer une attaque avec vos griffes en Bonus Action, sans devoir effectuer une attaque principale auparavant."
+    },
+    {
+     "title": "Souplesse féline",
+     "text": "Vous subissez la moitié des dégâts liés aux chutes."
+    },
+    {
+     "title": "Esquive instinctive",
+     "text": "Vous pouvez utiliser Esquiver en Bonus Action, avec exactement les mêmes effets et la même durée que l’action Esquiver normale."
+    }
+   ],
+   "image": "/assets/rules/843e4834c642ceace21e.webp"
+  },
+  {
+   "id": "troll",
+   "label": "Troll",
+   "heading": "Troll",
+   "traits": [
+    {
+     "title": "Régénération Totémique",
+     "text": "Chaque fois que vous dépensez un token, y compris pour ouvrir un Spirit Slot, vous regagnez un nombre de PV égal à 4 × votre modificateur le plus élevé. Cet effet ne fonctionne pas à 0 PV. Un même type de token ne peut déclencher ce soin qu’une fois par round en combat, ou une fois toutes les 30 minutes hors combat."
+    },
+    {
+     "title": "Membre des Hautes Terres",
+     "text": "Vous ignorez les terrains difficiles."
+    }
+   ],
+   "image": "/assets/rules/c233420acffc06062e10.webp"
+  },
+  {
+   "id": "homme-poisson",
+   "label": "Homme-Poisson",
+   "heading": "Homme-Poisson",
+   "traits": [
+    {
+     "title": "Sens Vibratoire",
+     "text": "Par une Bonus Action, vous activez ce sens à 20 m. Il reste actif sans autre coût tant que vous maintenez votre Concentration. Lorsqu’une créature à portée se déplace d’au moins 3 m, vous obtenez automatiquement l’effet de Ciblage contre elle."
+    },
+    {
+     "title": "Physiologie Aquatique",
+     "text": "Votre vitesse de nage est égale à votre déplacement et vous avez avantage à tous vos jets dans l’eau."
+    },
+    {
+     "title": "Peau Glissante",
+     "text": "Si un liquide couvre entièrement toute votre zone de contrôle (1,5 m de rayon), les attaques et capacités contre vous ont désavantage. Si le liquide n’est pas de l’eau, effectuez un jet de Nature-Survie contextuel pour bénéficier de cet effet."
+    },
+    {
+     "title": "Résistance à la Glace",
+     "text": "Vous avez une Résistance majeure aux dégâts de glace."
+    },
+    {
+     "title": "Dépendance Hydrique",
+     "text": "Pour effectuer un repos court ou long, vous devez disposer de suffisamment d’eau pour maintenir votre peau immergée ou humide pendant toute la durée du repos. Effectuez un jet de Nature-Survie contextuel selon l’environnement dans lequel vous vous trouvez pour trouver ou exploiter une source d’eau adaptée."
+    },
+    {
+     "title": "Vulnérabilité au Feu",
+     "text": "Vous avez une Vulnérabilité majeure aux dégâts de feu."
+    }
+   ],
+   "image": "/assets/rules/fadf5ea3646c58a01d05.webp"
+  },
+  {
+   "id": "hobgoblin",
+   "label": "Hobgoblin",
+   "heading": "Hobgoblin",
+   "traits": [
+    {
+     "title": "Discipline Martiale",
+     "text": "Toute arme que vous maniez gagne les mécaniques suivantes : seconde attaque, attaque d’opportunité, Parade, Ciblage et Canalisation. Elles s’ajoutent aux propriétés normales de l’arme sans les remplacer. Avec une arme non catalyseur, vous choisissez librement la couleur de Canalisation et son bonus est égal à votre Mod Esprit. Les propriétés propres à une arme, comme Surplomb, Tir léger ou Recharge, ne sont pas transmises. Vous avez avantage à vos attaques d’opportunité et pouvez vous déplacer après leur résolution."
+    },
+    {
+     "title": "Commandement Tactique",
+     "text": "Vous pouvez donner vos tokens disponibles à vos alliés. Le token conserve son type et peut faire dépasser au receveur sa réserve maximale."
+    }
+   ],
+   "image": "/assets/rules/4277a27cc2deb811bd73.webp"
+  },
+  {
+   "id": "centaure",
+   "label": "Centaure",
+   "heading": "Centaure",
+   "traits": [
+    {
+     "title": "Vitesse Équine",
+     "text": "Votre vitesse de déplacement est multipliée par 1,5."
+    },
+    {
+     "title": "Morphologie Quadrupède",
+     "text": "Vous avez avantage aux jets d’Athlétisme pour pousser, et désavantage aux jets d’Acrobaties et de Discrétion."
+    },
+    {
+     "title": "Angle Mort",
+     "text": "Les attaques réalisées contre vous par derrière sont effectuées avec avantage."
+    },
+    {
+     "title": "Charge",
+     "text": "Si vous parcourez volontairement au moins 10 m en ligne droite, dans un seul axe et un seul segment, votre prochaine attaque ou capacité bénéficie d’un avantage. Ce bonus est consommé par cette attaque même si elle échoue."
+    },
+    {
+     "title": "Cavalier allié",
+     "text": "Un allié peut vous monter par une Bonus Action et descendre gratuitement. Tant qu’il vous monte, les attaques qui le ciblent ont désavantage et il peut attaquer normalement depuis votre dos. Lorsque vous effectuez une Charge, sa prochaine attaque bénéficie également du bonus de Charge."
+    }
+   ],
+   "image": "/assets/rules/96020937a8c5627015c5.webp"
+  },
+  {
+   "id": "mecha",
+   "label": "Mecha",
+   "heading": "Mecha",
+   "traits": [
+    {
+     "title": "Corps Résistant",
+     "text": "Résistance majeure aux dégâts physiques."
+    },
+    {
+     "title": "Résistance au Toxique",
+     "text": "Résistance majeure aux dégâts toxiques."
+    },
+    {
+     "title": "Corps Artificiel",
+     "text": "Vous n’avez pas besoin de respirer et pouvez rester sous l’eau indéfiniment."
+    },
+    {
+     "title": "Immortel",
+     "text": "La Fatigue ne peut pas vous tuer et votre nombre de niveaux de Fatigue n’a aucun maximum."
+    },
+    {
+     "title": "Corps Modulaire",
+     "text": "Vous pouvez intégrer à l’un de vos bras une arme à une main, un bouclier ou un catalyseur. Vous perdez l’intégration si vous tombez inconscient."
+    },
+    {
+     "title": "Auto-soin",
+     "text": "Les capacités permettant de vous soigner vous-même fonctionnent à 50 % de leur valeur."
+    },
+    {
+     "title": "Fatigue Mécanique",
+     "text": "Chaque niveau de Fatigue réduit la valeur de vos cartes de 1, niveau par niveau, sans pouvoir les faire descendre sous 1. Vous ne récupérez qu’1 niveau de Fatigue par repos court."
+    },
+    {
+     "title": "Réparation",
+     "text": "Les soins classiques et les consommables de soin ne fonctionnent pas sur vous. Vous disposez d’un kit de réparation utilisable une fois par jour lors d’un repos long. Faites un jet d’Investigation ou d’Escamotage : vous récupérez résultat du jet × 5 % de vos PV maximum."
+    },
+    {
+     "title": "Relevage",
+     "text": "Lorsque vous êtes inconscient, un allié doit réussir un jet d’Investigation ou d’Escamotage de DC 8 + 2 × votre niveau de Fatigue pour vous relever à 1 PV."
+    },
+    {
+     "title": "Repos Mécanique",
+     "text": "Vous n’avez pas besoin de ration lors d’un repos court, mais devez vous éteindre pendant 1 heure."
+    },
+    {
+     "title": "Vulnérabilité Électrique",
+     "text": "Vulnérabilité majeure aux dégâts de foudre."
+    }
+   ],
+   "image": "/assets/rules/3b767ae55f930a3bc91f.webp"
+  },
+  {
+   "id": "illithid",
+   "label": "Illithid",
+   "heading": "Illithid",
+   "traits": [
+    {
+     "title": "Harmonisation Cérébrale",
+     "text": "Dans un rayon de 20 m, tous vos alliés bénéficient passivement de votre Harmonisation comme d’une Harmonisation classique. Les auras de plusieurs Illithids se cumulent. Si vous l’activez avec votre Réaction, vous déclenchez une Harmonisation Totale : la cible obtient avantage à ses jets d’attaque et de capacité en plus du bonus de base."
+    },
+    {
+     "title": "Dévoration Mentale (Bonus Action)",
+     "text": "Dévorez le cerveau d’une créature intelligente (Esprit > 8) morte depuis moins d’1 min pour regagner 1 token d’Esprit, sans dépasser votre maximum normal de max(0, 1 + Mod Esprit). Utilisable 1 fois par combat ou toutes les 30 min."
+    },
+    {
+     "title": "Résonance de Mort",
+     "text": "À chaque fois que vous tombez à 0 PV, une onde psychique de 18 m inflige Mod Esprit d6 dégâts psychiques à toutes les créatures alliées autour de vous, sans sauvegarde."
+    },
+    {
+     "title": "Fragilité Physique",
+     "text": "Désavantage à tous les jets de sauvegarde d’Athlétisme."
+    }
+   ],
+   "image": "/assets/rules/d05b1ef80a9ad69ea688.webp"
+  },
+  {
+   "id": "firbolg",
+   "label": "Firbolg",
+   "heading": "Firbolg",
+   "traits": [
+    {
+     "title": "Force de Géant",
+     "text": "Vous avez avantage aux jets de sauvegarde d’Athlétisme."
+    },
+    {
+     "title": "Imprégnation Naturelle",
+     "text": "Lorsque vous utilisez Imprégner, vous pouvez imprégner votre équipement ou celui d’un allié. L’Imprégnation dure 2 rounds."
+    },
+    {
+     "title": "Combinaison Élémentaire",
+     "text": "Vous pouvez altérer un Choc Élémentaire créé par n’importe quelle autre créature, y compris un ennemi, afin de créer une Combinaison Élémentaire, et étendre cette combinaison jusqu’à 2 rounds."
+    },
+    {
+     "title": "Langage de la Nature",
+     "text": "Vous pouvez communiquer avec les plantes et avez avantage aux jets de Dressage."
+    },
+    {
+     "title": "Disparition Naturelle",
+     "text": "Si vous n’avez effectué aucun déplacement depuis le début du round et que vous terminez votre tour hors du champ de vision de tout ennemi, vous devenez automatiquement Invisible. Vous pouvez également utiliser votre Action pour devenir Invisible une fois par repos court. Cette invisibilité suit les règles générales d’Invisibilité."
+    },
+    {
+     "title": "Lente Mise en Action",
+     "text": "Vous avez désavantage aux jets d’Initiative."
+    }
+   ],
+   "image": "/assets/rules/f1f29607d0b96ae54d6a.webp"
+  },
+  {
+   "id": "nimbri",
+   "label": "Nimbri",
+   "heading": "Nimbri",
+   "traits": [
+    {
+     "title": "Nez Encombrant",
+     "text": "Vous avez désavantage aux jets de Perception à cause de votre gros nez."
+    },
+    {
+     "title": "Compréhension Abstraite de la Magie",
+     "text": "Une fois par round en combat, ou une fois toutes les 30 minutes hors combat, vous pouvez diviser une carte en deux cartes normales indépendantes, de même enseigne et valant chacune la moitié de sa valeur, arrondie à l’inférieur, avec un minimum de 1. Elles restent soumises à la limite de main et peuvent être utilisées, échangées, cristallisées ou divisées à nouveau comme n’importe quelles cartes normales."
+    },
+    {
+     "title": "Mobilité Particulière",
+     "text": "Une fois par round, lorsque vous réussissez un jet d’Acrobaties imposé en réaction à un événement, vous obtenez un Dash gratuit. Ce Dash ne consomme pas votre mouvement disponible."
+    }
+   ],
+   "image": "/assets/rules/3f50e545d7eab6618a0d.webp"
+  },
+  {
+   "id": "race-bestiale",
+   "label": "Race Bestiale",
+   "heading": "Race Bestiale (Personnalisable)",
+   "traits": [
+    {
+     "title": "",
+     "text": "La Race bestiale est créée librement avec le MJ, selon l’apparence et les traits souhaités."
+    }
+   ],
+   "image": null
+  }
+ ],
+ "skills": [
+  {
+   "id": "athletisme",
+   "label": "Athlétisme",
+   "stat": "force",
+   "description": "Courir, escalader, nager ou soulever des objets lourds.",
+   "combat": "Jet de sauvegarde contre les effets restreignants. Jet pour pousser un ennemi."
+  },
+  {
+   "id": "resilience",
+   "label": "Résilience",
+   "stat": "force",
+   "description": "Résister à la douleur, au poison et supporter des conditions extrêmes.",
+   "combat": "Jet de sauvegarde pour maintenir la concentration. Jet pour se relever de l’inconscience."
+  },
+  {
+   "id": "acrobaties",
+   "label": "Acrobaties",
+   "stat": "agilite",
+   "description": "Maintenir l’équilibre, esquiver avec agilité.",
+   "combat": "Jet de sauvegarde contre les capacités à effet de zone."
+  },
+  {
+   "id": "discretion",
+   "label": "Discrétion",
+   "stat": "agilite",
+   "description": "Se cacher et se déplacer sans être détecté.",
+   "combat": "Jet de compétence pour se cacher en combat."
+  },
+  {
+   "id": "escamotage",
+   "label": "Escamotage",
+   "stat": "agilite",
+   "description": "Voler des objets, crocheter des serrures, manipuler des petits objets.",
+   "combat": "Impliqué dans les mécaniques de consommables."
+  },
+  {
+   "id": "arcanes",
+   "label": "Arcanes",
+   "stat": "esprit",
+   "description": "Comprendre la magie, les rituels et les enchantements.",
+   "combat": "Jet de sauvegarde contre les effets magiques ciblés."
+  },
+  {
+   "id": "investigation",
+   "label": "Investigation",
+   "stat": "esprit",
+   "description": "Analyser des indices et résoudre des énigmes.",
+   "combat": "Jet de compétence pour analyser une créature."
+  },
+  {
+   "id": "perception",
+   "label": "Perception",
+   "stat": "esprit",
+   "description": "Remarquer les détails et détecter les dangers.",
+   "combat": "Permet de percevoir des ennemis invisibles ou des pièges."
+  },
+  {
+   "id": "culture",
+   "label": "Culture",
+   "stat": "esprit",
+   "description": "Connaissance des civilisations, mythes et coutumes.",
+   "combat": "Pas d’effet direct, mais peut être utile selon le contexte."
+  },
+  {
+   "id": "survie",
+   "label": "Nature-Survie",
+   "stat": "esprit",
+   "description": "Suivre des traces, s’adapter à l’environnement.",
+   "combat": "Pas d’effet direct, mais peut être utile selon le contexte."
+  },
+  {
+   "id": "persuasion",
+   "label": "Persuasion",
+   "stat": "social",
+   "description": "Convaincre avec des arguments logiques ou charmeurs.",
+   "combat": "Permet d’alerter un allié d’une capacité qui le cible."
+  },
+  {
+   "id": "tromperie",
+   "label": "Tromperie",
+   "stat": "social",
+   "description": "Mentir, bluffer et manipuler les émotions.",
+   "combat": "Permet de flatter un ennemi et lui faire croire qu’il est plus fort qu’il ne l’est."
+  },
+  {
+   "id": "intimidation",
+   "label": "Intimidation",
+   "stat": "social",
+   "description": "Faire pression par la menace ou la force de la personnalité.",
+   "combat": "Permet d’intimider en réaction à une attaque adverse pour faire hésiter l’adversaire."
+  },
+  {
+   "id": "representation",
+   "label": "Représentation",
+   "stat": "social",
+   "description": "Captiver par la musique, le théâtre ou la danse.",
+   "combat": "Permet de provoquer un ennemi."
+  },
+  {
+   "id": "perspicacite",
+   "label": "Perspicacité",
+   "stat": "social",
+   "description": "Lire les intentions et émotions d’autrui.",
+   "combat": "Permet de résister aux effets influençant la pensée."
+  },
+  {
+   "id": "dressage",
+   "label": "Dressage",
+   "stat": "social",
+   "description": "Comprendre et entraîner des animaux.",
+   "combat": "Nécessaire pour avoir un pet/monture."
+  }
+ ],
+ "aspects": [
+  {
+   "id": "cicatrices",
+   "label": "Cicatrice de vie",
+   "stat": "force",
+   "description": "Une épreuve, blessure ou souvenir qui t’a marqué.",
+   "example": "J’ai survécu à l’effondrement de la mine."
+  },
+  {
+   "id": "pulsion",
+   "label": "Pulsion",
+   "stat": "force",
+   "description": "L’énergie ou impulsion qui te pousse à agir.",
+   "example": "Je refuse d’abandonner, quoi qu’il en coûte."
+  },
+  {
+   "id": "maniesEtTics",
+   "label": "Manies & Tics",
+   "stat": "agilite",
+   "description": "Des réflexes ou habitudes corporelles instinctives.",
+   "example": "Je tapote toujours du pied avant d’agir."
+  },
+  {
+   "id": "instinct",
+   "label": "Instinct",
+   "stat": "agilite",
+   "description": "Réaction rapide, intuitive, souvent avant la réflexion.",
+   "example": "Je me jette toujours avant de réfléchir."
+  },
+  {
+   "id": "croyances",
+   "label": "Croyances",
+   "stat": "esprit",
+   "description": "Tes principes, ta foi, ta manière de voir le monde.",
+   "example": "Je crois que tout a une raison cachée."
+  },
+  {
+   "id": "education",
+   "label": "Éducation",
+   "stat": "esprit",
+   "description": "Ton savoir appris, ta logique, ta culture.",
+   "example": "Formé dans l’académie d’ingénierie d’Escalune."
+  },
+  {
+   "id": "personnalite",
+   "label": "Personnalité",
+   "stat": "social",
+   "description": "Ton tempérament, ta manière naturelle d’être.",
+   "example": "Toujours ironique, même dans la peur."
+  },
+  {
+   "id": "reputation",
+   "label": "Réputation",
+   "stat": "social",
+   "description": "L’image que les autres ont de toi.",
+   "example": "On me prend pour quelqu’un de plus courageux que je ne suis."
+  }
+ ],
+ "penalties": {
+  "force": [
+   {
+    "title": "Ne tient pas debout",
+    "details": [
+     "À chaque fois que vous subissez des dégâts, faites un jet de sauvegarde de Force (DC 10). En cas d’échec, vous tombez au sol (prone).",
+     "Se relever coûte une action complète au lieu d’une bonus action.",
+     "Vous tombez frequement dans la vie de tout les jours."
+    ]
+   },
+   {
+    "title": "Léger comme une plume",
+    "details": [
+     "Vous êtes considéré comme léger.",
+     "Subir plus de 5 dégâts d’un seul coup vous projette de 3 mètres.",
+     "Vous pouvez être affecté par des sorts ou effets ciblant des objets légers.",
+     "Vous perdez l’equilibre souvent, notamment quand quelqu’un crie a coté de vous."
+    ]
+   },
+   {
+    "title": "Ne peut rien porter",
+    "details": [
+     "Vous n’avez pas d’inventaire et ne pouvez pas transporter d’objets, y compris votre propre arme.",
+     "Vous devez récupérer votre arme au début du combat (coût : 1 bonus action)."
+    ]
+   },
+   {
+    "title": "Ne peut rien équiper",
+    "details": [
+     "Vous ne pouvez pas porter ou équiper une arme, une armure, un catalyseur, ou un bouclier.",
+     "Vous ne portez que des habits tres légers."
+    ]
+   },
+   {
+    "title": "Dépendance physique",
+    "details": [
+     "Impossible de porter des objets de plus de 5 kg.",
+     "Vous avez besoin d’aide pour actionner des mécanismes lourds, comme des portes ou des leviers."
+    ]
+   },
+   {
+    "title": "Vulnérable",
+    "details": [
+     "Si vous tombez inconscient, vous ne pouvez pas vous relever seul.",
+     "Si vous êtes aidé pour vous relever, vous restez inerte (vous passez votre tour) et vulnérable (vous pouvez subir des dégâts supplémentaires).",
+     "Vous avez besoin d’une scieste une fois par jour."
+    ]
+   }
+  ],
+  "agilite": [
+   {
+    "title": "Désavantage physique",
+    "details": [
+     "Désavantage à tous les jets impliquant une action physique (incluant les attaques)."
+    ]
+   },
+   {
+    "title": "Aucune réaction ni action bonus",
+    "details": [
+     "Vous ne pouvez pas utiliser de réactions ni d’actions bonus.",
+     "Totem des réactions interdit.",
+     "Vous ne pouvez pas réagir rapidement aux événements autour de vous."
+    ]
+   },
+   {
+    "title": "Vulnérabilité totale",
+    "details": [
+     "Vous ne pouvez effectuer aucun jet de sauvegarde contre des attaques ou effets nécessitant une esquive.",
+     "Les ennemis ne peuvent pas vous rater, même sur un jet de 1 naturel."
+    ]
+   },
+   {
+    "title": "Risque de blessure",
+    "details": [
+     "Toute action physique échouée entraîne 1d4 dégâts."
+    ]
+   },
+   {
+    "title": "Vision des cartes bloquée",
+    "details": [
+     "Vous ne pouvez pas regarder vos cartes avant de les jouer.",
+     "Vous avez acquerissez un objet, vous avez une chance de le casser."
+    ]
+   },
+   {
+    "title": "Mouvement limité",
+    "details": [
+     "Vous ne pouvez vous déplacer que pendant les 2 premiers tours de combat.",
+     "Après cela, vous devez utiliser l’action Dash pour vous déplacer.",
+     "Vous ne pouvez pas marcher longtemps et avez besoin d’aide pour escalader quoique ce soit."
+    ]
+   }
+  ],
+  "esprit": [
+   {
+    "title": "Incapacité magique et technique",
+    "details": [
+     "Vous ne pouvez pas utiliser de capacités.",
+     "Vous avez besoin d’aide pour comprendre ou utiliser tout mécanisme complexe (outils, portes verrouillées, puzzles, etc.)."
+    ]
+   },
+   {
+    "title": "Stupide et imprévisible",
+    "details": [
+     "Totem désactivé : L’effet de votre totem est annulé.",
+     "Décisions aléatoires : Lors de décisions critiques, le MJ peut lancer un dé pour décider à votre place."
+    ]
+   },
+   {
+    "title": "Terreur de la magie",
+    "details": [
+     "Effroi des sorts puissants :",
+     "À chaque fois qu’un sort de coût supérieur à 16 est lancé à moins de 10 m, faites un jet d’Esprit (DC 10).",
+     "En cas d’échec, vous êtes Apeuré pendant 1 tour.",
+     "Risques liés aux objets puissants :",
+     "Si vous interagissez avec un objet divin ou puissant, faites un jet d’Esprit (DC 10).",
+     "En cas d’échec, vous subissez une affliction définie par le MJ (malédiction, rejet, etc.)."
+    ]
+   },
+   {
+    "title": "Hostilité à la magie",
+    "details": [
+     "Pas d’armes magiques : Vous ne pouvez pas porter ou utiliser d’armes magiques ou d’artefacts.",
+     "Rituels de combat maladroits :",
+     "Vous devez dégainer votre arme au début du combat.",
+     "Lorsque votre arme est dégainée, vous ne pouvez pas parler, sauf pour lancer des insultes.",
+     "Incapacité professionnelle : Vous ne maîtrisez aucun métier."
+    ]
+   },
+   {
+    "title": "Analphabète et perdu",
+    "details": [
+     "Analphabétisme total :",
+     "Vous ne savez ni lire, ni écrire, ni compter.",
+     "Vous ne comprenez pas la notion d’argent : tous les prix sont aléatoires et souvent plus chers.",
+     "Consommation aléatoire : Vous ne pouvez pas choisir un consommable ; vous consommez toujours un objet aléatoire.",
+     "Équipement initial aléatoire : Si vous avez plusieurs armes, vous commencez le combat avec une arme sélectionnée aléatoirement."
+    ]
+   },
+   {
+    "title": "Anti-magic passive",
+    "details": [
+     "Immunité aux buffs : Vous ne pouvez recevoir aucun effet magique positif ou buff.",
+     "Incapacité à détecter : Vous ne pouvez pas détecter les ennemis cachés ou dissimulés, même si un allié vous avertit."
+    ]
+   }
+  ],
+  "social": [
+   {
+    "title": "Hostilité Universelle",
+    "details": [
+     "Les tentatives de négociation de prix échouent automatiquement pour vous et les personnes qui vous accompagnent.",
+     "quand vous vous faites attaquer effectuez un jet de sauvegarde social (DC 10), en cas d’echec rengainez votre arme."
+    ]
+   },
+   {
+    "title": "Répulsion Sociale et Physique",
+    "details": [
+     "Vous avez désavantage aux jets de Discrétion.",
+     "Vous subissez 1d4 dégâts psychiques par personne dans votre zone de contrôle.",
+     "Les créatures non hostiles (comme les animaux) vous évitent ou réagissent de manière agressive."
+    ]
+   },
+   {
+    "title": "Silence en Combat",
+    "details": [
+     "Toute tentative de persuasion ressemble a de la tromperie, vous avez l’air de mentir tout le temps.",
+     "Vous ne pouvez pas mentir ; toute tentative de tromperie échoue automatiquement.",
+     "Vous parlez tellement doucement que personne ne vous entend à plus de 3 mètres."
+    ]
+   },
+   {
+    "title": "Présence Déstabilisante",
+    "details": [
+     "Désavantage à tous vos jets si plus de 3 personnes se trouvent à moins de 10 mètres de vous.",
+     "Vous donnez désavantage aux jets de Persuasion des personnes qui vous accompagnent.",
+     "Les personnes oublient totalement votre existence 2 heures après vous avoir rencontré."
+    ]
+   },
+   {
+    "title": "Syndrome de la Tourette",
+    "details": [
+     "À chaque fois que vous parlez, il y a une chance que vous lâchiez une insulte involontairement.",
+     "Vous ne pouvez pas coopérer pour utiliser des jetons sociaux (échange de cartes)."
+    ]
+   },
+   {
+    "title": "Coupable et Maladroit",
+    "details": [
+     "Vous ne parlez pas la langue, et vous avez une 1 chance sur 2 que vos propos soient mal interprétés.",
+     "Vous ne pouvez pas cibler vos alliés avec des capacités ou être ciblé par eux."
+    ]
+   }
+  ]
+ }
+}

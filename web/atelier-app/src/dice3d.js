@@ -263,8 +263,15 @@ const HARD_STOP_MS = 9500; // absolute deadline: read the best face
 const SNAP_DURATION_MS = 600; // slower face snap — readable toppling onto the final face
 
 // ponytail: one synthesized clack avoids audio assets; use recordings if it sounds too synthetic.
+let liveSound=true;
+let liveVolume=Math.min(1,Math.max(0,Number(new URLSearchParams(location.search).get('volume')??1)));
+window.addEventListener('message',event=>{
+  if(event.source!==window.parent||event.origin!==location.origin||event.data?.type!=='cardenveil-dice-audio')return;
+  liveSound=event.data.enabled!==false;
+  if(Number.isFinite(event.data.volume))liveVolume=Math.min(1,Math.max(0,event.data.volume));
+});
 function createClackSound() {
-  if (!window.AudioContext) return () => {};
+  if (!window.AudioContext||new URLSearchParams(location.search).get('sound')==='false'||new URLSearchParams(location.search).get('volume')==='0') return () => {};
   let context;
   try {
     context = new AudioContext();
@@ -290,6 +297,7 @@ function createClackSound() {
     try { w.addEventListener('pointerdown', hookResume); hooked.push(w); } catch { /* cross-origin */ }
   }
   return (speed) => {
+    if(!liveSound||liveVolume<=0)return;
     resume();
     if (context.state !== 'running') return;
     const source = context.createBufferSource();
@@ -300,7 +308,7 @@ function createClackSound() {
     filter.type = 'bandpass';
     filter.frequency.value = 1400 + Math.min(speed * 250, 1800);
     gain.gain.setValueAtTime(0.001, now);
-    gain.gain.exponentialRampToValueAtTime(0.18, now + 0.003);
+    gain.gain.exponentialRampToValueAtTime(Math.max(.001,.18*liveVolume), now + 0.003);
     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
     source.connect(filter).connect(gain).connect(context.destination);
     source.start(now);

@@ -1,0 +1,108 @@
+{
+  "Source": "Cardenveil / SRD 5.1 (2014)",
+  "Type": "G Monstruosité",
+  "HP": {
+    "Value": 143,
+    "Notes": ""
+  },
+  "AC": {
+    "Value": 3,
+    "Notes": "Armure passive Cardenveil"
+  },
+  "InitiativeModifier": 4,
+  "InitiativeAdvantage": false,
+  "Speed": [
+    "walk 10 m",
+    "burrow 3 m"
+  ],
+  "Abilities": {
+    "Str": 19,
+    "Dex": 14,
+    "Int": 9,
+    "Cha": 7,
+    "Con": 0,
+    "Wis": 0
+  },
+  "DamageVulnerabilities": [],
+  "DamageResistances": [],
+  "DamageImmunities": [],
+  "ConditionImmunities": [],
+  "Saves": [],
+  "Skills": [],
+  "Senses": [
+    "Vision nocturne 20 m",
+    "Perception des vibrations 20 m"
+  ],
+  "Languages": [],
+  "Challenge": "Common",
+  "Traits": [
+    {
+      "Name": "Seuil de Miss",
+      "Content": "1"
+    },
+    {
+      "Name": "Seuil de Critique",
+      "Content": "Maximum du dé DB; aucun critique sur VB."
+    },
+    {
+      "Name": "Ruptures legendaires (0/Day)",
+      "Content": ""
+    },
+    {
+      "Name": "Ressources",
+      "Content": "1 Actions, 0 Bonus Actions, 0 Reactions."
+    },
+    {
+      "Name": "Profil",
+      "Content": "Niveau 4; rang Common; équivalent 0.8 PJ; Pioche (1)."
+    },
+    {
+      "Name": "Perception et zone de contrôle",
+      "Content": "Seuil de perception 9; zone de contrôle 2 m."
+    },
+    {
+      "Name": "Budget (notes MJ)",
+      "Content": "Vitalité 150 → 143 PV; offensif 16d6; unités A 16d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+    },
+    {
+      "Name": "Déplacements spéciaux",
+      "Content": "Fouissement 3 m."
+    },
+    {
+      "Name": "Sens particuliers",
+      "Content": "Vision nocturne 20 m; Perception des vibrations 20 m."
+    },
+    {
+      "Name": "Arme / attaque naturelle — Morsure",
+      "Content": "d8+7 Tranchant; F (19); "
+    }
+  ],
+  "Actions": [
+    {
+      "Name": "AT (0) — Morsure — attaque simple",
+      "Content": "4 DB Tranchant (d8+7; critique 8). Portée 2 m."
+    },
+    {
+      "Name": "R1 (2) — Morsure",
+      "Content": "4 DB Tranchant (d8+7; critique 8). + 4d6 VB Toxique. Portée 2 m."
+    },
+    {
+      "Name": "N1 (2) — Morsure agrippante",
+      "Content": "Cible de taille G ou moins à 2 m : Athlétisme DC 19 ou Agrippe. Tant que maintient la saisie, ne peut mordre que cette cible, avec avantage."
+    },
+    {
+      "Name": "R3 (9) — Projection acide",
+      "Content": "26d6 VB Toxique. Zone : ligne 10 m × 1,5 m. Ne peut être utilisée si une cible est agrippée. Acrobaties DC 19 : moitié des dégâts."
+    }
+  ],
+  "BonusActions": [],
+  "Reactions": [],
+  "LegendaryActions": [],
+  "MythicActions": [],
+  "Description": "Ankheg (Ankheg). Niveau 4, Common. Source SRD 5.1, CR 2. CONVERSION ÉDITORIALE V0.1.",
+  "Player": "",
+  "Version": "3.16.2",
+  "ImageURL": "",
+  "LastUpdateMs": 1797420387758,
+  "CustomFields": []
+}

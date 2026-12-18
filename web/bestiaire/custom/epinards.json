@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "templateId": "cardenveil-npc",
+  "id": "epinards",
+  "portrait": "/bestiaire-assets/epinards.png",
+  "identity": { "nom": "Épinards", "niveau": 15, "tier": 4 },
+  "stats": { "force": 20, "agilite": 14, "esprit": 18, "social": 8 },
+  "derived": { "pvMax": 350, "mouvement": 12, "initiative": 4, "zoneControle": 3, "seuilMiss": 1, "seuilPerception": 14 },
+  "defense": { "armure": 1, "parade": 5, "resistancesMineures": ["glace"], "resistancesMajeures": [], "immunites": [], "vulnerabilitesMineures": [], "vulnerabilitesMajeures": [] },
+  "legendaryBreaks": { "nombre": 3, "sacrificeSupplementaire": null },
+  "resources": { "actions": 3, "bonusActions": 1, "reactions": 1 },
+  "weapons": [
+    { "id": "lame", "nom": "Lame", "de": 10, "caracteristique": "force", "bonusDegats": 3, "proprietes": [] },
+    { "id": "morsure-du-dragon", "nom": "Morsure du dragon", "de": 12, "caracteristique": "force", "bonusDegats": 5, "proprietes": [] }
+  ],
+  "directive": { "description": "Épinards cible prioritairement les femmes.", "prioritesCiblage": ["Femmes"] },
+  "passives": { "pioche": 3, "traits": [] },
+  "totem": {
+    "nom": "Dragon de Scarlet Rot",
+    "description": "Épinards peut défausser une carte pour renforcer une attaque avec le pouvoir de son dragon.\n\nLes créatures touchées par cette attaque subissent un désavantage à leurs attaques de mêlée pendant 1 round."
+  },
+  "capacities": [
+    { "id": "attaque-de-base", "name": "Attaque de base", "description": "Épinards frappe une créature avec sa lame.\n\nArme : Lame.\nDégâts : 2 DB.", "usage": "Action", "code": "AT", "cost": { "color": null, "total": 0 }, "resourceCost": { "actions": 1, "bonusActions": 0, "reactions": 0 }, "damage": [{ "mode": "DB", "value": 2, "weaponId": "lame" }] },
+    { "id": "nuage-de-scarlet-rot", "name": "Nuage de Scarlet Rot", "description": "Épinards libère un nuage de Scarlet Rot devant lui.\n\nZone : Cône de 5 m.\nDégâts initiaux : 17d6 VB toxiques.\n\nLe nuage persiste jusqu'au round suivant.\n\nLes créatures restant dans le nuage subissent 9d6 VB toxiques supplémentaires au round suivant.\n\nLes créatures présentes dans le nuage sont dissimulées.", "usage": "Action", "code": "R3", "cost": { "color": "red", "total": 9 }, "resourceCost": { "actions": 1, "bonusActions": 0, "reactions": 0 }, "damage": [{ "mode": "VB", "value": 17, "damageType": "toxique" }] },
+    { "id": "extension-de-lame", "name": "Extension de lame", "description": "Épinards étend sa lame pour frapper les créatures situées devant lui.\n\nArme : Lame.\nZone : Ligne de 10 m.\nDégâts : 3 DB.", "usage": "Action", "code": "R1", "cost": { "color": "red", "total": 2 }, "resourceCost": { "actions": 1, "bonusActions": 0, "reactions": 0 }, "damage": [{ "mode": "DB", "value": 3, "weaponId": "lame" }] },
+    { "id": "cage-de-terreur", "name": "Cage de terreur", "description": "Épinards crée une cage enfermant les créatures présentes dans sa zone.\n\nDiamètre : 10 m.\nPoints de vie de la cage : 35.\nDurée : 2 rounds.\nDégâts : 10d6 VB psychiques.\nSauvegarde : Perspicacité (DC 18).\n\nLes créatures à l'intérieur de la cage doivent effectuer un jet de sauvegarde.\n\nEn cas d'échec, elles subissent les dégâts psychiques et deviennent effrayées pendant 1 round.\n\nLes attaques provenant de l'extérieur de la cage ne peuvent pas atteindre les créatures à l'intérieur.", "usage": "Action", "code": "N3", "cost": { "color": "black", "total": 9 }, "resourceCost": { "actions": 1, "bonusActions": 0, "reactions": 0 }, "damage": [{ "mode": "VB", "value": 10, "damageType": "psychique" }], "save": { "skill": "perspicacite", "dc": 18, "effectOnSuccess": "Aucun dégât ni effroi" } },
+    { "id": "morsure-de-lame", "name": "Morsure de lame", "description": "La lame d'Épinards s'ouvre avant de se refermer sur une créature pour la transpercer.\n\nArme : Lame.\nPortée : 3 m.\nDégâts : 4 DB.\nCible : Une créature.", "usage": "Action", "code": "R2", "cost": { "color": "red", "total": 5 }, "resourceCost": { "actions": 1, "bonusActions": 0, "reactions": 0 }, "damage": [{ "mode": "DB", "value": 4, "weaponId": "lame" }] },
+    { "id": "morsure-du-dragon", "name": "Morsure du dragon", "description": "Le dragon mord une créature.\n\nArme : Morsure du dragon.\nDégâts : 1,5 DB.", "usage": "Bonus Action", "code": "AT", "cost": { "color": null, "total": 0 }, "resourceCost": { "actions": 0, "bonusActions": 1, "reactions": 0 }, "damage": [{ "mode": "DB", "value": 1.5, "weaponId": "morsure-du-dragon" }] },
+    { "id": "propulsion-draconique", "name": "Propulsion draconique", "description": "Épinards utilise son dragon pour se propulser et frapper les créatures sur son passage.\n\nArme : Lame.\nDistance : 10 m.\nDégâts : 1 DB.", "usage": "Bonus Action", "code": "N1", "cost": { "color": "black", "total": 2 }, "resourceCost": { "actions": 0, "bonusActions": 1, "reactions": 0 }, "damage": [{ "mode": "DB", "value": 1, "weaponId": "lame" }] },
+    { "id": "etincelles-draconiques", "name": "Étincelles draconiques", "description": "Épinards frotte sa lame contre les dents de son dragon, projetant des étincelles devant lui.\n\nZone : Cône de 5 m.\nDégâts : 5d6 VB.\nEffet : Aveuglement pendant 1 round.", "usage": "Bonus Action", "code": "N2", "cost": { "color": "black", "total": 5 }, "resourceCost": { "actions": 0, "bonusActions": 1, "reactions": 0 }, "damage": [{ "mode": "VB", "value": 5 }] },
+    { "id": "attaque-dopportunite", "name": "Attaque d'opportunité", "description": "Épinards frappe une créature lorsqu'une attaque d'opportunité est déclenchée.\n\nArme : Lame.\nDégâts : 1,5 DB.", "usage": "Réaction", "code": "AT", "cost": { "color": null, "total": 0 }, "resourceCost": { "actions": 0, "bonusActions": 0, "reactions": 1 }, "damage": [{ "mode": "DB", "value": 1.5, "weaponId": "lame" }], "trigger": "Une attaque d'opportunité est déclenchée." },
+    { "id": "parade", "name": "Parade", "description": "Épinards pare une attaque entrante.\n\nRéduction des dégâts : 5.", "usage": "Réaction", "cost": { "color": null, "total": 0 }, "resourceCost": { "actions": 0, "bonusActions": 0, "reactions": 1 }, "damage": [], "trigger": "Épinards reçoit une attaque." },
+    { "id": "saisie-reflexive", "name": "Saisie réflexive", "description": "Lorsqu'une créature située à portée attaque Épinards, celui-ci peut la saisir.\n\nPortée : 3 m.\nApplique un désavantage à l'attaque entrante.\nAgrippe l'attaquant pendant 1 round.", "usage": "Réaction", "code": "N2", "cost": { "color": "black", "total": 5 }, "resourceCost": { "actions": 0, "bonusActions": 0, "reactions": 1 }, "damage": [], "trigger": "Une créature située à 3 m ou moins attaque Épinards." }
+  ],
+  "abstract": {
+    "equivalentPj": 2,
+    "budgetCaracteristiques": 60,
+    "budgetOffensif": { "global": 46, "action": 12, "bonusAction": 7, "reaction": 6 }
+  },
+  "notes": "Lame : d10, modificateur total +8, critique sur 10.\nMorsure du dragon : d12, modificateur total +10, critique sur 12.\n\nBudget offensif : 3 × 12d6 + 7d6 + 6d6 × 0,5 = 46d6 par round."
+}

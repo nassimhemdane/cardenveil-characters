@@ -6,7 +6,16 @@
     "build": "vite build",
     "dev": "vite --host 127.0.0.1",
     "test": "node --test tests/*.test.js",
-    "test:browser": "node tests/browser.mjs"
+    "test:browser": "node tests/browser.mjs",
+    "test:forge-browser": "node tests/forge-browser.mjs",
+    "test:combat": "node --test tests/combat.test.js",
+    "test:combat-browser": "node tests/combat-browser.mjs",
+    "simulate:combat": "node tests/combat-simulate.mjs",
+    "test:combat-ui-browser": "node tests/combat-ui-browser.mjs",
+    "test:combat-feedback-browser": "node tests/combat-feedback-browser.mjs",
+    "test:combat-compact-browser": "node tests/combat-compact-browser.mjs",
+    "test:combat-juice-browser": "node tests/combat-juice-browser.mjs",
+    "test:combat-free-browser": "node tests/combat-free-browser.mjs"
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "0.21.0",

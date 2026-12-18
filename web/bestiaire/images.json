@@ -1,0 +1,402 @@
+{
+ "bandit": {
+  "file": "/bestiaire-assets/commons/bandit.jpg",
+  "titre": "Pyle pirate clubvpistol",
+  "auteur": "Howard Pyle",
+  "annee": 1911,
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Pyle_pirate_clubvpistol.jpg"
+ },
+ "garde": {
+  "file": "/bestiaire-assets/commons/garde.jpg",
+  "titre": "Mary Cameron (1864-1921) - An Edinburgh Halberdier - HH46-1899 - City Art Centre",
+  "auteur": "Mary Cameron",
+  "annee": 1894,
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Mary_Cameron_(1864-1921)_-_An_Edinburgh_Halberdier_-_HH46-1899_-_City_Art_Centre.jpg"
+ },
+ "gobelin": {
+  "file": "/bestiaire-assets/commons/gobelin.jpg",
+  "titre": "Goblintrans2",
+  "auteur": "John D. Batten deriv work: Jerimee",
+  "annee": 1885,
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Goblintrans2.png"
+ },
+ "kobold": {
+  "file": "/bestiaire-assets/commons/kobold.jpg",
+  "titre": "Die Gartenlaube (1890) b 575 2",
+  "auteur": "O. Gerlach",
+  "annee": 1890,
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Die_Gartenlaube_(1890)_b_575_2.jpg"
+ },
+ "loup": {
+  "file": "/bestiaire-assets/commons/loup.jpg",
+  "titre": "20180429-155046 Wolf & Futter (28018983358)",
+  "auteur": "Torsten Behrens from Tarbek - Segeberg, Deutschland - Schleswig-Holstein",
+  "annee": 2018,
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:20180429-155046_Wolf_%26_Futter_(28018983358).jpg"
+ },
+ "squelette": {
+  "file": "/bestiaire-assets/commons/squelette.jpg",
+  "titre": "\"Hanging Skeleton\" - Spook Stories (1928)",
+  "auteur": "Wallace",
+  "annee": 1928,
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:%22Hanging_Skeleton%22_-_Spook_Stories_(1928).jpg"
+ },
+ "cocatrix": {
+  "file": "/bestiaire-assets/commons/cocatrix.jpg",
+  "titre": "BoganArms",
+  "auteur": "Lobsterthermidor (talk) 14:52, 6 February 2017 (UTC)",
+  "annee": 2017,
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:BoganArms.png"
+ },
+ "hobgobelin": {
+  "file": "/bestiaire-assets/commons/hobgobelin.jpg",
+  "titre": "Image from page 92 of \"The pink fairy book\" (1897)",
+  "auteur": "Internet Archive Book Images",
+  "annee": 1897,
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Image_from_page_92_of_%22The_pink_fairy_book%22_(1897).jpg"
+ },
+ "orque": {
+  "file": "/bestiaire-assets/commons/orque.jpg",
+  "titre": "Blake America 12",
+  "auteur": "William Blake",
+  "annee": 1795,
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Blake_America_12.jpg"
+ },
+ "eclaireur": {
+  "file": "/bestiaire-assets/commons/eclaireur.jpg",
+  "titre": "16th-century unknown painters - Martyrdom of St Sebastian (right panel) - WGA23784",
+  "auteur": "Master of the Sebastian Diptych",
+  "annee": 1500,
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:16th-century_unknown_painters_-_Martyrdom_of_St_Sebastian_(right_panel)_-_WGA23784.jpg"
+ },
+ "araignee-geante": {
+  "file": "/bestiaire-assets/commons/araignee-geante.jpg",
+  "titre": "Araneus diadematus (Gartenkreuzspinne mit Wespe)",
+  "auteur": "Jürgen Howaldt",
+  "annee": 2005,
+  "licence": "CC BY-SA 2.0 de",
+  "source": "https://commons.wikimedia.org/wiki/File:Araneus_diadematus_(Gartenkreuzspinne_mit_Wespe).jpg"
+ },
+ "gobelinours": {
+  "file": "/bestiaire-assets/commons/gobelinours.jpg",
+  "titre": "He led him over roads and paths, over mountains and hills. And all the while he slept",
+  "auteur": "John Bauer",
+  "annee": 1909,
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:He_led_him_over_roads_and_paths,_over_mountains_and_hills._And_all_the_while_he_slept.jpg"
+ },
+ "goule": {
+  "file": "/bestiaire-assets/commons/goule.jpg",
+  "titre": "Francisco de Goya, Saturno devorando a su hijo (1819-1823)",
+  "auteur": "Francisco Goya",
+  "annee": 1820,
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Francisco_de_Goya,_Saturno_devorando_a_su_hijo_(1819-1823).jpg"
+ },
+ "loup-sanguinaire": {
+  "file": "/bestiaire-assets/commons/loup-sanguinaire.jpg",
+  "titre": "Canis dirus",
+  "auteur": "Charles Robert Knight",
+  "annee": 1921,
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Canis_dirus.jpg"
+ },
+ "ours-brun": {
+  "file": "/bestiaire-assets/commons/ours-brun.jpg",
+  "titre": "Brown bear (Ursus arctic), Viiksimo, Kainuu region, Finland (50865628406)",
+  "auteur": "Frank Vassen from Brussels, Belgium",
+  "annee": 2018,
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Brown_bear_(Ursus_arctic),_Viiksimo,_Kainuu_region,_Finland_(50865628406).jpg"
+ },
+ "spectre": {
+  "file": "/bestiaire-assets/commons/spectre.jpg",
+  "titre": "'Scrooge and the Ghost of Marley' by Arthur Rackham",
+  "auteur": "Arthur Rackham",
+  "annee": 1915,
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:%27Scrooge_and_the_Ghost_of_Marley%27_by_Arthur_Rackham.jpg"
+ },
+ "ankheg": {
+  "file": "/bestiaire-assets/commons/ankheg.jpg",
+  "titre": "Britishentomologyvolume3Plate456",
+  "auteur": "Curtis",
+  "annee": 1840,
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Britishentomologyvolume3Plate456.jpg"
+ },
+ "berserker": {
+  "file": "/bestiaire-assets/commons/berserker.jpg",
+  "titre": "Lewis chessmen (crop)",
+  "auteur": "Jessica Spengler",
+  "annee": 2007,
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lewis_chessmen_(crop).jpg"
+ },
+ "bleme": {
+  "file": "/bestiaire-assets/commons/bleme.jpg",
+  "titre": "Rubens saturn",
+  "auteur": "Peter Paul Rubens",
+  "annee": 1636,
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Rubens_saturn.jpg"
+ },
+ "capitaine-bandit": {
+  "file": "/bestiaire-assets/commons/capitaine-bandit.jpg",
+  "titre": "Pyle pirate handsome",
+  "auteur": "Howard Pyle",
+  "annee": 1905,
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Pyle_pirate_handsome.jpg"
+ },
+ "gelee-ocre": {
+  "file": "/bestiaire-assets/commons/gelee-ocre.jpg",
+  "titre": "2017.07.05.-16-Springsee-Storkow (Mark)--Gelbe Lohbluete",
+  "auteur": "Andreas Eichler",
+  "annee": 2017,
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2017.07.05.-16-Springsee-Storkow_(Mark)--Gelbe_Lohbluete.jpg"
+ },
+ "griffon": {
+  "file": "/bestiaire-assets/commons/griffon.jpg",
+  "titre": "Morgan M.81, f.036v-grifes",
+  "auteur": "AnonymousUnknown author",
+  "annee": 1185,
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Morgan_M.81,_f.036v-grifes.jpg"
+ },
+ "basilic": {
+  "file": "/bestiaire-assets/commons/basilic.jpg",
+  "titre": "Basilisk (1640)",
+  "auteur": "Unknown authorUnknown author",
+  "annee": 1640,
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Basilisk_(1640).png"
+ },
+ "chevalier": {
+  "file": "/bestiaire-assets/commons/chevalier.jpg",
+  "titre": "Albrecht Dürer, Knight, Death and Devil, 1513, NGA 598",
+  "auteur": "Albrecht Dürer",
+  "annee": 1513,
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer,_Knight,_Death_and_Devil,_1513,_NGA_598.jpg"
+ },
+ "hibours": {
+  "file": "/bestiaire-assets/commons/hibours.jpg",
+  "titre": "Great Horned Owl Portrait (3752800071)",
+  "auteur": "Chris from Surrey, British Columbia, Canada",
+  "annee": 2009,
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Great_Horned_Owl_Portrait_(3752800071).jpg"
+ },
+ "manticore": {
+  "file": "/bestiaire-assets/commons/manticore.jpg",
+  "titre": "BL-Add 11283, fo.008r-manticora",
+  "auteur": "Anonymous, ca. 1170-1180s",
+  "annee": 1170,
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:BL-Add_11283,_fo.008r-manticora.jpg"
+ },
+ "momie": {
+  "file": "/bestiaire-assets/commons/momie.jpg",
+  "titre": "\"Funerary clay decorative cone imitating the wooden roof-beam of a grave. It may symbolise the sun or grave gifts.\" (3210718714)",
+  "auteur": "Tilemahos Efthimiadis from Athens, Greece",
+  "annee": 2009,
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:%22Funerary_clay_decorative_cone_imitating_the_wooden_roof-beam_of_a_grave._It_may_symbolise_the_sun_or_grave_gifts.%22_(3210718714).jpg"
+ },
+ "necrophage": {
+  "file": "/bestiaire-assets/commons/necrophage.jpg",
+  "titre": "Theodor Kittelsen - Sjøtrollet, 1887 (The Sea Troll)",
+  "auteur": "Theodor Kittelsen",
+  "annee": 1887,
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Theodor_Kittelsen_-_Sj%C3%B8trollet,_1887_(The_Sea_Troll).jpg"
+ },
+ "scorpion-geant": {
+  "file": "/bestiaire-assets/commons/scorpion-geant.jpg",
+  "titre": "Pandinus imperator 2009 G1",
+  "auteur": "George Chernilevsky",
+  "annee": 2009,
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Pandinus_imperator_2009_G1.jpg"
+ },
+ "veteran": {
+  "file": "/bestiaire-assets/commons/veteran.jpg",
+  "titre": "John Seymour Lucas (1849-1923) - S. J. Whawell in Landsknecht Armour - WYL.I.1013 - Royal Armouries Leeds",
+  "auteur": "John Seymour Lucas",
+  "annee": 1890,
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:John_Seymour_Lucas_(1849-1923)_-_S._J._Whawell_in_Landsknecht_Armour_-_WYL.I.1013_-_Royal_Armouries_Leeds.jpg"
+ },
+ "pouding-noir": {
+  "file": "/bestiaire-assets/commons/pouding-noir.jpg",
+  "titre": "2010-08-25 Exidia glandulosa (Bull.) Fr 200323",
+  "auteur": "This image was created by user Dan Molter (shroomydan) at Mushroom Observer, a source for mycological images.You can con",
+  "annee": 2010,
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2010-08-25_Exidia_glandulosa_(Bull.)_Fr_200323.jpg"
+ },
+ "geant-des-collines": {
+  "file": "/bestiaire-assets/commons/geant-des-collines.jpg",
+  "titre": "Après dînée de Gargantua",
+  "auteur": "Unknown authorUnknown author",
+  "annee": 1810,
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Apr%C3%A8s_d%C3%AEn%C3%A9e_de_Gargantua.jpg"
+ },
+ "troll": {
+  "file": "/bestiaire-assets/commons/troll.jpg",
+  "titre": "John Bauer - \"Ho, What a Pipsqueak^ Said the Troll\", Bland tomtar och troll, 1912 - NMH 118-1982 - Nationalmuseum",
+  "auteur": "John Bauer",
+  "annee": 1912,
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:John_Bauer_-_%22Ho,_What_a_Pipsqueak%5E_Said_the_Troll%22,_Bland_tomtar_och_troll,_1912_-_NMH_118-1982_-_Nationalmuseum.jpg"
+ },
+ "ame-en-peine": {
+  "file": "/bestiaire-assets/commons/ame-en-peine.jpg",
+  "titre": "Gustave Dore - Death on the Pale Horse",
+  "auteur": "Gustave Doré",
+  "annee": 1865,
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Gustave_Dore_-_Death_on_the_Pale_Horse.png"
+ },
+ "elementaire-de-feu": {
+  "file": "/bestiaire-assets/commons/elementaire-de-feu.jpg",
+  "titre": "5-fire whirl tornado devil 2",
+  "auteur": "Jan van Rooyen",
+  "annee": 2016,
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:5-fire_whirl_tornado_devil_2.jpg"
+ },
+ "elementaire-de-terre": {
+  "file": "/bestiaire-assets/commons/elementaire-de-terre.jpg",
+  "titre": "A hoodoo in Hoodoo Basin",
+  "auteur": "John Good",
+  "annee": 1966,
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:A_hoodoo_in_Hoodoo_Basin.jpg"
+ },
+ "elementaire-dair": {
+  "file": "/bestiaire-assets/commons/elementaire-dair.jpg",
+  "titre": "1993 141-31A Amboseli dust devil",
+  "auteur": "Dan Lundberg",
+  "annee": 2007,
+  "licence": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:1993_141-31A_Amboseli_dust_devil.jpg"
+ },
+ "elementaire-deau": {
+  "file": "/bestiaire-assets/commons/elementaire-deau.jpg",
+  "titre": "November 2000 Waterspout",
+  "auteur": "NOAA",
+  "annee": 2000,
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:November_2000_Waterspout.jpg"
+ },
+ "geant-des-pierres": {
+  "file": "/bestiaire-assets/commons/geant-des-pierres.jpg",
+  "titre": "Theodor Kittelsen - Skovtrold (1899)",
+  "auteur": "Theodor Kittelsen",
+  "annee": 1899,
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Theodor_Kittelsen_-_Skovtrold_(1899).jpg"
+ },
+ "geant-du-givre": {
+  "file": "/bestiaire-assets/commons/geant-du-givre.jpg",
+  "titre": "The King of the Frost-Giants",
+  "auteur": "George Pearson / W. J. Wiegand",
+  "annee": 1871,
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:The_King_of_the_Frost-Giants.jpg"
+ },
+ "geant-du-feu": {
+  "file": "/bestiaire-assets/commons/geant-du-feu.jpg",
+  "titre": "The giant with the flaming sword by Dollman",
+  "auteur": "John Charles Dollman",
+  "annee": 1909,
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:The_giant_with_the_flaming_sword_by_Dollman.jpg"
+ },
+ "jeune-dragon-rouge": {
+  "file": "/bestiaire-assets/commons/jeune-dragon-rouge.jpg",
+  "titre": "Reddragon",
+  "auteur": "William Blake",
+  "annee": 1803,
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Reddragon.jpg"
+ },
+ "dragon-bleu-adulte": {
+  "file": "/bestiaire-assets/commons/dragon-bleu-adulte.jpg",
+  "titre": "Paolo Uccello - Hl. Georg im Kampf mit dem Drachen",
+  "auteur": "Paolo Uccello",
+  "annee": 1456,
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Paolo_Uccello_-_Hl._Georg_im_Kampf_mit_dem_Drachen.jpg"
+ },
+ "tarrasque": {
+  "file": "/bestiaire-assets/commons/tarrasque.jpg",
+  "titre": "Antiquites de Lyon etc-fol48r-tarasque",
+  "auteur": "Pierre Sala (c.1457 - c.1529)'s commissioned artist",
+  "annee": 1501,
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Antiquites_de_Lyon_etc-fol48r-tarasque.jpg"
+ },
+ "anguillin": {
+  "file": "/bestiaire-assets/commons/anguillin.jpg",
+  "titre": "Gymnothorax cribroris",
+  "auteur": "Thomas Mesaglio",
+  "annee": 2020,
+  "licence": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gymnothorax_cribroris.jpg"
+ },
+ "anguillin-chasseur": {
+  "file": "/bestiaire-assets/commons/anguillin-chasseur.jpg",
+  "titre": "Green Moray Eel at the New England Aquarium",
+  "auteur": "Camcintire",
+  "annee": 2020,
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Green_Moray_Eel_at_the_New_England_Aquarium.jpg"
+ },
+ "anguillin-fleau": {
+  "file": "/bestiaire-assets/commons/anguillin-fleau.jpg",
+  "titre": "G.javanicus2",
+  "auteur": "Albert Kok at Dutch Wikipedia (Original text: Albert Kok)",
+  "annee": 2007,
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:G.javanicus2.JPG"
+ },
+ "anguillin-mande-tempete": {
+  "file": "/bestiaire-assets/commons/anguillin-mande-tempete.jpg",
+  "titre": "Electric eel CAS",
+  "auteur": "User:Steven Walling",
+  "annee": 2013,
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Electric_eel_CAS.jpg"
+ },
+ "requin-chasseur": {
+  "file": "/bestiaire-assets/commons/requin-chasseur.jpg",
+  "titre": "Bullshark Bahamas2",
+  "auteur": "Albert Kok~enwiki",
+  "annee": 2019,
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bullshark_Bahamas2.jpg"
+ },
+ "voyou": {
+  "file": "/bestiaire-assets/commons/voyou.jpg",
+  "titre": "Caravaggio (Michelangelo Merisi) - The Cardsharps - Google Art Project",
+  "auteur": "Caravaggio",
+  "annee": 1595,
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Caravaggio_(Michelangelo_Merisi)_-_The_Cardsharps_-_Google_Art_Project.jpg"
+ }
+}

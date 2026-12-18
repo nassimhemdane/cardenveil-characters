@@ -1,0 +1,114 @@
+{
+  "Source": "Cardenveil / SRD 5.1 (2014)",
+  "Type": "TG Géant",
+  "HP": {
+    "Value": 295,
+    "Notes": ""
+  },
+  "AC": {
+    "Value": 5,
+    "Notes": "Armure passive Cardenveil"
+  },
+  "InitiativeModifier": 4,
+  "InitiativeAdvantage": false,
+  "Speed": [
+    "walk 13 m"
+  ],
+  "Abilities": {
+    "Str": 22,
+    "Dex": 15,
+    "Int": 11,
+    "Cha": 9,
+    "Con": 0,
+    "Wis": 0
+  },
+  "DamageVulnerabilities": [],
+  "DamageResistances": [],
+  "DamageImmunities": [],
+  "ConditionImmunities": [],
+  "Saves": [],
+  "Skills": [
+    {
+      "Name": "Athlétisme",
+      "Modifier": 12
+    },
+    {
+      "Name": "Perception",
+      "Modifier": 0
+    }
+  ],
+  "Senses": [
+    "Vision nocturne 20 m"
+  ],
+  "Languages": [
+    "Giant"
+  ],
+  "Challenge": "Major",
+  "Traits": [
+    {
+      "Name": "Seuil de Miss",
+      "Content": "1"
+    },
+    {
+      "Name": "Seuil de Critique",
+      "Content": "Maximum du dé DB; aucun critique sur VB."
+    },
+    {
+      "Name": "Ruptures legendaires (0/Day)",
+      "Content": ""
+    },
+    {
+      "Name": "Ressources",
+      "Content": "2 Actions, 0 Bonus Actions, 1 Reactions."
+    },
+    {
+      "Name": "Profil",
+      "Content": "Niveau 12; rang Major; équivalent 1.7 PJ; Pioche (2)."
+    },
+    {
+      "Name": "Perception et zone de contrôle",
+      "Content": "Seuil de perception 10; zone de contrôle 5 m."
+    },
+    {
+      "Name": "Budget (notes MJ)",
+      "Content": "Vitalité 320 → 295 PV; offensif 34d6; unités A 14.45d6 / BA 0d6 / R 10.2d6 (pondération R 50%)."
+    },
+    {
+      "Name": "Sens particuliers",
+      "Content": "Vision nocturne 20 m."
+    },
+    {
+      "Name": "Arme / attaque naturelle — Grande massue / Rocher",
+      "Content": "d12+10 Contondant; F (22); "
+    },
+    {
+      "Name": "Camouflage rocheux",
+      "Content": "Avantage à la Discrétion dans un terrain rocheux."
+    }
+  ],
+  "Actions": [
+    {
+      "Name": "AT (0) — Grande massue",
+      "Content": "2.5 DB Contondant (d12+10; critique 12). Portée 5 m."
+    },
+    {
+      "Name": "R2 (5) — Rocher",
+      "Content": "2 DB Contondant (d12+10; critique 12). Portée 18 m. Athlétisme DC 22 ou ATerre."
+    }
+  ],
+  "BonusActions": [],
+  "Reactions": [
+    {
+      "Name": "N1 (2) — Interception de rocher",
+      "Content": "Quand un rocher ou objet similaire est projeté sur lui : Acrobaties DC 10. Réussite : aucun dégât contondant."
+    }
+  ],
+  "LegendaryActions": [],
+  "MythicActions": [],
+  "Description": "Géant des pierres (Stone Giant). Niveau 12, Major. Source SRD 5.1, CR 7. CONVERSION ÉDITORIALE V0.1.",
+  "Player": "",
+  "Version": "3.16.2",
+  "ImageURL": "",
+  "LastUpdateMs": 1797420387782,
+  "CustomFields": []
+}

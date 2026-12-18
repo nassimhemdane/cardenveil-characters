@@ -1,0 +1,98 @@
+{
+  "Source": "Cardenveil / SRD 5.1 (2014)",
+  "Type": "M Humanoïde",
+  "HP": {
+    "Value": 143,
+    "Notes": ""
+  },
+  "AC": {
+    "Value": 3,
+    "Notes": "Armure passive Cardenveil"
+  },
+  "InitiativeModifier": 2,
+  "InitiativeAdvantage": false,
+  "Speed": [
+    "walk 10 m"
+  ],
+  "Abilities": {
+    "Str": 17,
+    "Dex": 13,
+    "Int": 10,
+    "Cha": 9,
+    "Con": 0,
+    "Wis": 0
+  },
+  "DamageVulnerabilities": [],
+  "DamageResistances": [],
+  "DamageImmunities": [],
+  "ConditionImmunities": [],
+  "Saves": [],
+  "Skills": [],
+  "Senses": [],
+  "Languages": [
+    "any one language (usually Common)"
+  ],
+  "Challenge": "Common",
+  "Traits": [
+    {
+      "Name": "Seuil de Miss",
+      "Content": "1"
+    },
+    {
+      "Name": "Seuil de Critique",
+      "Content": "Maximum du dé DB; aucun critique sur VB."
+    },
+    {
+      "Name": "Ruptures legendaires (0/Day)",
+      "Content": ""
+    },
+    {
+      "Name": "Ressources",
+      "Content": "1 Actions, 0 Bonus Actions, 0 Reactions."
+    },
+    {
+      "Name": "Profil",
+      "Content": "Niveau 4; rang Common; équivalent 0.8 PJ; Pioche (1)."
+    },
+    {
+      "Name": "Perception et zone de contrôle",
+      "Content": "Seuil de perception 10; zone de contrôle 2 m."
+    },
+    {
+      "Name": "Budget (notes MJ)",
+      "Content": "Vitalité 150 → 143 PV; offensif 16d6; unités A 16d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+    },
+    {
+      "Name": "Arme / attaque naturelle — Grande hache",
+      "Content": "d12+6 Tranchant; F (17); Brutalité."
+    },
+    {
+      "Name": "Téméraire",
+      "Content": "Au début du tour, peut obtenir avantage aux attaques de mêlée du round; les attaques contre lui ont avantage jusqu’au début du prochain round."
+    },
+    {
+      "Name": "Équipement source",
+      "Content": "Hide Armor. Armure passive 3; Déflexion 1. Les armes matérielles de la fiche sont récupérables; les attaques naturelles ne le sont pas."
+    }
+  ],
+  "Actions": [
+    {
+      "Name": "AT (0) — Grande hache",
+      "Content": "3.5 DB Tranchant (d12+6; critique 12; Brutalité). Portée 2 m."
+    },
+    {
+      "Name": "R1 (2) — Grande hache — renforcé",
+      "Content": "4.5 DB Tranchant (d12+6; critique 12; Brutalité). Portée 2 m."
+    }
+  ],
+  "BonusActions": [],
+  "Reactions": [],
+  "LegendaryActions": [],
+  "MythicActions": [],
+  "Description": "Berserker (Berserker). Niveau 4, Common. Source SRD 5.1, CR 2. CONVERSION ÉDITORIALE V0.1.",
+  "Player": "",
+  "Version": "3.16.2",
+  "ImageURL": "",
+  "LastUpdateMs": 1797420387762,
+  "CustomFields": []
+}

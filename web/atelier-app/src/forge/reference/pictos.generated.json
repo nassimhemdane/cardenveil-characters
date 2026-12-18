@@ -1,0 +1,5003 @@
+{
+ "source": "web/public/pictos/gi (scripts/export_forge_pictos.py)",
+ "license": "game-icons.net — CC BY 3.0",
+ "icons": [
+  {
+   "id": "aussiesim--card-2-spades",
+   "file": "/pictos/gi/aussiesim--card-2-spades.svg",
+   "label": "card 2 spades",
+   "author": "aussiesim",
+   "keywords": [
+    "card",
+    "carte",
+    "pique",
+    "spades"
+   ],
+   "usedFor": [
+    "Totem"
+   ],
+   "credit": "card 2 spades — aussiesim, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "aussiesim--card-4-spades",
+   "file": "/pictos/gi/aussiesim--card-4-spades.svg",
+   "label": "card 4 spades",
+   "author": "aussiesim",
+   "keywords": [
+    "card",
+    "carte",
+    "pique",
+    "spades"
+   ],
+   "usedFor": [
+    "Totem des dégâts amplifiés"
+   ],
+   "credit": "card 4 spades — aussiesim, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "aussiesim--card-6-spades",
+   "file": "/pictos/gi/aussiesim--card-6-spades.svg",
+   "label": "card 6 spades",
+   "author": "aussiesim",
+   "keywords": [
+    "card",
+    "carte",
+    "pique",
+    "spades"
+   ],
+   "usedFor": [
+    "Blackjack",
+    "Totem des Piques",
+    "Totem des Réactions"
+   ],
+   "credit": "card 6 spades — aussiesim, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "aussiesim--card-king-diamonds",
+   "file": "/pictos/gi/aussiesim--card-king-diamonds.svg",
+   "label": "card king diamonds",
+   "author": "aussiesim",
+   "keywords": [
+    "card",
+    "carreau",
+    "carte",
+    "diamonds",
+    "king",
+    "roi"
+   ],
+   "usedFor": [
+    "Absorption cinétique"
+   ],
+   "credit": "card king diamonds — aussiesim, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "aussiesim--card-king-hearts",
+   "file": "/pictos/gi/aussiesim--card-king-hearts.svg",
+   "label": "card king hearts",
+   "author": "aussiesim",
+   "keywords": [
+    "card",
+    "carte",
+    "cœur",
+    "hearts",
+    "king",
+    "roi"
+   ],
+   "usedFor": [
+    "Totem de l’Hystérie"
+   ],
+   "credit": "card king hearts — aussiesim, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "aussiesim--card-queen-hearts",
+   "file": "/pictos/gi/aussiesim--card-queen-hearts.svg",
+   "label": "card queen hearts",
+   "author": "aussiesim",
+   "keywords": [
+    "card",
+    "carte",
+    "cœur",
+    "hearts",
+    "queen",
+    "reine"
+   ],
+   "usedFor": [
+    "Totem du trifouillage du ciboulot"
+   ],
+   "credit": "card queen hearts — aussiesim, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "caro-asercion--archaeopteryx-fossil",
+   "file": "/pictos/gi/caro-asercion--archaeopteryx-fossil.svg",
+   "label": "archaeopteryx fossil",
+   "author": "caro-asercion",
+   "keywords": [
+    "archaeopteryx",
+    "fossil",
+    "fossile"
+   ],
+   "usedFor": [
+    "Ascendance des éléments",
+    "Greater Design",
+    "Transformations monstrueuses"
+   ],
+   "credit": "archaeopteryx fossil — caro-asercion, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "caro-asercion--badger",
+   "file": "/pictos/gi/caro-asercion--badger.svg",
+   "label": "badger",
+   "author": "caro-asercion",
+   "keywords": [
+    "badger",
+    "blaireau"
+   ],
+   "usedFor": [
+    "Polleniarol"
+   ],
+   "credit": "badger — caro-asercion, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "caro-asercion--barn-owl",
+   "file": "/pictos/gi/caro-asercion--barn-owl.svg",
+   "label": "barn owl",
+   "author": "caro-asercion",
+   "keywords": [
+    "barn",
+    "hibou",
+    "owl"
+   ],
+   "usedFor": [
+    "Doomchew",
+    "Veilleur du Silence"
+   ],
+   "credit": "barn owl — caro-asercion, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "caro-asercion--blender",
+   "file": "/pictos/gi/caro-asercion--blender.svg",
+   "label": "blender",
+   "author": "caro-asercion",
+   "keywords": [
+    "blender"
+   ],
+   "usedFor": [
+    "Télékinesie sifflée",
+    "ZAAARNATH'ÛÛN"
+   ],
+   "credit": "blender — caro-asercion, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "caro-asercion--heraldic-sun",
+   "file": "/pictos/gi/caro-asercion--heraldic-sun.svg",
+   "label": "heraldic sun",
+   "author": "caro-asercion",
+   "keywords": [
+    "heraldic",
+    "héraldique",
+    "soleil",
+    "sun"
+   ],
+   "usedFor": [
+    "Rayon de Soleil"
+   ],
+   "credit": "heraldic sun — caro-asercion, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "caro-asercion--round-potion",
+   "file": "/pictos/gi/caro-asercion--round-potion.svg",
+   "label": "round potion",
+   "author": "caro-asercion",
+   "keywords": [
+    "potion",
+    "rond",
+    "round"
+   ],
+   "usedFor": [
+    "Fiole Miraculeuse",
+    "Potion de Renforcement",
+    "Potion de caractéristiques"
+   ],
+   "credit": "round potion — caro-asercion, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "caro-asercion--spinning-wheel",
+   "file": "/pictos/gi/caro-asercion--spinning-wheel.svg",
+   "label": "spinning wheel",
+   "author": "caro-asercion",
+   "keywords": [
+    "roue",
+    "spinning",
+    "wheel"
+   ],
+   "usedFor": [
+    "Mass Verdict"
+   ],
+   "credit": "spinning wheel — caro-asercion, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "caro-asercion--tarot-01-the-magician",
+   "file": "/pictos/gi/caro-asercion--tarot-01-the-magician.svg",
+   "label": "tarot 01 the magician",
+   "author": "caro-asercion",
+   "keywords": [
+    "magician",
+    "magicien",
+    "tarot",
+    "the"
+   ],
+   "usedFor": [
+    "Totem de Syrena"
+   ],
+   "credit": "tarot 01 the magician — caro-asercion, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "caro-asercion--tarot-12-the-hanged-man",
+   "file": "/pictos/gi/caro-asercion--tarot-12-the-hanged-man.svg",
+   "label": "tarot 12 the hanged man",
+   "author": "caro-asercion",
+   "keywords": [
+    "hanged",
+    "man",
+    "pendu",
+    "tarot",
+    "the"
+   ],
+   "usedFor": [
+    "Inversion Gravitationnelle",
+    "Lévitation",
+    "Lévitation télékinétique"
+   ],
+   "credit": "tarot 12 the hanged man — caro-asercion, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "caro-asercion--tarot-15-the-devil",
+   "file": "/pictos/gi/caro-asercion--tarot-15-the-devil.svg",
+   "label": "tarot 15 the devil",
+   "author": "caro-asercion",
+   "keywords": [
+    "devil",
+    "diable",
+    "tarot",
+    "the"
+   ],
+   "usedFor": [
+    "Ulti"
+   ],
+   "credit": "tarot 15 the devil — caro-asercion, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "caro-asercion--trombone",
+   "file": "/pictos/gi/caro-asercion--trombone.svg",
+   "label": "trombone",
+   "author": "caro-asercion",
+   "keywords": [
+    "trombone"
+   ],
+   "usedFor": [
+    "Dissonance cognitive"
+   ],
+   "credit": "trombone — caro-asercion, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "cathelineau--chariot",
+   "file": "/pictos/gi/cathelineau--chariot.svg",
+   "label": "chariot",
+   "author": "cathelineau",
+   "keywords": [
+    "char",
+    "chariot"
+   ],
+   "usedFor": [
+    "Sifflement d’arrêt"
+   ],
+   "credit": "chariot — cathelineau, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "cathelineau--polar-bear",
+   "file": "/pictos/gi/cathelineau--polar-bear.svg",
+   "label": "polar bear",
+   "author": "cathelineau",
+   "keywords": [
+    "bear",
+    "ours",
+    "polaire",
+    "polar"
+   ],
+   "usedFor": [
+    "Totem du Grizzly"
+   ],
+   "credit": "polar bear — cathelineau, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "cathelineau--witch-face",
+   "file": "/pictos/gi/cathelineau--witch-face.svg",
+   "label": "witch face",
+   "author": "cathelineau",
+   "keywords": [
+    "face",
+    "sorcière",
+    "visage",
+    "witch"
+   ],
+   "usedFor": [
+    "Enochian"
+   ],
+   "credit": "witch face — cathelineau, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "darkzaitzev--hooded-assassin",
+   "file": "/pictos/gi/darkzaitzev--hooded-assassin.svg",
+   "label": "hooded assassin",
+   "author": "darkzaitzev",
+   "keywords": [
+    "assassin",
+    "capuche",
+    "hooded"
+   ],
+   "usedFor": [
+    "Marque de l’assassin"
+   ],
+   "credit": "hooded assassin — darkzaitzev, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "darkzaitzev--smoke-bomb",
+   "file": "/pictos/gi/darkzaitzev--smoke-bomb.svg",
+   "label": "smoke bomb",
+   "author": "darkzaitzev",
+   "keywords": [
+    "bomb",
+    "bombe",
+    "fumée",
+    "smoke"
+   ],
+   "usedFor": [
+    "Kagerou no Kata",
+    "Rhomnoss"
+   ],
+   "credit": "smoke bomb — darkzaitzev, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--3d-hammer",
+   "file": "/pictos/gi/delapouite--3d-hammer.svg",
+   "label": "3d hammer",
+   "author": "delapouite",
+   "keywords": [
+    "3d",
+    "hammer",
+    "marteau"
+   ],
+   "usedFor": [
+    "Totem des armes liées",
+    "Totem du Marteau guitare"
+   ],
+   "credit": "3d hammer — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--3d-meeple",
+   "file": "/pictos/gi/delapouite--3d-meeple.svg",
+   "label": "3d meeple",
+   "author": "delapouite",
+   "keywords": [
+    "3d",
+    "meeple",
+    "pion"
+   ],
+   "usedFor": [
+    "Projection Zaktuelle",
+    "ultimate"
+   ],
+   "credit": "3d meeple — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--air-balloon",
+   "file": "/pictos/gi/delapouite--air-balloon.svg",
+   "label": "air balloon",
+   "author": "delapouite",
+   "keywords": [
+    "air",
+    "ballon",
+    "balloon"
+   ],
+   "usedFor": [
+    "Ballons explosifs"
+   ],
+   "credit": "air balloon — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--angry-eyes",
+   "file": "/pictos/gi/delapouite--angry-eyes.svg",
+   "label": "angry eyes",
+   "author": "delapouite",
+   "keywords": [
+    "angry",
+    "colère",
+    "eyes",
+    "yeux"
+   ],
+   "usedFor": [
+    "Dualités émotionnelles",
+    "Mirage Madness",
+    "Terreur démoniaque",
+    "Totem du démon sans nom"
+   ],
+   "credit": "angry eyes — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--arrow-cursor",
+   "file": "/pictos/gi/delapouite--arrow-cursor.svg",
+   "label": "arrow cursor",
+   "author": "delapouite",
+   "keywords": [
+    "arrow",
+    "curseur",
+    "cursor",
+    "flèche"
+   ],
+   "usedFor": [
+    "Boucle Incarnée",
+    "Esquiflore",
+    "Twisted Fate"
+   ],
+   "credit": "arrow cursor — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--axe-in-log",
+   "file": "/pictos/gi/delapouite--axe-in-log.svg",
+   "label": "axe in log",
+   "author": "delapouite",
+   "keywords": [
+    "axe",
+    "hache",
+    "in",
+    "log"
+   ],
+   "usedFor": [
+    "Axe Boomerang",
+    "lancer de hache"
+   ],
+   "credit": "axe in log — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--ballerina-shoes",
+   "file": "/pictos/gi/delapouite--ballerina-shoes.svg",
+   "label": "ballerina shoes",
+   "author": "delapouite",
+   "keywords": [
+    "ballerina",
+    "chaussures",
+    "shoes"
+   ],
+   "usedFor": [
+    "Hypnotic Jam",
+    "Murderous Waltz",
+    "Valse écarlate"
+   ],
+   "credit": "ballerina shoes — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--balloon-dog",
+   "file": "/pictos/gi/delapouite--balloon-dog.svg",
+   "label": "balloon dog",
+   "author": "delapouite",
+   "keywords": [
+    "ballon",
+    "balloon",
+    "chien",
+    "dog"
+   ],
+   "usedFor": [
+    "Tchak-Klong-Bing"
+   ],
+   "credit": "balloon dog — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--bamboo-fountain",
+   "file": "/pictos/gi/delapouite--bamboo-fountain.svg",
+   "label": "bamboo fountain",
+   "author": "delapouite",
+   "keywords": [
+    "bamboo",
+    "bambou",
+    "fontaine",
+    "fountain"
+   ],
+   "usedFor": [
+    "Ancrage Polaire"
+   ],
+   "credit": "bamboo fountain — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--barracks-tent",
+   "file": "/pictos/gi/delapouite--barracks-tent.svg",
+   "label": "barracks tent",
+   "author": "delapouite",
+   "keywords": [
+    "barracks",
+    "tent",
+    "tente"
+   ],
+   "usedFor": [
+    "Incarnation de la Foudre",
+    "Nèdôrim"
+   ],
+   "credit": "barracks tent — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--barrier",
+   "file": "/pictos/gi/delapouite--barrier.svg",
+   "label": "barrier",
+   "author": "delapouite",
+   "keywords": [
+    "barrier",
+    "barrière"
+   ],
+   "usedFor": [
+    "Blessing of Protection",
+    "Bouclier Télékinaisique",
+    "Bubule",
+    "Champ d’Inertie",
+    "Forge Instantanée",
+    "PV temporaires"
+   ],
+   "credit": "barrier — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--base-dome",
+   "file": "/pictos/gi/delapouite--base-dome.svg",
+   "label": "base dome",
+   "author": "delapouite",
+   "keywords": [
+    "base",
+    "dome",
+    "dôme"
+   ],
+   "usedFor": [
+    "Dôme de Cristal",
+    "Dôme de terre",
+    "Rituel du Bastion",
+    "boule de protection"
+   ],
+   "credit": "base dome — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--bastet",
+   "file": "/pictos/gi/delapouite--bastet.svg",
+   "label": "bastet",
+   "author": "delapouite",
+   "keywords": [
+    "bastet"
+   ],
+   "usedFor": [
+    "Sporelynx"
+   ],
+   "credit": "bastet — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--bear-head",
+   "file": "/pictos/gi/delapouite--bear-head.svg",
+   "label": "bear head",
+   "author": "delapouite",
+   "keywords": [
+    "bear",
+    "head",
+    "ours"
+   ],
+   "usedFor": [
+    "Grizzly en rage"
+   ],
+   "credit": "bear head — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--blindfold",
+   "file": "/pictos/gi/delapouite--blindfold.svg",
+   "label": "blindfold",
+   "author": "delapouite",
+   "keywords": [
+    "bandeau",
+    "blindfold"
+   ],
+   "usedFor": [
+    "Blackout",
+    "Erase",
+    "Le voile du phantome",
+    "Shadehunter",
+    "Voile des ténèbres",
+    "Watcher's Veil"
+   ],
+   "credit": "blindfold — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--bolt-spell-cast",
+   "file": "/pictos/gi/delapouite--bolt-spell-cast.svg",
+   "label": "bolt spell cast",
+   "author": "delapouite",
+   "keywords": [
+    "bolt",
+    "cast",
+    "sort",
+    "spell",
+    "éclair"
+   ],
+   "usedFor": [
+    "Impact céleste",
+    "Polite Salutation",
+    "Trait de magie",
+    "Xenoglocy",
+    "Éclat Aveuglant"
+   ],
+   "credit": "bolt spell cast — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--bone-mace",
+   "file": "/pictos/gi/delapouite--bone-mace.svg",
+   "label": "bone mace",
+   "author": "delapouite",
+   "keywords": [
+    "bone",
+    "mace",
+    "masse",
+    "os"
+   ],
+   "usedFor": [
+    "Ribaudequin"
+   ],
+   "credit": "bone mace — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--bonsai-tree",
+   "file": "/pictos/gi/delapouite--bonsai-tree.svg",
+   "label": "bonsai tree",
+   "author": "delapouite",
+   "keywords": [
+    "arbre",
+    "bonsai",
+    "bonsaï",
+    "tree"
+   ],
+   "usedFor": [
+    "Ancrage Tellurique"
+   ],
+   "credit": "bonsai tree — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--boulder-dash",
+   "file": "/pictos/gi/delapouite--boulder-dash.svg",
+   "label": "boulder dash",
+   "author": "delapouite",
+   "keywords": [
+    "boulder",
+    "dash",
+    "rocher",
+    "ruée"
+   ],
+   "usedFor": [
+    "Ascending Hammer",
+    "Attaque dashée",
+    "Charge glaciale",
+    "Charge à Réacteur",
+    "Raven's Passage",
+    "Ruéclair"
+   ],
+   "credit": "boulder dash — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--bowen-knot",
+   "file": "/pictos/gi/delapouite--bowen-knot.svg",
+   "label": "bowen knot",
+   "author": "delapouite",
+   "keywords": [
+    "bowen",
+    "knot",
+    "nœud"
+   ],
+   "usedFor": [
+    "Danse des Astres",
+    "Liens sanglants",
+    "Malédiction d'Entrave",
+    "Rosa Obstrigilis"
+   ],
+   "credit": "bowen knot — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--butterfly-flower",
+   "file": "/pictos/gi/delapouite--butterfly-flower.svg",
+   "label": "butterfly flower",
+   "author": "delapouite",
+   "keywords": [
+    "butterfly",
+    "fleur",
+    "flower",
+    "papillon"
+   ],
+   "usedFor": [
+    "Rosa Devora"
+   ],
+   "credit": "butterfly flower — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--carnival-mask",
+   "file": "/pictos/gi/delapouite--carnival-mask.svg",
+   "label": "carnival mask",
+   "author": "delapouite",
+   "keywords": [
+    "carnaval",
+    "carnival",
+    "mask",
+    "masque"
+   ],
+   "usedFor": [
+    "Death Disguise",
+    "Le Bluff",
+    "Totem des Nuits Sans Lune"
+   ],
+   "credit": "carnival mask — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--carousel",
+   "file": "/pictos/gi/delapouite--carousel.svg",
+   "label": "carousel",
+   "author": "delapouite",
+   "keywords": [
+    "carousel"
+   ],
+   "usedFor": [
+    "Cirque animalier"
+   ],
+   "credit": "carousel — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--centaur-heart",
+   "file": "/pictos/gi/delapouite--centaur-heart.svg",
+   "label": "centaur heart",
+   "author": "delapouite",
+   "keywords": [
+    "centaur",
+    "centaure",
+    "cœur",
+    "heart"
+   ],
+   "usedFor": [
+    "Death Pulse"
+   ],
+   "credit": "centaur heart — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--ceremonial-mask",
+   "file": "/pictos/gi/delapouite--ceremonial-mask.svg",
+   "label": "ceremonial mask",
+   "author": "delapouite",
+   "keywords": [
+    "ceremonial",
+    "mask",
+    "masque"
+   ],
+   "usedFor": [
+    "Masque Psychique"
+   ],
+   "credit": "ceremonial mask — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--chanterelles",
+   "file": "/pictos/gi/delapouite--chanterelles.svg",
+   "label": "chanterelles",
+   "author": "delapouite",
+   "keywords": [
+    "chanterelles"
+   ],
+   "usedFor": [
+    "Totem de la mycose"
+   ],
+   "credit": "chanterelles — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--cloud-download",
+   "file": "/pictos/gi/delapouite--cloud-download.svg",
+   "label": "cloud download",
+   "author": "delapouite",
+   "keywords": [
+    "cloud",
+    "download",
+    "nuage",
+    "télécharger"
+   ],
+   "usedFor": [
+    "Jugement du Tonnerre",
+    "Kemuri no Kumo",
+    "Putréfaction sporifique",
+    "Shadow Veil"
+   ],
+   "credit": "cloud download — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--convict",
+   "file": "/pictos/gi/delapouite--convict.svg",
+   "label": "convict",
+   "author": "delapouite",
+   "keywords": [
+    "condamné",
+    "convict"
+   ],
+   "usedFor": [
+    "Uncanny Valley"
+   ],
+   "credit": "convict — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--crystal-shrine",
+   "file": "/pictos/gi/delapouite--crystal-shrine.svg",
+   "label": "crystal shrine",
+   "author": "delapouite",
+   "keywords": [
+    "cristal",
+    "crystal",
+    "sanctuaire",
+    "shrine"
+   ],
+   "usedFor": [
+    "Naimpregnation"
+   ],
+   "credit": "crystal shrine — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--cuauhtli",
+   "file": "/pictos/gi/delapouite--cuauhtli.svg",
+   "label": "cuauhtli",
+   "author": "delapouite",
+   "keywords": [
+    "cuauhtli"
+   ],
+   "usedFor": [
+    ""
+   ],
+   "credit": "cuauhtli — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--direction-signs",
+   "file": "/pictos/gi/delapouite--direction-signs.svg",
+   "label": "direction signs",
+   "author": "delapouite",
+   "keywords": [
+    "direction",
+    "panneaux",
+    "signs"
+   ],
+   "usedFor": [
+    "Deflect",
+    "Garde fulminante",
+    "Riposte Reflétée"
+   ],
+   "credit": "direction signs — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--discobolus",
+   "file": "/pictos/gi/delapouite--discobolus.svg",
+   "label": "discobolus",
+   "author": "delapouite",
+   "keywords": [
+    "discobolus"
+   ],
+   "usedFor": [
+    "Divine Projection",
+    "Rekla",
+    "Slam"
+   ],
+   "credit": "discobolus — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--djed-pillar",
+   "file": "/pictos/gi/delapouite--djed-pillar.svg",
+   "label": "djed pillar",
+   "author": "delapouite",
+   "keywords": [
+    "djed",
+    "pilier",
+    "pillar"
+   ],
+   "usedFor": [
+    "Tenshou Geki"
+   ],
+   "credit": "djed pillar — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--double-fish",
+   "file": "/pictos/gi/delapouite--double-fish.svg",
+   "label": "double fish",
+   "author": "delapouite",
+   "keywords": [
+    "double",
+    "fish",
+    "poisson"
+   ],
+   "usedFor": [
+    "Clone occulte",
+    "Danse des Etoiles de Glace",
+    "Double émotionnel",
+    "Draftgänger",
+    "Kasumi no Eikou",
+    "La Grande Chorale"
+   ],
+   "credit": "double fish — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--dragon-shield",
+   "file": "/pictos/gi/delapouite--dragon-shield.svg",
+   "label": "dragon shield",
+   "author": "delapouite",
+   "keywords": [
+    "bouclier",
+    "dragon",
+    "shield"
+   ],
+   "usedFor": [
+    "The Warden Takes Hold"
+   ],
+   "credit": "dragon shield — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--drinking",
+   "file": "/pictos/gi/delapouite--drinking.svg",
+   "label": "drinking",
+   "author": "delapouite",
+   "keywords": [
+    "boire",
+    "drinking"
+   ],
+   "usedFor": [
+    "Cuite de combat"
+   ],
+   "credit": "drinking — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--earth-africa-europe",
+   "file": "/pictos/gi/delapouite--earth-africa-europe.svg",
+   "label": "earth africa europe",
+   "author": "delapouite",
+   "keywords": [
+    "africa",
+    "earth",
+    "europe",
+    "terre"
+   ],
+   "usedFor": [
+    "Chute de l'Arrogant"
+   ],
+   "credit": "earth africa europe — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--empty-chessboard",
+   "file": "/pictos/gi/delapouite--empty-chessboard.svg",
+   "label": "empty chessboard",
+   "author": "delapouite",
+   "keywords": [
+    "chessboard",
+    "empty",
+    "échiquier"
+   ],
+   "usedFor": [
+    "Choc Mental"
+   ],
+   "credit": "empty chessboard — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--eye-of-horus",
+   "file": "/pictos/gi/delapouite--eye-of-horus.svg",
+   "label": "eye of horus",
+   "author": "delapouite",
+   "keywords": [
+    "eye",
+    "horus",
+    "of",
+    "œil",
+    "œil d'horus"
+   ],
+   "usedFor": [
+    "Bluntback",
+    "Prémonition",
+    "Vision de l'Âme"
+   ],
+   "credit": "eye of horus — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--eye-target",
+   "file": "/pictos/gi/delapouite--eye-target.svg",
+   "label": "eye target",
+   "author": "delapouite",
+   "keywords": [
+    "cible",
+    "eye",
+    "target",
+    "œil"
+   ],
+   "usedFor": [
+    "L’Œil du Chasseur",
+    "Module Optique",
+    "Œil scrutateur"
+   ],
+   "credit": "eye target — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--fire-gem",
+   "file": "/pictos/gi/delapouite--fire-gem.svg",
+   "label": "fire gem",
+   "author": "delapouite",
+   "keywords": [
+    "feu",
+    "fire",
+    "gem",
+    "gemme",
+    "gemme de feu"
+   ],
+   "usedFor": [
+    "Totem du paradoxe élémentaire"
+   ],
+   "credit": "fire gem — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--fish-smoking",
+   "file": "/pictos/gi/delapouite--fish-smoking.svg",
+   "label": "fish smoking",
+   "author": "delapouite",
+   "keywords": [
+    "fish",
+    "fumé",
+    "poisson",
+    "smoking"
+   ],
+   "usedFor": [
+    "Kemuri Bakuhatsu"
+   ],
+   "credit": "fish smoking — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--floating-ghost",
+   "file": "/pictos/gi/delapouite--floating-ghost.svg",
+   "label": "floating ghost",
+   "author": "delapouite",
+   "keywords": [
+    "fantôme",
+    "floating",
+    "flottant",
+    "ghost"
+   ],
+   "usedFor": [
+    "Death Beasts"
+   ],
+   "credit": "floating ghost — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--flute",
+   "file": "/pictos/gi/delapouite--flute.svg",
+   "label": "flute",
+   "author": "delapouite",
+   "keywords": [
+    "flute",
+    "flûte"
+   ],
+   "usedFor": [
+    "Totem du sifflement"
+   ],
+   "credit": "flute — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--flying-beetle",
+   "file": "/pictos/gi/delapouite--flying-beetle.svg",
+   "label": "flying beetle",
+   "author": "delapouite",
+   "keywords": [
+    "beetle",
+    "flying",
+    "scarabée"
+   ],
+   "usedFor": [
+    "Insectocalypse"
+   ],
+   "credit": "flying beetle — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--foot-plaster",
+   "file": "/pictos/gi/delapouite--foot-plaster.svg",
+   "label": "foot plaster",
+   "author": "delapouite",
+   "keywords": [
+    "foot",
+    "pied",
+    "plaster",
+    "plâtre"
+   ],
+   "usedFor": [
+    "Ruade Tonitruante"
+   ],
+   "credit": "foot plaster — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--ginkgo-leaf",
+   "file": "/pictos/gi/delapouite--ginkgo-leaf.svg",
+   "label": "ginkgo leaf",
+   "author": "delapouite",
+   "keywords": [
+    "feuille",
+    "ginkgo",
+    "leaf"
+   ],
+   "usedFor": [
+    "Nénuphar"
+   ],
+   "credit": "ginkgo leaf — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--golf-flag",
+   "file": "/pictos/gi/delapouite--golf-flag.svg",
+   "label": "golf flag",
+   "author": "delapouite",
+   "keywords": [
+    "drapeau",
+    "flag",
+    "golf"
+   ],
+   "usedFor": [
+    "Brise Os"
+   ],
+   "credit": "golf flag — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--grass-mushroom",
+   "file": "/pictos/gi/delapouite--grass-mushroom.svg",
+   "label": "grass mushroom",
+   "author": "delapouite",
+   "keywords": [
+    "champignon",
+    "grass",
+    "herbe",
+    "mushroom"
+   ],
+   "usedFor": [
+    "Champipouf"
+   ],
+   "credit": "grass mushroom — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--grave-flowers",
+   "file": "/pictos/gi/delapouite--grave-flowers.svg",
+   "label": "grave flowers",
+   "author": "delapouite",
+   "keywords": [
+    "fleurs",
+    "flowers",
+    "grave",
+    "tombe"
+   ],
+   "usedFor": [
+    "Rosa Silentii"
+   ],
+   "credit": "grave flowers — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--griffin-symbol",
+   "file": "/pictos/gi/delapouite--griffin-symbol.svg",
+   "label": "griffin symbol",
+   "author": "delapouite",
+   "keywords": [
+    "griffin",
+    "griffon",
+    "symbol"
+   ],
+   "usedFor": [
+    "Death Fusion"
+   ],
+   "credit": "griffin symbol — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--guards",
+   "file": "/pictos/gi/delapouite--guards.svg",
+   "label": "guards",
+   "author": "delapouite",
+   "keywords": [
+    "gardes",
+    "guards"
+   ],
+   "usedFor": [
+    "Totem du maître d’armes"
+   ],
+   "credit": "guards — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--hair-strands",
+   "file": "/pictos/gi/delapouite--hair-strands.svg",
+   "label": "hair strands",
+   "author": "delapouite",
+   "keywords": [
+    "cheveux",
+    "hair",
+    "mèches",
+    "strands"
+   ],
+   "usedFor": [
+    "Barbe sans fond"
+   ],
+   "credit": "hair strands — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--hand-truck",
+   "file": "/pictos/gi/delapouite--hand-truck.svg",
+   "label": "hand truck",
+   "author": "delapouite",
+   "keywords": [
+    "hand",
+    "main",
+    "truck"
+   ],
+   "usedFor": [
+    "Arme du Singulier",
+    "Enchant Weapon",
+    "Enchantement de pierre",
+    "Lifebound",
+    "Renforcement Métallique"
+   ],
+   "credit": "hand truck — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--heart-earrings",
+   "file": "/pictos/gi/delapouite--heart-earrings.svg",
+   "label": "heart earrings",
+   "author": "delapouite",
+   "keywords": [
+    "boucles",
+    "cœur",
+    "earrings",
+    "heart"
+   ],
+   "usedFor": [
+    "Mwess’wess"
+   ],
+   "credit": "heart earrings — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--heart-necklace",
+   "file": "/pictos/gi/delapouite--heart-necklace.svg",
+   "label": "heart necklace",
+   "author": "delapouite",
+   "keywords": [
+    "collier",
+    "cœur",
+    "heart",
+    "necklace"
+   ],
+   "usedFor": [
+    "Boule de poils"
+   ],
+   "credit": "heart necklace — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--hiking",
+   "file": "/pictos/gi/delapouite--hiking.svg",
+   "label": "hiking",
+   "author": "delapouite",
+   "keywords": [
+    "hiking",
+    "marche"
+   ],
+   "usedFor": [
+    "La Courbe"
+   ],
+   "credit": "hiking — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--horizontal-flip",
+   "file": "/pictos/gi/delapouite--horizontal-flip.svg",
+   "label": "horizontal flip",
+   "author": "delapouite",
+   "keywords": [
+    "flip",
+    "horizontal",
+    "retourner"
+   ],
+   "usedFor": [
+    "Acrobatie d'esquive",
+    "Acrobatie defensive"
+   ],
+   "credit": "horizontal flip — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--human-ear",
+   "file": "/pictos/gi/delapouite--human-ear.svg",
+   "label": "human ear",
+   "author": "delapouite",
+   "keywords": [
+    "ear",
+    "humain",
+    "human",
+    "oreille"
+   ],
+   "usedFor": [
+    "Charognard"
+   ],
+   "credit": "human ear — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--human-pyramid",
+   "file": "/pictos/gi/delapouite--human-pyramid.svg",
+   "label": "human pyramid",
+   "author": "delapouite",
+   "keywords": [
+    "humain",
+    "human",
+    "pyramid",
+    "pyramide"
+   ],
+   "usedFor": [
+    "Token"
+   ],
+   "credit": "human pyramid — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--ice-golem",
+   "file": "/pictos/gi/delapouite--ice-golem.svg",
+   "label": "ice golem",
+   "author": "delapouite",
+   "keywords": [
+    "glace",
+    "golem",
+    "ice"
+   ],
+   "usedFor": [
+    "Potion de Gel"
+   ],
+   "credit": "ice golem — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--igloo",
+   "file": "/pictos/gi/delapouite--igloo.svg",
+   "label": "igloo",
+   "author": "delapouite",
+   "keywords": [
+    "igloo"
+   ],
+   "usedFor": [
+    "Dôme de Cristal"
+   ],
+   "credit": "igloo — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--invisible",
+   "file": "/pictos/gi/delapouite--invisible.svg",
+   "label": "invisible",
+   "author": "delapouite",
+   "keywords": [
+    "invisible"
+   ],
+   "usedFor": [
+    "Liao"
+   ],
+   "credit": "invisible — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--ionic-column",
+   "file": "/pictos/gi/delapouite--ionic-column.svg",
+   "label": "ionic column",
+   "author": "delapouite",
+   "keywords": [
+    "colonne",
+    "column",
+    "ionic"
+   ],
+   "usedFor": [
+    "Colone de Feu Liquide"
+   ],
+   "credit": "ionic column — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--juggling-seal",
+   "file": "/pictos/gi/delapouite--juggling-seal.svg",
+   "label": "juggling seal",
+   "author": "delapouite",
+   "keywords": [
+    "juggling",
+    "phoque",
+    "seal"
+   ],
+   "usedFor": [
+    "Jonglage défensif",
+    "Tonk-à-Gauche"
+   ],
+   "credit": "juggling seal — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--jump-across",
+   "file": "/pictos/gi/delapouite--jump-across.svg",
+   "label": "jump across",
+   "author": "delapouite",
+   "keywords": [
+    "across",
+    "bond",
+    "jump",
+    "saut"
+   ],
+   "usedFor": [
+    "Ascension Gravimétrique",
+    "Attaque aérienne",
+    "Danse du Croc Blanc",
+    "Fuite panique",
+    "Impact des Cieux",
+    "Jump Attack"
+   ],
+   "credit": "jump across — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--katana",
+   "file": "/pictos/gi/delapouite--katana.svg",
+   "label": "katana",
+   "author": "delapouite",
+   "keywords": [
+    "katana"
+   ],
+   "usedFor": [
+    "Requiem"
+   ],
+   "credit": "katana — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--kraken-tentacle",
+   "file": "/pictos/gi/delapouite--kraken-tentacle.svg",
+   "label": "kraken tentacle",
+   "author": "delapouite",
+   "keywords": [
+    "kraken",
+    "tentacle",
+    "tentacule"
+   ],
+   "usedFor": [
+    "Pieuvre en Boutielle"
+   ],
+   "credit": "kraken tentacle — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--labrador-head",
+   "file": "/pictos/gi/delapouite--labrador-head.svg",
+   "label": "labrador head",
+   "author": "delapouite",
+   "keywords": [
+    "head",
+    "labrador"
+   ],
+   "usedFor": [
+    "Œil d’Arag’dun"
+   ],
+   "credit": "labrador head — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--leapfrog",
+   "file": "/pictos/gi/delapouite--leapfrog.svg",
+   "label": "leapfrog",
+   "author": "delapouite",
+   "keywords": [
+    "leapfrog",
+    "saut"
+   ],
+   "usedFor": [
+    "Chasseur Vertical",
+    "Réflexe Amphibien",
+    "Saut d’Agrippe"
+   ],
+   "credit": "leapfrog — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--lock-spy",
+   "file": "/pictos/gi/delapouite--lock-spy.svg",
+   "label": "lock spy",
+   "author": "delapouite",
+   "keywords": [
+    "espion",
+    "lock",
+    "spy",
+    "verrou"
+   ],
+   "usedFor": [
+    "Mirage refraction"
+   ],
+   "credit": "lock spy — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--louvre-pyramid",
+   "file": "/pictos/gi/delapouite--louvre-pyramid.svg",
+   "label": "louvre pyramid",
+   "author": "delapouite",
+   "keywords": [
+    "louvre",
+    "pyramid",
+    "pyramide"
+   ],
+   "usedFor": [
+    "Totem des combinaisons élémentaires"
+   ],
+   "credit": "louvre pyramid — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--lungs",
+   "file": "/pictos/gi/delapouite--lungs.svg",
+   "label": "lungs",
+   "author": "delapouite",
+   "keywords": [
+    "lungs",
+    "poumons"
+   ],
+   "usedFor": [
+    "Rot monumental"
+   ],
+   "credit": "lungs — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--magic-axe",
+   "file": "/pictos/gi/delapouite--magic-axe.svg",
+   "label": "magic axe",
+   "author": "delapouite",
+   "keywords": [
+    "axe",
+    "hache",
+    "magic",
+    "magie"
+   ],
+   "usedFor": [
+    "Inainretable"
+   ],
+   "credit": "magic axe — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--meal",
+   "file": "/pictos/gi/delapouite--meal.svg",
+   "label": "meal",
+   "author": "delapouite",
+   "keywords": [
+    "meal",
+    "repas"
+   ],
+   "usedFor": [
+    "Distribution de victuailles",
+    "Festin du sanglier",
+    "Fouille",
+    "Friandises",
+    "Rations Vitales",
+    "Truffiflex"
+   ],
+   "credit": "meal — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--medical-drip",
+   "file": "/pictos/gi/delapouite--medical-drip.svg",
+   "label": "medical drip",
+   "author": "delapouite",
+   "keywords": [
+    "drip",
+    "medical",
+    "perfusion",
+    "soin"
+   ],
+   "usedFor": [
+    "Altération sanguine"
+   ],
+   "credit": "medical drip — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--meeple-army",
+   "file": "/pictos/gi/delapouite--meeple-army.svg",
+   "label": "meeple army",
+   "author": "delapouite",
+   "keywords": [
+    "army",
+    "armée",
+    "meeple",
+    "pion"
+   ],
+   "usedFor": [
+    "Mirage focus"
+   ],
+   "credit": "meeple army — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--moka-pot",
+   "file": "/pictos/gi/delapouite--moka-pot.svg",
+   "label": "moka pot",
+   "author": "delapouite",
+   "keywords": [
+    "moka",
+    "pot"
+   ],
+   "usedFor": [
+    "Incandescence Dévoreuse"
+   ],
+   "credit": "moka pot — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--mushrooms-cluster",
+   "file": "/pictos/gi/delapouite--mushrooms-cluster.svg",
+   "label": "mushrooms cluster",
+   "author": "delapouite",
+   "keywords": [
+    "amas",
+    "champignons",
+    "cluster",
+    "mushrooms"
+   ],
+   "usedFor": [
+    "Hoplà geiss !"
+   ],
+   "credit": "mushrooms cluster — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--musical-notes",
+   "file": "/pictos/gi/delapouite--musical-notes.svg",
+   "label": "musical notes",
+   "author": "delapouite",
+   "keywords": [
+    "musical",
+    "musique",
+    "notes"
+   ],
+   "usedFor": [
+    "Chant entraînant",
+    "Interférence Rythmique",
+    "La Prise",
+    "Musicothérapie",
+    "On m’appelle l’ovni"
+   ],
+   "credit": "musical notes — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--old-microphone",
+   "file": "/pictos/gi/delapouite--old-microphone.svg",
+   "label": "old microphone",
+   "author": "delapouite",
+   "keywords": [
+    "ancien",
+    "micro",
+    "microphone",
+    "old"
+   ],
+   "usedFor": [
+    "Encouragements Enivrants",
+    "le Cri"
+   ],
+   "credit": "old microphone — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--pencil-brush",
+   "file": "/pictos/gi/delapouite--pencil-brush.svg",
+   "label": "pencil brush",
+   "author": "delapouite",
+   "keywords": [
+    "brush",
+    "pencil"
+   ],
+   "usedFor": [
+    "La Retouche"
+   ],
+   "credit": "pencil brush — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--perspective-dice-five",
+   "file": "/pictos/gi/delapouite--perspective-dice-five.svg",
+   "label": "perspective dice five",
+   "author": "delapouite",
+   "keywords": [
+    "cinq",
+    "dice",
+    "dé",
+    "five",
+    "perspective"
+   ],
+   "usedFor": [
+    "Alchimie instable",
+    "Orbbelly"
+   ],
+   "credit": "perspective dice five — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--perspective-dice-six-faces-six",
+   "file": "/pictos/gi/delapouite--perspective-dice-six-faces-six.svg",
+   "label": "perspective dice six faces six",
+   "author": "delapouite",
+   "keywords": [
+    "dice",
+    "dé",
+    "faces",
+    "perspective",
+    "six"
+   ],
+   "usedFor": [
+    "Chance des Dieux"
+   ],
+   "credit": "perspective dice six faces six — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--plague-doctor-profile",
+   "file": "/pictos/gi/delapouite--plague-doctor-profile.svg",
+   "label": "plague doctor profile",
+   "author": "delapouite",
+   "keywords": [
+    "docteur",
+    "doctor",
+    "peste",
+    "plague",
+    "profile"
+   ],
+   "usedFor": [
+    "Siphon"
+   ],
+   "credit": "plague doctor profile — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--prisoner",
+   "file": "/pictos/gi/delapouite--prisoner.svg",
+   "label": "prisoner",
+   "author": "delapouite",
+   "keywords": [
+    "prisoner",
+    "prisonnier"
+   ],
+   "usedFor": [
+    "Chambr’aah",
+    "Digestion Grenouillère",
+    "Prison de Métal"
+   ],
+   "credit": "prisoner — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--pull",
+   "file": "/pictos/gi/delapouite--pull.svg",
+   "label": "pull",
+   "author": "delapouite",
+   "keywords": [
+    "pull",
+    "tirer"
+   ],
+   "usedFor": [
+    "Appel Gravitationnel",
+    "Attraction",
+    "Désarmement Total",
+    "Potion Gravitationnelle",
+    "Repli Filé",
+    "The Hand"
+   ],
+   "credit": "pull — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--push",
+   "file": "/pictos/gi/delapouite--push.svg",
+   "label": "push",
+   "author": "delapouite",
+   "keywords": [
+    "pousser",
+    "push"
+   ],
+   "usedFor": [
+    "Fracas de Ruine",
+    "Projection cinétique"
+   ],
+   "credit": "push — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--ram-profile",
+   "file": "/pictos/gi/delapouite--ram-profile.svg",
+   "label": "ram profile",
+   "author": "delapouite",
+   "keywords": [
+    "bélier",
+    "profile",
+    "ram"
+   ],
+   "usedFor": [
+    "Rebond Instinctif"
+   ],
+   "credit": "ram profile — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--rempart",
+   "file": "/pictos/gi/delapouite--rempart.svg",
+   "label": "rempart",
+   "author": "delapouite",
+   "keywords": [
+    "rempart"
+   ],
+   "usedFor": [
+    "Arme Vampirique"
+   ],
+   "credit": "rempart — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--resize",
+   "file": "/pictos/gi/delapouite--resize.svg",
+   "label": "resize",
+   "author": "delapouite",
+   "keywords": [
+    "resize",
+    "taille"
+   ],
+   "usedFor": [
+    "Altération de Taille",
+    "Altération de taille",
+    "Big Shiitake Energy"
+   ],
+   "credit": "resize — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--ring",
+   "file": "/pictos/gi/delapouite--ring.svg",
+   "label": "ring",
+   "author": "delapouite",
+   "keywords": [
+    "anneau",
+    "ring"
+   ],
+   "usedFor": [
+    "Cercle de Ripostes"
+   ],
+   "credit": "ring — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--ringmaster",
+   "file": "/pictos/gi/delapouite--ringmaster.svg",
+   "label": "ringmaster",
+   "author": "delapouite",
+   "keywords": [
+    "ringmaster"
+   ],
+   "usedFor": [
+    "Tour de passe-passe"
+   ],
+   "credit": "ringmaster — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--roman-shield",
+   "file": "/pictos/gi/delapouite--roman-shield.svg",
+   "label": "roman shield",
+   "author": "delapouite",
+   "keywords": [
+    "bouclier",
+    "roman",
+    "shield"
+   ],
+   "usedFor": [
+    "Rituel du soin"
+   ],
+   "credit": "roman shield — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--saxophone",
+   "file": "/pictos/gi/delapouite--saxophone.svg",
+   "label": "saxophone",
+   "author": "delapouite",
+   "keywords": [
+    "saxophone"
+   ],
+   "usedFor": [
+    "Musicothérapie"
+   ],
+   "credit": "saxophone — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--sea-turtle",
+   "file": "/pictos/gi/delapouite--sea-turtle.svg",
+   "label": "sea turtle",
+   "author": "delapouite",
+   "keywords": [
+    "mer",
+    "sea",
+    "tortue",
+    "turtle"
+   ],
+   "usedFor": [
+    "Totem de la tortue"
+   ],
+   "credit": "sea turtle — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--sewing-string",
+   "file": "/pictos/gi/delapouite--sewing-string.svg",
+   "label": "sewing string",
+   "author": "delapouite",
+   "keywords": [
+    "couture",
+    "fil",
+    "sewing",
+    "string"
+   ],
+   "usedFor": [
+    "Entrave Filaire",
+    "Organic Weave"
+   ],
+   "credit": "sewing string — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--shambling-mound",
+   "file": "/pictos/gi/delapouite--shambling-mound.svg",
+   "label": "shambling mound",
+   "author": "delapouite",
+   "keywords": [
+    "mound",
+    "shambling",
+    "tertre"
+   ],
+   "usedFor": [
+    "Kamykose",
+    "Totem des Homists"
+   ],
+   "credit": "shambling mound — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--shambling-zombie",
+   "file": "/pictos/gi/delapouite--shambling-zombie.svg",
+   "label": "shambling zombie",
+   "author": "delapouite",
+   "keywords": [
+    "shambling",
+    "zombie"
+   ],
+   "usedFor": [
+    "Deskrïsst",
+    "L'éveil des âmes",
+    "Pogo"
+   ],
+   "credit": "shambling zombie — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--shattered-heart",
+   "file": "/pictos/gi/delapouite--shattered-heart.svg",
+   "label": "shattered heart",
+   "author": "delapouite",
+   "keywords": [
+    "brisé",
+    "cœur",
+    "heart",
+    "shattered"
+   ],
+   "usedFor": [
+    "Reality Canvas"
+   ],
+   "credit": "shattered heart — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--shinto-shrine-mirror",
+   "file": "/pictos/gi/delapouite--shinto-shrine-mirror.svg",
+   "label": "shinto shrine mirror",
+   "author": "delapouite",
+   "keywords": [
+    "miroir",
+    "mirror",
+    "sanctuaire",
+    "shinto",
+    "shrine"
+   ],
+   "usedFor": [
+    "Galerie de miroirs"
+   ],
+   "credit": "shinto shrine mirror — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--shoebill-stork",
+   "file": "/pictos/gi/delapouite--shoebill-stork.svg",
+   "label": "shoebill stork",
+   "author": "delapouite",
+   "keywords": [
+    "shoebill",
+    "stork"
+   ],
+   "usedFor": [
+    "Doomchew",
+    "Nuée de volatiles",
+    "Oiseaux guides"
+   ],
+   "credit": "shoebill stork — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--shop",
+   "file": "/pictos/gi/delapouite--shop.svg",
+   "label": "shop",
+   "author": "delapouite",
+   "keywords": [
+    "boutique",
+    "shop"
+   ],
+   "usedFor": [
+    "TP"
+   ],
+   "credit": "shop — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--shrug",
+   "file": "/pictos/gi/delapouite--shrug.svg",
+   "label": "shrug",
+   "author": "delapouite",
+   "keywords": [
+    "hausser",
+    "shrug"
+   ],
+   "usedFor": [
+    "Time to feast"
+   ],
+   "credit": "shrug — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--silenced",
+   "file": "/pictos/gi/delapouite--silenced.svg",
+   "label": "silenced",
+   "author": "delapouite",
+   "keywords": [
+    "silence",
+    "silenced"
+   ],
+   "usedFor": [
+    "Chant des Crapeaux",
+    "Chuuuuut",
+    "Editeur de script"
+   ],
+   "credit": "silenced — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--skeletal-hand",
+   "file": "/pictos/gi/delapouite--skeletal-hand.svg",
+   "label": "skeletal hand",
+   "author": "delapouite",
+   "keywords": [
+    "hand",
+    "main",
+    "skeletal",
+    "squelettique"
+   ],
+   "usedFor": [
+    "Agrippement ensanglanté",
+    "Impulsion Réparatrice",
+    "Mains de l’Entrave",
+    "Prison occulte",
+    "Psychométrie"
+   ],
+   "credit": "skeletal hand — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--solar-time",
+   "file": "/pictos/gi/delapouite--solar-time.svg",
+   "label": "solar time",
+   "author": "delapouite",
+   "keywords": [
+    "solaire",
+    "solar",
+    "temps",
+    "time"
+   ],
+   "usedFor": [
+    "Bulle de Stase Curative",
+    "Paralysation"
+   ],
+   "credit": "solar time — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--sound-on",
+   "file": "/pictos/gi/delapouite--sound-on.svg",
+   "label": "sound on",
+   "author": "delapouite",
+   "keywords": [
+    "on",
+    "son",
+    "sound"
+   ],
+   "usedFor": [
+    "Lame Hurlante"
+   ],
+   "credit": "sound on — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--spiked-dragon-head",
+   "file": "/pictos/gi/delapouite--spiked-dragon-head.svg",
+   "label": "spiked dragon head",
+   "author": "delapouite",
+   "keywords": [
+    "dragon",
+    "head",
+    "piquant",
+    "spiked"
+   ],
+   "usedFor": [
+    "Death Chimera",
+    "Dragonstrike"
+   ],
+   "credit": "spiked dragon head — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--spiked-trunk",
+   "file": "/pictos/gi/delapouite--spiked-trunk.svg",
+   "label": "spiked trunk",
+   "author": "delapouite",
+   "keywords": [
+    "piquant",
+    "spiked",
+    "tronc",
+    "trunk"
+   ],
+   "usedFor": [
+    "Danse des Os"
+   ],
+   "credit": "spiked trunk — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--steam-blast",
+   "file": "/pictos/gi/delapouite--steam-blast.svg",
+   "label": "steam blast",
+   "author": "delapouite",
+   "keywords": [
+    "blast",
+    "souffle",
+    "steam",
+    "vapeur"
+   ],
+   "usedFor": [
+    "Flash Flask"
+   ],
+   "credit": "steam blast — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--stone-pile",
+   "file": "/pictos/gi/delapouite--stone-pile.svg",
+   "label": "stone pile",
+   "author": "delapouite",
+   "keywords": [
+    "pierre",
+    "pile",
+    "stone",
+    "tas"
+   ],
+   "usedFor": [
+    "Champ de rupture"
+   ],
+   "credit": "stone pile — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--stone-wall",
+   "file": "/pictos/gi/delapouite--stone-wall.svg",
+   "label": "stone wall",
+   "author": "delapouite",
+   "keywords": [
+    "mur",
+    "pierre",
+    "stone",
+    "wall"
+   ],
+   "usedFor": [
+    "Mur de la Tisseuse",
+    "Rempart Foudroyant"
+   ],
+   "credit": "stone wall — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--sun-priest",
+   "file": "/pictos/gi/delapouite--sun-priest.svg",
+   "label": "sun priest",
+   "author": "delapouite",
+   "keywords": [
+    "priest",
+    "prêtre",
+    "soleil",
+    "sun"
+   ],
+   "usedFor": [
+    "Injustice Court"
+   ],
+   "credit": "sun priest — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--sverd-i-fjell",
+   "file": "/pictos/gi/delapouite--sverd-i-fjell.svg",
+   "label": "sverd i fjell",
+   "author": "delapouite",
+   "keywords": [
+    "fjell",
+    "i",
+    "montagne",
+    "sverd"
+   ],
+   "usedFor": [
+    "Garde fulminante",
+    "Joumae"
+   ],
+   "credit": "sverd i fjell — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--swallow",
+   "file": "/pictos/gi/delapouite--swallow.svg",
+   "label": "swallow",
+   "author": "delapouite",
+   "keywords": [
+    "hirondelle",
+    "swallow"
+   ],
+   "usedFor": [
+    "A Murder of Crows"
+   ],
+   "credit": "swallow — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--sword-altar",
+   "file": "/pictos/gi/delapouite--sword-altar.svg",
+   "label": "sword altar",
+   "author": "delapouite",
+   "keywords": [
+    "altar",
+    "autel",
+    "sword",
+    "épée"
+   ],
+   "usedFor": [
+    "Sacrifice temporaire"
+   ],
+   "credit": "sword altar — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--take-my-money",
+   "file": "/pictos/gi/delapouite--take-my-money.svg",
+   "label": "take my money",
+   "author": "delapouite",
+   "keywords": [
+    "argent",
+    "money",
+    "my",
+    "prendre",
+    "take"
+   ],
+   "usedFor": [
+    "Bam-Bam Ballet"
+   ],
+   "credit": "take my money — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--tally-mark-5",
+   "file": "/pictos/gi/delapouite--tally-mark-5.svg",
+   "label": "tally mark 5",
+   "author": "delapouite",
+   "keywords": [
+    "compte",
+    "mark",
+    "marque",
+    "tally"
+   ],
+   "usedFor": [
+    "Frappe d'Ancrage"
+   ],
+   "credit": "tally mark 5 — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--theater-curtains",
+   "file": "/pictos/gi/delapouite--theater-curtains.svg",
+   "label": "theater curtains",
+   "author": "delapouite",
+   "keywords": [
+    "curtains",
+    "rideau",
+    "theater",
+    "théâtre"
+   ],
+   "usedFor": [
+    "Bravo l’artiste",
+    "Esbrouffe",
+    "Grand Œuvre"
+   ],
+   "credit": "theater curtains — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--thrust-bend",
+   "file": "/pictos/gi/delapouite--thrust-bend.svg",
+   "label": "thrust bend",
+   "author": "delapouite",
+   "keywords": [
+    "bend",
+    "courbe",
+    "estoc",
+    "thrust"
+   ],
+   "usedFor": [
+    "Empalage"
+   ],
+   "credit": "thrust bend — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--tired-eye",
+   "file": "/pictos/gi/delapouite--tired-eye.svg",
+   "label": "tired eye",
+   "author": "delapouite",
+   "keywords": [
+    "eye",
+    "fatigué",
+    "tired",
+    "œil"
+   ],
+   "usedFor": [
+    "Perception émotionnelle",
+    "Prémonition Guerrière"
+   ],
+   "credit": "tired eye — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--tongue",
+   "file": "/pictos/gi/delapouite--tongue.svg",
+   "label": "tongue",
+   "author": "delapouite",
+   "keywords": [
+    "langue",
+    "tongue"
+   ],
+   "usedFor": [
+    "Langue acérée"
+   ],
+   "credit": "tongue — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--tortoise",
+   "file": "/pictos/gi/delapouite--tortoise.svg",
+   "label": "tortoise",
+   "author": "delapouite",
+   "keywords": [
+    "tortoise",
+    "tortue"
+   ],
+   "usedFor": [
+    "Pedrospin"
+   ],
+   "credit": "tortoise — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--trail",
+   "file": "/pictos/gi/delapouite--trail.svg",
+   "label": "trail",
+   "author": "delapouite",
+   "keywords": [
+    "piste",
+    "trail"
+   ],
+   "usedFor": [
+    "Flow"
+   ],
+   "credit": "trail — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--trebuchet",
+   "file": "/pictos/gi/delapouite--trebuchet.svg",
+   "label": "trebuchet",
+   "author": "delapouite",
+   "keywords": [
+    "trebuchet",
+    "trébuchet"
+   ],
+   "usedFor": [
+    "Trébuchet"
+   ],
+   "credit": "trebuchet — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--tribal-pendant",
+   "file": "/pictos/gi/delapouite--tribal-pendant.svg",
+   "label": "tribal pendant",
+   "author": "delapouite",
+   "keywords": [
+    "pendant",
+    "pendentif",
+    "tribal"
+   ],
+   "usedFor": [
+    "L'Oeil du Guerrier"
+   ],
+   "credit": "tribal pendant — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--tribunal-jury",
+   "file": "/pictos/gi/delapouite--tribunal-jury.svg",
+   "label": "tribunal jury",
+   "author": "delapouite",
+   "keywords": [
+    "jury",
+    "tribunal"
+   ],
+   "usedFor": [
+    "Ordre tactique"
+   ],
+   "credit": "tribunal jury — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--triquetra",
+   "file": "/pictos/gi/delapouite--triquetra.svg",
+   "label": "triquetra",
+   "author": "delapouite",
+   "keywords": [
+    "triquetra"
+   ],
+   "usedFor": [
+    "Cupid’ounn",
+    "Désignation Prioritaire",
+    "Liens psychiques",
+    "Orgasmes",
+    "Rituel de Transandance"
+   ],
+   "credit": "triquetra — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--trumpet-flag",
+   "file": "/pictos/gi/delapouite--trumpet-flag.svg",
+   "label": "trumpet flag",
+   "author": "delapouite",
+   "keywords": [
+    "drapeau",
+    "flag",
+    "trompette",
+    "trumpet"
+   ],
+   "usedFor": [
+    "Totem de la trompette"
+   ],
+   "credit": "trumpet flag — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--trumpet",
+   "file": "/pictos/gi/delapouite--trumpet.svg",
+   "label": "trumpet",
+   "author": "delapouite",
+   "keywords": [
+    "trompette",
+    "trumpet"
+   ],
+   "usedFor": [
+    "Sonnerie d'alerte"
+   ],
+   "credit": "trumpet — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--volleyball-ball",
+   "file": "/pictos/gi/delapouite--volleyball-ball.svg",
+   "label": "volleyball ball",
+   "author": "delapouite",
+   "keywords": [
+    "ball",
+    "balle",
+    "ballon",
+    "volleyball"
+   ],
+   "usedFor": [
+    "Mangonneau",
+    "Pluie de Plumes",
+    "Retour des Lames",
+    "Zarmageddon"
+   ],
+   "credit": "volleyball ball — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--warlock-eye",
+   "file": "/pictos/gi/delapouite--warlock-eye.svg",
+   "label": "warlock eye",
+   "author": "delapouite",
+   "keywords": [
+    "eye",
+    "sorcier",
+    "warlock",
+    "œil",
+    "œil maudit"
+   ],
+   "usedFor": [
+    "Analyse de l'envrionnement",
+    "Regard de l’Abîme"
+   ],
+   "credit": "warlock eye — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--watering-can",
+   "file": "/pictos/gi/delapouite--watering-can.svg",
+   "label": "watering can",
+   "author": "delapouite",
+   "keywords": [
+    "can",
+    "watering"
+   ],
+   "usedFor": [
+    "Rituel de Distorsion"
+   ],
+   "credit": "watering can — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--weight",
+   "file": "/pictos/gi/delapouite--weight.svg",
+   "label": "weight",
+   "author": "delapouite",
+   "keywords": [
+    "poids",
+    "weight"
+   ],
+   "usedFor": [
+    "Distorsion de Masse"
+   ],
+   "credit": "weight — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--whistle",
+   "file": "/pictos/gi/delapouite--whistle.svg",
+   "label": "whistle",
+   "author": "delapouite",
+   "keywords": [
+    "sifflet",
+    "whistle"
+   ],
+   "usedFor": [
+    "Encouragement sifflé"
+   ],
+   "credit": "whistle — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "delapouite--wizard-face",
+   "file": "/pictos/gi/delapouite--wizard-face.svg",
+   "label": "wizard face",
+   "author": "delapouite",
+   "keywords": [
+    "face",
+    "mage",
+    "visage",
+    "wizard"
+   ],
+   "usedFor": [
+    "Totem du guerrier mage"
+   ],
+   "credit": "wizard face — delapouite, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "felbrigg--dodge",
+   "file": "/pictos/gi/felbrigg--dodge.svg",
+   "label": "dodge",
+   "author": "felbrigg",
+   "keywords": [
+    "dodge",
+    "esquive"
+   ],
+   "usedFor": [
+    "Bond Ailé",
+    "Shadow Deception"
+   ],
+   "credit": "dodge — felbrigg, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--anvil-impact",
+   "file": "/pictos/gi/lorc--anvil-impact.svg",
+   "label": "anvil impact",
+   "author": "lorc",
+   "keywords": [
+    "anvil",
+    "enclume",
+    "impact"
+   ],
+   "usedFor": [
+    "Justice de la Confrérie des Nains Puissants !"
+   ],
+   "credit": "anvil impact — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--aura",
+   "file": "/pictos/gi/lorc--aura.svg",
+   "label": "aura",
+   "author": "lorc",
+   "keywords": [
+    "aura"
+   ],
+   "usedFor": [
+    "Aura de Panique",
+    "Auto-buff",
+    "Bronzeforce",
+    "Halo de lumière",
+    "buff"
+   ],
+   "credit": "aura — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--backstab",
+   "file": "/pictos/gi/lorc--backstab.svg",
+   "label": "backstab",
+   "author": "lorc",
+   "keywords": [
+    "backstab",
+    "poignarder"
+   ],
+   "usedFor": [
+    "Échange vital"
+   ],
+   "credit": "backstab — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--battle-gear",
+   "file": "/pictos/gi/lorc--battle-gear.svg",
+   "label": "battle gear",
+   "author": "lorc",
+   "keywords": [
+    "battle",
+    "gear",
+    "équipement"
+   ],
+   "usedFor": [
+    "Cuirasse du moine"
+   ],
+   "credit": "battle gear — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--bird-claw",
+   "file": "/pictos/gi/lorc--bird-claw.svg",
+   "label": "bird claw",
+   "author": "lorc",
+   "keywords": [
+    "bird",
+    "claw",
+    "griffe",
+    "oiseau"
+   ],
+   "usedFor": [
+    "Crimson Talons"
+   ],
+   "credit": "bird claw — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--bird-twitter",
+   "file": "/pictos/gi/lorc--bird-twitter.svg",
+   "label": "bird twitter",
+   "author": "lorc",
+   "keywords": [
+    "bird",
+    "oiseau",
+    "twitter"
+   ],
+   "usedFor": [
+    "Hypnose des oiseaux",
+    "Raven's Grasp"
+   ],
+   "credit": "bird twitter — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--black-hole-bolas",
+   "file": "/pictos/gi/lorc--black-hole-bolas.svg",
+   "label": "black hole bolas",
+   "author": "lorc",
+   "keywords": [
+    "black",
+    "bolas",
+    "hole",
+    "noir",
+    "trou"
+   ],
+   "usedFor": [
+    "Cœur du Néant",
+    "Singularité"
+   ],
+   "credit": "black hole bolas — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--bloody-sword",
+   "file": "/pictos/gi/lorc--bloody-sword.svg",
+   "label": "bloody sword",
+   "author": "lorc",
+   "keywords": [
+    "bloody",
+    "sanglant",
+    "sword",
+    "épée"
+   ],
+   "usedFor": [
+    "armes de sang"
+   ],
+   "credit": "bloody sword — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--bottom-right-3d-arrow",
+   "file": "/pictos/gi/lorc--bottom-right-3d-arrow.svg",
+   "label": "bottom right 3d arrow",
+   "author": "lorc",
+   "keywords": [
+    "3d",
+    "arrow",
+    "bottom",
+    "flèche",
+    "right"
+   ],
+   "usedFor": [
+    "Déviation Foudroyante"
+   ],
+   "credit": "bottom right 3d arrow — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--bowl-spiral",
+   "file": "/pictos/gi/lorc--bowl-spiral.svg",
+   "label": "bowl spiral",
+   "author": "lorc",
+   "keywords": [
+    "bol",
+    "bowl",
+    "spiral",
+    "spirale"
+   ],
+   "usedFor": [
+    "Tourbillon du poivrot",
+    "Tranche’Spinn du Kaal"
+   ],
+   "credit": "bowl spiral — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--brain",
+   "file": "/pictos/gi/lorc--brain.svg",
+   "label": "brain",
+   "author": "lorc",
+   "keywords": [
+    "brain",
+    "cerveau"
+   ],
+   "usedFor": [
+    "Ritaline"
+   ],
+   "credit": "brain — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--broken-heart",
+   "file": "/pictos/gi/lorc--broken-heart.svg",
+   "label": "broken heart",
+   "author": "lorc",
+   "keywords": [
+    "brisé",
+    "broken",
+    "cœur",
+    "heart"
+   ],
+   "usedFor": [
+    "Dernier recours"
+   ],
+   "credit": "broken heart — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--broken-skull",
+   "file": "/pictos/gi/lorc--broken-skull.svg",
+   "label": "broken skull",
+   "author": "lorc",
+   "keywords": [
+    "brisé",
+    "broken",
+    "crâne",
+    "skull"
+   ],
+   "usedFor": [
+    "Totem du charognard"
+   ],
+   "credit": "broken skull — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--bubbling-flask",
+   "file": "/pictos/gi/lorc--bubbling-flask.svg",
+   "label": "bubbling flask",
+   "author": "lorc",
+   "keywords": [
+    "bouillonnant",
+    "bubbling",
+    "fiole",
+    "flask"
+   ],
+   "usedFor": [
+    "Potion Flash",
+    "Potion de Chance",
+    "Totem de Réduction des Jets"
+   ],
+   "credit": "bubbling flask — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--burst-blob",
+   "file": "/pictos/gi/lorc--burst-blob.svg",
+   "label": "burst blob",
+   "author": "lorc",
+   "keywords": [
+    "blob",
+    "burst",
+    "masse",
+    "éclat"
+   ],
+   "usedFor": [
+    "Shadow Mark"
+   ],
+   "credit": "burst blob — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--charged-arrow",
+   "file": "/pictos/gi/lorc--charged-arrow.svg",
+   "label": "charged arrow",
+   "author": "lorc",
+   "keywords": [
+    "arrow",
+    "charged",
+    "chargé",
+    "flèche"
+   ],
+   "usedFor": [
+    "Shatter Guard",
+    "Totem de la surcharge"
+   ],
+   "credit": "charged arrow — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--claw-slashes",
+   "file": "/pictos/gi/lorc--claw-slashes.svg",
+   "label": "claw slashes",
+   "author": "lorc",
+   "keywords": [
+    "claw",
+    "griffe",
+    "slashes"
+   ],
+   "usedFor": [
+    "Croc et Lame"
+   ],
+   "credit": "claw slashes — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--cog-lock",
+   "file": "/pictos/gi/lorc--cog-lock.svg",
+   "label": "cog lock",
+   "author": "lorc",
+   "keywords": [
+    "cog",
+    "lock",
+    "rouage",
+    "verrou"
+   ],
+   "usedFor": [
+    "Totem du Démanteleur"
+   ],
+   "credit": "cog lock — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--cracked-glass",
+   "file": "/pictos/gi/lorc--cracked-glass.svg",
+   "label": "cracked glass",
+   "author": "lorc",
+   "keywords": [
+    "cracked",
+    "fissuré",
+    "glass"
+   ],
+   "usedFor": [
+    "Fracture et Fissure",
+    "Scatter Reality",
+    "Trois Fissures"
+   ],
+   "credit": "cracked glass — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--crested-helmet",
+   "file": "/pictos/gi/lorc--crested-helmet.svg",
+   "label": "crested helmet",
+   "author": "lorc",
+   "keywords": [
+    "casque",
+    "crested",
+    "helmet"
+   ],
+   "usedFor": [
+    "Encouragement Masqué"
+   ],
+   "credit": "crested helmet — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--crossed-chains",
+   "file": "/pictos/gi/lorc--crossed-chains.svg",
+   "label": "crossed chains",
+   "author": "lorc",
+   "keywords": [
+    "chains",
+    "chaînes",
+    "crossed"
+   ],
+   "usedFor": [
+    "Wandering Flame"
+   ],
+   "credit": "crossed chains — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--crown-of-thorns",
+   "file": "/pictos/gi/lorc--crown-of-thorns.svg",
+   "label": "crown of thorns",
+   "author": "lorc",
+   "keywords": [
+    "couronne",
+    "crown",
+    "of",
+    "thorns",
+    "épines"
+   ],
+   "usedFor": [
+    "Posséder",
+    "Rosa Doloris"
+   ],
+   "credit": "crown of thorns — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--curling-vines",
+   "file": "/pictos/gi/lorc--curling-vines.svg",
+   "label": "curling vines",
+   "author": "lorc",
+   "keywords": [
+    "curling",
+    "lianes",
+    "vines"
+   ],
+   "usedFor": [
+    "Étreinte boisée"
+   ],
+   "credit": "curling vines — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--curly-wing",
+   "file": "/pictos/gi/lorc--curly-wing.svg",
+   "label": "curly wing",
+   "author": "lorc",
+   "keywords": [
+    "aile",
+    "curly",
+    "wing"
+   ],
+   "usedFor": [
+    "Frappe Ailé"
+   ],
+   "credit": "curly wing — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--cursed-star",
+   "file": "/pictos/gi/lorc--cursed-star.svg",
+   "label": "cursed star",
+   "author": "lorc",
+   "keywords": [
+    "cursed",
+    "maudit",
+    "star",
+    "étoile",
+    "étoile maudite"
+   ],
+   "usedFor": [
+    "Malédiction d’Impuissance"
+   ],
+   "credit": "cursed star — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--dragon-breath",
+   "file": "/pictos/gi/lorc--dragon-breath.svg",
+   "label": "dragon breath",
+   "author": "lorc",
+   "keywords": [
+    "breath",
+    "dragon",
+    "souffle"
+   ],
+   "usedFor": [
+    "Feux d'artifice"
+   ],
+   "credit": "dragon breath — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--drama-masks",
+   "file": "/pictos/gi/lorc--drama-masks.svg",
+   "label": "drama masks",
+   "author": "lorc",
+   "keywords": [
+    "drama",
+    "masks",
+    "théâtre"
+   ],
+   "usedFor": [
+    "égocentrique"
+   ],
+   "credit": "drama masks — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--drowning",
+   "file": "/pictos/gi/lorc--drowning.svg",
+   "label": "drowning",
+   "author": "lorc",
+   "keywords": [
+    "drowning",
+    "noyade"
+   ],
+   "usedFor": [
+    "Haineiki"
+   ],
+   "credit": "drowning — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--duality-mask",
+   "file": "/pictos/gi/lorc--duality-mask.svg",
+   "label": "duality mask",
+   "author": "lorc",
+   "keywords": [
+    "duality",
+    "dualité",
+    "mask",
+    "masque"
+   ],
+   "usedFor": [
+    "Mimicry",
+    "Suggestion Illusoire"
+   ],
+   "credit": "duality mask — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--energy-breath",
+   "file": "/pictos/gi/lorc--energy-breath.svg",
+   "label": "energy breath",
+   "author": "lorc",
+   "keywords": [
+    "breath",
+    "energy",
+    "souffle",
+    "énergie"
+   ],
+   "usedFor": [
+    "Rituel de Surcharge"
+   ],
+   "credit": "energy breath — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--eruption",
+   "file": "/pictos/gi/lorc--eruption.svg",
+   "label": "eruption",
+   "author": "lorc",
+   "keywords": [
+    "eruption",
+    "éruption"
+   ],
+   "usedFor": [
+    "Éruption Volcanique"
+   ],
+   "credit": "eruption — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--extraction-orb",
+   "file": "/pictos/gi/lorc--extraction-orb.svg",
+   "label": "extraction orb",
+   "author": "lorc",
+   "keywords": [
+    "extraction",
+    "orb",
+    "orbe"
+   ],
+   "usedFor": [
+    "Arcane II",
+    "Boule de Lumière",
+    "Necroflamier",
+    "Orbe Noir",
+    "Énergie de la Nature"
+   ],
+   "credit": "extraction orb — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--feathered-wing",
+   "file": "/pictos/gi/lorc--feathered-wing.svg",
+   "label": "feathered wing",
+   "author": "lorc",
+   "keywords": [
+    "aile",
+    "feathered",
+    "plume",
+    "wing"
+   ],
+   "usedFor": [
+    "Featherstep"
+   ],
+   "credit": "feathered wing — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--fire-axe",
+   "file": "/pictos/gi/lorc--fire-axe.svg",
+   "label": "fire axe",
+   "author": "lorc",
+   "keywords": [
+    "axe",
+    "feu",
+    "fire",
+    "hache",
+    "hache de feu"
+   ],
+   "usedFor": [
+    "Furie de Fragarach",
+    "ulti"
+   ],
+   "credit": "fire axe — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--fire-dash",
+   "file": "/pictos/gi/lorc--fire-dash.svg",
+   "label": "fire dash",
+   "author": "lorc",
+   "keywords": [
+    "dash",
+    "feu",
+    "fire",
+    "ruée",
+    "ruée de feu"
+   ],
+   "usedFor": [
+    "Charge Destructrice",
+    "Mirage step",
+    "Rituel du Feu",
+    "Ruée Tranchante",
+    "Traversée Sanglante"
+   ],
+   "credit": "fire dash — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--fire-silhouette",
+   "file": "/pictos/gi/lorc--fire-silhouette.svg",
+   "label": "fire silhouette",
+   "author": "lorc",
+   "keywords": [
+    "feu",
+    "fire",
+    "silhouette"
+   ],
+   "usedFor": [
+    "Rosa Incendia"
+   ],
+   "credit": "fire silhouette — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--fizzing-flask",
+   "file": "/pictos/gi/lorc--fizzing-flask.svg",
+   "label": "fizzing flask",
+   "author": "lorc",
+   "keywords": [
+    "fiole",
+    "fizzing",
+    "flask",
+    "pétillant"
+   ],
+   "usedFor": [
+    "Capture Alchimique",
+    "Transfert Vital",
+    "Vol de vie"
+   ],
+   "credit": "fizzing flask — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--flame-spin",
+   "file": "/pictos/gi/lorc--flame-spin.svg",
+   "label": "flame spin",
+   "author": "lorc",
+   "keywords": [
+    "flame",
+    "flamme",
+    "spin",
+    "tourbillon de feu",
+    "tourner"
+   ],
+   "usedFor": [
+    "Lion Claw"
+   ],
+   "credit": "flame spin — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--flaming-claw",
+   "file": "/pictos/gi/lorc--flaming-claw.svg",
+   "label": "flaming claw",
+   "author": "lorc",
+   "keywords": [
+    "claw",
+    "enflammé",
+    "flaming",
+    "griffe"
+   ],
+   "usedFor": [
+    "Boules de feu",
+    "Ô Flammy!"
+   ],
+   "credit": "flaming claw — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--floating-crystal",
+   "file": "/pictos/gi/lorc--floating-crystal.svg",
+   "label": "floating crystal",
+   "author": "lorc",
+   "keywords": [
+    "cristal",
+    "crystal",
+    "floating",
+    "flottant"
+   ],
+   "usedFor": [
+    "Module Holographique"
+   ],
+   "credit": "floating crystal — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--flowers",
+   "file": "/pictos/gi/lorc--flowers.svg",
+   "label": "flowers",
+   "author": "lorc",
+   "keywords": [
+    "fleurs",
+    "flowers"
+   ],
+   "usedFor": [
+    "Rosa Penitentia",
+    "Totem des Petales"
+   ],
+   "credit": "flowers — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--fluffy-trefoil",
+   "file": "/pictos/gi/lorc--fluffy-trefoil.svg",
+   "label": "fluffy trefoil",
+   "author": "lorc",
+   "keywords": [
+    "duveteux",
+    "fluffy",
+    "trefoil",
+    "trèfle"
+   ],
+   "usedFor": [
+    "Hellstrength",
+    "Suggestion"
+   ],
+   "credit": "fluffy trefoil — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--frankenstein-creature",
+   "file": "/pictos/gi/lorc--frankenstein-creature.svg",
+   "label": "frankenstein creature",
+   "author": "lorc",
+   "keywords": [
+    "creature",
+    "créature",
+    "frankenstein"
+   ],
+   "usedFor": [
+    "Danse fusionnelle",
+    "Deathmorph"
+   ],
+   "credit": "frankenstein creature — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--frontal-lobe",
+   "file": "/pictos/gi/lorc--frontal-lobe.svg",
+   "label": "frontal lobe",
+   "author": "lorc",
+   "keywords": [
+    "cerveau",
+    "frontal",
+    "lobe"
+   ],
+   "usedFor": [
+    "Ping"
+   ],
+   "credit": "frontal lobe — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--frozen-block",
+   "file": "/pictos/gi/lorc--frozen-block.svg",
+   "label": "frozen block",
+   "author": "lorc",
+   "keywords": [
+    "block",
+    "frozen",
+    "gelé"
+   ],
+   "usedFor": [
+    "Enchantement glacial"
+   ],
+   "credit": "frozen block — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--gem-pendant",
+   "file": "/pictos/gi/lorc--gem-pendant.svg",
+   "label": "gem pendant",
+   "author": "lorc",
+   "keywords": [
+    "gem",
+    "gemme",
+    "pendant",
+    "pendentif"
+   ],
+   "usedFor": [
+    "Tempête élémentaire"
+   ],
+   "credit": "gem pendant — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--ghost-ally",
+   "file": "/pictos/gi/lorc--ghost-ally.svg",
+   "label": "ghost ally",
+   "author": "lorc",
+   "keywords": [
+    "allié",
+    "allié spectral",
+    "ally",
+    "fantôme",
+    "ghost"
+   ],
+   "usedFor": [
+    "Module Camouflage",
+    "Wallahma’ana"
+   ],
+   "credit": "ghost ally — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--grab",
+   "file": "/pictos/gi/lorc--grab.svg",
+   "label": "grab",
+   "author": "lorc",
+   "keywords": [
+    "grab",
+    "saisir"
+   ],
+   "usedFor": [
+    "Emprise d'Ossuaire",
+    "Piege des ombres",
+    "Racquette",
+    "Stahsk"
+   ],
+   "credit": "grab — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--ground-sprout",
+   "file": "/pictos/gi/lorc--ground-sprout.svg",
+   "label": "ground sprout",
+   "author": "lorc",
+   "keywords": [
+    "ground",
+    "pousse",
+    "sol",
+    "sprout"
+   ],
+   "usedFor": [
+    "Moltenmight",
+    "Racines sismiques",
+    "Tubercule de Pomme de Terre"
+   ],
+   "credit": "ground sprout — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--harpoon-chain",
+   "file": "/pictos/gi/lorc--harpoon-chain.svg",
+   "label": "harpoon chain",
+   "author": "lorc",
+   "keywords": [
+    "chain",
+    "chaîne",
+    "harpon",
+    "harpoon"
+   ],
+   "usedFor": [
+    "Chaîne offensive cumulative",
+    "Coup de Pinceau",
+    "Eclair de Marathon",
+    "Enchaînement sanglant",
+    "Hache Virevoltante"
+   ],
+   "credit": "harpoon chain — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--harpy",
+   "file": "/pictos/gi/lorc--harpy.svg",
+   "label": "harpy",
+   "author": "lorc",
+   "keywords": [
+    "harpie",
+    "harpy"
+   ],
+   "usedFor": [
+    "Totem de l’invocation"
+   ],
+   "credit": "harpy — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--hidden",
+   "file": "/pictos/gi/lorc--hidden.svg",
+   "label": "hidden",
+   "author": "lorc",
+   "keywords": [
+    "caché",
+    "hidden"
+   ],
+   "usedFor": [
+    "Akha",
+    "Camouflage",
+    "Camouflage Naturel",
+    "Illusion transformiste",
+    "Métamorphose",
+    "Transformation Illusoire"
+   ],
+   "credit": "hidden — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--ice-bolt",
+   "file": "/pictos/gi/lorc--ice-bolt.svg",
+   "label": "ice bolt",
+   "author": "lorc",
+   "keywords": [
+    "bolt",
+    "glace",
+    "ice",
+    "trait de glace",
+    "éclair"
+   ],
+   "usedFor": [
+    "Brutalisation",
+    "Fauve Enragée",
+    "Furie du Crapeau",
+    "Multi Attaques",
+    "Rosa Iudicium",
+    "Shadow Lock"
+   ],
+   "credit": "ice bolt — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--imp-laugh",
+   "file": "/pictos/gi/lorc--imp-laugh.svg",
+   "label": "imp laugh",
+   "author": "lorc",
+   "keywords": [
+    "diablotin",
+    "imp",
+    "laugh",
+    "rire"
+   ],
+   "usedFor": [
+    "Fou Rire",
+    "Fou rire"
+   ],
+   "credit": "imp laugh — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--ink-swirl",
+   "file": "/pictos/gi/lorc--ink-swirl.svg",
+   "label": "ink swirl",
+   "author": "lorc",
+   "keywords": [
+    "encre",
+    "ink",
+    "swirl",
+    "tourbillon"
+   ],
+   "usedFor": [
+    "Totem de l’Enmutai"
+   ],
+   "credit": "ink swirl — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--insect-jaws",
+   "file": "/pictos/gi/lorc--insect-jaws.svg",
+   "label": "insect jaws",
+   "author": "lorc",
+   "keywords": [
+    "insect",
+    "insecte",
+    "jaws",
+    "mâchoires"
+   ],
+   "usedFor": [
+    "Dards à toi"
+   ],
+   "credit": "insect jaws — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--juggler",
+   "file": "/pictos/gi/lorc--juggler.svg",
+   "label": "juggler",
+   "author": "lorc",
+   "keywords": [
+    "jongleur",
+    "juggler"
+   ],
+   "usedFor": [
+    "Grab Person",
+    "Télékinésie",
+    "Télékinésie corporelle"
+   ],
+   "credit": "juggler — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--lever",
+   "file": "/pictos/gi/lorc--lever.svg",
+   "label": "lever",
+   "author": "lorc",
+   "keywords": [
+    "lever",
+    "levier"
+   ],
+   "usedFor": [
+    "Propulseurs d’Impact"
+   ],
+   "credit": "lever — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--life-in-the-balance",
+   "file": "/pictos/gi/lorc--life-in-the-balance.svg",
+   "label": "life in the balance",
+   "author": "lorc",
+   "keywords": [
+    "balance",
+    "in",
+    "life",
+    "the",
+    "vie",
+    "vie en balance",
+    "équilibre"
+   ],
+   "usedFor": [
+    "Fool's grace",
+    "Guérison d’Urgence",
+    "Nainbulance",
+    "Purification",
+    "Régénération vitale",
+    "Soin rapide"
+   ],
+   "credit": "life in the balance — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--lightning-bow",
+   "file": "/pictos/gi/lorc--lightning-bow.svg",
+   "label": "lightning bow",
+   "author": "lorc",
+   "keywords": [
+    "arc",
+    "arc de foudre",
+    "bow",
+    "foudre",
+    "lightning"
+   ],
+   "usedFor": [
+    "Coeur de l'orage"
+   ],
+   "credit": "lightning bow — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--lightning-saber",
+   "file": "/pictos/gi/lorc--lightning-saber.svg",
+   "label": "lightning saber",
+   "author": "lorc",
+   "keywords": [
+    "foudre",
+    "lightning",
+    "saber",
+    "sabre"
+   ],
+   "usedFor": [
+    "Scission Tellurique"
+   ],
+   "credit": "lightning saber — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--lightning-storm",
+   "file": "/pictos/gi/lorc--lightning-storm.svg",
+   "label": "lightning storm",
+   "author": "lorc",
+   "keywords": [
+    "foudre",
+    "lightning",
+    "storm",
+    "tempête"
+   ],
+   "usedFor": [
+    "Rituel de l’Orage"
+   ],
+   "credit": "lightning storm — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--lips",
+   "file": "/pictos/gi/lorc--lips.svg",
+   "label": "lips",
+   "author": "lorc",
+   "keywords": [
+    "lips",
+    "lèvres"
+   ],
+   "usedFor": [
+    "insupportable"
+   ],
+   "credit": "lips — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--love-howl",
+   "file": "/pictos/gi/lorc--love-howl.svg",
+   "label": "love howl",
+   "author": "lorc",
+   "keywords": [
+    "amour",
+    "howl",
+    "hurlement",
+    "love"
+   ],
+   "usedFor": [
+    "Soin"
+   ],
+   "credit": "love howl — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--love-song",
+   "file": "/pictos/gi/lorc--love-song.svg",
+   "label": "love song",
+   "author": "lorc",
+   "keywords": [
+    "amour",
+    "chant",
+    "love",
+    "song"
+   ],
+   "usedFor": [
+    "Sirens’s whisper"
+   ],
+   "credit": "love song — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--lyre",
+   "file": "/pictos/gi/lorc--lyre.svg",
+   "label": "lyre",
+   "author": "lorc",
+   "keywords": [
+    "lyre"
+   ],
+   "usedFor": [
+    "Luth"
+   ],
+   "credit": "lyre — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--magic-lamp",
+   "file": "/pictos/gi/lorc--magic-lamp.svg",
+   "label": "magic lamp",
+   "author": "lorc",
+   "keywords": [
+    "lamp",
+    "magic",
+    "magie"
+   ],
+   "usedFor": [
+    "Armure Vivante"
+   ],
+   "credit": "magic lamp — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--magnet",
+   "file": "/pictos/gi/lorc--magnet.svg",
+   "label": "magnet",
+   "author": "lorc",
+   "keywords": [
+    "magnet"
+   ],
+   "usedFor": [
+    "Domaine Magnétique",
+    "Magneto",
+    "Polaris",
+    "Surcharge Magnétique"
+   ],
+   "credit": "magnet — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--mine-explosion",
+   "file": "/pictos/gi/lorc--mine-explosion.svg",
+   "label": "mine explosion",
+   "author": "lorc",
+   "keywords": [
+    "explosion",
+    "mine"
+   ],
+   "usedFor": [
+    "Apothéose",
+    "Blahkurst",
+    "Brûlure Rémanente",
+    "Détonation d'invocation",
+    "Explosion Nécroflamme",
+    "Explosion cinétique"
+   ],
+   "credit": "mine explosion — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--minions",
+   "file": "/pictos/gi/lorc--minions.svg",
+   "label": "minions",
+   "author": "lorc",
+   "keywords": [
+    "minions"
+   ],
+   "usedFor": [
+    "La Darone"
+   ],
+   "credit": "minions — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--minotaur",
+   "file": "/pictos/gi/lorc--minotaur.svg",
+   "label": "minotaur",
+   "author": "lorc",
+   "keywords": [
+    "minotaur"
+   ],
+   "usedFor": [
+    "Totem du Giga Chad"
+   ],
+   "credit": "minotaur — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--moebius-trefoil",
+   "file": "/pictos/gi/lorc--moebius-trefoil.svg",
+   "label": "moebius trefoil",
+   "author": "lorc",
+   "keywords": [
+    "moebius",
+    "trefoil",
+    "trèfle"
+   ],
+   "usedFor": [
+    "Interposition Spectrale",
+    "Sacrifice",
+    "Transfert de dégâts",
+    "Wraithshield"
+   ],
+   "credit": "moebius trefoil — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--moebius-triangle",
+   "file": "/pictos/gi/lorc--moebius-triangle.svg",
+   "label": "moebius triangle",
+   "author": "lorc",
+   "keywords": [
+    "moebius",
+    "triangle"
+   ],
+   "usedFor": [
+    "Chant du Cygne",
+    "Interposition",
+    "Ombre du Flanc",
+    "Personnal space enforcement",
+    "Stop-La-Tatanne",
+    "Éxswip"
+   ],
+   "credit": "moebius triangle — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--monster-grasp",
+   "file": "/pictos/gi/lorc--monster-grasp.svg",
+   "label": "monster grasp",
+   "author": "lorc",
+   "keywords": [
+    "grasp",
+    "monster"
+   ],
+   "usedFor": [
+    "Interposition Nécromantique",
+    "Totem des annimaux blessés"
+   ],
+   "credit": "monster grasp — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--music-spell",
+   "file": "/pictos/gi/lorc--music-spell.svg",
+   "label": "music spell",
+   "author": "lorc",
+   "keywords": [
+    "music",
+    "musique",
+    "sort",
+    "spell"
+   ],
+   "usedFor": [
+    "Sirens’s charm"
+   ],
+   "credit": "music spell — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--nailed-foot",
+   "file": "/pictos/gi/lorc--nailed-foot.svg",
+   "label": "nailed foot",
+   "author": "lorc",
+   "keywords": [
+    "foot",
+    "nailed",
+    "pied"
+   ],
+   "usedFor": [
+    "Somedy said they liked feet?"
+   ],
+   "credit": "nailed foot — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--nailed-head",
+   "file": "/pictos/gi/lorc--nailed-head.svg",
+   "label": "nailed head",
+   "author": "lorc",
+   "keywords": [
+    "head",
+    "nailed"
+   ],
+   "usedFor": [
+    "Lahii’rahmoo"
+   ],
+   "credit": "nailed head — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--needle-jaws",
+   "file": "/pictos/gi/lorc--needle-jaws.svg",
+   "label": "needle jaws",
+   "author": "lorc",
+   "keywords": [
+    "jaws",
+    "mâchoires",
+    "needle"
+   ],
+   "usedFor": [
+    "Morsure sanguinaire"
+   ],
+   "credit": "needle jaws — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--owl",
+   "file": "/pictos/gi/lorc--owl.svg",
+   "label": "owl",
+   "author": "lorc",
+   "keywords": [
+    "hibou",
+    "owl"
+   ],
+   "usedFor": [
+    "Smooth grass"
+   ],
+   "credit": "owl — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--person-in-blizzard",
+   "file": "/pictos/gi/lorc--person-in-blizzard.svg",
+   "label": "person in blizzard",
+   "author": "lorc",
+   "keywords": [
+    "blizzard",
+    "in",
+    "person"
+   ],
+   "usedFor": [
+    "Artefact du Blizzard"
+   ],
+   "credit": "person in blizzard — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--pierced-heart",
+   "file": "/pictos/gi/lorc--pierced-heart.svg",
+   "label": "pierced heart",
+   "author": "lorc",
+   "keywords": [
+    "cœur",
+    "heart",
+    "pierced"
+   ],
+   "usedFor": [
+    "Sacrifice sanguin"
+   ],
+   "credit": "pierced heart — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--pill-drop",
+   "file": "/pictos/gi/lorc--pill-drop.svg",
+   "label": "pill drop",
+   "author": "lorc",
+   "keywords": [
+    "drop",
+    "pill"
+   ],
+   "usedFor": [
+    "Capsule de Secours"
+   ],
+   "credit": "pill drop — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--pirate-skull",
+   "file": "/pictos/gi/lorc--pirate-skull.svg",
+   "label": "pirate skull",
+   "author": "lorc",
+   "keywords": [
+    "crâne",
+    "pirate",
+    "skull"
+   ],
+   "usedFor": [
+    "Soin des cranes"
+   ],
+   "credit": "pirate skull — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--plain-dagger",
+   "file": "/pictos/gi/lorc--plain-dagger.svg",
+   "label": "plain dagger",
+   "author": "lorc",
+   "keywords": [
+    "dagger",
+    "plain"
+   ],
+   "usedFor": [
+    "Coup de grâce",
+    "Kinnaping",
+    "Shadow Strike"
+   ],
+   "credit": "plain dagger — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--poison-bottle",
+   "file": "/pictos/gi/lorc--poison-bottle.svg",
+   "label": "poison bottle",
+   "author": "lorc",
+   "keywords": [
+    "bottle",
+    "poison"
+   ],
+   "usedFor": [
+    "Poason",
+    "Réaction Toxique"
+   ],
+   "credit": "poison bottle — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--portal",
+   "file": "/pictos/gi/lorc--portal.svg",
+   "label": "portal",
+   "author": "lorc",
+   "keywords": [
+    "portal"
+   ],
+   "usedFor": [
+    "Portail",
+    "Taupes tunnelières",
+    "Totem des Réactions"
+   ],
+   "credit": "portal — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--potion-ball",
+   "file": "/pictos/gi/lorc--potion-ball.svg",
+   "label": "potion ball",
+   "author": "lorc",
+   "keywords": [
+    "ball",
+    "balle",
+    "potion"
+   ],
+   "usedFor": [
+    "totem des potions"
+   ],
+   "credit": "potion ball — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--puppet",
+   "file": "/pictos/gi/lorc--puppet.svg",
+   "label": "puppet",
+   "author": "lorc",
+   "keywords": [
+    "puppet"
+   ],
+   "usedFor": [
+    "ElMarioneee’tist",
+    "Totem du Grand Cirque",
+    "Transformation en poupée"
+   ],
+   "credit": "puppet — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--quake-stomp",
+   "file": "/pictos/gi/lorc--quake-stomp.svg",
+   "label": "quake stomp",
+   "author": "lorc",
+   "keywords": [
+    "quake",
+    "stomp"
+   ],
+   "usedFor": [
+    "Chute écrasante",
+    "Écrasement ventral"
+   ],
+   "credit": "quake stomp — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--quick-slash",
+   "file": "/pictos/gi/lorc--quick-slash.svg",
+   "label": "quick slash",
+   "author": "lorc",
+   "keywords": [
+    "quick",
+    "slash"
+   ],
+   "usedFor": [
+    "Coup-Brut",
+    "Cône de Jugement",
+    "Shishi Sonson"
+   ],
+   "credit": "quick slash — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--quill-ink",
+   "file": "/pictos/gi/lorc--quill-ink.svg",
+   "label": "quill ink",
+   "author": "lorc",
+   "keywords": [
+    "encre",
+    "ink",
+    "quill"
+   ],
+   "usedFor": [
+    "Ink Madness"
+   ],
+   "credit": "quill ink — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--raining",
+   "file": "/pictos/gi/lorc--raining.svg",
+   "label": "raining",
+   "author": "lorc",
+   "keywords": [
+    "raining"
+   ],
+   "usedFor": [
+    "Pluie de Stalactites",
+    "Pluie de dagues",
+    "Pétalidrift"
+   ],
+   "credit": "raining — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--reaper-scythe",
+   "file": "/pictos/gi/lorc--reaper-scythe.svg",
+   "label": "reaper scythe",
+   "author": "lorc",
+   "keywords": [
+    "reaper",
+    "scythe"
+   ],
+   "usedFor": [
+    "Faucheuse écarlate",
+    "Récolte du Monde Souterrain"
+   ],
+   "credit": "reaper scythe — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--ringed-beam",
+   "file": "/pictos/gi/lorc--ringed-beam.svg",
+   "label": "ringed beam",
+   "author": "lorc",
+   "keywords": [
+    "beam",
+    "ringed"
+   ],
+   "usedFor": [
+    "Rayon de Soleil"
+   ],
+   "credit": "ringed beam — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--ringing-bell",
+   "file": "/pictos/gi/lorc--ringing-bell.svg",
+   "label": "ringing bell",
+   "author": "lorc",
+   "keywords": [
+    "bell",
+    "ringing"
+   ],
+   "usedFor": [
+    "Demagogie"
+   ],
+   "credit": "ringing bell — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--root-tip",
+   "file": "/pictos/gi/lorc--root-tip.svg",
+   "label": "root tip",
+   "author": "lorc",
+   "keywords": [
+    "root",
+    "tip"
+   ],
+   "usedFor": [
+    "Consécration",
+    "Moltenmight"
+   ],
+   "credit": "root tip — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--rune-stone",
+   "file": "/pictos/gi/lorc--rune-stone.svg",
+   "label": "rune stone",
+   "author": "lorc",
+   "keywords": [
+    "pierre",
+    "rune",
+    "stone"
+   ],
+   "usedFor": [
+    "Blïms",
+    "Death mark",
+    "Leyline",
+    "Rune d’Attraction"
+   ],
+   "credit": "rune stone — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--sacrificial-dagger",
+   "file": "/pictos/gi/lorc--sacrificial-dagger.svg",
+   "label": "sacrificial dagger",
+   "author": "lorc",
+   "keywords": [
+    "dagger",
+    "sacrificial"
+   ],
+   "usedFor": [
+    "Rituel du Sacrifice"
+   ],
+   "credit": "sacrificial dagger — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--salamander",
+   "file": "/pictos/gi/lorc--salamander.svg",
+   "label": "salamander",
+   "author": "lorc",
+   "keywords": [
+    "salamander"
+   ],
+   "usedFor": [
+    "Totem de la Peau Corrosive"
+   ],
+   "credit": "salamander — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--saphir",
+   "file": "/pictos/gi/lorc--saphir.svg",
+   "label": "saphir",
+   "author": "lorc",
+   "keywords": [
+    "saphir"
+   ],
+   "usedFor": [
+    "Shadow Drain",
+    "Vol de Vie"
+   ],
+   "credit": "saphir — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--screaming",
+   "file": "/pictos/gi/lorc--screaming.svg",
+   "label": "screaming",
+   "author": "lorc",
+   "keywords": [
+    "screaming"
+   ],
+   "usedFor": [
+    "Rage dissonante"
+   ],
+   "credit": "screaming — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--scroll-unfurled",
+   "file": "/pictos/gi/lorc--scroll-unfurled.svg",
+   "label": "scroll unfurled",
+   "author": "lorc",
+   "keywords": [
+    "scroll",
+    "unfurled"
+   ],
+   "usedFor": [
+    "Oui, Patron !"
+   ],
+   "credit": "scroll unfurled — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--shadow-follower",
+   "file": "/pictos/gi/lorc--shadow-follower.svg",
+   "label": "shadow follower",
+   "author": "lorc",
+   "keywords": [
+    "follower",
+    "shadow"
+   ],
+   "usedFor": [
+    "Death Shadow"
+   ],
+   "credit": "shadow follower — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--shark-jaws",
+   "file": "/pictos/gi/lorc--shark-jaws.svg",
+   "label": "shark jaws",
+   "author": "lorc",
+   "keywords": [
+    "jaws",
+    "mâchoires",
+    "shark"
+   ],
+   "usedFor": [
+    "Morsure Frénétique"
+   ],
+   "credit": "shark jaws — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--sharped-teeth-skull",
+   "file": "/pictos/gi/lorc--sharped-teeth-skull.svg",
+   "label": "sharped teeth skull",
+   "author": "lorc",
+   "keywords": [
+    "crâne",
+    "sharped",
+    "skull",
+    "teeth"
+   ],
+   "usedFor": [
+    "Cranes mordeurs"
+   ],
+   "credit": "sharped teeth skull — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--skull-mask",
+   "file": "/pictos/gi/lorc--skull-mask.svg",
+   "label": "skull mask",
+   "author": "lorc",
+   "keywords": [
+    "crâne",
+    "mask",
+    "masque",
+    "skull"
+   ],
+   "usedFor": [
+    "Death Omen"
+   ],
+   "credit": "skull mask — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--snowing",
+   "file": "/pictos/gi/lorc--snowing.svg",
+   "label": "snowing",
+   "author": "lorc",
+   "keywords": [
+    "snowing"
+   ],
+   "usedFor": [
+    "Punition des partisans"
+   ],
+   "credit": "snowing — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--spark-spirit",
+   "file": "/pictos/gi/lorc--spark-spirit.svg",
+   "label": "spark spirit",
+   "author": "lorc",
+   "keywords": [
+    "spark",
+    "spirit"
+   ],
+   "usedFor": [
+    "Avatar Spectral",
+    "Spirit, HELP!",
+    "The Watcher",
+    "Totem Sentinel"
+   ],
+   "credit": "spark spirit — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--spear-hook",
+   "file": "/pictos/gi/lorc--spear-hook.svg",
+   "label": "spear hook",
+   "author": "lorc",
+   "keywords": [
+    "hook",
+    "spear"
+   ],
+   "usedFor": [
+    "Lance Foudroyante"
+   ],
+   "credit": "spear hook — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--spill",
+   "file": "/pictos/gi/lorc--spill.svg",
+   "label": "spill",
+   "author": "lorc",
+   "keywords": [
+    "spill"
+   ],
+   "usedFor": [
+    "Rosa Sanguis"
+   ],
+   "credit": "spill — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--spinning-sword",
+   "file": "/pictos/gi/lorc--spinning-sword.svg",
+   "label": "spinning sword",
+   "author": "lorc",
+   "keywords": [
+    "spinning",
+    "sword",
+    "épée"
+   ],
+   "usedFor": [
+    "Lame Orbitaire"
+   ],
+   "credit": "spinning sword — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--splashy-stream",
+   "file": "/pictos/gi/lorc--splashy-stream.svg",
+   "label": "splashy stream",
+   "author": "lorc",
+   "keywords": [
+    "splashy",
+    "stream"
+   ],
+   "usedFor": [
+    "TchouTchou l’Eau"
+   ],
+   "credit": "splashy stream — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--spray",
+   "file": "/pictos/gi/lorc--spray.svg",
+   "label": "spray",
+   "author": "lorc",
+   "keywords": [
+    "spray"
+   ],
+   "usedFor": [
+    "Cocktail corrosif"
+   ],
+   "credit": "spray — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--stomp",
+   "file": "/pictos/gi/lorc--stomp.svg",
+   "label": "stomp",
+   "author": "lorc",
+   "keywords": [
+    "stomp"
+   ],
+   "usedFor": [
+    "Boogie Rebond",
+    "Frappe sismique",
+    "Projection",
+    "Rituel de l’Impact"
+   ],
+   "credit": "stomp — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--surprised-skull",
+   "file": "/pictos/gi/lorc--surprised-skull.svg",
+   "label": "surprised skull",
+   "author": "lorc",
+   "keywords": [
+    "crâne",
+    "skull",
+    "surprised"
+   ],
+   "usedFor": [
+    "Cacophonie"
+   ],
+   "credit": "surprised skull — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--surprised",
+   "file": "/pictos/gi/lorc--surprised.svg",
+   "label": "surprised",
+   "author": "lorc",
+   "keywords": [
+    "surprised"
+   ],
+   "usedFor": [
+    "Attaque stun"
+   ],
+   "credit": "surprised — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--suspicious",
+   "file": "/pictos/gi/lorc--suspicious.svg",
+   "label": "suspicious",
+   "author": "lorc",
+   "keywords": [
+    "suspicious"
+   ],
+   "usedFor": [
+    "Qui est-ce ?",
+    "Sketch"
+   ],
+   "credit": "suspicious — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--sword-array",
+   "file": "/pictos/gi/lorc--sword-array.svg",
+   "label": "sword array",
+   "author": "lorc",
+   "keywords": [
+    "array",
+    "sword",
+    "épée"
+   ],
+   "usedFor": [
+    "Lame Radiante"
+   ],
+   "credit": "sword array — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--sword-spin",
+   "file": "/pictos/gi/lorc--sword-spin.svg",
+   "label": "sword spin",
+   "author": "lorc",
+   "keywords": [
+    "spin",
+    "sword",
+    "tourner",
+    "épée"
+   ],
+   "usedFor": [
+    "Tournoiement Mortel"
+   ],
+   "credit": "sword spin — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--tattered-banner",
+   "file": "/pictos/gi/lorc--tattered-banner.svg",
+   "label": "tattered banner",
+   "author": "lorc",
+   "keywords": [
+    "banner",
+    "tattered"
+   ],
+   "usedFor": [
+    "Burnout"
+   ],
+   "credit": "tattered banner — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--teleport",
+   "file": "/pictos/gi/lorc--teleport.svg",
+   "label": "teleport",
+   "author": "lorc",
+   "keywords": [
+    "teleport",
+    "téléportation"
+   ],
+   "usedFor": [
+    "Cinderstep",
+    "Coup de théatre",
+    "Ender pearl",
+    "Fudohast",
+    "Harb’aah",
+    "Interlude"
+   ],
+   "credit": "teleport — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--templar-heart",
+   "file": "/pictos/gi/lorc--templar-heart.svg",
+   "label": "templar heart",
+   "author": "lorc",
+   "keywords": [
+    "cœur",
+    "heart",
+    "templar"
+   ],
+   "usedFor": [
+    "Bristlehunter",
+    "Ô’krim"
+   ],
+   "credit": "templar heart — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--triorb",
+   "file": "/pictos/gi/lorc--triorb.svg",
+   "label": "triorb",
+   "author": "lorc",
+   "keywords": [
+    "triorb"
+   ],
+   "usedFor": [
+    "Bronzeforce",
+    "Shadow Bind"
+   ],
+   "credit": "triorb — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--turtle",
+   "file": "/pictos/gi/lorc--turtle.svg",
+   "label": "turtle",
+   "author": "lorc",
+   "keywords": [
+    "tortue",
+    "turtle"
+   ],
+   "usedFor": [
+    "Pedrododo"
+   ],
+   "credit": "turtle — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--unstable-projectile",
+   "file": "/pictos/gi/lorc--unstable-projectile.svg",
+   "label": "unstable projectile",
+   "author": "lorc",
+   "keywords": [
+    "projectile",
+    "unstable"
+   ],
+   "usedFor": [
+    "Arcane I"
+   ],
+   "credit": "unstable projectile — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--vanilla-flower",
+   "file": "/pictos/gi/lorc--vanilla-flower.svg",
+   "label": "vanilla flower",
+   "author": "lorc",
+   "keywords": [
+    "fleur",
+    "flower",
+    "vanilla"
+   ],
+   "usedFor": [
+    "Bouquet surprise",
+    "Mandragouffre",
+    "Totem Rosarum"
+   ],
+   "credit": "vanilla flower — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--vine-flower",
+   "file": "/pictos/gi/lorc--vine-flower.svg",
+   "label": "vine flower",
+   "author": "lorc",
+   "keywords": [
+    "fleur",
+    "flower",
+    "vine"
+   ],
+   "usedFor": [
+    "Rosa Ferrum"
+   ],
+   "credit": "vine flower — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--vomiting",
+   "file": "/pictos/gi/lorc--vomiting.svg",
+   "label": "vomiting",
+   "author": "lorc",
+   "keywords": [
+    "vomiting"
+   ],
+   "usedFor": [
+    "Bad trip"
+   ],
+   "credit": "vomiting — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--vortex",
+   "file": "/pictos/gi/lorc--vortex.svg",
+   "label": "vortex",
+   "author": "lorc",
+   "keywords": [
+    "vortex"
+   ],
+   "usedFor": [
+    "Danse des Lames",
+    "Focal Point",
+    "Soulstorm",
+    "Tempête Métallique",
+    "Trou Blanc"
+   ],
+   "credit": "vortex — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--wave-crest",
+   "file": "/pictos/gi/lorc--wave-crest.svg",
+   "label": "wave crest",
+   "author": "lorc",
+   "keywords": [
+    "crest",
+    "vague",
+    "wave"
+   ],
+   "usedFor": [
+    "Cacophonie mentale",
+    "Déferlement Gravitationnel",
+    "L'Echo Spectral",
+    "Onde de Grâce",
+    "Onde de choc",
+    "Onde psychique"
+   ],
+   "credit": "wave crest — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--wave-strike",
+   "file": "/pictos/gi/lorc--wave-strike.svg",
+   "label": "wave strike",
+   "author": "lorc",
+   "keywords": [
+    "strike",
+    "vague",
+    "wave"
+   ],
+   "usedFor": [
+    "Boogie Rebond",
+    "Diffusion mentale",
+    "Fracture",
+    "Nain Sonore"
+   ],
+   "credit": "wave strike — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--web-spit",
+   "file": "/pictos/gi/lorc--web-spit.svg",
+   "label": "web spit",
+   "author": "lorc",
+   "keywords": [
+    "spit",
+    "web"
+   ],
+   "usedFor": [
+    "Totem de l'étreinte"
+   ],
+   "credit": "web spit — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--werewolf",
+   "file": "/pictos/gi/lorc--werewolf.svg",
+   "label": "werewolf",
+   "author": "lorc",
+   "keywords": [
+    "werewolf"
+   ],
+   "usedFor": [
+    "Pack Assault",
+    "Shadowpunch"
+   ],
+   "credit": "werewolf — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--whip",
+   "file": "/pictos/gi/lorc--whip.svg",
+   "label": "whip",
+   "author": "lorc",
+   "keywords": [
+    "whip"
+   ],
+   "usedFor": [
+    "Fouet déplaçant"
+   ],
+   "credit": "whip — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--wing-cloak",
+   "file": "/pictos/gi/lorc--wing-cloak.svg",
+   "label": "wing cloak",
+   "author": "lorc",
+   "keywords": [
+    "aile",
+    "cloak",
+    "wing"
+   ],
+   "usedFor": [
+    "Totem"
+   ],
+   "credit": "wing cloak — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--wolf-head",
+   "file": "/pictos/gi/lorc--wolf-head.svg",
+   "label": "wolf head",
+   "author": "lorc",
+   "keywords": [
+    "head",
+    "loup",
+    "wolf"
+   ],
+   "usedFor": [
+    "Invocation du Loup"
+   ],
+   "credit": "wolf head — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lorc--worried-eyes",
+   "file": "/pictos/gi/lorc--worried-eyes.svg",
+   "label": "worried eyes",
+   "author": "lorc",
+   "keywords": [
+    "eyes",
+    "inquiet",
+    "worried",
+    "yeux"
+   ],
+   "usedFor": [
+    "Between the lines",
+    "Fear",
+    "Fearmonger",
+    "Fuite Instinctive",
+    "Gelda’h",
+    "Hystérie"
+   ],
+   "credit": "worried eyes — lorc, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "lucasms--cloak",
+   "file": "/pictos/gi/lucasms--cloak.svg",
+   "label": "cloak",
+   "author": "lucasms",
+   "keywords": [
+    "cloak"
+   ],
+   "usedFor": [
+    "Le Premier Rôle"
+   ],
+   "credit": "cloak — lucasms, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "sbed--death-skull",
+   "file": "/pictos/gi/sbed--death-skull.svg",
+   "label": "death skull",
+   "author": "sbed",
+   "keywords": [
+    "crâne",
+    "death",
+    "mort",
+    "skull"
+   ],
+   "usedFor": [
+    "Bedra’hh",
+    "Death Feint"
+   ],
+   "credit": "death skull — sbed, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "sbed--falling",
+   "file": "/pictos/gi/sbed--falling.svg",
+   "label": "falling",
+   "author": "sbed",
+   "keywords": [
+    "falling"
+   ],
+   "usedFor": [
+    "Comédie macabre",
+    "Poids du Néant"
+   ],
+   "credit": "falling — sbed, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "sbed--lava",
+   "file": "/pictos/gi/sbed--lava.svg",
+   "label": "lava",
+   "author": "sbed",
+   "keywords": [
+    "lava"
+   ],
+   "usedFor": [
+    "Érosion Volcanique"
+   ],
+   "credit": "lava — sbed, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "sbed--poison-cloud",
+   "file": "/pictos/gi/sbed--poison-cloud.svg",
+   "label": "poison cloud",
+   "author": "sbed",
+   "keywords": [
+    "cloud",
+    "nuage",
+    "poison"
+   ],
+   "usedFor": [
+    "Nuage de Poison"
+   ],
+   "credit": "poison cloud — sbed, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "sbed--shield",
+   "file": "/pictos/gi/sbed--shield.svg",
+   "label": "shield",
+   "author": "sbed",
+   "keywords": [
+    "bouclier",
+    "shield"
+   ],
+   "usedFor": [
+    "Objet défensif",
+    "Totem du rempart tribal"
+   ],
+   "credit": "shield — sbed, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "sbed--spikeball",
+   "file": "/pictos/gi/sbed--spikeball.svg",
+   "label": "spikeball",
+   "author": "sbed",
+   "keywords": [
+    "spikeball"
+   ],
+   "usedFor": [
+    "Déluge d’Armes"
+   ],
+   "credit": "spikeball — sbed, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "seregacthtuf--acid-shield",
+   "file": "/pictos/gi/seregacthtuf--acid-shield.svg",
+   "label": "acid shield",
+   "author": "seregacthtuf",
+   "keywords": [
+    "acid",
+    "bouclier",
+    "shield"
+   ],
+   "usedFor": [
+    "Dissolvant Alchimique"
+   ],
+   "credit": "acid shield — seregacthtuf, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "seregacthtuf--armor-blueprint",
+   "file": "/pictos/gi/seregacthtuf--armor-blueprint.svg",
+   "label": "armor blueprint",
+   "author": "seregacthtuf",
+   "keywords": [
+    "armor",
+    "armure",
+    "blueprint"
+   ],
+   "usedFor": [
+    "Armure Improvisée",
+    "Armure de terre",
+    "Carapace thoracique"
+   ],
+   "credit": "armor blueprint — seregacthtuf, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "seregacthtuf--thought-bubble",
+   "file": "/pictos/gi/seregacthtuf--thought-bubble.svg",
+   "label": "thought bubble",
+   "author": "seregacthtuf",
+   "keywords": [
+    "bubble",
+    "thought"
+   ],
+   "usedFor": [
+    "Gaslighting",
+    "Mentalis",
+    "Partage mental",
+    "gazlight"
+   ],
+   "credit": "thought bubble — seregacthtuf, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "skoll--breaking-chain",
+   "file": "/pictos/gi/skoll--breaking-chain.svg",
+   "label": "breaking chain",
+   "author": "skoll",
+   "keywords": [
+    "breaking",
+    "chain",
+    "chaîne"
+   ],
+   "usedFor": [
+    "Flamme Profanée"
+   ],
+   "credit": "breaking chain — skoll, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "skoll--burning-skull",
+   "file": "/pictos/gi/skoll--burning-skull.svg",
+   "label": "burning skull",
+   "author": "skoll",
+   "keywords": [
+    "burning",
+    "crâne",
+    "skull"
+   ],
+   "usedFor": [
+    "Réincarnation Ossuaire"
+   ],
+   "credit": "burning skull — skoll, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "skoll--fist",
+   "file": "/pictos/gi/skoll--fist.svg",
+   "label": "fist",
+   "author": "skoll",
+   "keywords": [
+    "fist",
+    "poing"
+   ],
+   "usedFor": [
+    "Attraction / Répulsion",
+    "Boite à ressort",
+    "Frappe du Vortex"
+   ],
+   "credit": "fist — skoll, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "skoll--inverted-dice-6",
+   "file": "/pictos/gi/skoll--inverted-dice-6.svg",
+   "label": "inverted dice 6",
+   "author": "skoll",
+   "keywords": [
+    "dice",
+    "dé",
+    "inverted"
+   ],
+   "usedFor": [
+    "Totem de l’esprit hazardeux"
+   ],
+   "credit": "inverted dice 6 — skoll, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "skoll--mounted-knight",
+   "file": "/pictos/gi/skoll--mounted-knight.svg",
+   "label": "mounted knight",
+   "author": "skoll",
+   "keywords": [
+    "knight",
+    "mounted"
+   ],
+   "usedFor": [
+    "Acrosauter",
+    "Carrousel",
+    "Chevauche-Ombre",
+    "Porté risqué"
+   ],
+   "credit": "mounted knight — skoll, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "skoll--pentacle",
+   "file": "/pictos/gi/skoll--pentacle.svg",
+   "label": "pentacle",
+   "author": "skoll",
+   "keywords": [
+    "pentacle"
+   ],
+   "usedFor": [
+    "Le Pacte"
+   ],
+   "credit": "pentacle — skoll, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "skoll--shield-disabled",
+   "file": "/pictos/gi/skoll--shield-disabled.svg",
+   "label": "shield disabled",
+   "author": "skoll",
+   "keywords": [
+    "bouclier",
+    "disabled",
+    "shield"
+   ],
+   "usedFor": [
+    "Onde de répulsion"
+   ],
+   "credit": "shield disabled — skoll, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "willdabeast--chain-lightning",
+   "file": "/pictos/gi/willdabeast--chain-lightning.svg",
+   "label": "chain lightning",
+   "author": "willdabeast",
+   "keywords": [
+    "chain",
+    "chaîne",
+    "foudre",
+    "lightning"
+   ],
+   "usedFor": [
+    "Charge Fulgurante",
+    "Eclair de Marathon",
+    "Polyglot"
+   ],
+   "credit": "chain lightning — willdabeast, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "willdabeast--orb-wand",
+   "file": "/pictos/gi/willdabeast--orb-wand.svg",
+   "label": "orb wand",
+   "author": "willdabeast",
+   "keywords": [
+    "orb",
+    "orbe",
+    "wand"
+   ],
+   "usedFor": [
+    "Invocation improvisée"
+   ],
+   "credit": "orb wand — willdabeast, game-icons.net (CC BY 3.0)"
+  }
+ ]
+}

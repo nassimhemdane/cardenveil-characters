@@ -1,0 +1,117 @@
+{
+  "Source": "Cardenveil / SRD 5.1 (2014)",
+  "Type": "G Géant",
+  "HP": {
+    "Value": 194,
+    "Notes": ""
+  },
+  "AC": {
+    "Value": 4,
+    "Notes": "Armure passive Cardenveil"
+  },
+  "InitiativeModifier": 4,
+  "InitiativeAdvantage": false,
+  "Speed": [
+    "walk 10 m"
+  ],
+  "Abilities": {
+    "Str": 22,
+    "Dex": 15,
+    "Int": 9,
+    "Cha": 8,
+    "Con": 0,
+    "Wis": 0
+  },
+  "DamageVulnerabilities": [],
+  "DamageResistances": [],
+  "DamageImmunities": [],
+  "ConditionImmunities": [],
+  "Saves": [],
+  "Skills": [
+    {
+      "Name": "Perception",
+      "Modifier": -2
+    }
+  ],
+  "Senses": [
+    "Vision nocturne 20 m"
+  ],
+  "Languages": [
+    "Giant"
+  ],
+  "Challenge": "Major",
+  "Traits": [
+    {
+      "Name": "Seuil de Miss",
+      "Content": "1"
+    },
+    {
+      "Name": "Seuil de Critique",
+      "Content": "Maximum du dé DB; aucun critique sur VB."
+    },
+    {
+      "Name": "Ruptures legendaires (0/Day)",
+      "Content": ""
+    },
+    {
+      "Name": "Ressources",
+      "Content": "2 Actions, 0 Bonus Actions, 0 Reactions."
+    },
+    {
+      "Name": "Profil",
+      "Content": "Niveau 9; rang Major; équivalent 1.35 PJ; Pioche (1)."
+    },
+    {
+      "Name": "Perception et zone de contrôle",
+      "Content": "Seuil de perception 9; zone de contrôle 2 m."
+    },
+    {
+      "Name": "Budget (notes MJ)",
+      "Content": "Vitalité 255 → 194 PV; offensif 27d6; unités A 13.5d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+    },
+    {
+      "Name": "Sens particuliers",
+      "Content": "Vision nocturne 20 m."
+    },
+    {
+      "Name": "Arme / attaque naturelle — Griffes",
+      "Content": "d8+10 Tranchant; F (22); "
+    },
+    {
+      "Name": "Arme / attaque naturelle — Morsure",
+      "Content": "d6+10 Perçant; F (22); "
+    },
+    {
+      "Name": "Odorat aiguisé",
+      "Content": "Avantage à la Perception fondée sur l’odorat."
+    },
+    {
+      "Name": "Régénération",
+      "Content": "Récupère 30 PV au début du round. Feu ou acide : bloque la prochaine régénération. Meurt seulement s’il commence un round à 0 PV sans pouvoir se régénérer."
+    }
+  ],
+  "Actions": [
+    {
+      "Name": "AT (0) — Griffes",
+      "Content": "3 DB Tranchant (d8+10; critique 8). Portée 2 m."
+    },
+    {
+      "Name": "AT (0) — Morsure",
+      "Content": "3 DB Perçant (d6+10; critique 6). Portée 2 m."
+    },
+    {
+      "Name": "R1 (2) — Griffes — renforcé",
+      "Content": "3.5 DB Tranchant (d8+10; critique 8). Portée 2 m."
+    }
+  ],
+  "BonusActions": [],
+  "Reactions": [],
+  "LegendaryActions": [],
+  "MythicActions": [],
+  "Description": "Troll (Troll). Niveau 9, Major. Source SRD 5.1, CR 5. CONVERSION ÉDITORIALE V0.1.",
+  "Player": "",
+  "Version": "3.16.2",
+  "ImageURL": "",
+  "LastUpdateMs": 1797420387785,
+  "CustomFields": []
+}

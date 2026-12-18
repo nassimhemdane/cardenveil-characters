@@ -1,0 +1,1799 @@
+{
+ "source": "web/public/data/bestiaire/*.json (scripts/export_forge_creature_bank.py)",
+ "creatures": 347,
+ "tiers": {
+  "0": {
+   "n": 1,
+   "pvMax": 360,
+   "mouvement": 15,
+   "initiative": 10,
+   "zoneControle": 1.5,
+   "seuilMiss": 1,
+   "seuilCritique": 6,
+   "seuilPerception": 13,
+   "armure": 2,
+   "pioche": 2,
+   "ruptures": 1,
+   "actions": 2,
+   "bonusActions": 1,
+   "reactions": 1,
+   "legendaryActions": null,
+   "legendaryReactions": null,
+   "capacites": 8,
+   "traits": 0,
+   "armes": 1,
+   "niveau": 13,
+   "budgetCaracteristiques": 58,
+   "force": 14,
+   "agilite": 20,
+   "esprit": 16,
+   "social": 8
+  },
+  "1": {
+   "n": 45,
+   "pvMax": 20,
+   "mouvement": 9,
+   "initiative": 4,
+   "zoneControle": 1.5,
+   "seuilMiss": 1,
+   "seuilCritique": 6,
+   "seuilPerception": 9,
+   "armure": 0,
+   "pioche": 0,
+   "ruptures": 0,
+   "actions": 1,
+   "bonusActions": 0,
+   "reactions": 1,
+   "legendaryActions": null,
+   "legendaryReactions": null,
+   "capacites": 2,
+   "traits": 1,
+   "armes": 1,
+   "niveau": 1,
+   "budgetCaracteristiques": 46,
+   "force": 13,
+   "agilite": 15,
+   "esprit": 9,
+   "social": 9
+  },
+  "2": {
+   "n": 69,
+   "pvMax": 60,
+   "mouvement": 9,
+   "initiative": 2,
+   "zoneControle": 1.5,
+   "seuilMiss": 1,
+   "seuilCritique": 8,
+   "seuilPerception": 10,
+   "armure": 1,
+   "pioche": 1,
+   "ruptures": 0,
+   "actions": 1,
+   "bonusActions": 1,
+   "reactions": 1,
+   "legendaryActions": null,
+   "legendaryReactions": null,
+   "capacites": 4,
+   "traits": 1,
+   "armes": 1,
+   "niveau": 4,
+   "budgetCaracteristiques": 49,
+   "force": 14,
+   "agilite": 13,
+   "esprit": 11,
+   "social": 9
+  },
+  "3": {
+   "n": 104,
+   "pvMax": 160,
+   "mouvement": 9,
+   "initiative": 4,
+   "zoneControle": 1.5,
+   "seuilMiss": 1,
+   "seuilCritique": 8,
+   "seuilPerception": 10,
+   "armure": 2,
+   "pioche": 1,
+   "ruptures": 0,
+   "actions": 1,
+   "bonusActions": 1,
+   "reactions": 1,
+   "legendaryActions": null,
+   "legendaryReactions": null,
+   "capacites": 7,
+   "traits": 1,
+   "armes": 1,
+   "niveau": 7,
+   "budgetCaracteristiques": 52,
+   "force": 18,
+   "agilite": 14,
+   "esprit": 10.5,
+   "social": 10
+  },
+  "4": {
+   "n": 97,
+   "pvMax": 160,
+   "mouvement": 9,
+   "initiative": 4,
+   "zoneControle": 1.5,
+   "seuilMiss": 1,
+   "seuilCritique": 8,
+   "seuilPerception": 11,
+   "armure": 2,
+   "pioche": 2,
+   "ruptures": 0,
+   "actions": 1,
+   "bonusActions": 1,
+   "reactions": 1,
+   "legendaryActions": null,
+   "legendaryReactions": null,
+   "capacites": 10,
+   "traits": 2,
+   "armes": 1,
+   "niveau": 13,
+   "budgetCaracteristiques": 58,
+   "force": 19,
+   "agilite": 14,
+   "esprit": 13,
+   "social": 12
+  },
+  "5": {
+   "n": 26,
+   "pvMax": 380,
+   "mouvement": 10,
+   "initiative": 2,
+   "zoneControle": 3,
+   "seuilMiss": 1,
+   "seuilCritique": 10,
+   "seuilPerception": 13,
+   "armure": 2,
+   "pioche": 3,
+   "ruptures": 2,
+   "actions": 2,
+   "bonusActions": 1,
+   "reactions": 2,
+   "legendaryActions": null,
+   "legendaryReactions": null,
+   "capacites": 13.5,
+   "traits": 2.5,
+   "armes": 1,
+   "niveau": 19,
+   "budgetCaracteristiques": 64,
+   "force": 17,
+   "agilite": 13,
+   "esprit": 16.5,
+   "social": 15
+  },
+  "6": {
+   "n": 5,
+   "pvMax": 800,
+   "mouvement": 13,
+   "initiative": 0,
+   "zoneControle": 1.5,
+   "seuilMiss": 1,
+   "seuilCritique": 7,
+   "seuilPerception": 14,
+   "armure": 4,
+   "pioche": 5,
+   "ruptures": 0,
+   "actions": 4,
+   "bonusActions": 1,
+   "reactions": 2,
+   "legendaryActions": null,
+   "legendaryReactions": null,
+   "capacites": 13,
+   "traits": 3,
+   "armes": 2,
+   "niveau": 25,
+   "budgetCaracteristiques": 70,
+   "force": 24,
+   "agilite": 11,
+   "esprit": 18,
+   "social": 19
+  }
+ },
+ "codesByTier": {
+  "0": {
+   "AT": 3,
+   "R2": 1,
+   "N3": 1,
+   "N1": 1,
+   "—": 1,
+   "N2": 1
+  },
+  "1": {
+   "AT": 63,
+   "N1": 22,
+   "R1": 18,
+   "—": 5,
+   "N2": 5,
+   "R2": 3
+  },
+  "2": {
+   "AT": 87,
+   "R1": 83,
+   "N1": 58,
+   "R2": 33,
+   "—": 11,
+   "N2": 10,
+   "R3": 8,
+   "N3": 2
+  },
+  "3": {
+   "R1": 166,
+   "AT": 161,
+   "N1": 133,
+   "R2": 82,
+   "N2": 78,
+   "R3": 51,
+   "N3": 26,
+   "—": 19
+  },
+  "4": {
+   "R1": 242,
+   "N1": 208,
+   "AT": 157,
+   "N2": 110,
+   "R2": 100,
+   "R3": 75,
+   "N3": 31,
+   "—": 30
+  },
+  "5": {
+   "R1": 84,
+   "N2": 61,
+   "N1": 56,
+   "AT": 45,
+   "R2": 35,
+   "R3": 29,
+   "N3": 19,
+   "—": 10
+  },
+  "6": {
+   "AT": 13,
+   "N1": 9,
+   "R1": 9,
+   "N2": 8,
+   "R3": 8,
+   "N3": 4,
+   "R2": 3,
+   "—": 1
+  }
+ },
+ "damage": {
+  "AT/DB": {
+   "n": 365,
+   "median": 2.5
+  },
+  "AT/VB": {
+   "n": 157,
+   "median": 6
+  },
+  "N1/DB": {
+   "n": 46,
+   "median": 1
+  },
+  "N1/VB": {
+   "n": 40,
+   "median": 3.5
+  },
+  "N2/DB": {
+   "n": 31,
+   "median": 1.5
+  },
+  "N2/VB": {
+   "n": 35,
+   "median": 7
+  },
+  "N3/DB": {
+   "n": 12,
+   "median": 2
+  },
+  "N3/VB": {
+   "n": 22,
+   "median": 8
+  },
+  "R1/DB": {
+   "n": 339,
+   "median": 2.5
+  },
+  "R1/VB": {
+   "n": 285,
+   "median": 7
+  },
+  "R2/DB": {
+   "n": 114,
+   "median": 3.5
+  },
+  "R2/VB": {
+   "n": 151,
+   "median": 13
+  },
+  "R3/DB": {
+   "n": 76,
+   "median": 3.5
+  },
+  "R3/VB": {
+   "n": 108,
+   "median": 19
+  }
+ },
+ "dcByTier": {
+  "1": 15,
+  "2": 15,
+  "3": 18,
+  "4": 19,
+  "5": 18,
+  "6": 19
+ },
+ "usageByCode": {
+  "AT": {
+   "Action": 369,
+   "Réaction": 92,
+   "Bonus Action": 68
+  },
+  "N1": {
+   "Bonus Action": 230,
+   "Réaction": 160,
+   "Action": 97
+  },
+  "N2": {
+   "Action": 130,
+   "Bonus Action": 78,
+   "Réaction": 65
+  },
+  "N3": {
+   "Action": 61,
+   "Bonus Action": 17,
+   "Réaction": 5
+  },
+  "R1": {
+   "Action": 398,
+   "Bonus Action": 106,
+   "Réaction": 98
+  },
+  "R2": {
+   "Action": 221,
+   "Bonus Action": 20,
+   "Réaction": 16
+  },
+  "R3": {
+   "Action": 158,
+   "Bonus Action": 10,
+   "Réaction": 3
+  },
+  "—": {
+   "Réaction": 71,
+   "Bonus Action": 6
+  }
+ },
+ "profiles": {
+  "3/force": 60,
+  "4/force": 52,
+  "2/force": 30,
+  "2/agilite": 22,
+  "1/agilite": 21,
+  "3/agilite": 19,
+  "4/esprit": 19,
+  "4/agilite": 15,
+  "1/force": 12,
+  "1/flat": 12,
+  "2/flat": 11,
+  "5/force": 10,
+  "3/social": 9,
+  "3/esprit": 8,
+  "3/flat": 8,
+  "4/flat": 6,
+  "5/esprit": 6,
+  "5/agilite": 5,
+  "6/force": 5,
+  "4/social": 5,
+  "2/esprit": 5,
+  "5/flat": 4,
+  "0/agilite": 1,
+  "2/social": 1,
+  "5/social": 1
+ },
+ "vocabulary": {
+  "damageTypes": [
+   "percant",
+   "tranchant",
+   "contondant",
+   "arcanique",
+   "toxique",
+   "physique",
+   "feu"
+  ],
+  "resistances": [
+   "feu",
+   "contondant",
+   "toxique",
+   "psychique",
+   "tranchant",
+   "glace",
+   "force",
+   "percant",
+   "foudre",
+   "necrotique",
+   "contondant non magiques",
+   "percant non magiques",
+   "tranchant non magiques",
+   "radiant",
+   "contondant non magiques non argentes",
+   "percant non magiques non argentes",
+   "tranchant non magiques non argentes",
+   "tranchant non magique",
+   "toxic",
+   "percant non magique",
+   "thunder",
+   "zone",
+   "fumee",
+   "contondant non magique",
+   "physique"
+  ],
+  "immunities": [
+   "toxique",
+   "frightened",
+   "charmed",
+   "prone",
+   "charme",
+   "psychique",
+   "paralyzed",
+   "effraye",
+   "exhaustion",
+   "necrotique",
+   "foudre",
+   "feu",
+   "blinded",
+   "deafened",
+   "paralyse",
+   "tranchant",
+   "petrified",
+   "apeure",
+   "immobilise",
+   "glace",
+   "contondant",
+   "percant",
+   "thunder",
+   "stun",
+   "repousse",
+   "a terre",
+   "amorphe",
+   "aterre",
+   "grappled",
+   "aveugle",
+   "stunned",
+   "a terre (en armure)",
+   "fear",
+   "control",
+   "non-magical attacks",
+   "attire",
+   "souleve",
+   "agrippee",
+   "repoussee",
+   "immobilisee"
+  ],
+  "vulnerabilities": [
+   "feu",
+   "foudre",
+   "glace",
+   "radiant",
+   "contondant",
+   "eau",
+   "necrotique",
+   "frost",
+   "tonnerre",
+   "force",
+   "psychique",
+   "shock",
+   "toxique",
+   "toxic",
+   "dissipation magique"
+  ],
+  "sizes": [
+   "M",
+   "G",
+   "P",
+   "TG",
+   "Gigantesque",
+   "Gig"
+  ],
+  "types": [
+   "Humanoïde",
+   "Mort-vivant",
+   "Bête",
+   "Monstruosité",
+   "Construct",
+   "Géant",
+   "Plante",
+   "Dragon",
+   "Aberration",
+   "Vase",
+   "Élémentaire",
+   "Boss — Construct",
+   "Vase / créature amorphe",
+   "Sporelin",
+   "Swarm",
+   "Orc",
+   "Humanoïde — Fanatique",
+   "Boss — Humanoïde (Tieffelin) Stratège",
+   "Humanoid (Crucible Knight)",
+   "High Elf",
+   "Monstre — Construct de pierre",
+   "Beast",
+   "Mort-vivant de cire",
+   "Humanoïde abyssal",
+   "Boss — Dragon Ancien",
+   "Boss — Arthropode tisseur",
+   "Giant Boss",
+   "Construct Boss",
+   "Elf",
+   "Élite — Dragon royal",
+   "Créature visqueuse — Extension de Thalos",
+   "Beast Warrior — Bélier",
+   "Boeuf",
+   "Gardien — Chien de guerre",
+   "Humanoid Boss",
+   "Demon",
+   "Beast — Cerf",
+   "Humanoid — Assassin mobile (Cintra)",
+   "Humanoid — Instigateur (Cleagor)"
+  ],
+  "movement": [
+   "Marche",
+   "Vol",
+   "Escalade",
+   "Nage",
+   "Fouissement",
+   "Téléportation"
+  ],
+  "senses": [
+   "Darkvision",
+   "Vision nocturne",
+   "Perception aveugle",
+   "Vision dans le noir",
+   "Passive perception 10",
+   "Blindsight",
+   "Passive perception 13",
+   "Passive perception 12",
+   "Tremorsense",
+   "Passive perception 9",
+   "Vision",
+   "Passive perception 15",
+   "Passive perception 11",
+   "Passive perception 14",
+   "Passive perception 6",
+   "Truesight",
+   "Perception des vibrations",
+   "Passive perception 18",
+   "Passive perception 16",
+   "Vision normale",
+   "Perception passive 10",
+   "Passive perception 21",
+   "Passive perception 20",
+   "Perception",
+   "Odorat aigu",
+   "True sight",
+   "Passive perception 17",
+   "Vision amphibienne",
+   "Voit dans l'abysse",
+   "Magical perception",
+   "Perception de surface aquatique",
+   "Passive perception 19",
+   "Ouïe surnaturelle",
+   "Vision aveugle",
+   "Keen smell",
+   "Normal vision",
+   "Tactical awareness",
+   "Vision nocturne :",
+   "Vision véritable :",
+   "Vision totale 360°"
+  ],
+  "weaponProperties": [
+   "Finesse",
+   "Deux mains",
+   "Allonge",
+   "Brutalité",
+   "Légère",
+   "Rempart",
+   "Garde",
+   "Perforant",
+   "Polyvalente",
+   "Magique",
+   "Fluide",
+   "Recharge",
+   "Lancer"
+  ],
+  "saveSkills": [
+   "acrobaties",
+   "athletisme",
+   "resilience",
+   "perspicacite",
+   "arcanes"
+  ],
+  "saveEffects": [
+   "Moitié des dégâts.",
+   "Aucun contrôle ; dégâts éventuels selon la description.",
+   "Aucun effet.",
+   "Selon la description.",
+   "Dégâts seuls.",
+   "Moitié des dégâts ; autres effets selon la description.",
+   "moitié des dégâts",
+   "Moitié des dégâts",
+   "ATerre",
+   "Moitié des dégâts ; pas de Ralentissement.",
+   "Immobilise",
+   "Effraye 1 round",
+   "réduction des PV max égale aux dégâts subis jusqu’au repos long",
+   "Agrippe",
+   "Conserve son arme.",
+   "Immobilise et ne peut agir pendant 1 round",
+   "Aucun effet",
+   "Moitié des dégâts de zone.",
+   "Évite la saisie.",
+   "moitié des dégâts et pas de poussée",
+   "Dégâts seuls ; l’Action se poursuit.",
+   "repousse la cible de 2 m sur un côté",
+   "annule dégâts et ATerre",
+   "moitié des dégâts sans projection",
+   "repoussées hors de son espace",
+   "Aucun dégât ni effroi",
+   "Ni saisie ni dégâts.",
+   "Moitié des dégâts ; aucun contrôle.",
+   "Moitié des dégâts ; pas de Germination.",
+   "Moitié des dégâts, fleur détruite.",
+   "Moitié des dégâts des deux impacts de zone.",
+   "Aucune immobilisation.",
+   "Aucun dégât ni perte de Réaction.",
+   "malédiction : plus aucun soin",
+   "réduction des PV max égale aux dégâts réellement subis jusqu’au repos long",
+   "Force -1d4 jusqu’au repos court ou long",
+   "moitié de la composante Toxique",
+   "Agrippe et Immobilise",
+   "régurgite les victimes (ATerre à 3 m)",
+   "Moitié des dégâts, pas d’aveuglement."
+  ],
+  "triggers": [
+   "Déclencheur selon la description.",
+   "Une attaque cible la créature.",
+   "Une attaque d’opportunité est déclenchée.",
+   "Une attaque d'opportunité est déclenchée.",
+   "Le Blob reçoit une attaque infligeant des dégâts physiques.",
+   "Artichaut reçoit une attaque.",
+   "Le garde reçoit une attaque qu’il peut parer.",
+   "Le Veilleur reçoit une attaque qu’il peut parer.",
+   "Le Veilleur est ciblé par une attaque, un Veilleur allié à 5 m ou moins.",
+   "Lorsqu'il est ciblé par une attaque alors qu'il vole, l'Aigle Humanoïde peut se déplacer de 5 m",
+   "After an ally attacks, Albin can attack without adding his Strength modifier",
+   "If an enemy misses Albin with a melee attack, he can redirect their momentum, pushing them away",
+   "Si Ankazyth voit un PJ lancer un sort, il peut lui faire oublier ce sort jusqu’à un repos court",
+   "Lorsqu'une creature a 18 m effectue un jet d'attaque ou utilise une capacite, elle subit Desavantage",
+   "Si touchée: se hisse 3m vers le plafond (sans oppAtk)",
+   "When hit, creates a 3 m ring of fire; creatures inside take 4d10 fire",
+   "Quand le Roi Lear inflige des dégâts de Force : les rend élémentaires (feu/glace/foudre/poison) +2d10 dmg du type choisi",
+   "Azedin est ciblé par une attaque qu’il peut parer.",
+   "Azedin reçoit une attaque de mêlée qu’il peut parer.",
+   "Un projectile physique ou magique cible Azedin.",
+   "si une cible se deplace dans un rayon de 18m, un mouton se deplace de 3m puis attaque (3d6) et applique aTerre",
+   "Quand une attaque de melee le rate, effectue immediatement une Auto-attaque",
+   "Quand il subit des degats, reduit ceux-ci de 2d6",
+   "Si Zundryl est ciblé : Broka frappe l’agresseur, 2d10 contondants",
+   "Si allié adjacent attaqué : bond sur l’assaillant",
+   "Si une cible quitte sa portée, attaque d’opportunité immédiate",
+   "After an ally attacks, Brug can attack without adding his Strength modifier",
+   "If Brug is hit by an attack, he can tense his gut, absorbing part of the impact",
+   "Lorsqu'un allié à 10 m effectue un jet de sauvegarde, il obtient avantage",
+   "Quand une créature entre dans la portée de Camille, son déplacement s'arrête",
+   "Une créature dans sa zone de contrôle effectue une Action.",
+   "Quand une attaque de mêlée visible le touche : réduit les dégâts de 7.",
+   "Si frappé en mêlée, fissure le sol",
+   "Lorsqu'un allié utilise une attaque de zone, le Capra Demon peut immédiatement utiliser la même attaque avec la moitié des dégâts",
+   "Lorsqu'elle est ciblée par une attaque, Caroline peut sacrifier une créature qu'elle contrôle située à 5 m",
+   "Quand une attaque de mêlée visible le touche : réduit les dégâts de 8.",
+   "Une créature infestée se déplace à 10 m ou moins d'un mur.",
+   "When hit by a melee attack, immediately attack with hache for 1d12 slashing",
+   "Quand un garde est touché, il attaque immédiatement",
+   "Si un ennemi rate une attaque, riposte: 3d10 perf"
+  ],
+  "weaponDice": [
+   "8",
+   "10",
+   "12",
+   "6",
+   "4"
+  ]
+ },
+ "examples": {
+  "AT/Action": [
+   {
+    "name": "Attaque de base",
+    "creature": "Abomination Slave",
+    "tier": 1,
+    "profile": "force",
+    "damage": [
+     "2 VB"
+    ],
+    "description": "2d6 VB dégâts contondants. Cible à 3 m."
+   },
+   {
+    "name": "Frappe abyssale",
+    "creature": "Abyss Watcher",
+    "tier": 5,
+    "profile": "agilite",
+    "damage": [
+     "3 DB"
+    ],
+    "description": "3 DB tranchants, portée 3 m. P2 : ajoute 4d6 VB de feu."
+   },
+   {
+    "name": "Attaque de base — Bite",
+    "creature": "Adult Black Dragon 2",
+    "tier": 5,
+    "profile": "force",
+    "damage": [
+     "4.0 DB"
+    ],
+    "description": "Attaque directe sans effet additionnel. Dégâts : 4 DB percant. Portée : 3 m."
+   },
+   {
+    "name": "Attaque de base",
+    "creature": "Aigle geant",
+    "tier": 4,
+    "profile": "agilite",
+    "damage": [
+     "2.5 DB"
+    ],
+    "description": "2,5 DB dégâts tranchants avec ses serres ou son bec."
+   },
+   {
+    "name": "Basic Attack: Verdant Branch",
+    "creature": "Albin",
+    "tier": 3,
+    "profile": "agilite",
+    "damage": [
+     "5.5 DB"
+    ],
+    "description": "Albin strikes with his quarterstaff. Dégâts : 5,5 DB bludgeoning damage."
+   }
+  ],
+  "AT/Bonus Action": [
+   {
+    "name": "Attaque de dague",
+    "creature": "Abyss Watcher",
+    "tier": 5,
+    "profile": "agilite",
+    "damage": [
+     "2 DB"
+    ],
+    "description": "2 DB perçants, donne Avantage à la prochaine attaque. P2 : deux frappes de 1,5 DB, chacune donne Avantage."
+   },
+   {
+    "name": "Auto-attaque",
+    "creature": "Ancien dragon doré",
+    "tier": 6,
+    "profile": "force",
+    "damage": [
+     "9 VB"
+    ],
+    "description": "9d6 VB feu (sans mod)"
+   },
+   {
+    "name": "Auto-attaque",
+    "creature": "Araignée toile souveraine",
+    "tier": 4,
+    "profile": "force",
+    "damage": [
+     "0.5 DB"
+    ],
+    "description": "0,5 DB perf"
+   },
+   {
+    "name": "Frappe secondaire",
+    "creature": "Artichaut",
+    "tier": 0,
+    "profile": "agilite",
+    "damage": [
+     "1.5 DB"
+    ],
+    "description": "Artichaut effectue une attaque rapide avec l'une de ses épées. Dégâts : 1,5 DB."
+   },
+   {
+    "name": "Auto-attaque - Lame Secondaire",
+    "creature": "Blaidd",
+    "tier": 3,
+    "profile": "agilite",
+    "damage": [
+     "1.0 DB"
+    ],
+    "description": "1 DB degats tranchants."
+   }
+  ],
+  "AT/Réaction": [
+   {
+    "name": "Attaque d’opportunité — Épée",
+    "creature": "Abyss Watcher",
+    "tier": 5,
+    "profile": "agilite",
+    "damage": [
+     "2.5 DB"
+    ],
+    "description": "2,5 DB tranchants. Avantage si la cible est flanquée. P2 : +4d6 VB feu."
+   },
+   {
+    "name": "Attaque d’opportunité — Dague",
+    "creature": "Abyss Watcher",
+    "tier": 5,
+    "profile": "agilite",
+    "damage": [
+     "2 DB"
+    ],
+    "description": "2 DB perçants, Avantage à la prochaine attaque. P2 : deux frappes de 1,5 DB, chacune confère Avantage."
+   },
+   {
+    "name": "OppAtk",
+    "creature": "Ancien dragon doré",
+    "tier": 6,
+    "profile": "force",
+    "damage": [
+     "2.0 DB"
+    ],
+    "description": "Morsure Dégâts : 2 DB."
+   },
+   {
+    "name": "Réflexes foudroyants",
+    "creature": "Anguillin mande-tempête",
+    "tier": 4,
+    "profile": "social",
+    "damage": [],
+    "description": "Contre une attaque de mêlée visible qui le toucherait : réduit les dégâts de 7."
+   },
+   {
+    "name": "Attaque d’Opportunité",
+    "creature": "Ankazyth",
+    "tier": 5,
+    "profile": "esprit",
+    "damage": [
+     "2.5 DB"
+    ],
+    "description": "Frappe contre une créature quittant sa portée (queue ou morsure). Dégâts : 2,5 DB."
+   }
+  ],
+  "N1/Action": [
+   {
+    "name": "Frightful Presence",
+    "creature": "Adult Black Dragon 2",
+    "tier": 5,
+    "profile": "force",
+    "damage": [],
+    "description": "Each creature of the dragon's choice that is within 36 m of the dragon and aware of it must succeed on a DC 17 Wisdom saving throw or become frightened for 1 minute. A creature can"
+   },
+   {
+    "name": "Écrasement de pattes",
+    "creature": "Ancien dragon doré",
+    "tier": 6,
+    "profile": "force",
+    "damage": [
+     "1.5 DB"
+    ],
+    "description": "3m, 1,5 DB cont (DC 24 For ou Stun 1t)"
+   },
+   {
+    "name": "Prise d’écailles",
+    "creature": "Ancien dragon doré",
+    "tier": 6,
+    "profile": "force",
+    "damage": [
+     "1.5 DB"
+    ],
+    "description": "PJ en mêlée: Grap/Restrain (DC 24 Agi), 1,5 DB cont/round"
+   },
+   {
+    "name": "Regard de Terreur",
+    "creature": "Ancien dragon doré",
+    "tier": 6,
+    "profile": "force",
+    "damage": [],
+    "description": "1 PJ, DC 24 Soc, Terrifié 1t (désav contre Dragon)"
+   },
+   {
+    "name": "Nappe de brouillard",
+    "creature": "Anguillin mande-tempête",
+    "tier": 4,
+    "profile": "social",
+    "damage": [],
+    "description": "Sphère de brouillard de 6 m de rayon à 40 m : zone fortement obscurcie. Concentration, jusqu’à 1 heure."
+   }
+  ],
+  "N1/Bonus Action": [
+   {
+    "name": "Step of the Wind",
+    "creature": "Albin",
+    "tier": 3,
+    "profile": "agilite",
+    "damage": [],
+    "description": "Albin uses the wind to enhance his speed, allowing him to move an additional 6m without provoking opportunity attacks."
+   },
+   {
+    "name": "Fragment d’Oubli",
+    "creature": "Ankazyth",
+    "tier": 5,
+    "profile": "esprit",
+    "damage": [],
+    "description": "Tout le monde dans un cone oublie sa réaction."
+   },
+   {
+    "name": "Note effrayante",
+    "creature": "Annonceur",
+    "tier": 3,
+    "profile": "social",
+    "damage": [
+     "3 VB"
+    ],
+    "description": "3d6 VB degats psychiques. Cible a 10 m. La cible est Apeuree jusqu'au debut de son prochain tour."
+   },
+   {
+    "name": "Cloisonnement Rapide",
+    "creature": "Arachnobot",
+    "tier": 2,
+    "profile": "agilite",
+    "damage": [],
+    "description": "Déplacement 6m sans AoO."
+   },
+   {
+    "name": "Bond sur fil",
+    "creature": "Araignée toile souveraine",
+    "tier": 4,
+    "profile": "force",
+    "damage": [],
+    "description": "Se déplace 6m le long d’un fil (sans oppAtk)"
+   }
+  ],
+  "N1/Réaction": [
+   {
+    "name": "Esquive aérienne",
+    "creature": "Aigle geant",
+    "tier": 4,
+    "profile": "agilite",
+    "damage": [],
+    "description": "Lorsqu'il est ciblé par une attaque alors qu'il vole, l'Aigle Humanoïde peut se déplacer de 5 m."
+   },
+   {
+    "name": "Flowing Counter",
+    "creature": "Albin",
+    "tier": 3,
+    "profile": "agilite",
+    "damage": [],
+    "description": "If an enemy misses Albin with a melee attack, he can redirect their momentum, pushing them away. The attacker must succeed on a DC 14 Acrobatics save or be pushed 3m away."
+   },
+   {
+    "name": "Coup de queue expulsif",
+    "creature": "Ancien dragon doré",
+    "tier": 6,
+    "profile": "force",
+    "damage": [],
+    "description": "En réaction à une mêlée: Push 9m (DC 24 For), peut expulser hors arène"
+   },
+   {
+    "name": "Recul sur fil",
+    "creature": "Araignée toile souveraine",
+    "tier": 4,
+    "profile": "force",
+    "damage": [],
+    "description": "Si touchée: se hisse 3m vers le plafond (sans oppAtk)"
+   },
+   {
+    "name": "Block damage",
+    "creature": "Archer Skeleton",
+    "tier": 1,
+    "profile": "agilite",
+    "damage": [],
+    "description": "can block up to 1= 1 damage."
+   }
+  ],
+  "N2/Action": [
+   {
+    "name": "Detect",
+    "creature": "Adult Black Dragon 2",
+    "tier": 5,
+    "profile": "force",
+    "damage": [],
+    "description": "The dragon makes a Wisdom (Perception) check."
+   },
+   {
+    "name": "Tail Attack",
+    "creature": "Adult Black Dragon 2",
+    "tier": 5,
+    "profile": "force",
+    "damage": [],
+    "description": "The dragon makes a tail attack."
+   },
+   {
+    "name": "Wing Attack",
+    "creature": "Adult Black Dragon 2",
+    "tier": 5,
+    "profile": "force",
+    "damage": [
+     "3.5 DB"
+    ],
+    "description": "The dragon beats its wings. Each creature within 3 m of the dragon must succeed on a DC 23 Dexterity saving throw or take 13 (3,5 DB) bludgeoning damage and be knocked prone. The d"
+   },
+   {
+    "name": "Rugissement solaire",
+    "creature": "Ancien dragon doré",
+    "tier": 6,
+    "profile": "force",
+    "damage": [
+     "8 VB"
+    ],
+    "description": "AOE Ø12m, DC 15 Esprit, Stun 1t, 8d6 VB radiant"
+   },
+   {
+    "name": "Vol et Retombée (Phase 2)",
+    "creature": "Ancien dragon doré",
+    "tier": 6,
+    "profile": "force",
+    "damage": [
+     "3.0 DB"
+    ],
+    "description": "Monte en vol et retombe lourdement, AOE Ø12m, 3 DB cont, Prone (DC 24 For)"
+   }
+  ],
+  "N2/Bonus Action": [
+   {
+    "name": "Saisie brutale",
+    "creature": "Abyss Watcher",
+    "tier": 5,
+    "profile": "agilite",
+    "damage": [
+     "4 VB"
+    ],
+    "description": "Agrippe une cible puis la projette sur une autre créature ; Athlétisme DC 16 pour résister. 4d6 VB contondants à l’impact. P2 : la cible projetée devient À terre."
+   },
+   {
+    "name": "Sacrifice",
+    "creature": "Abyss Watcher",
+    "tier": 5,
+    "profile": "agilite",
+    "damage": [],
+    "description": "Détruit un Veilleur secondaire allié et récupère 18 PV."
+   },
+   {
+    "name": "Sweeping Staff",
+    "creature": "Albin",
+    "tier": 3,
+    "profile": "agilite",
+    "damage": [],
+    "description": "Albin performs a low staff sweep, aiming to trip his opponent. The target must succeed on a DC 14 Athletics save or be knocked prone."
+   },
+   {
+    "name": "Silence Cicatrisant",
+    "creature": "Asmod",
+    "tier": 3,
+    "profile": "esprit",
+    "damage": [],
+    "description": "Cible alliée regagne 14 PV mais ne peut plus parler ni réagir pendant 1 tour."
+   },
+   {
+    "name": "Disparition dans le turban",
+    "creature": "Azedin",
+    "tier": 3,
+    "profile": "agilite",
+    "damage": [],
+    "description": "Azedin devient Invisible jusqu’au début de son prochain tour."
+   }
+  ],
+  "N2/Réaction": [
+   {
+    "name": "Bouclier de chair",
+    "creature": "Abyss Watcher",
+    "tier": 5,
+    "profile": "agilite",
+    "damage": [],
+    "description": "P1 uniquement. Un Veilleur allié à 5 m ou moins encaisse les dégâts à sa place."
+   },
+   {
+    "name": "Vol de Sort",
+    "creature": "Ankazyth",
+    "tier": 5,
+    "profile": "esprit",
+    "damage": [],
+    "description": "Si Ankazyth voit un PJ lancer un sort, il peut lui faire oublier ce sort jusqu’à un repos court."
+   },
+   {
+    "name": "Contre-chant",
+    "creature": "Annonceur",
+    "tier": 3,
+    "profile": "social",
+    "damage": [],
+    "description": "Lorsqu'une creature a 18 m effectue un jet d'attaque ou utilise une capacite, elle subit Desavantage. Sauvegarde : athletisme (DC 8). Réussite : Aucun contrôle ; dégâts éventuels s"
+   },
+   {
+    "name": "Déviation",
+    "creature": "Araignée toile souveraine",
+    "tier": 4,
+    "profile": "force",
+    "damage": [],
+    "description": "Proj/sort 12m: toile dévie (DC 8 Dex de l’assaillant)"
+   },
+   {
+    "name": "Redirection Sonique",
+    "creature": "Armagedon",
+    "tier": 4,
+    "profile": "force",
+    "damage": [],
+    "description": "Peut dévier un projectile ou un etre humain . Jet Dex DC 24 pour l'annuler."
+   }
+  ],
+  "N3/Action": [
+   {
+    "name": "Rooted Strike",
+    "creature": "Albin",
+    "tier": 3,
+    "profile": "agilite",
+    "damage": [
+     "3.5 DB"
+    ],
+    "description": "Albin channels the power of the earth, delivering a powerful staff blow reinforced with druidic energy. Dégâts : 3,5 DB bludgeoning damage. The target must succeed on a DC 14 Resil"
+   },
+   {
+    "name": "Créer un spectre",
+    "creature": "Âme-en-peine",
+    "tier": 4,
+    "profile": null,
+    "damage": [],
+    "description": "Humanoïde mort violemment depuis moins de 1 min à 3 m : crée un Spectre sous son contrôle, sur la case du cadavre ou à proximité. Max. 7 spectres; utiliser la fiche Spectre du pack"
+   },
+   {
+    "name": "Explosion aveuglante",
+    "creature": "Ancien dragon doré",
+    "tier": 6,
+    "profile": "force",
+    "damage": [
+     "16 VB"
+    ],
+    "description": "Phase 2 (≤700 HP): AOE Ø12m, DC 15 Con, Aveuglé 1t, 16d6 VB radiant"
+   },
+   {
+    "name": "Engloutissement Méta",
+    "creature": "Ankazyth",
+    "tier": 5,
+    "profile": "esprit",
+    "damage": [
+     "7 VB"
+    ],
+    "description": "Cible à 2m. Jet Force DC 23 ou absorbée. Stun, subit 7d6 VB psychique/tour. Jet Resilience DC 23 pour résister. Autre PJ peut la sortir (Athlétisme ou Arcane DC 23)."
+   },
+   {
+    "name": "Rugissement Dissolvant",
+    "creature": "Ankazyth",
+    "tier": 5,
+    "profile": "esprit",
+    "damage": [],
+    "description": "Cône 12m. Jet Cha DC 23 ou perd un sort/compétence/trait jusqu’au repos court. Réussite : désavantage au prochain jet d’attaque."
+   }
+  ],
+  "N3/Bonus Action": [
+   {
+    "name": "Ecrasement Vicieux",
+    "creature": "Blood Albinauric",
+    "tier": 3,
+    "profile": "force",
+    "damage": [
+     "1.5 DB"
+    ],
+    "description": "1,5 DB degats contondants. Si la cible est A Terre, ajoutez 1 DB degats supplementaires."
+   },
+   {
+    "name": "Ordre de repositionnement",
+    "creature": "Camille",
+    "tier": 4,
+    "profile": "force",
+    "damage": [],
+    "description": "Un allié à 10 m peut immédiatement se déplacer de 5 m sans provoquer d'attaque d'opportunité."
+   },
+   {
+    "name": "Dévorer un chien",
+    "creature": "Capra Demon",
+    "tier": 3,
+    "profile": "agilite",
+    "damage": [],
+    "description": "Tue un Chien démoniaque allié adjacent et récupère 10 PV."
+   },
+   {
+    "name": "Réécriture",
+    "creature": "Erratum",
+    "tier": 4,
+    "profile": "esprit",
+    "damage": [],
+    "description": "Détruit une invocation existante pour en créer immédiatement une nouvelle."
+   },
+   {
+    "name": "Mandragouffre",
+    "creature": "Esterelle",
+    "tier": 4,
+    "profile": "agilite",
+    "damage": [],
+    "description": "Invoque une plante qui engloutit une créature, un objet ou Esterelle elle-même, s’enfouit puis ressort à 18 m ou moins pour recracher sa cible."
+   }
+  ],
+  "N3/Réaction": [
+   {
+    "name": "Retournement d’Histoire (1/combat)",
+    "creature": "Ankazyth",
+    "tier": 5,
+    "profile": "esprit",
+    "damage": [],
+    "description": "Le tour precedent s'est passé differement."
+   },
+   {
+    "name": "Esquiflore",
+    "creature": "Esterelle",
+    "tier": 4,
+    "profile": "agilite",
+    "damage": [],
+    "description": "Dévie un projectile vers une cible de son choix à portée initiale, ou une attaque de mêlée vers une autre cible dans la zone de contrôle de l’attaquant."
+   },
+   {
+    "name": "Champ de Force",
+    "creature": "Evanna",
+    "tier": 3,
+    "profile": "esprit",
+    "damage": [],
+    "description": "Lorsqu’un allié ou elle-même subit des dégâts, Evanna peut utiliser son bouclier pour réduire ces dégâts de 6."
+   },
+   {
+    "name": "Échange d’armes",
+    "creature": "Hulser — voleur insaisissable",
+    "tier": 3,
+    "profile": "agilite",
+    "damage": [],
+    "description": "Échange son arme équipée avec celle d’un adversaire à portée. Escamotage opposé à l’Escamotage de la cible ; échec de la cible : échange immédiat."
+   },
+   {
+    "name": "Âge inversé",
+    "creature": "Jolie",
+    "tier": 5,
+    "profile": "agilite",
+    "damage": [],
+    "description": "Retrouve les PV, la position et les états du début de son tour. Reçoit 1 Germination non dissipable jusqu’à la fin de son prochain tour. Une fois par round."
+   }
+  ],
+  "R1/Action": [
+   {
+    "name": "Cleave",
+    "creature": "Abyss Watcher",
+    "tier": 5,
+    "profile": "agilite",
+    "damage": [
+     "4 DB"
+    ],
+    "description": "Rayon 3 m. 4 DB tranchants. Acrobaties DC 16 pour moitié. P2 : ajoute 4d6 VB de feu."
+   },
+   {
+    "name": "Bite",
+    "creature": "Adult Black Dragon 2",
+    "tier": 5,
+    "profile": "force",
+    "damage": [
+     "4.5 DB",
+     "5 VB"
+    ],
+    "description": "reach 3 m, one target. Dégâts : 4,5 DB piercing damage plus 4 (5d6 VB) acid damage."
+   },
+   {
+    "name": "Claw",
+    "creature": "Adult Black Dragon 2",
+    "tier": 5,
+    "profile": "force",
+    "damage": [
+     "6.0 DB"
+    ],
+    "description": "reach 1,5 m, one target. Dégâts : 6 DB slashing damage."
+   },
+   {
+    "name": "Tail",
+    "creature": "Adult Black Dragon 2",
+    "tier": 5,
+    "profile": "force",
+    "damage": [
+     "5.5 DB"
+    ],
+    "description": "reach 4,5 m, one target. Dégâts : 5,5 DB bludgeoning damage."
+   },
+   {
+    "name": "Serres plongeantes",
+    "creature": "Aigle geant",
+    "tier": 4,
+    "profile": "agilite",
+    "damage": [
+     "3.5 DB"
+    ],
+    "description": "3,5 DB dégâts tranchants. L'Aigle vole jusqu'à 10 m avant d'effectuer l'attaque."
+   }
+  ],
+  "R1/Bonus Action": [
+   {
+    "name": "Dash tranchant",
+    "creature": "Abyss Watcher",
+    "tier": 5,
+    "profile": "agilite",
+    "damage": [
+     "2 DB"
+    ],
+    "description": "Déplacement de 6 m en ligne, 2 DB tranchants aux créatures traversées. P2 : traînée de feu ajoutant 3d6 VB."
+   },
+   {
+    "name": "Attaque Spectrale (Basique)",
+    "creature": "Ankazyth",
+    "tier": 5,
+    "profile": "esprit",
+    "damage": [
+     "3.5 DB"
+    ],
+    "description": "Attaque rapide, 3,5 DB sans modificateur. Ignore les résistances."
+   },
+   {
+    "name": "Cri percant",
+    "creature": "Annonceur",
+    "tier": 3,
+    "profile": "social",
+    "damage": [
+     "6 VB"
+    ],
+    "description": "6d6 VB degats de force. Portee 18 m."
+   },
+   {
+    "name": "Insulte provocatrice",
+    "creature": "Annonceur",
+    "tier": 3,
+    "profile": "social",
+    "damage": [
+     "6 VB"
+    ],
+    "description": "6d6 VB degats psychiques. Cible a 10 m. La cible est Provoquee jusqu'au debut de son prochain tour."
+   },
+   {
+    "name": "Auto-Attack - Secondary Strike",
+    "creature": "archeoforge",
+    "tier": 4,
+    "profile": "force",
+    "damage": [
+     "1.0 DB"
+    ],
+    "description": "Melee attack. 2 + 1 DB damage."
+   }
+  ],
+  "R1/Réaction": [
+   {
+    "name": "Timely Attack Sequence",
+    "creature": "Albin",
+    "tier": 3,
+    "profile": "agilite",
+    "damage": [
+     "5.0 DB"
+    ],
+    "description": "After an ally attacks, Albin can attack without adding his Strength modifier. Dégâts : 5 DB bludgeoning damage."
+   },
+   {
+    "name": "Contre-Attaque Électrique",
+    "creature": "Arachnobot",
+    "tier": 2,
+    "profile": "agilite",
+    "damage": [
+     "4 VB"
+    ],
+    "description": "4d6 VB dégâts électriques."
+   },
+   {
+    "name": "Legendary Reaction - Wall of Fire",
+    "creature": "archeoforge",
+    "tier": 4,
+    "profile": "force",
+    "damage": [
+     "9 VB"
+    ],
+    "description": "When hit, creates a 3 m ring of fire; creatures inside take 9d6 VB fire. ."
+   },
+   {
+    "name": "Appel de thalos",
+    "creature": "Avatar de Bave de Thalos",
+    "tier": 3,
+    "profile": "force",
+    "damage": [
+     "12 VB"
+    ],
+    "description": "effectuent un bond de 5m infligeant 12d6 VB quand thalos appelles"
+   },
+   {
+    "name": "Peau Epaisse",
+    "creature": "Blood Albinauric",
+    "tier": 3,
+    "profile": "force",
+    "damage": [
+     "2.0 DB"
+    ],
+    "description": "Quand il subit des degats, reduit ceux-ci de 2 DB."
+   }
+  ],
+  "R2/Action": [
+   {
+    "name": "Attaque projectrice",
+    "creature": "Abyss Watcher",
+    "tier": 5,
+    "profile": "agilite",
+    "damage": [
+     "2 DB"
+    ],
+    "description": "2 DB tranchants. Athlétisme DC 16 ; échec : repousse de 5 m et À terre. P2 : +4d6 VB feu."
+   },
+   {
+    "name": "Triple attaque",
+    "creature": "Abyss Watcher",
+    "tier": 5,
+    "profile": "agilite",
+    "damage": [
+     "2 DB",
+     "1 DB",
+     "2 DB"
+    ],
+    "description": "Épée 2 DB, dague 1 DB, épée 2 DB. P2 : chaque frappe d’épée ajoute 4d6 VB de feu."
+   },
+   {
+    "name": "Saisie aérienne",
+    "creature": "Aigle geant",
+    "tier": 4,
+    "profile": "agilite",
+    "damage": [
+     "2.0 DB"
+    ],
+    "description": "2 DB dégâts tranchants. L'Aigle saisit une créature, vole jusqu'à 15 m avec elle puis la projette. La cible est Mise à Terre."
+   },
+   {
+    "name": "Vol rasant",
+    "creature": "Aigle geant",
+    "tier": 4,
+    "profile": "agilite",
+    "damage": [
+     "4.5 DB"
+    ],
+    "description": "L'Aigle vole jusqu'à 20 m en ligne droite. Toutes les créatures traversées subissent 4,5 DB dégâts tranchants répartis entre elles. Sauvegarde : acrobaties (DC 18). Réussite : Moit"
+   },
+   {
+    "name": "Bec perforant",
+    "creature": "Aigle geant",
+    "tier": 4,
+    "profile": "agilite",
+    "damage": [
+     "4.5 DB"
+    ],
+    "description": "4,5 DB dégâts perforants contre une créature à 3 m."
+   }
+  ],
+  "R2/Bonus Action": [
+   {
+    "name": "Résonance Mentale",
+    "creature": "Ankazyth",
+    "tier": 5,
+    "profile": "esprit",
+    "damage": [
+     "13 VB"
+    ],
+    "description": "Pendant 3 round, les prochaines attaques magiques infligent +13d6 VB psychique."
+   },
+   {
+    "name": "Rire discordant",
+    "creature": "Annonceur",
+    "tier": 3,
+    "profile": "social",
+    "damage": [
+     "8 VB"
+    ],
+    "description": "8d6 VB degats psychiques dans un cercle de 2 m de diametre a 10 m. Les cibles deviennent Affolees jusqu'au debut de leur prochain tour. Sauvegarde : perspicacite (DC 14). Réussite "
+   },
+   {
+    "name": "Propulsion Jets",
+    "creature": "archeoforge",
+    "tier": 4,
+    "profile": "force",
+    "damage": [
+     "7 VB"
+    ],
+    "description": "Moves 6 m without provoking. 3 m flame behind (DEX DC 11 or 7d6 VB fire)."
+   },
+   {
+    "name": "Pas Fantome",
+    "creature": "Blaidd",
+    "tier": 3,
+    "profile": "agilite",
+    "damage": [
+     "2.0 DB"
+    ],
+    "description": "Se deplace de 5 m puis inflige 2 DB degats tranchants."
+   },
+   {
+    "name": "Détonation des ronces",
+    "creature": "Choufleur",
+    "tier": 5,
+    "profile": "force",
+    "damage": [
+     "13 VB"
+    ],
+    "description": "Choufleur fait exploser les ronces infestant les créatures. Dégâts : 13d6 VB perçants. Affecte toutes les créatures infestées. Nécessite de débloquer une carte. Consomme l'infestat"
+   }
+  ],
+  "R2/Réaction": [
+   {
+    "name": "Surcharge Élémentaire",
+    "creature": "Auryn",
+    "tier": 2,
+    "profile": "esprit",
+    "damage": [
+     "4 VB"
+    ],
+    "description": "Quand le Roi Lear inflige des dégâts de Force : les rend élémentaires (feu/glace/foudre/poison) +4d6 VB dmg du type choisi."
+   },
+   {
+    "name": "Contre du bouclier",
+    "creature": "Camille",
+    "tier": 4,
+    "profile": "force",
+    "damage": [
+     "4 VB"
+    ],
+    "description": "P2 uniquement. Quand une créature attaque ou se déplace à moins de 5 m, un bouclier lui inflige 4d6 VB dégâts contondants."
+   },
+   {
+    "name": "Slam Counter",
+    "creature": "Cleaver Animated Armor",
+    "tier": 3,
+    "profile": "force",
+    "damage": [
+     "2.0 DB"
+    ],
+    "description": "When hit by a melee attack, immediately attack with hache for 2 DB slashing."
+   },
+   {
+    "name": "Explosion",
+    "creature": "Dragonnet de Thalos",
+    "tier": 1,
+    "profile": "agilite",
+    "damage": [
+     "2 VB"
+    ],
+    "description": "Réagit a une attaque de base pour créer une explosion: 2d6 VB"
+   },
+   {
+    "name": "Teleportation punitive",
+    "creature": "Draven, le fléau",
+    "tier": 4,
+    "profile": "esprit",
+    "damage": [
+     "3.5 DB"
+    ],
+    "description": "si une cible se deplace: teleportation, 3,5 DB contondant zone, stop mouvement, provoque attaque d'opportunite"
+   }
+  ],
+  "R3/Action": [
+   {
+    "name": "Attaque sautée",
+    "creature": "Abyss Watcher",
+    "tier": 5,
+    "profile": "agilite",
+    "damage": [
+     "4 DB",
+     "6 VB"
+    ],
+    "description": "P2 uniquement. Bond de 10 m, rayon 5 m autour du point d’impact. 4 DB tranchants + 6d6 VB feu. Acrobaties DC 16 pour moitié."
+   },
+   {
+    "name": "Attaque de sol",
+    "creature": "Abyss Watcher",
+    "tier": 5,
+    "profile": "agilite",
+    "damage": [
+     "3 DB",
+     "8 VB"
+    ],
+    "description": "P2 uniquement. Frappe au sol : 3 DB tranchants. Traînée de feu de 10 m : 8d6 VB feu. La cible touchée par les deux subit les deux composantes."
+   },
+   {
+    "name": "Acid Breath",
+    "creature": "Adult Black Dragon 2",
+    "tier": 5,
+    "profile": "force",
+    "damage": [
+     "35 VB"
+    ],
+    "description": "The dragon exhales acid in a 60-foot line that is 1,5 m wide. Each creature in that line must make a DC 14 Dexterity saving throw, taking 54 (35d6 VB) acid damage on a failed save,"
+   },
+   {
+    "name": "Chute du rapace",
+    "creature": "Aigle geant",
+    "tier": 4,
+    "profile": "agilite",
+    "damage": [
+     "3.0 DB"
+    ],
+    "description": "L'Aigle s'élève puis s'écrase sur un point à 15 m. Inflige 3 DB dégâts contondants dans un rayon de 5 m et met les créatures touchées À Terre. Sauvegarde : acrobaties (DC 18). Réus"
+   },
+   {
+    "name": "Tempête de plumes",
+    "creature": "Aigle geant",
+    "tier": 4,
+    "profile": "agilite",
+    "damage": [
+     "16 VB"
+    ],
+    "description": "16d6 VB dégâts tranchants dans un cône de 15 m. Sauvegarde : acrobaties (DC 9). Réussite : Moitié des dégâts."
+   }
+  ],
+  "R3/Bonus Action": [
+   {
+    "name": "Ultime attaque",
+    "creature": "Abyss Watcher",
+    "tier": 5,
+    "profile": "agilite",
+    "damage": [
+     "4 DB"
+    ],
+    "description": "Concentration pendant 1 round. Au début du round suivant, s’il est toujours concentré, charge sur un adversaire : 4 DB tranchants. P2 : explosion supplémentaire de 7d6 VB feu autou"
+   },
+   {
+    "name": "Ordre bref",
+    "creature": "Annonceur",
+    "tier": 3,
+    "profile": "social",
+    "damage": [
+     "10 VB"
+    ],
+    "description": "10d6 VB degats psychiques. Cible a 18 m. La cible devient Enragee ou Provoquee jusqu'au debut de son prochain tour."
+   },
+   {
+    "name": "Frappe Eclair",
+    "creature": "Blaidd",
+    "tier": 3,
+    "profile": "agilite",
+    "damage": [
+     "2.5 DB"
+    ],
+    "description": "2,5 DB degats tranchants."
+   },
+   {
+    "name": "Impact charge",
+    "creature": "Facture",
+    "tier": 4,
+    "profile": "force",
+    "damage": [
+     "3.5 DB"
+    ],
+    "description": "Prerequis : boule chargee. AoE en ligne de 8 m de long et 3 m de large. Inflige 3,5 DB degats du type de l'element stocke et deplace les creatures touchees de 3 m vers Facture. La "
+   },
+   {
+    "name": "Pietinement",
+    "creature": "Giant Elden Ring",
+    "tier": 4,
+    "profile": "force",
+    "damage": [
+     "2.0 DB"
+    ],
+    "description": "2 DB degats contondants. Cible ATerre a 3 m. Prerequis : cible ATerre."
+   }
+  ],
+  "R3/Réaction": [
+   {
+    "name": "Riposte Puissante",
+    "creature": "Ivan",
+    "tier": 3,
+    "profile": "force",
+    "damage": [
+     "5.5 DB"
+    ],
+    "description": "Si Ivan subit des dégâts d'une attaque de mêlée, il peut effectuer une attaque avec son marteau en réaction, infligeant 5,5 DB dégâts."
+   },
+   {
+    "name": "Lien spectral",
+    "creature": "Kael",
+    "tier": 5,
+    "profile": "agilite",
+    "damage": [
+     "5 DB"
+    ],
+    "description": "Désigne un PJ ; les images l’attaquent en coordination, pour 5 DB perçants au total."
+   },
+   {
+    "name": "Amplification de Choc",
+    "creature": "Lirena mage",
+    "tier": 3,
+    "profile": "esprit",
+    "damage": [
+     "27 VB"
+    ],
+    "description": "When Morgath uses his attack that projects enemies in the air, Lirena can amplify the effect using telekinesis. All enemies in a 3 m radius are projected and take 27d6 VB damage. S"
+   }
+  ],
+  "—/Bonus Action": [
+   {
+    "name": "Bond",
+    "creature": "Canidé creux (Hollow Dog)",
+    "tier": 1,
+    "profile": "agilite",
+    "damage": [],
+    "description": "Se déplace jusqu’à 10 m."
+   },
+   {
+    "name": "Ruée",
+    "creature": "Capra Demon",
+    "tier": 3,
+    "profile": "agilite",
+    "damage": [],
+    "description": "Le Capra Demon se déplace jusqu'à 10 m."
+   },
+   {
+    "name": "Préparer un coup puissant",
+    "creature": "Garde à la hallebarde",
+    "tier": 2,
+    "profile": "force",
+    "damage": [],
+    "description": "Annonce le coup puissant ; la préparation reste active jusqu’à son utilisation ou la fin du prochain round."
+   },
+   {
+    "name": "Dash",
+    "creature": "Jolie",
+    "tier": 5,
+    "profile": "agilite",
+    "damage": [],
+    "description": "Se déplace de 15 m supplémentaires. Disponible P1/P2."
+   },
+   {
+    "name": "Grand bond",
+    "creature": "Manus, Father of the Abyss",
+    "tier": 5,
+    "profile": "force",
+    "damage": [],
+    "description": "Bondit jusqu’à 10 m sans provoquer d’attaque d’opportunité."
+   }
+  ],
+  "—/Réaction": [
+   {
+    "name": "Parade",
+    "creature": "Abyss Watcher",
+    "tier": 5,
+    "profile": "agilite",
+    "damage": [],
+    "description": "Réduit les dégâts de 7. P2 : déclenche ensuite une explosion de feu de 5d6 VB autour du Veilleur."
+   },
+   {
+    "name": "Parade",
+    "creature": "Ancien dragon doré",
+    "tier": 6,
+    "profile": "force",
+    "damage": [],
+    "description": "Parade = 3 + (d12/3=4) = 7"
+   },
+   {
+    "name": "Parade",
+    "creature": "Annonceur",
+    "tier": 3,
+    "profile": "social",
+    "damage": [],
+    "description": "Parade 4."
+   },
+   {
+    "name": "Parade",
+    "creature": "Araignée toile souveraine",
+    "tier": 4,
+    "profile": "force",
+    "damage": [],
+    "description": "Parade = 3 + (d10/3=3) = 6"
+   },
+   {
+    "name": "Parry",
+    "creature": "archeoforge",
+    "tier": 4,
+    "profile": "force",
+    "damage": [],
+    "description": "Reduces incoming damage by 3 (parry = 10/3)."
+   }
+  ]
+ }
+}

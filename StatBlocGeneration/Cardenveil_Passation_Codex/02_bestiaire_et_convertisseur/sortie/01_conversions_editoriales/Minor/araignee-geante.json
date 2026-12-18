@@ -1,0 +1,121 @@
+{
+  "Source": "Cardenveil / SRD 5.1 (2014)",
+  "Type": "G Bête",
+  "HP": {
+    "Value": 100,
+    "Notes": ""
+  },
+  "AC": {
+    "Value": 3,
+    "Notes": "Armure passive Cardenveil"
+  },
+  "InitiativeModifier": 8,
+  "InitiativeAdvantage": false,
+  "Speed": [
+    "walk 10 m",
+    "climb 10 m"
+  ],
+  "Abilities": {
+    "Str": 15,
+    "Dex": 19,
+    "Int": 8,
+    "Cha": 6,
+    "Con": 0,
+    "Wis": 0
+  },
+  "DamageVulnerabilities": [],
+  "DamageResistances": [],
+  "DamageImmunities": [],
+  "ConditionImmunities": [],
+  "Saves": [],
+  "Skills": [
+    {
+      "Name": "Discrétion",
+      "Modifier": 8
+    }
+  ],
+  "Senses": [
+    "Perception aveugle 3 m",
+    "Vision nocturne 20 m"
+  ],
+  "Languages": [],
+  "Challenge": "Minor",
+  "Traits": [
+    {
+      "Name": "Seuil de Miss",
+      "Content": "1"
+    },
+    {
+      "Name": "Seuil de Critique",
+      "Content": "Maximum du dé DB; aucun critique sur VB."
+    },
+    {
+      "Name": "Ruptures legendaires (0/Day)",
+      "Content": ""
+    },
+    {
+      "Name": "Ressources",
+      "Content": "1 Actions, 0 Bonus Actions, 0 Reactions."
+    },
+    {
+      "Name": "Profil",
+      "Content": "Niveau 3; rang Minor; équivalent 0.55 PJ; Pioche (1)."
+    },
+    {
+      "Name": "Perception et zone de contrôle",
+      "Content": "Seuil de perception 9; zone de contrôle 2 m."
+    },
+    {
+      "Name": "Budget (notes MJ)",
+      "Content": "Vitalité 105 → 100 PV; offensif 11d6; unités A 11d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+    },
+    {
+      "Name": "Déplacements spéciaux",
+      "Content": "Escalade 10 m."
+    },
+    {
+      "Name": "Sens particuliers",
+      "Content": "Perception aveugle 3 m; Vision nocturne 20 m."
+    },
+    {
+      "Name": "Arme / attaque naturelle — Morsure",
+      "Content": "d8+4 Perçant; F (15); "
+    },
+    {
+      "Name": "Escalade arachnéenne",
+      "Content": "Escalade les surfaces difficiles et plafonds sans jet."
+    },
+    {
+      "Name": "Sens des toiles",
+      "Content": "Détecte toute créature en contact avec la même toile."
+    },
+    {
+      "Name": "Marche sur les toiles",
+      "Content": "Ignore les restrictions de déplacement des toiles."
+    }
+  ],
+  "Actions": [
+    {
+      "Name": "AT (0) — Morsure — attaque simple",
+      "Content": "3.5 DB Perçant (d8+4; critique 8). Portée 2 m."
+    },
+    {
+      "Name": "R1 (2) — Morsure",
+      "Content": "2 DB Perçant (d8+4; critique 8). + 6d6 VB Toxique. Portée 2 m. Sauvegarde Résilience DC 15 pour diviser la composante Toxique par deux. Si elle réduit la cible à 0 PV : stable mais Empoisonne et paralysée 1 h."
+    },
+    {
+      "Name": "N2 (5) — Toile",
+      "Content": "Cible à 10 m : Athlétisme DC 19 ou Immobilise. Sortie : action et même jet, ou détruire la toile (10 PV; vulnérable Feu, immunisée Contondant, Toxique, Psychique)."
+    }
+  ],
+  "BonusActions": [],
+  "Reactions": [],
+  "LegendaryActions": [],
+  "MythicActions": [],
+  "Description": "Araignée géante (Giant Spider). Niveau 3, Minor. Source SRD 5.1, CR 1. CONVERSION ÉDITORIALE V0.1.",
+  "Player": "",
+  "Version": "3.16.2",
+  "ImageURL": "",
+  "LastUpdateMs": 1797420387773,
+  "CustomFields": []
+}

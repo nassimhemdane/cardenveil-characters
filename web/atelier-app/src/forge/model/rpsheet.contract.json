@@ -1,0 +1,2913 @@
+{
+ "source": "cardenveil.domain.sheet.Character — généré par scripts/export_forge_schema.py",
+ "blank": {
+  "schemaVersion": 1,
+  "id": "",
+  "templateId": "cardenveil-standard",
+  "createdAt": "",
+  "updatedAt": "",
+  "identity": {
+   "nom": "",
+   "joueur": "",
+   "niveau": "",
+   "race": "",
+   "alignement": "",
+   "age": "",
+   "taille": "",
+   "poids": "",
+   "yeux": "",
+   "peau": "",
+   "cheveux": ""
+  },
+  "portrait": "",
+  "stats": {
+   "force": 0,
+   "agilite": 0,
+   "esprit": 0,
+   "social": 0
+  },
+  "progression": {
+   "xpDepenses": 0,
+   "xpDisponibles": 0
+  },
+  "derived": {
+   "pvMax": "",
+   "pvActuels": "",
+   "pvTemporaires": "",
+   "mouvement": "",
+   "initiative": "",
+   "perceptionPassive": "",
+   "seuilSauvegarde": "",
+   "seuilMiss": "",
+   "canalisation": "",
+   "bonusAttaque": "",
+   "inspiration": "",
+   "fatigue": "",
+   "mort": "",
+   "volonte": ""
+  },
+  "defense": {
+   "parade": "",
+   "armure": "",
+   "deflexion": "",
+   "gardeBonus": "",
+   "bonus": ""
+  },
+  "resources": {
+   "or": "",
+   "rations": "",
+   "cartesEtTokens": "",
+   "tokens": {
+    "force": 0,
+    "agilite": 0,
+    "esprit": 0,
+    "social": 0
+   }
+  },
+  "skills": {
+   "athletisme": {
+    "trained": false,
+    "bonus": 0
+   },
+   "resilience": {
+    "trained": false,
+    "bonus": 0
+   },
+   "acrobaties": {
+    "trained": false,
+    "bonus": 0
+   },
+   "discretion": {
+    "trained": false,
+    "bonus": 0
+   },
+   "escamotage": {
+    "trained": false,
+    "bonus": 0
+   },
+   "arcanes": {
+    "trained": false,
+    "bonus": 0
+   },
+   "investigation": {
+    "trained": false,
+    "bonus": 0
+   },
+   "perception": {
+    "trained": false,
+    "bonus": 0
+   },
+   "culture": {
+    "trained": false,
+    "bonus": 0
+   },
+   "survie": {
+    "trained": false,
+    "bonus": 0
+   },
+   "persuasion": {
+    "trained": false,
+    "bonus": 0
+   },
+   "tromperie": {
+    "trained": false,
+    "bonus": 0
+   },
+   "intimidation": {
+    "trained": false,
+    "bonus": 0
+   },
+   "representation": {
+    "trained": false,
+    "bonus": 0
+   },
+   "perspicacite": {
+    "trained": false,
+    "bonus": 0
+   },
+   "dressage": {
+    "trained": false,
+    "bonus": 0
+   }
+  },
+  "weapons": [],
+  "inventory": {
+   "equipement": "",
+   "inventaire": "",
+   "totem": ""
+  },
+  "totem": {
+   "nom": "",
+   "description": "",
+   "image": ""
+  },
+  "narrative": {
+   "background": "",
+   "objectif": "",
+   "liens": "",
+   "traitsSpeciaux": [],
+   "personnalite": "",
+   "reputation": "",
+   "education": "",
+   "croyances": "",
+   "cicatrices": "",
+   "pulsion": "",
+   "maniesEtTics": "",
+   "instinct": ""
+  },
+  "actions": [],
+  "reactions": [],
+  "tokens": [],
+  "capacities": [],
+  "notes": "",
+  "abilityControls": {
+   "cardMin": "",
+   "cardMax": "",
+   "knownAbilities": "",
+   "maxPreparedAbilities": "",
+   "colorReductions": {
+    "spade": 0,
+    "heart": 0,
+    "diamond": 0,
+    "club": 0
+   }
+  },
+  "weaponMasteries": [],
+  "elementalMasteries": [],
+  "equipment": {
+   "casque": {
+    "nom": "",
+    "raretePrix": "",
+    "deflexion": "",
+    "volonte": "",
+    "enchantement": "",
+    "description": ""
+   },
+   "plastron": {
+    "nom": "",
+    "raretePrix": "",
+    "deflexion": "",
+    "armure": "",
+    "enchantement": "",
+    "description": ""
+   },
+   "gantelets": {
+    "nom": "",
+    "raretePrix": "",
+    "deflexion": "",
+    "initiative": "",
+    "enchantement": "",
+    "description": ""
+   },
+   "bottes": {
+    "nom": "",
+    "raretePrix": "",
+    "deflexion": "",
+    "vitesse": "",
+    "enchantement": "",
+    "description": ""
+   },
+   "anneau": {
+    "nom": "",
+    "raretePrix": "",
+    "enchantement": "",
+    "description": ""
+   },
+   "amulette": {
+    "nom": "",
+    "raretePrix": "",
+    "enchantement": "",
+    "description": ""
+   },
+   "cape": {
+    "nom": "",
+    "raretePrix": "",
+    "enchantement": "",
+    "description": ""
+   }
+  },
+  "inventoryItems": [],
+  "feats": []
+ },
+ "items": {
+  "weapons": {
+   "nom": "",
+   "de": "",
+   "forceAgi": "",
+   "critique": "",
+   "avantage": "",
+   "bonus": "",
+   "perfection": "",
+   "notes": ""
+  },
+  "capacities": {
+   "name": "",
+   "prepared": false,
+   "image": "",
+   "description": "",
+   "value": {
+    "main": "",
+    "bonus": ""
+   },
+   "cost": {
+    "color": "",
+    "base": 0,
+    "incantationReduction": 0,
+    "colorReduction": 0,
+    "awakeningReduction": 0,
+    "weaponMasteryReduction": 0,
+    "total": 0
+   },
+   "incantation": "",
+   "save": "",
+   "usage": ""
+  },
+  "weaponMasteries": {
+   "family": "",
+   "perfection": 0
+  },
+  "elementalMasteries": {
+   "element": "",
+   "level": 0
+  },
+  "inventoryItems": {
+   "type": "",
+   "slot": "",
+   "family": "",
+   "weaponName": "",
+   "name": "",
+   "raretePrix": "",
+   "description": "",
+   "degats": "",
+   "parade": "",
+   "attributs": "",
+   "familySummary": "",
+   "catalystColor": "",
+   "equipmentData": {
+    "nom": "",
+    "raretePrix": "",
+    "deflexion": "",
+    "enchantement": "",
+    "description": ""
+   }
+  },
+  "feats": {
+   "title": "",
+   "description": ""
+  }
+ },
+ "schema": {
+  "kind": "object",
+  "fields": {
+   "schemaVersion": {
+    "type": {
+     "kind": "scalar",
+     "type": "int"
+    },
+    "required": false
+   },
+   "id": {
+    "type": {
+     "kind": "scalar",
+     "type": "str"
+    },
+    "required": false
+   },
+   "templateId": {
+    "type": {
+     "kind": "scalar",
+     "type": "str"
+    },
+    "required": false
+   },
+   "createdAt": {
+    "type": {
+     "kind": "scalar",
+     "type": "str"
+    },
+    "required": false
+   },
+   "updatedAt": {
+    "type": {
+     "kind": "scalar",
+     "type": "str"
+    },
+    "required": false
+   },
+   "identity": {
+    "type": {
+     "kind": "object",
+     "fields": {
+      "nom": {
+       "type": {
+        "kind": "scalar",
+        "type": "str"
+       },
+       "required": false
+      },
+      "joueur": {
+       "type": {
+        "kind": "scalar",
+        "type": "str"
+       },
+       "required": false
+      },
+      "niveau": {
+       "type": {
+        "kind": "union",
+        "of": [
+         {
+          "kind": "scalar",
+          "type": "int"
+         },
+         {
+          "kind": "scalar",
+          "type": "str"
+         }
+        ]
+       },
+       "required": false
+      },
+      "race": {
+       "type": {
+        "kind": "scalar",
+        "type": "str"
+       },
+       "required": false
+      },
+      "alignement": {
+       "type": {
+        "kind": "scalar",
+        "type": "str"
+       },
+       "required": false
+      },
+      "age": {
+       "type": {
+        "kind": "scalar",
+        "type": "str"
+       },
+       "required": false
+      },
+      "taille": {
+       "type": {
+        "kind": "scalar",
+        "type": "str"
+       },
+       "required": false
+      },
+      "poids": {
+       "type": {
+        "kind": "scalar",
+        "type": "str"
+       },
+       "required": false
+      },
+      "yeux": {
+       "type": {
+        "kind": "scalar",
+        "type": "str"
+       },
+       "required": false
+      },
+      "peau": {
+       "type": {
+        "kind": "scalar",
+        "type": "str"
+       },
+       "required": false
+      },
+      "cheveux": {
+       "type": {
+        "kind": "scalar",
+        "type": "str"
+       },
+       "required": false
+      }
+     }
+    },
+    "required": false
+   },
+   "portrait": {
+    "type": {
+     "kind": "scalar",
+     "type": "str"
+    },
+    "required": false
+   },
+   "stats": {
+    "type": {
+     "kind": "object",
+     "fields": {
+      "force": {
+       "type": {
+        "kind": "scalar",
+        "type": "int"
+       },
+       "required": false
+      },
+      "agilite": {
+       "type": {
+        "kind": "scalar",
+        "type": "int"
+       },
+       "required": false
+      },
+      "esprit": {
+       "type": {
+        "kind": "scalar",
+        "type": "int"
+       },
+       "required": false
+      },
+      "social": {
+       "type": {
+        "kind": "scalar",
+        "type": "int"
+       },
+       "required": false
+      }
+     }
+    },
+    "required": false
+   },
+   "statBonuses": {
+    "type": {
+     "kind": "union",
+     "of": [
+      {
+       "kind": "object",
+       "fields": {
+        "force": {
+         "type": {
+          "kind": "union",
+          "of": [
+           {
+            "kind": "scalar",
+            "type": "int"
+           },
+           {
+            "kind": "scalar",
+            "type": "str"
+           },
+           {
+            "kind": "scalar",
+            "type": "null"
+           }
+          ]
+         },
+         "required": false
+        },
+        "agilite": {
+         "type": {
+          "kind": "union",
+          "of": [
+           {
+            "kind": "scalar",
+            "type": "int"
+           },
+           {
+            "kind": "scalar",
+            "type": "str"
+           },
+           {
+            "kind": "scalar",
+            "type": "null"
+           }
+          ]
+         },
+         "required": false
+        },
+        "esprit": {
+         "type": {
+          "kind": "union",
+          "of": [
+           {
+            "kind": "scalar",
+            "type": "int"
+           },
+           {
+            "kind": "scalar",
+            "type": "str"
+           },
+           {
+            "kind": "scalar",
+            "type": "null"
+           }
+          ]
+         },
+         "required": false
+        },
+        "social": {
+         "type": {
+          "kind": "union",
+          "of": [
+           {
+            "kind": "scalar",
+            "type": "int"
+           },
+           {
+            "kind": "scalar",
+            "type": "str"
+           },
+           {
+            "kind": "scalar",
+            "type": "null"
+           }
+          ]
+         },
+         "required": false
+        }
+       }
+      },
+      {
+       "kind": "scalar",
+       "type": "null"
+      }
+     ]
+    },
+    "required": false
+   },
+   "progression": {
+    "type": {
+     "kind": "object",
+     "fields": {
+      "xpDepenses": {
+       "type": {
+        "kind": "scalar",
+        "type": "int"
+       },
+       "required": false
+      },
+      "xpDisponibles": {
+       "type": {
+        "kind": "scalar",
+        "type": "int"
+       },
+       "required": false
+      }
+     }
+    },
+    "required": false
+   },
+   "derived": {
+    "type": {
+     "kind": "object",
+     "fields": {
+      "pvMax": {
+       "type": {
+        "kind": "union",
+        "of": [
+         {
+          "kind": "scalar",
+          "type": "int"
+         },
+         {
+          "kind": "scalar",
+          "type": "str"
+         }
+        ]
+       },
+       "required": false
+      },
+      "bonusPv": {
+       "type": {
+        "kind": "union",
+        "of": [
+         {
+          "kind": "scalar",
+          "type": "int"
+         },
+         {
+          "kind": "scalar",
+          "type": "str"
+         },
+         {
+          "kind": "scalar",
+          "type": "null"
+         }
+        ]
+       },
+       "required": false
+      },
+      "pvActuels": {
+       "type": {
+        "kind": "union",
+        "of": [
+         {
+          "kind": "scalar",
+          "type": "int"
+         },
+         {
+          "kind": "scalar",
+          "type": "str"
+         }
+        ]
+       },
+       "required": false
+      },
+      "pvTemporaires": {
+       "type": {
+        "kind": "union",
+        "of": [
+         {
+          "kind": "scalar",
+          "type": "int"
+         },
+         {
+          "kind": "scalar",
+          "type": "str"
+         }
+        ]
+       },
+       "required": false
+      },
+      "mouvement": {
+       "type": {
+        "kind": "union",
+        "of": [
+         {
+          "kind": "scalar",
+          "type": "int"
+         },
+         {
+          "kind": "scalar",
+          "type": "str"
+         }
+        ]
+       },
+       "required": false
+      },
+      "initiative": {
+       "type": {
+        "kind": "union",
+        "of": [
+         {
+          "kind": "scalar",
+          "type": "int"
+         },
+         {
+          "kind": "scalar",
+          "type": "str"
+         }
+        ]
+       },
+       "required": false
+      },
+      "perceptionPassive": {
+       "type": {
+        "kind": "union",
+        "of": [
+         {
+          "kind": "scalar",
+          "type": "int"
+         },
+         {
+          "kind": "scalar",
+          "type": "str"
+         }
+        ]
+       },
+       "required": false
+      },
+      "seuilSauvegarde": {
+       "type": {
+        "kind": "union",
+        "of": [
+         {
+          "kind": "scalar",
+          "type": "int"
+         },
+         {
+          "kind": "scalar",
+          "type": "str"
+         }
+        ]
+       },
+       "required": false
+      },
+      "seuilMiss": {
+       "type": {
+        "kind": "union",
+        "of": [
+         {
+          "kind": "scalar",
+          "type": "int"
+         },
+         {
+          "kind": "scalar",
+          "type": "str"
+         }
+        ]
+       },
+       "required": false
+      },
+      "canalisation": {
+       "type": {
+        "kind": "union",
+        "of": [
+         {
+          "kind": "scalar",
+          "type": "int"
+         },
+         {
+          "kind": "scalar",
+          "type": "str"
+         }
+        ]
+       },
+       "required": false
+      },
+      "bonusAttaque": {
+       "type": {
+        "kind": "union",
+        "of": [
+         {
+          "kind": "scalar",
+          "type": "int"
+         },
+         {
+          "kind": "scalar",
+          "type": "str"
+         }
+        ]
+       },
+       "required": false
+      },
+      "inspiration": {
+       "type": {
+        "kind": "union",
+        "of": [
+         {
+          "kind": "scalar",
+          "type": "int"
+         },
+         {
+          "kind": "scalar",
+          "type": "str"
+         }
+        ]
+       },
+       "required": false
+      },
+      "fatigue": {
+       "type": {
+        "kind": "union",
+        "of": [
+         {
+          "kind": "scalar",
+          "type": "int"
+         },
+         {
+          "kind": "scalar",
+          "type": "str"
+         }
+        ]
+       },
+       "required": false
+      },
+      "mort": {
+       "type": {
+        "kind": "union",
+        "of": [
+         {
+          "kind": "scalar",
+          "type": "int"
+         },
+         {
+          "kind": "scalar",
+          "type": "str"
+         }
+        ]
+       },
+       "required": false
+      },
+      "volonte": {
+       "type": {
+        "kind": "union",
+        "of": [
+         {
+          "kind": "scalar",
+          "type": "int"
+         },
+         {
+          "kind": "scalar",
+          "type": "str"
+         }
+        ]
+       },
+       "required": false
+      },
+      "initiativeBonus": {
+       "type": {
+        "kind": "union",
+        "of": [
+         {
+          "kind": "scalar",
+          "type": "int"
+         },
+         {
+          "kind": "scalar",
+          "type": "str"
+         },
+         {
+          "kind": "scalar",
+          "type": "null"
+         }
+        ]
+       },
+       "required": false
+      },
+      "mouvementBonus": {
+       "type": {
+        "kind": "union",
+        "of": [
+         {
+          "kind": "scalar",
+          "type": "int"
+         },
+         {
+          "kind": "scalar",
+          "type": "str"
+         },
+         {
+          "kind": "scalar",
+          "type": "null"
+         }
+        ]
+       },
+       "required": false
+      }
+     }
+    },
+    "required": false
+   },
+   "defense": {
+    "type": {
+     "kind": "object",
+     "fields": {
+      "parade": {
+       "type": {
+        "kind": "union",
+        "of": [
+         {
+          "kind": "scalar",
+          "type": "int"
+         },
+         {
+          "kind": "scalar",
+          "type": "str"
+         }
+        ]
+       },
+       "required": false
+      },
+      "armure": {
+       "type": {
+        "kind": "union",
+        "of": [
+         {
+          "kind": "scalar",
+          "type": "int"
+         },
+         {
+          "kind": "scalar",
+          "type": "str"
+         }
+        ]
+       },
+       "required": false
+      },
+      "deflexion": {
+       "type": {
+        "kind": "union",
+        "of": [
+         {
+          "kind": "scalar",
+          "type": "int"
+         },
+         {
+          "kind": "scalar",
+          "type": "str"
+         }
+        ]
+       },
+       "required": false
+      },
+      "gardeBonus": {
+       "type": {
+        "kind": "union",
+        "of": [
+         {
+          "kind": "scalar",
+          "type": "int"
+         },
+         {
+          "kind": "scalar",
+          "type": "str"
+         }
+        ]
+       },
+       "required": false
+      },
+      "bonus": {
+       "type": {
+        "kind": "union",
+        "of": [
+         {
+          "kind": "scalar",
+          "type": "int"
+         },
+         {
+          "kind": "scalar",
+          "type": "str"
+         }
+        ]
+       },
+       "required": false
+      }
+     }
+    },
+    "required": false
+   },
+   "resources": {
+    "type": {
+     "kind": "object",
+     "fields": {
+      "or": {
+       "type": {
+        "kind": "union",
+        "of": [
+         {
+          "kind": "scalar",
+          "type": "int"
+         },
+         {
+          "kind": "scalar",
+          "type": "str"
+         }
+        ]
+       },
+       "required": false
+      },
+      "rations": {
+       "type": {
+        "kind": "union",
+        "of": [
+         {
+          "kind": "scalar",
+          "type": "int"
+         },
+         {
+          "kind": "scalar",
+          "type": "str"
+         }
+        ]
+       },
+       "required": false
+      },
+      "cartesEtTokens": {
+       "type": {
+        "kind": "scalar",
+        "type": "str"
+       },
+       "required": false
+      },
+      "tokens": {
+       "type": {
+        "kind": "object",
+        "fields": {
+         "force": {
+          "type": {
+           "kind": "scalar",
+           "type": "int"
+          },
+          "required": false
+         },
+         "agilite": {
+          "type": {
+           "kind": "scalar",
+           "type": "int"
+          },
+          "required": false
+         },
+         "esprit": {
+          "type": {
+           "kind": "scalar",
+           "type": "int"
+          },
+          "required": false
+         },
+         "social": {
+          "type": {
+           "kind": "scalar",
+           "type": "int"
+          },
+          "required": false
+         }
+        }
+       },
+       "required": false
+      }
+     }
+    },
+    "required": false
+   },
+   "skills": {
+    "type": {
+     "kind": "object",
+     "fields": {
+      "athletisme": {
+       "type": {
+        "kind": "object",
+        "fields": {
+         "trained": {
+          "type": {
+           "kind": "scalar",
+           "type": "bool"
+          },
+          "required": false
+         },
+         "bonus": {
+          "type": {
+           "kind": "union",
+           "of": [
+            {
+             "kind": "scalar",
+             "type": "int"
+            },
+            {
+             "kind": "scalar",
+             "type": "str"
+            }
+           ]
+          },
+          "required": false
+         }
+        }
+       },
+       "required": false
+      },
+      "resilience": {
+       "type": {
+        "kind": "object",
+        "fields": {
+         "trained": {
+          "type": {
+           "kind": "scalar",
+           "type": "bool"
+          },
+          "required": false
+         },
+         "bonus": {
+          "type": {
+           "kind": "union",
+           "of": [
+            {
+             "kind": "scalar",
+             "type": "int"
+            },
+            {
+             "kind": "scalar",
+             "type": "str"
+            }
+           ]
+          },
+          "required": false
+         }
+        }
+       },
+       "required": false
+      },
+      "acrobaties": {
+       "type": {
+        "kind": "object",
+        "fields": {
+         "trained": {
+          "type": {
+           "kind": "scalar",
+           "type": "bool"
+          },
+          "required": false
+         },
+         "bonus": {
+          "type": {
+           "kind": "union",
+           "of": [
+            {
+             "kind": "scalar",
+             "type": "int"
+            },
+            {
+             "kind": "scalar",
+             "type": "str"
+            }
+           ]
+          },
+          "required": false
+         }
+        }
+       },
+       "required": false
+      },
+      "discretion": {
+       "type": {
+        "kind": "object",
+        "fields": {
+         "trained": {
+          "type": {
+           "kind": "scalar",
+           "type": "bool"
+          },
+          "required": false
+         },
+         "bonus": {
+          "type": {
+           "kind": "union",
+           "of": [
+            {
+             "kind": "scalar",
+             "type": "int"
+            },
+            {
+             "kind": "scalar",
+             "type": "str"
+            }
+           ]
+          },
+          "required": false
+         }
+        }
+       },
+       "required": false
+      },
+      "escamotage": {
+       "type": {
+        "kind": "object",
+        "fields": {
+         "trained": {
+          "type": {
+           "kind": "scalar",
+           "type": "bool"
+          },
+          "required": false
+         },
+         "bonus": {
+          "type": {
+           "kind": "union",
+           "of": [
+            {
+             "kind": "scalar",
+             "type": "int"
+            },
+            {
+             "kind": "scalar",
+             "type": "str"
+            }
+           ]
+          },
+          "required": false
+         }
+        }
+       },
+       "required": false
+      },
+      "arcanes": {
+       "type": {
+        "kind": "object",
+        "fields": {
+         "trained": {
+          "type": {
+           "kind": "scalar",
+           "type": "bool"
+          },
+          "required": false
+         },
+         "bonus": {
+          "type": {
+           "kind": "union",
+           "of": [
+            {
+             "kind": "scalar",
+             "type": "int"
+            },
+            {
+             "kind": "scalar",
+             "type": "str"
+            }
+           ]
+          },
+          "required": false
+         }
+        }
+       },
+       "required": false
+      },
+      "investigation": {
+       "type": {
+        "kind": "object",
+        "fields": {
+         "trained": {
+          "type": {
+           "kind": "scalar",
+           "type": "bool"
+          },
+          "required": false
+         },
+         "bonus": {
+          "type": {
+           "kind": "union",
+           "of": [
+            {
+             "kind": "scalar",
+             "type": "int"
+            },
+            {
+             "kind": "scalar",
+             "type": "str"
+            }
+           ]
+          },
+          "required": false
+         }
+        }
+       },
+       "required": false
+      },
+      "perception": {
+       "type": {
+        "kind": "object",
+        "fields": {
+         "trained": {
+          "type": {
+           "kind": "scalar",
+           "type": "bool"
+          },
+          "required": false
+         },
+         "bonus": {
+          "type": {
+           "kind": "union",
+           "of": [
+            {
+             "kind": "scalar",
+             "type": "int"
+            },
+            {
+             "kind": "scalar",
+             "type": "str"
+            }
+           ]
+          },
+          "required": false
+         }
+        }
+       },
+       "required": false
+      },
+      "culture": {
+       "type": {
+        "kind": "object",
+        "fields": {
+         "trained": {
+          "type": {
+           "kind": "scalar",
+           "type": "bool"
+          },
+          "required": false
+         },
+         "bonus": {
+          "type": {
+           "kind": "union",
+           "of": [
+            {
+             "kind": "scalar",
+             "type": "int"
+            },
+            {
+             "kind": "scalar",
+             "type": "str"
+            }
+           ]
+          },
+          "required": false
+         }
+        }
+       },
+       "required": false
+      },
+      "survie": {
+       "type": {
+        "kind": "object",
+        "fields": {
+         "trained": {
+          "type": {
+           "kind": "scalar",
+           "type": "bool"
+          },
+          "required": false
+         },
+         "bonus": {
+          "type": {
+           "kind": "union",
+           "of": [
+            {
+             "kind": "scalar",
+             "type": "int"
+            },
+            {
+             "kind": "scalar",
+             "type": "str"
+            }
+           ]
+          },
+          "required": false
+         }
+        }
+       },
+       "required": false
+      },
+      "persuasion": {
+       "type": {
+        "kind": "object",
+        "fields": {
+         "trained": {
+          "type": {
+           "kind": "scalar",
+           "type": "bool"
+          },
+          "required": false
+         },
+         "bonus": {
+          "type": {
+           "kind": "union",
+           "of": [
+            {
+             "kind": "scalar",
+             "type": "int"
+            },
+            {
+             "kind": "scalar",
+             "type": "str"
+            }
+           ]
+          },
+          "required": false
+         }
+        }
+       },
+       "required": false
+      },
+      "tromperie": {
+       "type": {
+        "kind": "object",
+        "fields": {
+         "trained": {
+          "type": {
+           "kind": "scalar",
+           "type": "bool"
+          },
+          "required": false
+         },
+         "bonus": {
+          "type": {
+           "kind": "union",
+           "of": [
+            {
+             "kind": "scalar",
+             "type": "int"
+            },
+            {
+             "kind": "scalar",
+             "type": "str"
+            }
+           ]
+          },
+          "required": false
+         }
+        }
+       },
+       "required": false
+      },
+      "intimidation": {
+       "type": {
+        "kind": "object",
+        "fields": {
+         "trained": {
+          "type": {
+           "kind": "scalar",
+           "type": "bool"
+          },
+          "required": false
+         },
+         "bonus": {
+          "type": {
+           "kind": "union",
+           "of": [
+            {
+             "kind": "scalar",
+             "type": "int"
+            },
+            {
+             "kind": "scalar",
+             "type": "str"
+            }
+           ]
+          },
+          "required": false
+         }
+        }
+       },
+       "required": false
+      },
+      "representation": {
+       "type": {
+        "kind": "object",
+        "fields": {
+         "trained": {
+          "type": {
+           "kind": "scalar",
+           "type": "bool"
+          },
+          "required": false
+         },
+         "bonus": {
+          "type": {
+           "kind": "union",
+           "of": [
+            {
+             "kind": "scalar",
+             "type": "int"
+            },
+            {
+             "kind": "scalar",
+             "type": "str"
+            }
+           ]
+          },
+          "required": false
+         }
+        }
+       },
+       "required": false
+      },
+      "perspicacite": {
+       "type": {
+        "kind": "object",
+        "fields": {
+         "trained": {
+          "type": {
+           "kind": "scalar",
+           "type": "bool"
+          },
+          "required": false
+         },
+         "bonus": {
+          "type": {
+           "kind": "union",
+           "of": [
+            {
+             "kind": "scalar",
+             "type": "int"
+            },
+            {
+             "kind": "scalar",
+             "type": "str"
+            }
+           ]
+          },
+          "required": false
+         }
+        }
+       },
+       "required": false
+      },
+      "dressage": {
+       "type": {
+        "kind": "object",
+        "fields": {
+         "trained": {
+          "type": {
+           "kind": "scalar",
+           "type": "bool"
+          },
+          "required": false
+         },
+         "bonus": {
+          "type": {
+           "kind": "union",
+           "of": [
+            {
+             "kind": "scalar",
+             "type": "int"
+            },
+            {
+             "kind": "scalar",
+             "type": "str"
+            }
+           ]
+          },
+          "required": false
+         }
+        }
+       },
+       "required": false
+      },
+      "nature": {
+       "type": {
+        "kind": "union",
+        "of": [
+         {
+          "kind": "object",
+          "fields": {
+           "trained": {
+            "type": {
+             "kind": "scalar",
+             "type": "bool"
+            },
+            "required": false
+           },
+           "bonus": {
+            "type": {
+             "kind": "union",
+             "of": [
+              {
+               "kind": "scalar",
+               "type": "int"
+              },
+              {
+               "kind": "scalar",
+               "type": "str"
+              }
+             ]
+            },
+            "required": false
+           }
+          }
+         },
+         {
+          "kind": "scalar",
+          "type": "null"
+         }
+        ]
+       },
+       "required": false
+      }
+     }
+    },
+    "required": false
+   },
+   "weapons": {
+    "type": {
+     "kind": "list",
+     "items": {
+      "kind": "object",
+      "fields": {
+       "nom": {
+        "type": {
+         "kind": "scalar",
+         "type": "str"
+        },
+        "required": false
+       },
+       "de": {
+        "type": {
+         "kind": "scalar",
+         "type": "str"
+        },
+        "required": false
+       },
+       "forceAgi": {
+        "type": {
+         "kind": "union",
+         "of": [
+          {
+           "kind": "scalar",
+           "type": "int"
+          },
+          {
+           "kind": "scalar",
+           "type": "str"
+          }
+         ]
+        },
+        "required": false
+       },
+       "critique": {
+        "type": {
+         "kind": "union",
+         "of": [
+          {
+           "kind": "scalar",
+           "type": "int"
+          },
+          {
+           "kind": "scalar",
+           "type": "str"
+          }
+         ]
+        },
+        "required": false
+       },
+       "avantage": {
+        "type": {
+         "kind": "union",
+         "of": [
+          {
+           "kind": "scalar",
+           "type": "int"
+          },
+          {
+           "kind": "scalar",
+           "type": "str"
+          }
+         ]
+        },
+        "required": false
+       },
+       "bonus": {
+        "type": {
+         "kind": "union",
+         "of": [
+          {
+           "kind": "scalar",
+           "type": "int"
+          },
+          {
+           "kind": "scalar",
+           "type": "str"
+          }
+         ]
+        },
+        "required": false
+       },
+       "perfection": {
+        "type": {
+         "kind": "union",
+         "of": [
+          {
+           "kind": "scalar",
+           "type": "int"
+          },
+          {
+           "kind": "scalar",
+           "type": "str"
+          }
+         ]
+        },
+        "required": false
+       },
+       "notes": {
+        "type": {
+         "kind": "scalar",
+         "type": "str"
+        },
+        "required": false
+       }
+      }
+     }
+    },
+    "required": false
+   },
+   "inventory": {
+    "type": {
+     "kind": "object",
+     "fields": {
+      "equipement": {
+       "type": {
+        "kind": "scalar",
+        "type": "str"
+       },
+       "required": false
+      },
+      "inventaire": {
+       "type": {
+        "kind": "scalar",
+        "type": "str"
+       },
+       "required": false
+      },
+      "totem": {
+       "type": {
+        "kind": "scalar",
+        "type": "str"
+       },
+       "required": false
+      }
+     }
+    },
+    "required": false
+   },
+   "totem": {
+    "type": {
+     "kind": "object",
+     "fields": {
+      "nom": {
+       "type": {
+        "kind": "scalar",
+        "type": "str"
+       },
+       "required": false
+      },
+      "description": {
+       "type": {
+        "kind": "scalar",
+        "type": "str"
+       },
+       "required": false
+      },
+      "image": {
+       "type": {
+        "kind": "scalar",
+        "type": "str"
+       },
+       "required": false
+      }
+     }
+    },
+    "required": false
+   },
+   "narrative": {
+    "type": {
+     "kind": "object",
+     "fields": {
+      "background": {
+       "type": {
+        "kind": "scalar",
+        "type": "str"
+       },
+       "required": false
+      },
+      "objectif": {
+       "type": {
+        "kind": "scalar",
+        "type": "str"
+       },
+       "required": false
+      },
+      "liens": {
+       "type": {
+        "kind": "scalar",
+        "type": "str"
+       },
+       "required": false
+      },
+      "traitsSpeciaux": {
+       "type": {
+        "kind": "list",
+        "items": {
+         "kind": "scalar",
+         "type": "str"
+        }
+       },
+       "required": false
+      },
+      "personnalite": {
+       "type": {
+        "kind": "scalar",
+        "type": "str"
+       },
+       "required": false
+      },
+      "reputation": {
+       "type": {
+        "kind": "scalar",
+        "type": "str"
+       },
+       "required": false
+      },
+      "education": {
+       "type": {
+        "kind": "scalar",
+        "type": "str"
+       },
+       "required": false
+      },
+      "croyances": {
+       "type": {
+        "kind": "scalar",
+        "type": "str"
+       },
+       "required": false
+      },
+      "cicatrices": {
+       "type": {
+        "kind": "scalar",
+        "type": "str"
+       },
+       "required": false
+      },
+      "pulsion": {
+       "type": {
+        "kind": "scalar",
+        "type": "str"
+       },
+       "required": false
+      },
+      "maniesEtTics": {
+       "type": {
+        "kind": "scalar",
+        "type": "str"
+       },
+       "required": false
+      },
+      "instinct": {
+       "type": {
+        "kind": "scalar",
+        "type": "str"
+       },
+       "required": false
+      }
+     }
+    },
+    "required": false
+   },
+   "actions": {
+    "type": {
+     "kind": "list",
+     "items": {
+      "kind": "union",
+      "of": [
+       {
+        "kind": "scalar",
+        "type": "str"
+       },
+       {
+        "kind": "scalar",
+        "type": "int"
+       },
+       {
+        "kind": "scalar",
+        "type": "float"
+       },
+       {
+        "kind": "scalar",
+        "type": "bool"
+       },
+       {
+        "kind": "scalar",
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": false
+   },
+   "reactions": {
+    "type": {
+     "kind": "list",
+     "items": {
+      "kind": "union",
+      "of": [
+       {
+        "kind": "scalar",
+        "type": "str"
+       },
+       {
+        "kind": "scalar",
+        "type": "int"
+       },
+       {
+        "kind": "scalar",
+        "type": "float"
+       },
+       {
+        "kind": "scalar",
+        "type": "bool"
+       },
+       {
+        "kind": "scalar",
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": false
+   },
+   "tokens": {
+    "type": {
+     "kind": "list",
+     "items": {
+      "kind": "union",
+      "of": [
+       {
+        "kind": "scalar",
+        "type": "str"
+       },
+       {
+        "kind": "scalar",
+        "type": "int"
+       },
+       {
+        "kind": "scalar",
+        "type": "float"
+       },
+       {
+        "kind": "scalar",
+        "type": "bool"
+       },
+       {
+        "kind": "scalar",
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": false
+   },
+   "capacities": {
+    "type": {
+     "kind": "list",
+     "items": {
+      "kind": "object",
+      "fields": {
+       "name": {
+        "type": {
+         "kind": "scalar",
+         "type": "str"
+        },
+        "required": false
+       },
+       "prepared": {
+        "type": {
+         "kind": "scalar",
+         "type": "bool"
+        },
+        "required": false
+       },
+       "image": {
+        "type": {
+         "kind": "scalar",
+         "type": "str"
+        },
+        "required": false
+       },
+       "description": {
+        "type": {
+         "kind": "scalar",
+         "type": "str"
+        },
+        "required": false
+       },
+       "value": {
+        "type": {
+         "kind": "object",
+         "fields": {
+          "main": {
+           "type": {
+            "kind": "scalar",
+            "type": "str"
+           },
+           "required": false
+          },
+          "bonus": {
+           "type": {
+            "kind": "scalar",
+            "type": "str"
+           },
+           "required": false
+          }
+         }
+        },
+        "required": false
+       },
+       "cost": {
+        "type": {
+         "kind": "object",
+         "fields": {
+          "color": {
+           "type": {
+            "kind": "scalar",
+            "type": "str"
+           },
+           "required": false
+          },
+          "base": {
+           "type": {
+            "kind": "scalar",
+            "type": "int"
+           },
+           "required": false
+          },
+          "incantationReduction": {
+           "type": {
+            "kind": "scalar",
+            "type": "int"
+           },
+           "required": false
+          },
+          "colorReduction": {
+           "type": {
+            "kind": "scalar",
+            "type": "int"
+           },
+           "required": false
+          },
+          "awakeningReduction": {
+           "type": {
+            "kind": "scalar",
+            "type": "int"
+           },
+           "required": false
+          },
+          "weaponMasteryReduction": {
+           "type": {
+            "kind": "scalar",
+            "type": "int"
+           },
+           "required": false
+          },
+          "total": {
+           "type": {
+            "kind": "scalar",
+            "type": "int"
+           },
+           "required": false
+          }
+         }
+        },
+        "required": false
+       },
+       "incantation": {
+        "type": {
+         "kind": "scalar",
+         "type": "str"
+        },
+        "required": false
+       },
+       "save": {
+        "type": {
+         "kind": "scalar",
+         "type": "str"
+        },
+        "required": false
+       },
+       "usage": {
+        "type": {
+         "kind": "scalar",
+         "type": "str"
+        },
+        "required": false
+       }
+      }
+     }
+    },
+    "required": false
+   },
+   "notes": {
+    "type": {
+     "kind": "scalar",
+     "type": "str"
+    },
+    "required": false
+   },
+   "abilityControls": {
+    "type": {
+     "kind": "object",
+     "fields": {
+      "cardMin": {
+       "type": {
+        "kind": "union",
+        "of": [
+         {
+          "kind": "scalar",
+          "type": "int"
+         },
+         {
+          "kind": "scalar",
+          "type": "str"
+         }
+        ]
+       },
+       "required": false
+      },
+      "cardMax": {
+       "type": {
+        "kind": "union",
+        "of": [
+         {
+          "kind": "scalar",
+          "type": "int"
+         },
+         {
+          "kind": "scalar",
+          "type": "str"
+         }
+        ]
+       },
+       "required": false
+      },
+      "knownAbilities": {
+       "type": {
+        "kind": "union",
+        "of": [
+         {
+          "kind": "scalar",
+          "type": "int"
+         },
+         {
+          "kind": "scalar",
+          "type": "str"
+         }
+        ]
+       },
+       "required": false
+      },
+      "maxPreparedAbilities": {
+       "type": {
+        "kind": "union",
+        "of": [
+         {
+          "kind": "scalar",
+          "type": "int"
+         },
+         {
+          "kind": "scalar",
+          "type": "str"
+         }
+        ]
+       },
+       "required": false
+      },
+      "colorReductions": {
+       "type": {
+        "kind": "object",
+        "fields": {
+         "spade": {
+          "type": {
+           "kind": "scalar",
+           "type": "int"
+          },
+          "required": false
+         },
+         "heart": {
+          "type": {
+           "kind": "scalar",
+           "type": "int"
+          },
+          "required": false
+         },
+         "diamond": {
+          "type": {
+           "kind": "scalar",
+           "type": "int"
+          },
+          "required": false
+         },
+         "club": {
+          "type": {
+           "kind": "scalar",
+           "type": "int"
+          },
+          "required": false
+         }
+        }
+       },
+       "required": false
+      }
+     }
+    },
+    "required": false
+   },
+   "weaponMasteries": {
+    "type": {
+     "kind": "list",
+     "items": {
+      "kind": "object",
+      "fields": {
+       "family": {
+        "type": {
+         "kind": "scalar",
+         "type": "str"
+        },
+        "required": false
+       },
+       "perfection": {
+        "type": {
+         "kind": "scalar",
+         "type": "int"
+        },
+        "required": false
+       }
+      }
+     }
+    },
+    "required": false
+   },
+   "elementalMasteries": {
+    "type": {
+     "kind": "list",
+     "items": {
+      "kind": "object",
+      "fields": {
+       "element": {
+        "type": {
+         "kind": "scalar",
+         "type": "str"
+        },
+        "required": false
+       },
+       "level": {
+        "type": {
+         "kind": "scalar",
+         "type": "int"
+        },
+        "required": false
+       }
+      }
+     }
+    },
+    "required": false
+   },
+   "equipment": {
+    "type": {
+     "kind": "object",
+     "fields": {
+      "casque": {
+       "type": {
+        "kind": "object",
+        "fields": {
+         "nom": {
+          "type": {
+           "kind": "scalar",
+           "type": "str"
+          },
+          "required": false
+         },
+         "raretePrix": {
+          "type": {
+           "kind": "scalar",
+           "type": "str"
+          },
+          "required": false
+         },
+         "deflexion": {
+          "type": {
+           "kind": "union",
+           "of": [
+            {
+             "kind": "scalar",
+             "type": "int"
+            },
+            {
+             "kind": "scalar",
+             "type": "str"
+            }
+           ]
+          },
+          "required": false
+         },
+         "volonte": {
+          "type": {
+           "kind": "union",
+           "of": [
+            {
+             "kind": "scalar",
+             "type": "int"
+            },
+            {
+             "kind": "scalar",
+             "type": "str"
+            }
+           ]
+          },
+          "required": false
+         },
+         "enchantement": {
+          "type": {
+           "kind": "scalar",
+           "type": "str"
+          },
+          "required": false
+         },
+         "description": {
+          "type": {
+           "kind": "scalar",
+           "type": "str"
+          },
+          "required": false
+         }
+        }
+       },
+       "required": false
+      },
+      "plastron": {
+       "type": {
+        "kind": "object",
+        "fields": {
+         "nom": {
+          "type": {
+           "kind": "scalar",
+           "type": "str"
+          },
+          "required": false
+         },
+         "raretePrix": {
+          "type": {
+           "kind": "scalar",
+           "type": "str"
+          },
+          "required": false
+         },
+         "deflexion": {
+          "type": {
+           "kind": "union",
+           "of": [
+            {
+             "kind": "scalar",
+             "type": "int"
+            },
+            {
+             "kind": "scalar",
+             "type": "str"
+            }
+           ]
+          },
+          "required": false
+         },
+         "armure": {
+          "type": {
+           "kind": "union",
+           "of": [
+            {
+             "kind": "scalar",
+             "type": "int"
+            },
+            {
+             "kind": "scalar",
+             "type": "str"
+            }
+           ]
+          },
+          "required": false
+         },
+         "enchantement": {
+          "type": {
+           "kind": "scalar",
+           "type": "str"
+          },
+          "required": false
+         },
+         "description": {
+          "type": {
+           "kind": "scalar",
+           "type": "str"
+          },
+          "required": false
+         }
+        }
+       },
+       "required": false
+      },
+      "gantelets": {
+       "type": {
+        "kind": "object",
+        "fields": {
+         "nom": {
+          "type": {
+           "kind": "scalar",
+           "type": "str"
+          },
+          "required": false
+         },
+         "raretePrix": {
+          "type": {
+           "kind": "scalar",
+           "type": "str"
+          },
+          "required": false
+         },
+         "deflexion": {
+          "type": {
+           "kind": "union",
+           "of": [
+            {
+             "kind": "scalar",
+             "type": "int"
+            },
+            {
+             "kind": "scalar",
+             "type": "str"
+            }
+           ]
+          },
+          "required": false
+         },
+         "initiative": {
+          "type": {
+           "kind": "union",
+           "of": [
+            {
+             "kind": "scalar",
+             "type": "int"
+            },
+            {
+             "kind": "scalar",
+             "type": "str"
+            }
+           ]
+          },
+          "required": false
+         },
+         "enchantement": {
+          "type": {
+           "kind": "scalar",
+           "type": "str"
+          },
+          "required": false
+         },
+         "description": {
+          "type": {
+           "kind": "scalar",
+           "type": "str"
+          },
+          "required": false
+         }
+        }
+       },
+       "required": false
+      },
+      "bottes": {
+       "type": {
+        "kind": "object",
+        "fields": {
+         "nom": {
+          "type": {
+           "kind": "scalar",
+           "type": "str"
+          },
+          "required": false
+         },
+         "raretePrix": {
+          "type": {
+           "kind": "scalar",
+           "type": "str"
+          },
+          "required": false
+         },
+         "deflexion": {
+          "type": {
+           "kind": "union",
+           "of": [
+            {
+             "kind": "scalar",
+             "type": "int"
+            },
+            {
+             "kind": "scalar",
+             "type": "str"
+            }
+           ]
+          },
+          "required": false
+         },
+         "vitesse": {
+          "type": {
+           "kind": "union",
+           "of": [
+            {
+             "kind": "scalar",
+             "type": "int"
+            },
+            {
+             "kind": "scalar",
+             "type": "str"
+            }
+           ]
+          },
+          "required": false
+         },
+         "enchantement": {
+          "type": {
+           "kind": "scalar",
+           "type": "str"
+          },
+          "required": false
+         },
+         "description": {
+          "type": {
+           "kind": "scalar",
+           "type": "str"
+          },
+          "required": false
+         }
+        }
+       },
+       "required": false
+      },
+      "anneau": {
+       "type": {
+        "kind": "object",
+        "fields": {
+         "nom": {
+          "type": {
+           "kind": "scalar",
+           "type": "str"
+          },
+          "required": false
+         },
+         "raretePrix": {
+          "type": {
+           "kind": "scalar",
+           "type": "str"
+          },
+          "required": false
+         },
+         "enchantement": {
+          "type": {
+           "kind": "scalar",
+           "type": "str"
+          },
+          "required": false
+         },
+         "description": {
+          "type": {
+           "kind": "scalar",
+           "type": "str"
+          },
+          "required": false
+         }
+        }
+       },
+       "required": false
+      },
+      "amulette": {
+       "type": {
+        "kind": "object",
+        "fields": {
+         "nom": {
+          "type": {
+           "kind": "scalar",
+           "type": "str"
+          },
+          "required": false
+         },
+         "raretePrix": {
+          "type": {
+           "kind": "scalar",
+           "type": "str"
+          },
+          "required": false
+         },
+         "enchantement": {
+          "type": {
+           "kind": "scalar",
+           "type": "str"
+          },
+          "required": false
+         },
+         "description": {
+          "type": {
+           "kind": "scalar",
+           "type": "str"
+          },
+          "required": false
+         }
+        }
+       },
+       "required": false
+      },
+      "cape": {
+       "type": {
+        "kind": "object",
+        "fields": {
+         "nom": {
+          "type": {
+           "kind": "scalar",
+           "type": "str"
+          },
+          "required": false
+         },
+         "raretePrix": {
+          "type": {
+           "kind": "scalar",
+           "type": "str"
+          },
+          "required": false
+         },
+         "enchantement": {
+          "type": {
+           "kind": "scalar",
+           "type": "str"
+          },
+          "required": false
+         },
+         "description": {
+          "type": {
+           "kind": "scalar",
+           "type": "str"
+          },
+          "required": false
+         }
+        }
+       },
+       "required": false
+      }
+     }
+    },
+    "required": false
+   },
+   "inventoryItems": {
+    "type": {
+     "kind": "list",
+     "items": {
+      "kind": "object",
+      "fields": {
+       "type": {
+        "type": {
+         "kind": "scalar",
+         "type": "str"
+        },
+        "required": false
+       },
+       "slot": {
+        "type": {
+         "kind": "scalar",
+         "type": "str"
+        },
+        "required": false
+       },
+       "family": {
+        "type": {
+         "kind": "scalar",
+         "type": "str"
+        },
+        "required": false
+       },
+       "weaponName": {
+        "type": {
+         "kind": "scalar",
+         "type": "str"
+        },
+        "required": false
+       },
+       "name": {
+        "type": {
+         "kind": "scalar",
+         "type": "str"
+        },
+        "required": false
+       },
+       "raretePrix": {
+        "type": {
+         "kind": "scalar",
+         "type": "str"
+        },
+        "required": false
+       },
+       "description": {
+        "type": {
+         "kind": "scalar",
+         "type": "str"
+        },
+        "required": false
+       },
+       "degats": {
+        "type": {
+         "kind": "scalar",
+         "type": "str"
+        },
+        "required": false
+       },
+       "parade": {
+        "type": {
+         "kind": "union",
+         "of": [
+          {
+           "kind": "scalar",
+           "type": "int"
+          },
+          {
+           "kind": "scalar",
+           "type": "str"
+          }
+         ]
+        },
+        "required": false
+       },
+       "attributs": {
+        "type": {
+         "kind": "scalar",
+         "type": "str"
+        },
+        "required": false
+       },
+       "familySummary": {
+        "type": {
+         "kind": "scalar",
+         "type": "str"
+        },
+        "required": false
+       },
+       "catalystColor": {
+        "type": {
+         "kind": "scalar",
+         "type": "str"
+        },
+        "required": false
+       },
+       "equipmentData": {
+        "type": {
+         "kind": "object",
+         "fields": {
+          "nom": {
+           "type": {
+            "kind": "scalar",
+            "type": "str"
+           },
+           "required": false
+          },
+          "raretePrix": {
+           "type": {
+            "kind": "scalar",
+            "type": "str"
+           },
+           "required": false
+          },
+          "deflexion": {
+           "type": {
+            "kind": "union",
+            "of": [
+             {
+              "kind": "scalar",
+              "type": "int"
+             },
+             {
+              "kind": "scalar",
+              "type": "str"
+             }
+            ]
+           },
+           "required": false
+          },
+          "volonte": {
+           "type": {
+            "kind": "union",
+            "of": [
+             {
+              "kind": "scalar",
+              "type": "int"
+             },
+             {
+              "kind": "scalar",
+              "type": "str"
+             },
+             {
+              "kind": "scalar",
+              "type": "null"
+             }
+            ]
+           },
+           "required": false
+          },
+          "enchantement": {
+           "type": {
+            "kind": "scalar",
+            "type": "str"
+           },
+           "required": false
+          },
+          "description": {
+           "type": {
+            "kind": "scalar",
+            "type": "str"
+           },
+           "required": false
+          },
+          "armure": {
+           "type": {
+            "kind": "union",
+            "of": [
+             {
+              "kind": "scalar",
+              "type": "int"
+             },
+             {
+              "kind": "scalar",
+              "type": "str"
+             },
+             {
+              "kind": "scalar",
+              "type": "null"
+             }
+            ]
+           },
+           "required": false
+          },
+          "initiative": {
+           "type": {
+            "kind": "union",
+            "of": [
+             {
+              "kind": "scalar",
+              "type": "int"
+             },
+             {
+              "kind": "scalar",
+              "type": "str"
+             },
+             {
+              "kind": "scalar",
+              "type": "null"
+             }
+            ]
+           },
+           "required": false
+          },
+          "vitesse": {
+           "type": {
+            "kind": "union",
+            "of": [
+             {
+              "kind": "scalar",
+              "type": "int"
+             },
+             {
+              "kind": "scalar",
+              "type": "str"
+             },
+             {
+              "kind": "scalar",
+              "type": "null"
+             }
+            ]
+           },
+           "required": false
+          }
+         }
+        },
+        "required": false
+       }
+      }
+     }
+    },
+    "required": false
+   },
+   "feats": {
+    "type": {
+     "kind": "list",
+     "items": {
+      "kind": "object",
+      "fields": {
+       "title": {
+        "type": {
+         "kind": "scalar",
+         "type": "str"
+        },
+        "required": false
+       },
+       "description": {
+        "type": {
+         "kind": "scalar",
+         "type": "str"
+        },
+        "required": false
+       }
+      }
+     }
+    },
+    "required": false
+   }
+  }
+ }
+}

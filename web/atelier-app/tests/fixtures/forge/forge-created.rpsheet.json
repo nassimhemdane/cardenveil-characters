@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "id": "personnage-07elsz",
+  "templateId": "cardenveil-standard",
+  "createdAt": "2026-12-18T10:00:00.000Z",
+  "updatedAt": "2026-12-18T10:00:00.000Z",
+  "identity": {
+    "nom": "Aldra Venn",
+    "joueur": "Table du jeudi",
+    "niveau": 1,
+    "race": "Demi-Elfe",
+    "alignement": "",
+    "age": "",
+    "taille": "",
+    "poids": "",
+    "yeux": "",
+    "peau": "",
+    "cheveux": ""
+  },
+  "portrait": "",
+  "stats": {
+    "force": 0,
+    "agilite": 0,
+    "esprit": 0,
+    "social": 0
+  },
+  "progression": {
+    "xpDepenses": 0,
+    "xpDisponibles": 0
+  },
+  "derived": {
+    "pvMax": "",
+    "pvActuels": "",
+    "pvTemporaires": "",
+    "mouvement": "",
+    "initiative": "",
+    "perceptionPassive": "",
+    "seuilSauvegarde": "",
+    "seuilMiss": "",
+    "canalisation": "",
+    "bonusAttaque": "",
+    "inspiration": "",
+    "fatigue": "",
+    "mort": "",
+    "volonte": ""
+  },
+  "defense": {
+    "parade": "",
+    "armure": "",
+    "deflexion": "",
+    "gardeBonus": "",
+    "bonus": ""
+  },
+  "resources": {
+    "or": "",
+    "rations": "",
+    "cartesEtTokens": "",
+    "tokens": {
+      "force": 0,
+      "agilite": 0,
+      "esprit": 0,
+      "social": 0
+    }
+  },
+  "skills": {
+    "athletisme": {
+      "trained": false,
+      "bonus": 0
+    },
+    "resilience": {
+      "trained": false,
+      "bonus": 0
+    },
+    "acrobaties": {
+      "trained": false,
+      "bonus": 0
+    },
+    "discretion": {
+      "trained": false,
+      "bonus": 0
+    },
+    "escamotage": {
+      "trained": false,
+      "bonus": 0
+    },
+    "arcanes": {
+      "trained": false,
+      "bonus": 0
+    },
+    "investigation": {
+      "trained": false,
+      "bonus": 0
+    },
+    "perception": {
+      "trained": false,
+      "bonus": 0
+    },
+    "culture": {
+      "trained": false,
+      "bonus": 0
+    },
+    "survie": {
+      "trained": false,
+      "bonus": 0
+    },
+    "persuasion": {
+      "trained": false,
+      "bonus": 0
+    },
+    "tromperie": {
+      "trained": false,
+      "bonus": 0
+    },
+    "intimidation": {
+      "trained": false,
+      "bonus": 0
+    },
+    "representation": {
+      "trained": false,
+      "bonus": 0
+    },
+    "perspicacite": {
+      "trained": false,
+      "bonus": 0
+    },
+    "dressage": {
+      "trained": false,
+      "bonus": 0
+    }
+  },
+  "weapons": [],
+  "inventory": {
+    "equipement": "",
+    "inventaire": "",
+    "totem": ""
+  },
+  "totem": {
+    "nom": "",
+    "description": "",
+    "image": ""
+  },
+  "narrative": {
+    "background": "",
+    "objectif": "",
+    "liens": "",
+    "traitsSpeciaux": [],
+    "personnalite": "",
+    "reputation": "",
+    "education": "",
+    "croyances": "",
+    "cicatrices": "",
+    "pulsion": "",
+    "maniesEtTics": "",
+    "instinct": ""
+  },
+  "actions": [],
+  "reactions": [],
+  "tokens": [],
+  "capacities": [],
+  "notes": "",
+  "abilityControls": {
+    "cardMin": "",
+    "cardMax": "",
+    "knownAbilities": "",
+    "maxPreparedAbilities": "",
+    "colorReductions": {
+      "spade": 0,
+      "heart": 0,
+      "diamond": 0,
+      "club": 0
+    }
+  },
+  "weaponMasteries": [],
+  "elementalMasteries": [],
+  "equipment": {
+    "casque": {
+      "nom": "",
+      "raretePrix": "",
+      "deflexion": "",
+      "volonte": "",
+      "enchantement": "",
+      "description": ""
+    },
+    "plastron": {
+      "nom": "",
+      "raretePrix": "",
+      "deflexion": "",
+      "armure": "",
+      "enchantement": "",
+      "description": ""
+    },
+    "gantelets": {
+      "nom": "",
+      "raretePrix": "",
+      "deflexion": "",
+      "initiative": "",
+      "enchantement": "",
+      "description": ""
+    },
+    "bottes": {
+      "nom": "",
+      "raretePrix": "",
+      "deflexion": "",
+      "vitesse": "",
+      "enchantement": "",
+      "description": ""
+    },
+    "anneau": {
+      "nom": "",
+      "raretePrix": "",
+      "enchantement": "",
+      "description": ""
+    },
+    "amulette": {
+      "nom": "",
+      "raretePrix": "",
+      "enchantement": "",
+      "description": ""
+    },
+    "cape": {
+      "nom": "",
+      "raretePrix": "",
+      "enchantement": "",
+      "description": ""
+    }
+  },
+  "inventoryItems": [],
+  "feats": []
+}

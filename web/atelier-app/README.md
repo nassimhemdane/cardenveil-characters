@@ -1,5 +1,16 @@
 # Atelier local
 
+Le même build fournit désormais le mode **Combat** dans `/combat/`, avec le rendu
+de carte et la main partagés. Guide de lancement, arbitrages et résultats :
+[`docs/combat/README.md`](../../docs/combat/README.md).
+Tests ciblés : `npm run test:combat`, `npm run test:combat-browser` et
+`npm run simulate:combat -- 40`.
+
+La refonte utilise le canvas et la main de l’Atelier dans des panneaux flottants.
+`npm run test:combat-ui-browser` vérifie quatre résolutions, le ciblage, le
+glisser-déposer, les paiements et les panneaux partagés. Voir le
+[rapport de refonte](../../docs/combat/refonte/rapport.md).
+
 Application Svelte autonome construite dans `web/public/atelier/`. Aucun backend,
 compte ou accès Supabase. IndexedDB conserve fiche, images importées, cartes et
 journal. La suppression des données du navigateur efface aussi cette sauvegarde.

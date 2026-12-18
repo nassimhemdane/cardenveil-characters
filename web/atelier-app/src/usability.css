@@ -44,10 +44,6 @@
 .compact-content output{background:#f2f3ef;color:#222;padding:8px;border-radius:5px;font-size:11px}
 .compact-content button:disabled{opacity:1;background:#f1f1f1;color:#555;border-color:#bbb}
 /* No translation or centering: fixed to the visible viewport, entirely above its edge. */
-.dice-overlay{top:auto;left:12px;right:auto;bottom:max(12px,env(safe-area-inset-bottom));transform:none;width:min(360px,calc(100vw - 24px));overflow:hidden;display:flex;flex-direction:column;border-color:#bbb;box-shadow:0 8px 36px #0003}
-.dice-overlay-header{flex:none;min-height:42px;padding:6px 10px;color:#333}
-.dice-overlay iframe{height:var(--dice-frame-height,380px);min-height:0;flex:0 1 auto}
-.dice-overlay>p{flex:none;margin:0;padding:8px;font-size:11px}
 @media(max-width:650px){.floating-tools{top:12px;right:8px}.floating-tools button{font-size:10px;padding:6px}.hand-dock{right:8px;width:calc(100vw - 16px)}.hand-dock.is-folded{width:min(460px,calc(100vw - 16px))}}
 .edge-toggle{position:fixed;right:0;z-index:140;width:48px;height:48px;border:1px solid #aaa;border-radius:50%;background:#fff;color:#222;box-shadow:0 3px 14px #0002;display:grid;place-items:center;padding:0}
 .edge-toggle[aria-pressed=true]{background:#222;color:#fff;border-color:#222}.edge-toggle svg{pointer-events:none}

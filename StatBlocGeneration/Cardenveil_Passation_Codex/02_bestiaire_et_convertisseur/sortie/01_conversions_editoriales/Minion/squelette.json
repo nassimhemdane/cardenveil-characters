@@ -1,0 +1,115 @@
+{
+  "Source": "Cardenveil / SRD 5.1 (2014)",
+  "Type": "M Mort-vivant",
+  "HP": {
+    "Value": 38,
+    "Notes": ""
+  },
+  "AC": {
+    "Value": 3,
+    "Notes": "Armure passive Cardenveil"
+  },
+  "InitiativeModifier": 6,
+  "InitiativeAdvantage": false,
+  "Speed": [
+    "walk 10 m"
+  ],
+  "Abilities": {
+    "Str": 15,
+    "Dex": 17,
+    "Int": 8,
+    "Cha": 6,
+    "Con": 0,
+    "Wis": 0
+  },
+  "DamageVulnerabilities": [
+    "Contondant"
+  ],
+  "DamageResistances": [],
+  "DamageImmunities": [
+    "Toxique"
+  ],
+  "ConditionImmunities": [
+    "Empoisonne",
+    "Fatigue"
+  ],
+  "Saves": [],
+  "Skills": [],
+  "Senses": [
+    "Vision nocturne 20 m"
+  ],
+  "Languages": [
+    "understands all languages it spoke in life but can't speak"
+  ],
+  "Challenge": "Minion",
+  "Traits": [
+    {
+      "Name": "Seuil de Miss",
+      "Content": "1"
+    },
+    {
+      "Name": "Seuil de Critique",
+      "Content": "Maximum du dé DB; aucun critique sur VB."
+    },
+    {
+      "Name": "Ruptures legendaires (0/Day)",
+      "Content": ""
+    },
+    {
+      "Name": "Ressources",
+      "Content": "1 Actions, 0 Bonus Actions, 0 Reactions."
+    },
+    {
+      "Name": "Profil",
+      "Content": "Niveau 1; rang Minion; équivalent 0.25 PJ; Pioche (0)."
+    },
+    {
+      "Name": "Perception et zone de contrôle",
+      "Content": "Seuil de perception 9; zone de contrôle 2 m."
+    },
+    {
+      "Name": "Budget (notes MJ)",
+      "Content": "Vitalité 45 → 38 PV; offensif 5d6; unités A 5d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+    },
+    {
+      "Name": "Sens particuliers",
+      "Content": "Vision nocturne 20 m."
+    },
+    {
+      "Name": "Vulnérabilités majeures",
+      "Content": "Contondant."
+    },
+    {
+      "Name": "Arme / attaque naturelle — Épée courte",
+      "Content": "d6+5 Perçant; A (17); Finesse; Garde."
+    },
+    {
+      "Name": "Arme / attaque naturelle — Arc court",
+      "Content": "d6+5 Perçant; A (17); "
+    },
+    {
+      "Name": "Équipement source",
+      "Content": "armor scraps. Armure passive 3; Déflexion 1. Les armes matérielles de la fiche sont récupérables; les attaques naturelles ne le sont pas."
+    }
+  ],
+  "Actions": [
+    {
+      "Name": "AT (0) — Épée courte",
+      "Content": "1.5 DB Perçant (d6+5; critique 6; Finesse; Garde). Portée 2 m."
+    },
+    {
+      "Name": "AT (0) — Arc court",
+      "Content": "1.5 DB Perçant (d6+5; critique 6). Portée 18 m."
+    }
+  ],
+  "BonusActions": [],
+  "Reactions": [],
+  "LegendaryActions": [],
+  "MythicActions": [],
+  "Description": "Squelette (Skeleton). Niveau 1, Minion. Source SRD 5.1, CR 0.25. CONVERSION ÉDITORIALE V0.1.",
+  "Player": "",
+  "Version": "3.16.2",
+  "ImageURL": "",
+  "LastUpdateMs": 1797420387781,
+  "CustomFields": []
+}

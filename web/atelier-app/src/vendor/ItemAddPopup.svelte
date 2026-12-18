@@ -1,4 +1,16 @@
 <script>
+  import {onMount} from 'svelte';
+  let dialog;
+  onMount(()=>{const previous=document.activeElement;dialog?.focus();return()=>{if(previous?.isConnected)previous.focus();};});
+  function dialogKey(event){
+    if(event.key==='Escape'){event.stopPropagation();dismiss();}
+    if(event.key==='Tab'){
+      const controls=[...dialog.querySelectorAll('button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled)')].filter(node=>node.getClientRects().length);
+      const first=controls[0],last=controls.at(-1);
+      if(event.shiftKey&&(document.activeElement===first||document.activeElement===dialog)){event.preventDefault();last?.focus();}
+      else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}
+    }
+  }
   /**
    * In-sheet "add an item / weapon" popup — same centred-overlay pattern as the
    * capacity expand and equipment-slot popups.
@@ -32,6 +44,8 @@
 
   let {
     onPick,
+    readOnly=false,
+    hiddenFields=[],
     mode = 'all',
     stats = {},
     initialDraft = null,
@@ -84,13 +98,13 @@
         : EQUIPMENT_CATALOG
   );
   let title = $derived(
-    editing
+    readOnly?'Détails de l’objet':editing
       ? isWeapon ? 'Modifier une arme' : "Modifier un objet"
       : mode === 'weapons' ? 'Ajouter une arme' : mode === 'items' ? 'Ajouter un objet' : 'Ajouter un objet ou une arme'
   );
   let canAdd = $derived(Boolean((isWeapon ? draft?.nom : draft?.name)?.trim()));
   let itemQuantityField = $derived(draft?.type === 'Consommable' || draft?.type === 'Divers');
-  let slotFields = $derived(isWeapon ? [] : itemFieldsFor(draft?.type, draft?.slot).filter((f) => SLOT_FIELDS[draft?.slot]?.includes(f)));
+  let slotFields = $derived(isWeapon ? [] : itemFieldsFor(draft?.type, draft?.slot).filter((f) => SLOT_FIELDS[draft?.slot]?.includes(f)&&!hiddenFields.includes(f)));
   let hasFinesseTag = $derived(isWeapon && (draft?.tags ?? []).includes('finesse'));
 
   function iconFor(item, group) {
@@ -134,17 +148,21 @@
 </script>
 
 <div
-  class="fixed inset-0 bg-black/75 flex items-center justify-center z-[75] p-4"
+  class="item-add-overlay fixed inset-0 bg-black/75 flex items-center justify-center z-[75] p-4"
   onclick={() => (step === 'form' && !editing ? (step = 'list') : dismiss())}
   onkeydown={(e) => e.key === 'Escape' && (step === 'form' && !editing ? (step = 'list') : dismiss())}
   role="button"
   tabindex="0"
 >
   <div
-    class="bg-[#1f2937] border border-[#374151] rounded-lg p-4 w-[92%] max-w-md max-h-[86vh] flex flex-col"
+    bind:this={dialog}
+    class="item-add-dialog bg-[#1f2937] border border-[#374151] rounded-lg p-4 w-[92%] max-w-md max-h-[86vh] flex flex-col"
     onclick={(e) => e.stopPropagation()}
-    onkeydown={(e) => e.stopPropagation()}
-    role="presentation"
+    onkeydown={dialogKey}
+    role="dialog"
+    aria-modal="true"
+    aria-label={title}
+    tabindex="-1"
   >
     <div class="flex items-start gap-3">
       <span class="text-[26px] leading-none shrink-0">{step === 'form' ? (isWeapon ? '🗡' : '🎒') : '🎒'}</span>
@@ -171,7 +189,7 @@
 
     {#if step === 'form' && draft}
       <!-- ── Pre-filled form ─────────────────────────────────────────── -->
-      <div class="mt-3 space-y-2 overflow-y-auto scrollbar-thin pr-1">
+      <div class="mt-3 space-y-2 overflow-y-auto scrollbar-thin pr-1"><fieldset disabled={readOnly} style="border:0;padding:0;margin:0">
         {#if isWeapon}
           <div class="flex gap-1.5">
             <label class="flex-1 min-w-0">
@@ -310,8 +328,9 @@
             <textarea rows="2" class={INPUT} bind:value={draft.description}></textarea>
           </label>
         {/if}
-      </div>
+      </fieldset></div>
 
+      {#if readOnly}<button onclick={dismiss}>Fermer</button>{:else}
       <div class="flex gap-1.5 mt-3">
         {#if !editing}
           <button
@@ -325,7 +344,7 @@
           title={canAdd ? (editing ? 'Enregistrer' : 'Ajouter à la fiche') : 'Donne un nom à l\'objet'}
           class="flex-1 px-2 py-1.5 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 disabled:cursor-not-allowed rounded-md text-[11px] font-bold text-white transition-colors"
         >{editing ? '✓ Enregistrer' : '＋ Ajouter'}</button>
-      </div>
+      </div>{/if}
     {:else}
       <!-- ── Catalogue list ───────────────────────────────────────────── -->
       <div class="mt-3 flex gap-1.5">
@@ -370,3 +389,10 @@
     {/if}
   </div>
 </div>
+
+<style>
+/* Explicit layout also supports consumers without Tailwind, including Initiative. */
+.item-add-overlay{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:row;align-items:center;justify-content:center;padding:16px;background:#0009;max-width:none;max-height:none}
+.item-add-dialog{display:flex;flex-direction:column;box-sizing:border-box;width:min(92vw,448px);max-width:448px;max-height:86dvh;overflow:hidden;padding:16px;border:1px solid var(--line,#374151);border-radius:8px;background:var(--surface,#1f2937);color:var(--text,#f3f4f6);font:12px Inter,system-ui,sans-serif}
+.item-add-dialog .flex{display:flex;flex-direction:row;gap:6px;align-items:center}.item-add-dialog .flex-col{flex-direction:column}.item-add-dialog .flex-1{flex:1;min-width:0}.item-add-dialog .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.item-add-dialog .overflow-y-auto{overflow-y:auto;min-height:0;margin-top:12px;flex-shrink:1}.item-add-dialog label{display:block;min-width:0}.item-add-dialog label>span{display:block;font-size:10px;color:var(--muted,#9ca3af);margin-bottom:4px}.item-add-dialog input:not([type=checkbox]),.item-add-dialog select,.item-add-dialog textarea{display:block;box-sizing:border-box;width:100%;padding:6px;border:1px solid var(--line,#374151);border-radius:4px;background:var(--surface2,#242424);color:var(--text,#f3f4f6);font:inherit}.item-add-dialog button{padding:7px 8px;border:1px solid var(--line,#374151);border-radius:5px;background:var(--surface2,#242424);color:inherit;cursor:pointer;font:inherit}.item-add-dialog button:disabled{opacity:.5;cursor:default}.item-add-dialog button.w-full{width:100%;text-align:left;margin:2px 0}.item-add-dialog .mt-3{margin-top:12px}.item-add-dialog .space-y-2>label,.item-add-dialog .space-y-2>div{margin-bottom:8px}.item-add-dialog .w-16{width:64px}.item-add-dialog .w-20{width:80px}.item-add-dialog .w-28{width:112px}.item-add-dialog .text-left{text-align:left}.item-add-dialog .truncate{overflow:hidden;text-overflow:ellipsis}.item-add-dialog .text-center{text-align:center}.item-add-dialog .font-bold{font-weight:650}
+</style>

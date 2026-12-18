@@ -1,0 +1,120 @@
+{
+  "Source": "Cardenveil / SRD 5.1 (2014)",
+  "Type": "M Humanoïde",
+  "HP": {
+    "Value": 130,
+    "Notes": ""
+  },
+  "AC": {
+    "Value": 4,
+    "Notes": "Armure passive Cardenveil"
+  },
+  "InitiativeModifier": 4,
+  "InitiativeAdvantage": false,
+  "Speed": [
+    "walk 10 m"
+  ],
+  "Abilities": {
+    "Str": 12,
+    "Dex": 14,
+    "Int": 11,
+    "Cha": 12,
+    "Con": 0,
+    "Wis": 0
+  },
+  "DamageVulnerabilities": [],
+  "DamageResistances": [],
+  "DamageImmunities": [],
+  "ConditionImmunities": [],
+  "Saves": [],
+  "Skills": [
+    {
+      "Name": "Athlétisme",
+      "Modifier": 2
+    },
+    {
+      "Name": "Tromperie",
+      "Modifier": 2
+    }
+  ],
+  "Senses": [],
+  "Languages": [
+    "any two languages"
+  ],
+  "Challenge": "Common",
+  "Traits": [
+    {
+      "Name": "Seuil de Miss",
+      "Content": "1"
+    },
+    {
+      "Name": "Seuil de Critique",
+      "Content": "Maximum du dé DB; aucun critique sur VB."
+    },
+    {
+      "Name": "Ruptures legendaires (0/Day)",
+      "Content": ""
+    },
+    {
+      "Name": "Ressources",
+      "Content": "2 Actions, 0 Bonus Actions, 1 Reactions."
+    },
+    {
+      "Name": "Profil",
+      "Content": "Niveau 4; rang Common; équivalent 0.8 PJ; Pioche (1)."
+    },
+    {
+      "Name": "Perception et zone de contrôle",
+      "Content": "Seuil de perception 10; zone de contrôle 2 m."
+    },
+    {
+      "Name": "Budget (notes MJ)",
+      "Content": "Vitalité 150 → 130 PV; offensif 16d6; unités A 6.8d6 / BA 0d6 / R 4.8d6 (pondération R 50%)."
+    },
+    {
+      "Name": "Arme / attaque naturelle — Cimeterre",
+      "Content": "d6+5 Tranchant; A (14); Finesse; Fluide."
+    },
+    {
+      "Name": "Arme / attaque naturelle — Dague / Lancer de dague",
+      "Content": "d4+5 Perçant; A (14); Finesse."
+    },
+    {
+      "Name": "Équipement source",
+      "Content": "Studded Leather Armor. Armure passive 4; Déflexion 1. Les armes matérielles de la fiche sont récupérables; les attaques naturelles ne le sont pas."
+    }
+  ],
+  "Actions": [
+    {
+      "Name": "AT (0) — Cimeterre",
+      "Content": "2 DB Tranchant (d6+5; critique 6; Finesse; Fluide). Portée 2 m."
+    },
+    {
+      "Name": "AT (0) — Dague",
+      "Content": "2.5 DB Perçant (d4+5; critique 4; Finesse). Portée 2 m."
+    },
+    {
+      "Name": "AT (0) — Lancer de dague",
+      "Content": "2.5 DB Perçant (d4+5; critique 4; Finesse). Portée 10 m."
+    },
+    {
+      "Name": "R1 (2) — Cimeterre — renforcé",
+      "Content": "3 DB Tranchant (d6+5; critique 6; Finesse; Fluide). Portée 2 m."
+    }
+  ],
+  "BonusActions": [],
+  "Reactions": [
+    {
+      "Name": "AT (0) — Parade",
+      "Content": "Quand une attaque de mêlée visible le touche : réduit les dégâts de 7. Arme en main."
+    }
+  ],
+  "LegendaryActions": [],
+  "MythicActions": [],
+  "Description": "Capitaine bandit (Bandit Captain). Niveau 4, Common. Source SRD 5.1, CR 2. CONVERSION ÉDITORIALE V0.1.",
+  "Player": "",
+  "Version": "3.16.2",
+  "ImageURL": "",
+  "LastUpdateMs": 1797420387760,
+  "CustomFields": []
+}

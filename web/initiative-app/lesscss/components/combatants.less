@@ -1,0 +1,452 @@
+.initiative-list {
+  flex-shrink: 1;
+  overflow: hidden auto;
+  min-height: 6rem;
+}
+
+.combatants {
+  border: 1px solid var(--accent-white);
+  width: 100%;
+  border-spacing: 0;
+  border-collapse: collapse;
+
+  th,
+  td {
+    vertical-align: middle;
+    text-align: center;
+
+    &[align="left"] {
+      text-align: left;
+    }
+    &[align="right"] {
+      text-align: right;
+    }
+  }
+
+  th {
+    padding: 8px 5px;
+    font-weight: normal;
+  }
+
+  &,
+  & * {
+    // position relative produces a warning in the console
+    position: static;
+  }
+
+  .fa-stack {
+    position: relative;
+    font-size: 50%;
+  }
+
+  .fa-stack * {
+    position: absolute;
+  }
+
+  .reaction-tracker {
+    align-self: center;
+  }
+  .reaction-tracker__shadow {
+    color: var(--text-faded);
+  }
+
+  @media (max-width: @medium) {
+    &,
+    & tbody {
+      display: block;
+      width: 100%;
+    }
+
+    thead {
+      display: none;
+    }
+  }
+}
+
+@keyframes slide-from-left {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+#tracker {
+  .combatant {
+    transition:
+      box-shadow @transition-activation,
+      background-color @transition-hover,
+      border-color @transition-activation;
+
+    &:hover {
+      background-color: var(--hover-white);
+    }
+  }
+
+  .combatant .combatant__hp-outer {
+    transition: box-shadow @transition-hover;
+    &:hover {
+      box-shadow: 0 0 0 2px var(--hover-hp-red);
+    }
+  }
+}
+
+.combatant__hp-bar {
+  display: block;
+  height: 3px;
+  background: #c00;
+  text-align: left;
+  position: relative;
+  margin-bottom: -3px;
+  .combatant__hp-bar--filled {
+    display: inline-block;
+    height: inherit;
+    background: #0c0;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    transition: width 0.5s;
+  }
+}
+
+// hidden from encounter view by default
+.combatant {
+  .combatant__hp-bar {
+    transition: opacity 0.3s;
+    opacity: 0;
+  }
+}
+// becomes visible for active/selected combatants, or on hover
+.combatant.active,
+.combatant.selected,
+.combatant__hp:hover {
+  .combatant__hp-bar {
+    opacity: 1;
+  }
+}
+
+.combatant {
+  padding: @medium-spacer;
+
+  height: 2.2rem;
+
+  .colors(var(--text-face), var(--card-background-white), transparent);
+
+  &:nth-child(2n-1) {
+    background-color: var(--zebra-white);
+  }
+
+  &.animate {
+    animation: slide-from-left 0.5s;
+  }
+
+  &.active .combatant__name {
+    font-weight: bold;
+  }
+
+  &.selected {
+    box-shadow: inset 0 0 0 3px var(--selection-border);
+  }
+
+  &.drop-before {
+    border-top: 2px dashed var(--selection-border);
+  }
+
+  &.drop-after {
+    border-bottom: 2px dashed var(--selection-border);
+  }
+
+  @media (max-width: @medium) {
+    height: auto;
+    border: 0;
+    padding: @small-spacer;
+    padding-left: @medium-spacer;
+
+    display: grid;
+    /* prettier-ignore */
+    grid-template:
+      "leftgutter init image name           ac           hp"
+      "leftgutter init image divider        divider      divider"
+      "leftgutter init image tagsCommands   tagsCommands tagsCommands" /
+       auto auto auto  minmax(0, 1fr) auto     auto;
+
+    &::before {
+      content: "";
+      display: block;
+      grid-area: divider;
+      border-bottom: 1px solid var(--red);
+    }
+  }
+}
+
+.combatant__mobile-icon {
+  display: none;
+
+  @media (max-width: @medium) {
+    display: block;
+    padding-right: @small-spacer;
+  }
+}
+
+.combatant--header {
+  .colors(var(--text-inverted), var(--page-bg-inverted), var(--page-bg-inverted));
+  padding: @medium-spacer;
+
+  .fa-clickable {
+    padding-left: @medium-spacer;
+  }
+}
+
+.combatant__left-gutter {
+  grid-area: leftgutter;
+  width: 1.4rem;
+  border-left: @active-combatant-indicator-width solid transparent;
+  cursor: grab;
+  opacity: 0.4;
+  transition:
+    border-color @transition-automation,
+    color @transition-automation,
+    opacity @transition-hover;
+
+  .active & {
+    color: var(--red);
+    border-color: var(--red);
+  }
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.combatant__initiative {
+  width: 1.6rem;
+  justify-content: center;
+  grid-area: init;
+
+  .fa-link:before {
+    font-size: 60%;
+    vertical-align: top;
+  }
+}
+
+.initiative-list .combatant__initiative {
+  @media (max-width: @medium) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5em;
+  }
+}
+
+.combatant__image-cell {
+  grid-area: image;
+
+  @media (max-width: @medium) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 10px;
+  }
+}
+.combatant__image {
+  height: 35px;
+  width: 35px;
+  object-fit: contain;
+  margin: @extra-small-spacer;
+  margin-right: 10px;
+
+  .combatant--header & {
+    height: auto;
+  }
+}
+
+.combatant__name {
+  width: 30%;
+  grid-area: name;
+
+  @media (max-width: @medium) {
+    display: block;
+    width: 100%;
+  }
+}
+
+.combatant__selection-button {
+  color: var(--text-face);
+  pointer-events: auto;
+  border: 0;
+  background: transparent;
+  font-weight: inherit;
+  font-family: inherit;
+  font-size: 1em;
+  overflow-x: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.combatant__hidden-icon,
+.combatant__color {
+  margin-right: @medium-spacer;
+}
+
+.combatant__hp {
+  width: 5rem;
+  justify-content: center;
+  grid-area: hp;
+
+  @media (max-width: @medium) {
+    display: flex;
+    flex-flow: row;
+    justify-content: flex-start;
+  }
+}
+
+.combatant__ac {
+  width: 3rem;
+  grid-area: ac;
+  margin-left: 3px;
+  position: relative;
+
+  @media (max-width: @medium) {
+    display: flex;
+    flex-flow: row;
+    justify-content: flex-start;
+  }
+}
+
+.combatant__ac--revealed-badge {
+  font-size: 80%;
+  position: absolute;
+  right: 4px;
+  top: 12px;
+  @media (max-width: @medium) {
+    top: -4px;
+  }
+}
+.combatant__tags-commands-cell {
+  grid-area: tagsCommands;
+
+  border-right: @active-combatant-indicator-width solid transparent;
+  // forces table cell to be the minimum width it can be
+  // width: 135px;
+
+  @media (max-width: @medium) {
+    border-right: none;
+    width: 100%;
+  }
+}
+
+.combatant__tags-commands-wrapper {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: flex-end;
+}
+
+.combatant__reaction-icon {
+  align-self: center;
+  padding: @small-spacer;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--button-text-hover);
+  }
+}
+
+.combatant__tags {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: flex-end;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  min-height: 1.6rem;
+
+  @media (max-width: @medium) {
+    min-height: 1rem;
+    margin: @extra-small-spacer;
+  }
+}
+
+.combatant .tag {
+  padding-right: @extra-small-spacer;
+  flex-shrink: 1;
+  display: flex;
+  align-items: center;
+  margin-left: 0.5rem;
+}
+
+.combatant .tag__text {
+  display: block;
+  flex-shrink: 1;
+  text-align: right;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.combatant .tag__icon {
+  display: block;
+  margin-left: 0.5em;
+
+  &.fa-hourglass {
+    &::before {
+      margin-right: 0.2em;
+    }
+  }
+}
+
+.combatant .tag__button {
+  flex-shrink: 1;
+  text-align: right;
+  background: transparent;
+  border: 0;
+  height: 1rem;
+  width: 1rem;
+}
+
+.combatant__commands {
+  display: none;
+  flex-flow: row wrap;
+  justify-content: flex-end;
+  margin-left: 20px;
+
+  .selected & {
+    display: flex;
+  }
+}
+
+.combatant__command-button {
+  color: var(--text-face);
+  width: 25px;
+  height: 25px;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  visibility: hidden;
+  padding: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+
+  .selected & {
+    visibility: visible;
+    pointer-events: auto;
+    position: static;
+  }
+
+  &:hover {
+    box-shadow: 0 0 0 2px var(--red);
+  }
+}
+
+.removed-combatants {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  gap: @large-spacer;
+  padding: @medium-spacer;
+}

@@ -1,0 +1,119 @@
+{
+  "Source": "Cardenveil / SRD 5.1 (2014)",
+  "Type": "M Humanoïde",
+  "HP": {
+    "Value": 71,
+    "Notes": ""
+  },
+  "AC": {
+    "Value": 3,
+    "Notes": "Armure passive Cardenveil"
+  },
+  "InitiativeModifier": 2,
+  "InitiativeAdvantage": false,
+  "Speed": [
+    "walk 10 m"
+  ],
+  "Abilities": {
+    "Str": 16,
+    "Dex": 12,
+    "Int": 9,
+    "Cha": 10,
+    "Con": 0,
+    "Wis": 0
+  },
+  "DamageVulnerabilities": [],
+  "DamageResistances": [],
+  "DamageImmunities": [],
+  "ConditionImmunities": [],
+  "Saves": [],
+  "Skills": [
+    {
+      "Name": "Intimidation",
+      "Modifier": 0
+    }
+  ],
+  "Senses": [
+    "Vision nocturne 20 m"
+  ],
+  "Languages": [
+    "Common",
+    "Orc"
+  ],
+  "Challenge": "Minor",
+  "Traits": [
+    {
+      "Name": "Seuil de Miss",
+      "Content": "1"
+    },
+    {
+      "Name": "Seuil de Critique",
+      "Content": "Maximum du dé DB; aucun critique sur VB."
+    },
+    {
+      "Name": "Ruptures legendaires (0/Day)",
+      "Content": ""
+    },
+    {
+      "Name": "Ressources",
+      "Content": "1 Actions, 1 Bonus Actions, 0 Reactions."
+    },
+    {
+      "Name": "Profil",
+      "Content": "Niveau 2; rang Minor; équivalent 0.4 PJ; Pioche (1)."
+    },
+    {
+      "Name": "Perception et zone de contrôle",
+      "Content": "Seuil de perception 9; zone de contrôle 2 m."
+    },
+    {
+      "Name": "Budget (notes MJ)",
+      "Content": "Vitalité 75 → 71 PV; offensif 8d6; unités A 6.56d6 / BA 1.44d6 / R 0d6 (pondération R 50%)."
+    },
+    {
+      "Name": "Sens particuliers",
+      "Content": "Vision nocturne 20 m."
+    },
+    {
+      "Name": "Arme / attaque naturelle — Grande hache",
+      "Content": "d12+5 Tranchant; F (16); Brutalité."
+    },
+    {
+      "Name": "Arme / attaque naturelle — Javelot",
+      "Content": "d6+5 Perçant; F (16); "
+    },
+    {
+      "Name": "Équipement source",
+      "Content": "Hide Armor. Armure passive 3; Déflexion 1. Les armes matérielles de la fiche sont récupérables; les attaques naturelles ne le sont pas."
+    }
+  ],
+  "Actions": [
+    {
+      "Name": "AT (0) — Grande hache",
+      "Content": "1.5 DB Tranchant (d12+5; critique 12; Brutalité). Portée 2 m."
+    },
+    {
+      "Name": "AT (0) — Javelot",
+      "Content": "2.5 DB Perçant (d6+5; critique 6). Portée 10 m."
+    },
+    {
+      "Name": "R1 (2) — Grande hache — renforcé",
+      "Content": "2 DB Tranchant (d12+5; critique 12; Brutalité). Portée 2 m."
+    }
+  ],
+  "BonusActions": [
+    {
+      "Name": "N1 (2) — Agressif",
+      "Content": "Se déplace jusqu’à son mouvement vers un ennemi visible."
+    }
+  ],
+  "Reactions": [],
+  "LegendaryActions": [],
+  "MythicActions": [],
+  "Description": "Orque (Orc). Niveau 2, Minor. Source SRD 5.1, CR 0.5. CONVERSION ÉDITORIALE V0.1.",
+  "Player": "",
+  "Version": "3.16.2",
+  "ImageURL": "",
+  "LastUpdateMs": 1797420387779,
+  "CustomFields": []
+}

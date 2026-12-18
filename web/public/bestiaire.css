@@ -1,0 +1,112 @@
+/* Bestiaire : réutilise les classes du catalogue PJ (cartes, stats colorées, boutons) et n'ajoute
+   que les éléments propres aux PNJ : rang, catégories AT/R/N, panier de rencontre, portrait de secours. */
+.bestiaire-main .lede{max-width:720px;margin:6px 0 0}
+.bestiaire-filters{grid-template-columns:minmax(220px,2fr) minmax(160px,1fr) minmax(160px,1fr) auto;align-items:end}
+.bestiaire-filters label{display:grid;gap:8px;font-size:11px;font-weight:600;color:var(--muted);min-width:0}
+.bestiaire-filters input,.bestiaire-filters select{width:100%;min-width:0;padding:13px}
+.rank-filters{margin:4px 0 20px}
+.rank-filters .chip{cursor:pointer}
+.chip.rank-1,.chip.rank-2{--rank:#646961}
+.chip.rank-3{--rank:#187647}
+.chip.rank-4{--rank:#245bc1}
+.chip.rank-5{--rank:#7541a7}
+.chip.rank-6{--rank:#b42332}
+:root .chip[class*="rank-"]{color:var(--rank);border-color:color-mix(in srgb,var(--rank) 35%,#fff);background:color-mix(in srgb,var(--rank) 7%,#fff);font-weight:600}
+:root .chip[class*="rank-"].active,:root .chip[class*="rank-"][aria-pressed="true"]{color:#fff;background:var(--rank);border-color:var(--rank)}
+
+/* Cartes du catalogue : lien vers la fiche + bouton d'ajout hors du lien (pas d'interactif imbriqué). */
+.bestiaire-item{position:relative;min-width:0}
+.bestiaire-item .character-link{display:block;height:100%}
+.bestiaire-item .card{height:100%;display:flex;flex-direction:column}
+.bestiaire-item .card-body{flex:1;display:flex;flex-direction:column}
+.bestiaire-item .card-stats{margin-top:auto}
+.bestiaire-add{position:absolute;right:14px;top:14px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fffffff2;color:var(--text);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 2px 10px #0002;transition:.15s transform,.15s background}
+.bestiaire-add:hover{background:var(--text);color:#fff;transform:scale(1.06)}
+.bestiaire-add[data-count]:not([data-count="0"])::after{content:attr(data-count);position:absolute;right:-6px;bottom:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#b42332;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.card-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 0;color:var(--muted);font-size:12px}
+.card-meta strong{color:var(--text);font-weight:600}
+.card .identity{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.card .tag-row{margin:10px 0 0}
+.capacity-codes{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}
+
+/* Portrait distant avec secours local : la silhouette prend le relais si l'image échoue. */
+.bestiaire-fallback.bestiaire-fallback{display:none;place-items:center;align-content:center;gap:4px;text-align:center;color:var(--muted);background:linear-gradient(160deg,#f7f8f5,#e9ede5);border:1px solid var(--line)}
+.bestiaire-fallback span{font-size:clamp(40px,8vw,72px);font-weight:600;letter-spacing:-.04em;color:#8a9284;line-height:1}
+.bestiaire-fallback small{font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+.portrait.bestiaire-fallback{aspect-ratio:1.55;width:100%}
+.hero-portrait.bestiaire-fallback{aspect-ratio:.83}
+[data-portrait].is-broken{display:none}
+[data-portrait].is-broken+.bestiaire-fallback.bestiaire-fallback,.bestiaire-fallback.bestiaire-fallback:first-child{display:grid}
+:root .bestiaire-hero .hero-portrait{object-fit:contain;max-height:520px}
+.bestiaire-hero .identity{margin:4px 0 0}
+.bestiaire-hero .tag-row{margin:14px 0 0}
+.bestiaire-quick{grid-template-columns:repeat(5,1fr)}
+:root .bestiaire-quick .statbox strong{font-size:17px}
+
+/* Capacités : badge de catégorie lisible sans dépendre de la couleur seule. */
+.capacity-head{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+.capacity-head h3{margin:0 0 2px;font-size:19px}
+.capacity-head .ability-usage{margin:0}
+.code-badge{display:inline-grid;place-items:center;min-width:46px;height:46px;padding:0 8px;border-radius:9px;font-weight:700;font-size:15px;letter-spacing:.04em;border:1px solid transparent}
+.code-badge.code-at{background:#f3f5ef;color:#4b5346;border-color:#dfe4da}
+.code-badge.code-r{background:#b42332;color:#fff}
+.code-badge.code-n{background:#222521;color:#fff}
+.capacity-kv{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:14px 0 10px}
+.capacity-kv small{font-size:10px;margin-bottom:3px}
+.capacity-kv div{font-size:13px}
+.capacity-note{color:var(--muted);font-size:11px;margin-left:2px}
+.capacity .rich{font-size:13px;line-height:1.6}
+.gm-panel{margin-top:26px}
+.gm-panel summary{cursor:pointer;font-weight:600;padding:4px 0}
+.audit-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:12px}
+.audit-table th,.audit-table td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+.audit-table td:nth-child(n+3),.audit-table th:nth-child(n+3){text-align:right}
+.bestiaire-fallback-list{list-style:none;padding:0;margin:0;columns:2;gap:24px;font-size:14px;line-height:1.8}
+
+/* Panier de rencontre : barre fixe commune au catalogue et aux fiches. */
+.encounter-bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;width:min(1100px,calc(100vw - 32px));display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:12px 18px;background:#fffffff8;border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 48px #22252122;backdrop-filter:blur(10px);transition:.2s transform,.2s opacity}
+.encounter-bar[hidden]{display:none}
+.encounter-bar.is-empty{opacity:0;pointer-events:none;transform:translate(-50%,20px)}
+.encounter-bar h2{margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.encounter-bar h2 strong{display:block;font-size:16px;letter-spacing:0;text-transform:none;color:var(--text)}
+.encounter-list{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.encounter-list li{display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 12px;border:1px solid var(--line);border-radius:999px;background:#f7f8f5;font-size:13px;list-style:none}
+.encounter-list li a{font-weight:600}
+.encounter-list button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:15px;line-height:1;color:var(--text)}
+.encounter-list button:hover{background:var(--text);color:#fff}
+.encounter-list output{min-width:18px;text-align:center;font-weight:700}
+.encounter-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.encounter-actions .button{padding:11px 16px}
+.encounter-summary{font-size:12px;color:var(--muted);margin:4px 0 0}
+body.bestiaire-catalogue,body.bestiaire-detail{padding-bottom:120px}
+.bestiaire-toast{position:fixed;left:50%;top:68px;transform:translateX(-50%);z-index:61;padding:10px 16px;border-radius:10px;background:var(--text);color:#fff;font-size:13px;box-shadow:0 8px 30px #0003;opacity:0;transition:.2s opacity}
+.bestiaire-toast.is-visible{opacity:1}
+
+@media(max-width:1000px){.bestiaire-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.bestiaire-quick{grid-template-columns:repeat(3,1fr)}.encounter-bar{grid-template-columns:1fr;gap:10px}.encounter-actions{justify-content:flex-start}}
+@media(max-width:700px){.bestiaire-filters{grid-template-columns:1fr}.bestiaire-quick{grid-template-columns:repeat(2,1fr)}.capacity-head{grid-template-columns:1fr}.bestiaire-fallback-list{columns:1}.encounter-bar{bottom:8px;width:calc(100vw - 16px);padding:10px 12px}}
+@media print{.encounter-bar,.bestiaire-add,.bestiaire-toast{display:none!important}}
+
+/* Case « Vérifiée » : rien n'est vérifié sauf la liste MJ et les cases cochées. */
+.verified-toggle{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;font-weight:600}
+.verified-toggle input{width:16px;height:16px;accent-color:#187647;margin:0}
+.verified-toggle input:disabled{cursor:default}
+.card-verify{position:absolute;left:14px;top:14px;z-index:2;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:#fffffff2;box-shadow:0 2px 10px #0002}
+.card-verify.is-on,.verified-toggle:has(input:checked){color:#187647;border-color:#9fd0b4}
+:root .chip.chip-verified{cursor:pointer;color:#187647;border-color:#b9dcc8;background:#f0f8f3}
+:root .chip.chip-verified.active{color:#fff;background:#187647;border-color:#187647}
+
+.image-credit{margin:8px 2px 0;font-size:11px;line-height:1.4;color:var(--muted)}.image-credit a{text-decoration:underline}
+
+.npc-icon{width:64px;height:64px;object-fit:contain;padding:5px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.totem-icon{float:left;margin:0 14px 6px 0}
+.capacity-head .code-badge{min-width:0;height:auto;padding:3px 4px 3px 8px;display:inline-flex;align-items:center;gap:8px;font-size:13px;border-radius:5px;letter-spacing:normal}
+.capacity-head .code-badge b{background:#fff;color:#222521;min-width:26px;border-radius:3px;text-align:center;font-size:17px;line-height:22px}
+.capacity-head .code-r b{color:#b42332}
+.capacity-head .code-at{padding:4px 8px}
+.capacity-codes{display:flex;flex-flow:row wrap;gap:6px}
+.npc-mark{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:3px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.npc-mark img{width:30px;height:30px}
+.npc-mark b{position:absolute;bottom:-3px;right:-4px;min-width:16px;background:#222521;color:#fff;font-size:11px;line-height:16px;text-align:center;border-radius:4px}
+.npc-mark.code-r b{background:#b42332}
+
+.bestiaire-main img[data-portrait][src^="/bestiaire-assets/ng/"]{object-fit:contain;object-position:center;background:white;padding:12px;box-sizing:border-box}

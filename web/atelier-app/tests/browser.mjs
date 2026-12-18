@@ -9,16 +9,16 @@ const publicRoot=fileURLToPath(new URL('../../public/',import.meta.url));
 const browser=process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const server=createServer((req,res)=>{
   const name=path.resolve(publicRoot,'.'+decodeURIComponent(req.url.split('?')[0]));
-  if(!name.startsWith(publicRoot)){res.writeHead(403).end();return;}
+  const relative=path.relative(publicRoot,name);if(relative.startsWith('..')||path.isAbsolute(relative)){res.writeHead(403).end();return;}
   const target=path.extname(name)?name:path.join(name,'index.html');
   if(!existsSync(target)){res.writeHead(404).end();return;}
-  const types={'.js':'application/javascript','.css':'text/css','.html':'text/html; charset=utf-8','.json':'application/json','.png':'image/png','.zip':'application/zip'};
+  const types={'.svg':'image/svg+xml','.js':'application/javascript','.css':'text/css','.html':'text/html; charset=utf-8','.json':'application/json','.png':'image/png','.zip':'application/zip'};
   res.writeHead(200,{'Content-Type':types[path.extname(target)]||'application/octet-stream'});createReadStream(target).pipe(res);
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const origin=`http://127.0.0.1:${server.address().port}`;
 const profile=mkdtempSync(path.join(tmpdir(),'cardenveil-test-'));
-const child=spawn(browser,['--headless','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-first-run','--remote-debugging-port=0',`--user-data-dir=${profile}`,'about:blank'],{stdio:'ignore',windowsHide:true});
+const child=spawn(browser,['--headless','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-first-run','--remote-debugging-port=0',`--user-data-dir=${profile}`,'about:blank'],{stdio:'ignore',windowsHide:true});
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 let ws;
 try{
@@ -42,7 +42,7 @@ try{
     function awaitToken(){setTimeout(()=>document.querySelector('[title="Esprit : usage carte"]').click(),0)}
     const click=t=>{if(t==='＋ Emplacement'){document.querySelector('.token-chip').click();awaitToken();return;}const b=t==='＋ Piocher'?document.querySelector('[title="Piocher une carte"]'):[...document.querySelectorAll('button')].find(b=>b.textContent.trim()===t||b.title===t);if(!b)throw Error('Missing '+t);b.click();};
     const cards=()=>document.querySelectorAll('.plugin-fan .playing-card:not(.crystallized)');
-    await until(()=>document.querySelector('.target-accordion'),'mount');
+    await until(()=>document.querySelector('.target-accordion:has(.target-content select)'),'mount');
     if(document.querySelector('.plugin-draw'))throw Error('Hand should be hidden on initial load');
     if(!document.querySelector('.plugin-draw')){document.querySelector('.hand-toggle').click();await until(()=>document.querySelector('.plugin-draw'),'show default-hidden hand');}
     const draw=document.querySelector('.plugin-draw');if(draw.disabled||getComputedStyle(draw).backgroundColor!=='rgb(36, 112, 58)'||draw.getBoundingClientRect().height<34)throw Error('Enabled draw should be large and green');
@@ -57,9 +57,9 @@ try{
     if(document.body.innerText.includes('Allié fictif · échange'))throw Error('Exchange not cleared');
     const gmSummary=[...document.querySelectorAll('.page-accordion>summary')].find(node=>node.textContent.includes('Gestion MJ'));if(!gmSummary)throw Error('Missing Gestion MJ accordion');gmSummary.click();await pause();const fatigue=document.querySelector('.table-footer select');fatigue.value='2';fatigue.dispatchEvent(new Event('change',{bubbles:true}));await pause();
     if(!document.querySelector('.value-badge'))throw Error('Fatigue missing');
-    document.querySelector('.target-accordion>summary').click();await until(()=>document.querySelector('.target-content select')?.options.length>1,'catalogue');
+    document.querySelector('.target-accordion:has(.target-content select)>summary').click();await until(()=>document.querySelector('.target-content select')?.options.length>1,'catalogue');
     const select=document.querySelector('.target-content select');select.value=select.options[1].value;select.dispatchEvent(new Event('change',{bubbles:true}));await pause();document.querySelector('.target-content .primary').click();
-    await until(()=>document.querySelector('.target-accordion>summary strong')?.textContent!=='Mon personnage','import');
+    await until(()=>document.querySelector('.target-accordion:has(.target-content select)>summary strong')?.textContent!=='Mon personnage','import');
     await until(()=>document.querySelector('.sheet-frame').textContent.includes('COMPÉTENCES'),'sheet');
     if(document.querySelector('.skill-row button'))throw Error('Skill pin still displayed');
     if([...document.querySelectorAll('.sheet-frame button')].some(b=>b.textContent.includes('📌')))throw Error('Pin still present in sheet');
@@ -93,7 +93,7 @@ try{
     await until(()=>document.querySelector('.history').textContent.includes('utilise'),'physics result logged');
     document.querySelector('[title="Fermer les dés"]').click();await pause();
     await until(()=>document.querySelector('.target-content small')?.textContent.includes('Enregistré'),'save');
-    return {name:document.querySelector('.target-accordion>summary strong').textContent,count:cards().length};
+    return {name:document.querySelector('.target-accordion:has(.target-content select)>summary strong').textContent,count:cards().length};
   })()`);
   // Direct VTT manipulation: create a real token, drag from its current grab point,
   // then undo the whole gesture as a single history entry.
@@ -127,6 +127,7 @@ try{
   if(!await evaluate(`[...document.querySelectorAll('.outliner-row')].some(row=>row.textContent.includes('Portée cone'))`))throw Error('Range template was not persisted as a note object');
   await evaluate(`document.querySelector('.outliner-toggle-right').click()`);await delay(260);
   await evaluate(`(()=>{const stage=document.querySelector('.vtt-stage');stage.focus();stage.dispatchEvent(new KeyboardEvent('keydown',{code:'Space',key:' ',bubbles:true}));stage.dispatchEvent(new KeyboardEvent('keyup',{code:'Space',key:' ',bubbles:true}))})()`);await delay(320);
+  await evaluate(`new Promise((resolve,reject)=>{let n=0;const timer=setInterval(()=>{const r=document.querySelector('.vtt-token-overlay').getBoundingClientRect(),s=document.querySelector('.vtt-stage').getBoundingClientRect();if(Math.hypot(r.x+r.width/2-(s.x+s.width/2),r.y+r.height/2-(s.y+s.height/2))<=12){clearInterval(timer);resolve()}else if(n++>100){clearInterval(timer);reject(Error('Range centering timeout'))}},30)})`);
   const centeredRange=await evaluate(`(()=>{const r=document.querySelector('.vtt-token-overlay').getBoundingClientRect(),s=document.querySelector('.vtt-stage').getBoundingClientRect();return Math.hypot(r.x+r.width/2-(s.x+s.width/2),r.y+r.height/2-(s.y+s.height/2))})()`);
   if(centeredRange>12)throw Error('Space did not center the range selection: '+centeredRange);
   // Capture a second real throw while the white 3D tray is visible.
@@ -134,13 +135,14 @@ try{
   await evaluate(`new Promise((resolve,reject)=>{let n=0;const t=setInterval(()=>{const doc=document.querySelector('.dice-overlay iframe')?.contentDocument;if(doc?.body?.dataset.renderer==='three-rapier'){clearInterval(t);resolve(true)}else if(n++>200){clearInterval(t);reject(Error('3D capture timeout'))}},100)})`);
   const diceImageDir=fileURLToPath(new URL('../../../.tmp/',import.meta.url));mkdirSync(diceImageDir,{recursive:true});
   await send('Emulation.setDeviceMetricsOverride',{width:1024,height:600,deviceScaleFactor:2,mobile:false});await delay(200);
+  await evaluate(`new Promise((resolve,reject)=>{let n=0;const timer=setInterval(()=>{const c=document.querySelector('.dice-overlay iframe')?.contentDocument.querySelector('canvas');if(c&&Math.abs(c.width-c.getBoundingClientRect().width*devicePixelRatio)<=3){clearInterval(timer);resolve()}else if(n++>100){clearInterval(timer);reject(Error('DPR update timeout'))}},30)})`);
   const diceBounds=await evaluate('(()=>{const r=document.querySelector(".dice-overlay").getBoundingClientRect();const c=document.querySelector(".dice-overlay iframe").contentDocument.querySelector("canvas");return {left:r.left,top:r.top,bottom:r.bottom,height:innerHeight,canvas:c.width,css:c.getBoundingClientRect().width,dpr:devicePixelRatio}})()');
   if(diceBounds.left<0||diceBounds.left>20||diceBounds.top<0||diceBounds.bottom>diceBounds.height||Math.abs(diceBounds.canvas-diceBounds.css*diceBounds.dpr)>3)throw Error('Dice bounds/resolution mismatch '+JSON.stringify(diceBounds));
   const diceScreenshot=await send('Page.captureScreenshot',{format:'png'});writeFileSync(path.join(diceImageDir,'cardenveil-test-dice.png'),Buffer.from(diceScreenshot.data,'base64'));
   await evaluate(`new Promise((resolve,reject)=>{let n=0;const t=setInterval(()=>{const close=document.querySelector('[title="Fermer les dés"]');if(close&&!close.disabled){clearInterval(t);close.click();resolve(true)}else if(n++>350){clearInterval(t);reject(Error('Second roll timeout'))}},100)})`);
   await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1100,deviceScaleFactor:1,mobile:false});await delay(100);
   await send('Page.reload');await delay(600);
-  const persisted=await evaluate(`new Promise((resolve,reject)=>{let n=0,opened=false;const timer=setInterval(()=>{if(document.querySelector('.target-accordion')&&!opened&&!document.querySelector('.plugin-draw')){opened=true;document.querySelector('.hand-toggle').click()}if(document.querySelector('.plugin-draw')){clearInterval(timer);resolve({name:document.querySelector('.target-accordion>summary strong').textContent,count:document.querySelectorAll('.plugin-fan .playing-card:not(.crystallized)').length})}else if(n++>100){clearInterval(timer);reject(Error('Reload timeout'))}},100)})`);
+  const persisted=await evaluate(`new Promise((resolve,reject)=>{let n=0,opened=false;const timer=setInterval(()=>{if(document.querySelector('.target-accordion:has(.target-content select)')&&!opened&&!document.querySelector('.plugin-draw')){opened=true;document.querySelector('.hand-toggle').click()}if(document.querySelector('.plugin-draw')){clearInterval(timer);resolve({name:document.querySelector('.target-accordion:has(.target-content select)>summary strong').textContent,count:document.querySelectorAll('.plugin-fan .playing-card:not(.crystallized)').length})}else if(n++>100){clearInterval(timer);reject(Error('Reload timeout'))}},100)})`);
   if(JSON.stringify(report)!==JSON.stringify(persisted))throw Error('Persistence mismatch '+JSON.stringify({report,persisted}));
   // Import the actual canonical archive through the same file-input handler as users.
   await evaluate(`(async()=>{
@@ -151,7 +153,7 @@ try{
     HTMLInputElement.prototype.click=function(){if(this.type==='file'){Object.defineProperty(this,'files',{value:[file]});this.onchange({target:this});}else old.call(this)};
     document.querySelector('.sheet-frame button[title="Importer une fiche JSON"]').click();
     HTMLInputElement.prototype.click=old;
-    for(let i=0;i<150;i++){if(document.querySelector('.target-accordion>summary strong').textContent===catalogue[1].identity.nom)return;await new Promise(r=>setTimeout(r,100))}
+    for(let i=0;i<150;i++){if(document.querySelector('.target-accordion:has(.target-content select)>summary strong').textContent===catalogue[1].identity.nom)return;await new Promise(r=>setTimeout(r,100))}
     throw Error('ZIP import failed '+document.body.innerText.slice(-500));
   })()`);
   await evaluate(`(async()=>{
@@ -163,7 +165,7 @@ try{
     if(getComputedStyle(name).color==='rgb(255, 255, 255)')throw Error('White editor field text');
     name.value='Personnage de test';name.dispatchEvent(new Event('input',{bubbles:true}));await pause();
     const save=[...document.querySelectorAll('.sheet-frame .fixed button')].find(b=>b.textContent.trim()==='Sauvegarder');save.click();
-    for(let i=0;i<100;i++){if(document.querySelector('.target-accordion>summary strong').textContent==='Personnage de test')return;await pause()}
+    for(let i=0;i<100;i++){if(document.querySelector('.target-accordion:has(.target-content select)>summary strong').textContent==='Personnage de test')return;await pause()}
     throw Error('Sheet edit not saved');
   })()`);
   await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1100,deviceScaleFactor:1,mobile:false});await delay(200);
@@ -245,6 +247,7 @@ try{
   const layouts=[];
   for(const [w,h] of [[1920,1080],[1440,900],[1024,600],[768,1024],[650,1024],[390,844],[320,568],[844,390],[1280,420],[320,320]]){
     await send('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:1,mobile:false});await delay(180);
+    await evaluate(`new Promise((resolve,reject)=>{let n=0;const timer=setInterval(()=>{const p=document.querySelector('.native-compact-window').getBoundingClientRect(),d=document.querySelector('.hand-dock').getBoundingClientRect();if(p.bottom<=d.top-10&&p.top>=0&&p.right<=innerWidth+1&&d.bottom<=innerHeight+1){clearInterval(timer);resolve()}else if(n++>100){clearInterval(timer);reject(Error('Responsive layout did not settle'))}},30)})`);
     const layout=await evaluate(`(()=>{const p=document.querySelector('.native-compact-window').getBoundingClientRect(),d=document.querySelector('.hand-dock').getBoundingClientRect(),draw=document.querySelector('.plugin-draw'),b=draw.getBoundingClientRect();return {width:innerWidth,height:innerHeight,scroll:document.documentElement.scrollWidth,panel:{left:p.left,top:p.top,right:p.right,bottom:p.bottom},dock:{left:d.left,right:d.right,top:d.top,bottom:d.bottom},draw:{left:b.left,right:b.right,top:b.top,bottom:b.bottom},overflow:document.querySelector('.compact-scroll').scrollHeight>document.querySelector('.compact-scroll').clientHeight}})()`);
     layouts.push(layout);
     const navVisible=await evaluate(`(()=>{const r=document.querySelector('.sandbox-header').getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight})()`);if(!navVisible)throw Error('Navigation outside viewport at '+w+'x'+h);
@@ -265,8 +268,8 @@ try{
   const managerCheck=await evaluate(`(async()=>{document.querySelector('.vtt-asset-tabs button[title="Ouvrir la bibliothèque"]').click();for(let i=0;i<100;i++){if(document.querySelector('.asset-manager'))return{categories:document.querySelectorAll('.asset-categories button').length,folders:!!document.querySelector('.asset-sidebar')};await new Promise(r=>setTimeout(r,30))}throw Error('Asset manager did not open')})()`);if(managerCheck.categories<7||!managerCheck.folders)throw Error('Asset manager incomplete');await evaluate(`document.querySelector('.asset-manager .asset-main>header button[aria-label="Fermer"]').click()`);
   const downloadDir=mkdtempSync(path.join(tmpdir(),'cardenveil-scene-export-'));await send('Browser.setDownloadBehavior',{behavior:'allow',downloadPath:downloadDir});await evaluate(`[...document.querySelectorAll('.vtt-header-actions button')].find(button=>button.textContent.trim()==='Exporter ZIP').click()`);
   let zipPath;for(let i=0;i<100;i++){zipPath=readdirSync(downloadDir).map(name=>path.join(downloadDir,name)).find(name=>name.endsWith('.zip'));if(zipPath)break;await delay(50);}if(!zipPath)throw Error('Scene ZIP was not downloaded');const archive=unzipSync(new Uint8Array(readFileSync(zipPath)));if(!archive['scene.json'])throw Error('Scene ZIP missing scene.json');const manifest=JSON.parse(strFromU8(archive['scene.json']));if(manifest.format!==1||!manifest.table||!Array.isArray(manifest.table.items))throw Error('Invalid exported scene manifest');for(const assetPath of Object.values(manifest.assets||{}))if(!archive[assetPath])throw Error('Scene ZIP missing '+assetPath);
-  const beforeImport=await evaluate(`document.querySelectorAll('.scene-card').length`),documentNode=await send('DOM.getDocument',{depth:0}),inputNode=await send('DOM.querySelector',{nodeId:documentNode.root.nodeId,selector:'.vtt-header input[type=file]'});await send('DOM.setFileInputFiles',{files:[zipPath],nodeId:inputNode.nodeId});await evaluate(`document.querySelector('.vtt-header input[type=file]').dispatchEvent(new Event('change',{bubbles:true}))`);for(let i=0;i<100;i++){if(await evaluate(`document.querySelectorAll('.scene-card').length`)===beforeImport+1)break;await delay(50);}if(await evaluate(`document.querySelectorAll('.scene-card').length`)!==beforeImport+1)throw Error('Scene ZIP was not imported');
+  const beforeImport=await evaluate(`document.querySelectorAll('.scene-card').length`),documentNode=await send('DOM.getDocument',{depth:0}),inputNode=await send('DOM.querySelector',{nodeId:documentNode.root.nodeId,selector:'.vtt-header input[type=file]'});await evaluate(`(()=>{const el=document.querySelector('.vtt-header input[type=file]'),data=Uint8Array.from(atob(${JSON.stringify(readFileSync(zipPath).toString('base64'))}),c=>c.charCodeAt(0)),dt=new DataTransfer();dt.items.add(new File([data],'scene.zip',{type:'application/zip'}));el.files=dt.files;el.dispatchEvent(new Event('change',{bubbles:true}));})()`);for(let i=0;i<100;i++){if(await evaluate(`document.querySelectorAll('.scene-card').length`)===beforeImport+1)break;await delay(50);}if(await evaluate(`document.querySelectorAll('.scene-card').length`)!==beforeImport+1)throw Error('Scene ZIP was not imported');
   if(errors.length)throw Error(errors.join('\n'));
-  await evaluate(`(async()=>{document.querySelector('.target-content .danger').click();for(let i=0;i<100;i++){if(document.querySelector('.target-accordion>summary strong').textContent==='Mon personnage'&&!document.querySelector('.playing-card'))return;await new Promise(r=>setTimeout(r,100))}throw Error('Reset failed')})()`);
+  await evaluate(`(async()=>{document.querySelector('.target-content .danger').click();for(let i=0;i<100;i++){if(document.querySelector('.target-accordion:has(.target-content select)>summary strong').textContent==='Mon personnage'&&!document.querySelector('.playing-card'))return;await new Promise(r=>setTimeout(r,100))}throw Error('Reset failed')})()`);
   console.log('PASS: scene creation/switching, compact growth, cards, dice, persistence and responsive layouts pass.');
 }finally{ws?.close();child.kill();server.close();}

@@ -1,0 +1,105 @@
+{
+  "Source": "Cardenveil / SRD 5.1 (2014)",
+  "Type": "M Bête",
+  "HP": {
+    "Value": 43,
+    "Notes": ""
+  },
+  "AC": {
+    "Value": 3,
+    "Notes": "Armure passive Cardenveil"
+  },
+  "InitiativeModifier": 6,
+  "InitiativeAdvantage": false,
+  "Speed": [
+    "walk 13 m"
+  ],
+  "Abilities": {
+    "Str": 14,
+    "Dex": 17,
+    "Int": 8,
+    "Cha": 7,
+    "Con": 0,
+    "Wis": 0
+  },
+  "DamageVulnerabilities": [],
+  "DamageResistances": [],
+  "DamageImmunities": [],
+  "ConditionImmunities": [],
+  "Saves": [],
+  "Skills": [
+    {
+      "Name": "Perception",
+      "Modifier": -2
+    },
+    {
+      "Name": "Discrétion",
+      "Modifier": 6
+    }
+  ],
+  "Senses": [],
+  "Languages": [],
+  "Challenge": "Minion",
+  "Traits": [
+    {
+      "Name": "Seuil de Miss",
+      "Content": "1"
+    },
+    {
+      "Name": "Seuil de Critique",
+      "Content": "Maximum du dé DB; aucun critique sur VB."
+    },
+    {
+      "Name": "Ruptures legendaires (0/Day)",
+      "Content": ""
+    },
+    {
+      "Name": "Ressources",
+      "Content": "1 Actions, 0 Bonus Actions, 0 Reactions."
+    },
+    {
+      "Name": "Profil",
+      "Content": "Niveau 1; rang Minion; équivalent 0.25 PJ; Pioche (0)."
+    },
+    {
+      "Name": "Perception et zone de contrôle",
+      "Content": "Seuil de perception 9; zone de contrôle 2 m."
+    },
+    {
+      "Name": "Budget (notes MJ)",
+      "Content": "Vitalité 45 → 43 PV; offensif 5d6; unités A 5d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+    },
+    {
+      "Name": "Arme / attaque naturelle — Morsure",
+      "Content": "d6+4 Perçant; F (14); "
+    },
+    {
+      "Name": "Sens aiguisés",
+      "Content": "Avantage à la Perception fondée sur l’ouïe et l’odorat."
+    },
+    {
+      "Name": "Tactique de meute",
+      "Content": "Avantage aux attaques contre une cible située à 2 m ou moins d’un allié conscient de la créature."
+    }
+  ],
+  "Actions": [
+    {
+      "Name": "AT (0) — Morsure",
+      "Content": "2 DB Perçant (d6+4; critique 6). Portée 2 m."
+    },
+    {
+      "Name": "R1 (2) — Morsure renversante",
+      "Content": "1 DB Perçant (d6+4; critique 6). Portée 2 m. Athlétisme DC 14 ou ATerre."
+    }
+  ],
+  "BonusActions": [],
+  "Reactions": [],
+  "LegendaryActions": [],
+  "MythicActions": [],
+  "Description": "Loup (Wolf). Niveau 1, Minion. Source SRD 5.1, CR 0.25. CONVERSION ÉDITORIALE V0.1.",
+  "Player": "",
+  "Version": "3.16.2",
+  "ImageURL": "",
+  "LastUpdateMs": 1797420387788,
+  "CustomFields": []
+}

@@ -1,0 +1,5655 @@
+{
+  "Dragon bleu adulte": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "TG Dragon",
+    "HP": {
+      "Value": 603,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 6,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 0,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 13 m",
+      "burrow 10 m",
+      "fly 27 m"
+    ],
+    "Abilities": {
+      "Str": 24,
+      "Dex": 10,
+      "Int": 16,
+      "Cha": 20,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [],
+    "DamageImmunities": [
+      "Foudre"
+    ],
+    "ConditionImmunities": [],
+    "Saves": [],
+    "Skills": [
+      {
+        "Name": "Perception",
+        "Modifier": 6
+      },
+      {
+        "Name": "Discrétion",
+        "Modifier": 0
+      }
+    ],
+    "Senses": [
+      "Perception aveugle 20 m",
+      "Vision nocturne 40 m"
+    ],
+    "Languages": [
+      "Common",
+      "Draconic"
+    ],
+    "Challenge": "Boss",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (3/Day)",
+        "Content": "1 2 3"
+      },
+      {
+        "Name": "Ressources",
+        "Content": "4 Actions, 2 Bonus Actions, 2 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 25; rang Boss; équivalent 4 PJ; Pioche (4)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 13; zone de contrôle 5 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 750 → 603 PV; offensif 80d6; unités A 14d6 / BA 6d6 / R 12d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Déplacements spéciaux",
+        "Content": "Fouissement 10 m. Vol 27 m."
+      },
+      {
+        "Name": "Sens particuliers",
+        "Content": "Perception aveugle 20 m; Vision nocturne 40 m."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Morsure",
+        "Content": "d12+15 Perçant; F (24); "
+      },
+      {
+        "Name": "Arme / attaque naturelle — Griffes",
+        "Content": "d10+15 Tranchant; F (24); "
+      },
+      {
+        "Name": "Arme / attaque naturelle — Queue / Coup de queue réflexe",
+        "Content": "d12+15 Contondant; F (24); "
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "R1 (2) — Morsure",
+        "Content": "2 DB Perçant (d12+15; critique 12). + 3d6 VB Foudre. Portée 3 m."
+      },
+      {
+        "Name": "AT (0) — Griffes",
+        "Content": "2 DB Tranchant (d10+15; critique 10). Portée 2 m."
+      },
+      {
+        "Name": "AT (0) — Queue",
+        "Content": "2 DB Contondant (d12+15; critique 12). Portée 5 m."
+      },
+      {
+        "Name": "R3 (9) — Souffle de foudre",
+        "Content": "22d6 VB Foudre. Zone : ligne 27 m × 1,5 m. Acrobaties DC 24 : moitié des dégâts."
+      }
+    ],
+    "BonusActions": [
+      {
+        "Name": "N2 (5) — Présence terrifiante",
+        "Content": "Ennemis choisis à 20 m conscients de sa présence : Perspicacité DC 20 ou Effraye 1 round. Nouveau jet en fin de tour; réussite ou fin de l’effet : immunité 24 h."
+      },
+      {
+        "Name": "N2 (5) — Battement d’ailes",
+        "Content": "4d6 VB Contondant. Zone : rayon 3 m. Acrobaties DC 10 : annule dégâts et ATerre. Échec : ATerre; le dragon peut ensuite voler sur la moitié de son déplacement."
+      },
+      {
+        "Name": "N1 (2) — Détection",
+        "Content": "Effectue un jet de Perception."
+      }
+    ],
+    "Reactions": [
+      {
+        "Name": "AT (0) — Coup de queue réflexe",
+        "Content": "1.5 DB Contondant (d12+15; critique 12). Portée 5 m. Quand une créature à portée termine une action ou se déplace hors de la zone de contrôle."
+      }
+    ],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Dragon bleu adulte (Adult Blue Dragon). Niveau 25, Boss. Source SRD 5.1, CR 16. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387757,
+    "CustomFields": []
+  },
+  "Élémentaire d’air": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "G Élémentaire",
+    "HP": {
+      "Value": 192,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 0,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 12,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 0 m",
+      "fly 30 m"
+    ],
+    "Abilities": {
+      "Str": 16,
+      "Dex": 22,
+      "Int": 9,
+      "Cha": 7,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [
+      "Foudre",
+      "Force",
+      "Contondant non magiques",
+      "Perçant non magiques",
+      "Tranchant non magiques"
+    ],
+    "DamageImmunities": [
+      "Toxique"
+    ],
+    "ConditionImmunities": [
+      "Fatigue",
+      "Agrippe",
+      "Paralyse",
+      "Petrifie",
+      "Empoisonne",
+      "ATerre",
+      "Immobilise",
+      "Inconscient"
+    ],
+    "Saves": [],
+    "Skills": [],
+    "Senses": [
+      "Vision nocturne 20 m"
+    ],
+    "Languages": [
+      "Auran"
+    ],
+    "Challenge": "Major",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "2 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 9; rang Major; équivalent 1.35 PJ; Pioche (1)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 9; zone de contrôle 2 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 255 → 192 PV; offensif 27d6; unités A 13.5d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Déplacements spéciaux",
+        "Content": "Vol 30 m. Vol stationnaire possible."
+      },
+      {
+        "Name": "Sens particuliers",
+        "Content": "Vision nocturne 20 m."
+      },
+      {
+        "Name": "Résistances majeures",
+        "Content": "Foudre; Force; Contondant non magiques; Perçant non magiques; Tranchant non magiques. Degré majeur choisi pour la conversion; conditions d’origine conservées."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Coup",
+        "Content": "d8+10 Contondant; A (22); "
+      },
+      {
+        "Name": "Forme fluide",
+        "Content": "Peut occuper la même zone qu’un ennemi et traverser des interstices de 3 cm."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Coup",
+        "Content": "3 DB Contondant (d8+10; critique 8). Portée 2 m."
+      },
+      {
+        "Name": "R2 (5) — Tourbillon",
+        "Content": "9d6 VB Contondant. Zone : créatures dans son espace. Athlétisme DC 22 : moitié des dégâts sans projection. Échec : projette de 6 m aléatoirement et ATerre; collision : 1d6 Contondant par 3 m parcourus (autre cible : Acrobaties DC 22 ou mêmes dégâts et ATerre)."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Élémentaire d’air (Air Elemental). Niveau 9, Major. Source SRD 5.1, CR 5. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387758,
+    "CustomFields": []
+  },
+  "Ankheg": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "G Monstruosité",
+    "HP": {
+      "Value": 143,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 3,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 4,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 10 m",
+      "burrow 3 m"
+    ],
+    "Abilities": {
+      "Str": 19,
+      "Dex": 14,
+      "Int": 9,
+      "Cha": 7,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [],
+    "DamageImmunities": [],
+    "ConditionImmunities": [],
+    "Saves": [],
+    "Skills": [],
+    "Senses": [
+      "Vision nocturne 20 m",
+      "Perception des vibrations 20 m"
+    ],
+    "Languages": [],
+    "Challenge": "Common",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "1 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 4; rang Common; équivalent 0.8 PJ; Pioche (1)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 9; zone de contrôle 2 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 150 → 143 PV; offensif 16d6; unités A 16d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Déplacements spéciaux",
+        "Content": "Fouissement 3 m."
+      },
+      {
+        "Name": "Sens particuliers",
+        "Content": "Vision nocturne 20 m; Perception des vibrations 20 m."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Morsure",
+        "Content": "d8+7 Tranchant; F (19); "
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Morsure — attaque simple",
+        "Content": "4 DB Tranchant (d8+7; critique 8). Portée 2 m."
+      },
+      {
+        "Name": "R1 (2) — Morsure",
+        "Content": "4 DB Tranchant (d8+7; critique 8). + 4d6 VB Toxique. Portée 2 m."
+      },
+      {
+        "Name": "N1 (2) — Morsure agrippante",
+        "Content": "Cible de taille G ou moins à 2 m : Athlétisme DC 19 ou Agrippe. Tant que maintient la saisie, ne peut mordre que cette cible, avec avantage."
+      },
+      {
+        "Name": "R3 (9) — Projection acide",
+        "Content": "26d6 VB Toxique. Zone : ligne 10 m × 1,5 m. Ne peut être utilisée si une cible est agrippée. Acrobaties DC 19 : moitié des dégâts."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Ankheg (Ankheg). Niveau 4, Common. Source SRD 5.1, CR 2. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387758,
+    "CustomFields": []
+  },
+  "Bandit": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "M Humanoïde",
+    "HP": {
+      "Value": 29,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 2,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 2,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 10 m"
+    ],
+    "Abilities": {
+      "Str": 12,
+      "Dex": 13,
+      "Int": 11,
+      "Cha": 10,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [],
+    "DamageImmunities": [],
+    "ConditionImmunities": [],
+    "Saves": [],
+    "Skills": [],
+    "Senses": [],
+    "Languages": [
+      "any one language (usually Common)"
+    ],
+    "Challenge": "Minion",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "1 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 1; rang Minion; équivalent 0.15 PJ; Pioche (0)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 10; zone de contrôle 2 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 30 → 29 PV; offensif 3d6; unités A 3d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Cimeterre",
+        "Content": "d6+3 Tranchant; A (13); Finesse; Fluide."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Arbalète légère",
+        "Content": "d8+3 Perçant; A (13); Perforant."
+      },
+      {
+        "Name": "Équipement source",
+        "Content": "Leather Armor. Armure passive 2; Déflexion 1. Les armes matérielles de la fiche sont récupérables; les attaques naturelles ne le sont pas."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Cimeterre",
+        "Content": "1 DB Tranchant (d6+3; critique 6; Finesse; Fluide). Portée 2 m."
+      },
+      {
+        "Name": "AT (0) — Arbalète légère",
+        "Content": "1 DB Perçant (d8+3; critique 8; Perforant). Portée 18 m."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Bandit (Bandit). Niveau 1, Minion. Source SRD 5.1, CR 0.125. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387759,
+    "CustomFields": []
+  },
+  "Capitaine bandit": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "M Humanoïde",
+    "HP": {
+      "Value": 130,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 4,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 4,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 10 m"
+    ],
+    "Abilities": {
+      "Str": 12,
+      "Dex": 14,
+      "Int": 11,
+      "Cha": 12,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [],
+    "DamageImmunities": [],
+    "ConditionImmunities": [],
+    "Saves": [],
+    "Skills": [
+      {
+        "Name": "Athlétisme",
+        "Modifier": 2
+      },
+      {
+        "Name": "Tromperie",
+        "Modifier": 2
+      }
+    ],
+    "Senses": [],
+    "Languages": [
+      "any two languages"
+    ],
+    "Challenge": "Common",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "2 Actions, 0 Bonus Actions, 1 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 4; rang Common; équivalent 0.8 PJ; Pioche (1)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 10; zone de contrôle 2 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 150 → 130 PV; offensif 16d6; unités A 6.8d6 / BA 0d6 / R 4.8d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Cimeterre",
+        "Content": "d6+5 Tranchant; A (14); Finesse; Fluide."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Dague / Lancer de dague",
+        "Content": "d4+5 Perçant; A (14); Finesse."
+      },
+      {
+        "Name": "Équipement source",
+        "Content": "Studded Leather Armor. Armure passive 4; Déflexion 1. Les armes matérielles de la fiche sont récupérables; les attaques naturelles ne le sont pas."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Cimeterre",
+        "Content": "2 DB Tranchant (d6+5; critique 6; Finesse; Fluide). Portée 2 m."
+      },
+      {
+        "Name": "AT (0) — Dague",
+        "Content": "2.5 DB Perçant (d4+5; critique 4; Finesse). Portée 2 m."
+      },
+      {
+        "Name": "AT (0) — Lancer de dague",
+        "Content": "2.5 DB Perçant (d4+5; critique 4; Finesse). Portée 10 m."
+      },
+      {
+        "Name": "R1 (2) — Cimeterre — renforcé",
+        "Content": "3 DB Tranchant (d6+5; critique 6; Finesse; Fluide). Portée 2 m."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [
+      {
+        "Name": "AT (0) — Parade",
+        "Content": "Quand une attaque de mêlée visible le touche : réduit les dégâts de 7. Arme en main."
+      }
+    ],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Capitaine bandit (Bandit Captain). Niveau 4, Common. Source SRD 5.1, CR 2. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387760,
+    "CustomFields": []
+  },
+  "Basilic": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "M Monstruosité",
+    "HP": {
+      "Value": 184,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 2,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 2,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 7 m"
+    ],
+    "Abilities": {
+      "Str": 22,
+      "Dex": 12,
+      "Int": 7,
+      "Cha": 10,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [],
+    "DamageImmunities": [],
+    "ConditionImmunities": [],
+    "Saves": [],
+    "Skills": [],
+    "Senses": [
+      "Vision nocturne 20 m"
+    ],
+    "Languages": [],
+    "Challenge": "Common",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "1 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 6; rang Common; équivalent 1 PJ; Pioche (1)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 8; zone de contrôle 2 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 190 → 184 PV; offensif 20d6; unités A 20d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Sens particuliers",
+        "Content": "Vision nocturne 20 m."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Morsure venimeuse",
+        "Content": "d8+9 Perçant; F (22); "
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Morsure venimeuse — attaque simple",
+        "Content": "4.5 DB Perçant (d8+9; critique 8). Portée 2 m."
+      },
+      {
+        "Name": "R1 (2) — Morsure venimeuse",
+        "Content": "3.5 DB Perçant (d8+9; critique 8). + 8d6 VB Toxique. Portée 2 m."
+      },
+      {
+        "Name": "N3 (9) — Regard pétrifiant",
+        "Content": "Cible visible à 10 m qui voit le basilic : Arcanes DC 7 ou Immobilise. À la fin de son prochain tour, même jet : échec = Petrifie jusqu’à restauration magique; réussite = fin de l’effet. Peut détourner le regard pour éviter le jet, mais ne voit plus le basilic. Son reflet en lumière vive peut le cibler lui-même."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Basilic (Basilisk). Niveau 6, Common. Source SRD 5.1, CR 3. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387761,
+    "CustomFields": []
+  },
+  "Berserker": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "M Humanoïde",
+    "HP": {
+      "Value": 143,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 3,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 2,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 10 m"
+    ],
+    "Abilities": {
+      "Str": 17,
+      "Dex": 13,
+      "Int": 10,
+      "Cha": 9,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [],
+    "DamageImmunities": [],
+    "ConditionImmunities": [],
+    "Saves": [],
+    "Skills": [],
+    "Senses": [],
+    "Languages": [
+      "any one language (usually Common)"
+    ],
+    "Challenge": "Common",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "1 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 4; rang Common; équivalent 0.8 PJ; Pioche (1)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 10; zone de contrôle 2 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 150 → 143 PV; offensif 16d6; unités A 16d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Grande hache",
+        "Content": "d12+6 Tranchant; F (17); Brutalité."
+      },
+      {
+        "Name": "Téméraire",
+        "Content": "Au début du tour, peut obtenir avantage aux attaques de mêlée du round; les attaques contre lui ont avantage jusqu’au début du prochain round."
+      },
+      {
+        "Name": "Équipement source",
+        "Content": "Hide Armor. Armure passive 3; Déflexion 1. Les armes matérielles de la fiche sont récupérables; les attaques naturelles ne le sont pas."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Grande hache",
+        "Content": "3.5 DB Tranchant (d12+6; critique 12; Brutalité). Portée 2 m."
+      },
+      {
+        "Name": "R1 (2) — Grande hache — renforcé",
+        "Content": "4.5 DB Tranchant (d12+6; critique 12; Brutalité). Portée 2 m."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Berserker (Berserker). Niveau 4, Common. Source SRD 5.1, CR 2. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387762,
+    "CustomFields": []
+  },
+  "Pouding noir": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "G Vase",
+    "HP": {
+      "Value": 150,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 0,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 2,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 7 m",
+      "climb 7 m"
+    ],
+    "Abilities": {
+      "Str": 24,
+      "Dex": 13,
+      "Int": 9,
+      "Cha": 6,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [],
+    "DamageImmunities": [
+      "Toxique",
+      "Glace",
+      "Foudre",
+      "Tranchant"
+    ],
+    "ConditionImmunities": [
+      "Aveugle",
+      "Charme",
+      "Fatigue",
+      "Effraye",
+      "ATerre"
+    ],
+    "Saves": [],
+    "Skills": [],
+    "Senses": [
+      "Perception aveugle 20 m (aveugle au-delà)"
+    ],
+    "Languages": [],
+    "Challenge": "Common",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "1 Actions, 0 Bonus Actions, 1 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 7; rang Common; équivalent 1.15 PJ; Pioche (1)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 9; zone de contrôle 2 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 215 → 150 PV; offensif 23d6; unités A 19.55d6 / BA 0d6 / R 6.9d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Déplacements spéciaux",
+        "Content": "Escalade 7 m."
+      },
+      {
+        "Name": "Sens particuliers",
+        "Content": "Perception aveugle 20 m (aveugle au-delà)."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Pseudopode corrosif",
+        "Content": "d8+10 Toxique; F (24); "
+      },
+      {
+        "Name": "Amorphe",
+        "Content": "Se faufile dans des interstices de 3 cm sans pénalité."
+      },
+      {
+        "Name": "Escalade arachnéenne",
+        "Content": "Escalade les surfaces difficiles et plafonds sans jet."
+      },
+      {
+        "Name": "Corrosion",
+        "Content": "Contact ou coup de mêlée à 2 m : 1d6 VB Toxique; arme non magique en bois ou métal : -1 aux dégâts permanent (détruite à -5). Munitions non magiques détruites. Dissout 5 cm de bois ou métal non magique par round."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Pseudopode corrosif — attaque simple",
+        "Content": "4 DB Toxique (d8+10; critique 8). Portée 2 m."
+      },
+      {
+        "Name": "R1 (2) — Pseudopode corrosif",
+        "Content": "5 DB Toxique (d8+10; critique 8). Portée 2 m. Armure non magique de la cible : Armure -1 permanent; détruite à 0."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [
+      {
+        "Name": "AT (0) — Division",
+        "Content": "Quand subit Foudre ou Tranchant, taille M ou plus et au moins 10 PV : se divise en 2 poudings, chacun de taille inférieure et avec la moitié des PV actuels (arrondi inférieur)."
+      }
+    ],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Pouding noir (Black Pudding). Niveau 7, Common. Source SRD 5.1, CR 4. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387762,
+    "CustomFields": []
+  },
+  "Ours brun": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "G Bête",
+    "HP": {
+      "Value": 103,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 1,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 0,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 13 m",
+      "climb 10 m"
+    ],
+    "Abilities": {
+      "Str": 20,
+      "Dex": 11,
+      "Int": 9,
+      "Cha": 8,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [],
+    "DamageImmunities": [],
+    "ConditionImmunities": [],
+    "Saves": [],
+    "Skills": [
+      {
+        "Name": "Perception",
+        "Modifier": -2
+      }
+    ],
+    "Senses": [],
+    "Languages": [],
+    "Challenge": "Minor",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "1 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 3; rang Minor; équivalent 0.55 PJ; Pioche (1)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 9; zone de contrôle 2 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 105 → 103 PV; offensif 11d6; unités A 11d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Déplacements spéciaux",
+        "Content": "Escalade 10 m."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Morsure",
+        "Content": "d8+7 Perçant; F (20); "
+      },
+      {
+        "Name": "Arme / attaque naturelle — Griffes",
+        "Content": "d8+7 Tranchant; F (20); "
+      },
+      {
+        "Name": "Odorat aiguisé",
+        "Content": "Avantage à la Perception fondée sur l’odorat."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Morsure",
+        "Content": "3 DB Perçant (d8+7; critique 8). Portée 2 m."
+      },
+      {
+        "Name": "AT (0) — Griffes",
+        "Content": "3 DB Tranchant (d8+7; critique 8). Portée 2 m."
+      },
+      {
+        "Name": "R1 (2) — Morsure — renforcé",
+        "Content": "3.5 DB Perçant (d8+7; critique 8). Portée 2 m."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Ours brun (Brown Bear). Niveau 3, Minor. Source SRD 5.1, CR 1. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387763,
+    "CustomFields": []
+  },
+  "Gobelinours": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "M Humanoïde",
+    "HP": {
+      "Value": 98,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 4,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 4,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 10 m"
+    ],
+    "Abilities": {
+      "Str": 15,
+      "Dex": 14,
+      "Int": 10,
+      "Cha": 9,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [],
+    "DamageImmunities": [],
+    "ConditionImmunities": [],
+    "Saves": [],
+    "Skills": [
+      {
+        "Name": "Discrétion",
+        "Modifier": 4
+      },
+      {
+        "Name": "Survie",
+        "Modifier": 0
+      }
+    ],
+    "Senses": [
+      "Vision nocturne 20 m"
+    ],
+    "Languages": [
+      "Common",
+      "Goblin"
+    ],
+    "Challenge": "Minor",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "1 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 3; rang Minor; équivalent 0.55 PJ; Pioche (1)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 10; zone de contrôle 2 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 105 → 98 PV; offensif 11d6; unités A 11d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Sens particuliers",
+        "Content": "Vision nocturne 20 m."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Étoile du matin",
+        "Content": "d8+4 Perçant; F (15); "
+      },
+      {
+        "Name": "Arme / attaque naturelle — Javelot",
+        "Content": "d6+4 Perçant; F (15); "
+      },
+      {
+        "Name": "Brutalité",
+        "Content": "La puissance de mêlée est intégrée aux DB."
+      },
+      {
+        "Name": "Attaque surprise",
+        "Content": "Au premier round, contre une cible surprise : +0,5 DB sur la première attaque réussie."
+      },
+      {
+        "Name": "Équipement source",
+        "Content": "Shield;Hide Armor. Armure passive 4; Déflexion 1. Les armes matérielles de la fiche sont récupérables; les attaques naturelles ne le sont pas."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Étoile du matin",
+        "Content": "3.5 DB Perçant (d8+4; critique 8). Portée 2 m."
+      },
+      {
+        "Name": "AT (0) — Javelot",
+        "Content": "4 DB Perçant (d6+4; critique 6). Portée 10 m."
+      },
+      {
+        "Name": "R1 (2) — Étoile du matin — renforcé",
+        "Content": "5 DB Perçant (d8+4; critique 8). Portée 2 m."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Gobelinours (Bugbear). Niveau 3, Minor. Source SRD 5.1, CR 1. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387764,
+    "CustomFields": []
+  },
+  "Cocatrix": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "P Monstruosité",
+    "HP": {
+      "Value": 75,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 0,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 6,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 7 m",
+      "fly 13 m"
+    ],
+    "Abilities": {
+      "Str": 13,
+      "Dex": 17,
+      "Int": 10,
+      "Cha": 7,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [],
+    "DamageImmunities": [],
+    "ConditionImmunities": [],
+    "Saves": [],
+    "Skills": [],
+    "Senses": [
+      "Vision nocturne 20 m"
+    ],
+    "Languages": [],
+    "Challenge": "Minor",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "1 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 2; rang Minor; équivalent 0.4 PJ; Pioche (1)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 10; zone de contrôle 2 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 75 → 75 PV; offensif 8d6; unités A 8d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Déplacements spéciaux",
+        "Content": "Vol 13 m."
+      },
+      {
+        "Name": "Sens particuliers",
+        "Content": "Vision nocturne 20 m."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Morsure",
+        "Content": "d4+5 Perçant; A (17); "
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Morsure",
+        "Content": "3.5 DB Perçant (d4+5; critique 4). Portée 2 m."
+      },
+      {
+        "Name": "N2 (5) — Morsure pétrifiante",
+        "Content": "Cible à 2 m : Arcanes DC 10 ou Immobilise. Même jet à la fin de son prochain tour; échec = Petrifie 24 h, réussite = fin de l’effet."
+      },
+      {
+        "Name": "R1 (2) — Morsure — renforcé",
+        "Content": "4.5 DB Perçant (d4+5; critique 4). Portée 2 m."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Cocatrix (Cockatrice). Niveau 2, Minor. Source SRD 5.1, CR 0.5. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387765,
+    "CustomFields": []
+  },
+  "Loup sanguinaire": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "G Bête",
+    "HP": {
+      "Value": 100,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 3,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 6,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 17 m"
+    ],
+    "Abilities": {
+      "Str": 17,
+      "Dex": 16,
+      "Int": 8,
+      "Cha": 7,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [],
+    "DamageImmunities": [],
+    "ConditionImmunities": [],
+    "Saves": [],
+    "Skills": [
+      {
+        "Name": "Perception",
+        "Modifier": -2
+      },
+      {
+        "Name": "Discrétion",
+        "Modifier": 6
+      }
+    ],
+    "Senses": [],
+    "Languages": [],
+    "Challenge": "Minor",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "1 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 3; rang Minor; équivalent 0.55 PJ; Pioche (1)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 9; zone de contrôle 2 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 105 → 100 PV; offensif 11d6; unités A 11d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Morsure",
+        "Content": "d8+5 Perçant; F (17); "
+      },
+      {
+        "Name": "Sens aiguisés",
+        "Content": "Avantage à la Perception fondée sur l’ouïe et l’odorat."
+      },
+      {
+        "Name": "Tactique de meute",
+        "Content": "Avantage aux attaques contre une cible située à 2 m ou moins d’un allié conscient de la créature."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Morsure",
+        "Content": "3.5 DB Perçant (d8+5; critique 8). Portée 2 m."
+      },
+      {
+        "Name": "R1 (2) — Morsure renversante",
+        "Content": "2 DB Perçant (d8+5; critique 8). Portée 2 m. Athlétisme DC 17 ou ATerre."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Loup sanguinaire (Dire Wolf). Niveau 3, Minor. Source SRD 5.1, CR 1. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387766,
+    "CustomFields": []
+  },
+  "Élémentaire de terre": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "G Élémentaire",
+    "HP": {
+      "Value": 197,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 5,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 2,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 10 m",
+      "burrow 10 m"
+    ],
+    "Abilities": {
+      "Str": 24,
+      "Dex": 12,
+      "Int": 11,
+      "Cha": 7,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [
+      "Force"
+    ],
+    "DamageResistances": [
+      "Contondant non magiques",
+      "Perçant non magiques",
+      "Tranchant non magiques"
+    ],
+    "DamageImmunities": [
+      "Toxique"
+    ],
+    "ConditionImmunities": [
+      "Fatigue",
+      "Paralyse",
+      "Petrifie",
+      "Empoisonne",
+      "Inconscient"
+    ],
+    "Saves": [],
+    "Skills": [],
+    "Senses": [
+      "Vision nocturne 20 m",
+      "Perception des vibrations 20 m"
+    ],
+    "Languages": [
+      "Terran"
+    ],
+    "Challenge": "Major",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "2 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 9; rang Major; équivalent 1.35 PJ; Pioche (1)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 10; zone de contrôle 3 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 255 → 197 PV; offensif 27d6; unités A 13.5d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Déplacements spéciaux",
+        "Content": "Fouissement 10 m."
+      },
+      {
+        "Name": "Sens particuliers",
+        "Content": "Vision nocturne 20 m; Perception des vibrations 20 m."
+      },
+      {
+        "Name": "Résistances majeures",
+        "Content": "Contondant non magiques; Perçant non magiques; Tranchant non magiques. Degré majeur choisi pour la conversion; conditions d’origine conservées."
+      },
+      {
+        "Name": "Vulnérabilités majeures",
+        "Content": "Force."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Coup",
+        "Content": "d12+11 Contondant; F (24); "
+      },
+      {
+        "Name": "Glissement tellurique",
+        "Content": "Traverse terre et roche non travaillées et non magiques sans les déplacer."
+      },
+      {
+        "Name": "Siège",
+        "Content": "Dégâts doublés contre objets et structures."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Coup",
+        "Content": "2 DB Contondant (d12+11; critique 12). Portée 3 m."
+      },
+      {
+        "Name": "R1 (2) — Coup — renforcé",
+        "Content": "3 DB Contondant (d12+11; critique 12). Portée 3 m."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Élémentaire de terre (Earth Elemental). Niveau 9, Major. Source SRD 5.1, CR 5. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387767,
+    "CustomFields": []
+  },
+  "Élémentaire de feu": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "G Élémentaire",
+    "HP": {
+      "Value": 192,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 0,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 10,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 17 m"
+    ],
+    "Abilities": {
+      "Str": 16,
+      "Dex": 20,
+      "Int": 10,
+      "Cha": 8,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [
+      "Contondant non magiques",
+      "Perçant non magiques",
+      "Tranchant non magiques"
+    ],
+    "DamageImmunities": [
+      "Feu",
+      "Toxique"
+    ],
+    "ConditionImmunities": [
+      "Fatigue",
+      "Agrippe",
+      "Paralyse",
+      "Petrifie",
+      "Empoisonne",
+      "ATerre",
+      "Immobilise",
+      "Inconscient"
+    ],
+    "Saves": [],
+    "Skills": [],
+    "Senses": [
+      "Vision nocturne 20 m"
+    ],
+    "Languages": [
+      "Ignan"
+    ],
+    "Challenge": "Major",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "2 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 9; rang Major; équivalent 1.35 PJ; Pioche (1)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 10; zone de contrôle 2 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 255 → 192 PV; offensif 27d6; unités A 13.5d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Sens particuliers",
+        "Content": "Vision nocturne 20 m."
+      },
+      {
+        "Name": "Résistances majeures",
+        "Content": "Contondant non magiques; Perçant non magiques; Tranchant non magiques. Degré majeur choisi pour la conversion; conditions d’origine conservées."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Contact brûlant",
+        "Content": "d8+7 Feu; F (16); "
+      },
+      {
+        "Name": "Forme fluide",
+        "Content": "Peut occuper la même zone qu’un ennemi et traverser des interstices de 3 cm."
+      },
+      {
+        "Name": "Forme de feu",
+        "Content": "Contact ou attaque de mêlée à 2 m, ou première entrée dans l’espace d’une cible par round : 1d6 VB Feu. En entrant dans l’espace, l’enflamme également comme Contact brûlant."
+      },
+      {
+        "Name": "Lumière",
+        "Content": "Lumière vive 10 m, pénombre 10 m de plus."
+      },
+      {
+        "Name": "Sensibilité à l’eau",
+        "Content": "Subit 1 dégât Glace par 1,5 m parcouru dans l’eau ou 4 L d’eau projetés."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Contact brûlant — attaque simple",
+        "Content": "3.5 DB Feu (d8+7; critique 8). Portée 2 m."
+      },
+      {
+        "Name": "R1 (2) — Contact brûlant",
+        "Content": "2.5 DB Feu (d8+7; critique 8). Portée 2 m. Enflamme : 1d6 VB Feu au début du prochain tour de la cible, puis chaque round tant que non éteint (action)."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Élémentaire de feu (Fire Elemental). Niveau 9, Major. Source SRD 5.1, CR 5. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387768,
+    "CustomFields": []
+  },
+  "Géant du feu": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "TG Géant",
+    "HP": {
+      "Value": 324,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 5,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": -2,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 10 m"
+    ],
+    "Abilities": {
+      "Str": 24,
+      "Dex": 9,
+      "Int": 13,
+      "Cha": 14,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [],
+    "DamageImmunities": [
+      "Feu"
+    ],
+    "ConditionImmunities": [],
+    "Saves": [],
+    "Skills": [
+      {
+        "Name": "Athlétisme",
+        "Modifier": 14
+      },
+      {
+        "Name": "Perception",
+        "Modifier": 2
+      }
+    ],
+    "Senses": [],
+    "Languages": [
+      "Giant"
+    ],
+    "Challenge": "Major",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "2"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "2 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 15; rang Major; équivalent 2.1 PJ; Pioche (2)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 11; zone de contrôle 3 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 395 → 324 PV; offensif 42d6; unités A 21d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Espadon",
+        "Content": "d12+12 Tranchant; F (24); Garde."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Rocher",
+        "Content": "d12+12 Contondant; F (24); "
+      },
+      {
+        "Name": "Équipement source",
+        "Content": "Plate Armor. Armure passive 5; Déflexion 1. Les armes matérielles de la fiche sont récupérables; les attaques naturelles ne le sont pas."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Espadon",
+        "Content": "3.5 DB Tranchant (d12+12; critique 12; Garde). Portée 3 m."
+      },
+      {
+        "Name": "AT (0) — Rocher",
+        "Content": "3.5 DB Contondant (d12+12; critique 12). Portée 18 m."
+      },
+      {
+        "Name": "R1 (2) — Espadon — renforcé",
+        "Content": "4.5 DB Tranchant (d12+12; critique 12; Garde). Portée 3 m."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Géant du feu (Fire Giant). Niveau 15, Major. Source SRD 5.1, CR 9. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387769,
+    "CustomFields": []
+  },
+  "Géant du givre": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "TG Géant",
+    "HP": {
+      "Value": 297,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 4,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 0,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 13 m"
+    ],
+    "Abilities": {
+      "Str": 24,
+      "Dex": 10,
+      "Int": 11,
+      "Cha": 13,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [],
+    "DamageImmunities": [
+      "Glace"
+    ],
+    "ConditionImmunities": [],
+    "Saves": [],
+    "Skills": [
+      {
+        "Name": "Athlétisme",
+        "Modifier": 14
+      },
+      {
+        "Name": "Perception",
+        "Modifier": 0
+      }
+    ],
+    "Senses": [],
+    "Languages": [
+      "Giant"
+    ],
+    "Challenge": "Major",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "2 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 13; rang Major; équivalent 1.9 PJ; Pioche (2)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 10; zone de contrôle 3 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 355 → 297 PV; offensif 38d6; unités A 19d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Grande hache",
+        "Content": "d12+12 Tranchant; F (24); Brutalité."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Rocher",
+        "Content": "d12+12 Contondant; F (24); "
+      },
+      {
+        "Name": "Équipement source",
+        "Content": "patchwork armor. Armure passive 4; Déflexion 1. Les armes matérielles de la fiche sont récupérables; les attaques naturelles ne le sont pas."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Grande hache",
+        "Content": "3 DB Tranchant (d12+12; critique 12; Brutalité). Portée 3 m."
+      },
+      {
+        "Name": "AT (0) — Rocher",
+        "Content": "3 DB Contondant (d12+12; critique 12). Portée 18 m."
+      },
+      {
+        "Name": "R1 (2) — Grande hache — renforcé",
+        "Content": "4 DB Tranchant (d12+12; critique 12; Brutalité). Portée 3 m."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Géant du givre (Frost Giant). Niveau 13, Major. Source SRD 5.1, CR 8. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387769,
+    "CustomFields": []
+  },
+  "Cube gélatineux": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "G Vase",
+    "HP": {
+      "Value": 150,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 0,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": -2,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 5 m"
+    ],
+    "Abilities": {
+      "Str": 24,
+      "Dex": 9,
+      "Int": 10,
+      "Cha": 6,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [],
+    "DamageImmunities": [],
+    "ConditionImmunities": [
+      "Aveugle",
+      "Charme",
+      "Sourd",
+      "Fatigue",
+      "Effraye",
+      "ATerre"
+    ],
+    "Saves": [],
+    "Skills": [],
+    "Senses": [
+      "Perception aveugle 20 m (aveugle au-delà)"
+    ],
+    "Languages": [],
+    "Challenge": "Common",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "2"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "1 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 4; rang Common; équivalent 0.8 PJ; Pioche (1)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 10; zone de contrôle 2 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 150 → 150 PV; offensif 16d6; unités A 16d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Sens particuliers",
+        "Content": "Perception aveugle 20 m (aveugle au-delà)."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Pseudopode",
+        "Content": "d8+10 Toxique; F (24); "
+      },
+      {
+        "Name": "Cube de gel",
+        "Content": "Occupe tout son espace. Entrer dans son espace déclenche Engloutissement avec désavantage; appliquer ses règles sans coût additionnel."
+      },
+      {
+        "Name": "Transparence",
+        "Content": "Immobile et n’ayant pas attaqué : Perception DC 15 pour le repérer; le traverser sans le voir surprend."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Pseudopode",
+        "Content": "3.5 DB Toxique (d8+10; critique 8). Portée 2 m."
+      },
+      {
+        "Name": "N3 (9) — Engloutissement",
+        "Content": "Zone : déplacement jusqu’au mouvement. Acrobaties DC 9 : repousse la cible de 2 m sur un côté. Échec : cible engloutie, Immobilise et ne respire plus; suit le cube, couvert total depuis l’extérieur. Au début des 2 prochains rounds : 2d6 VB Toxique. Une action Athlétisme DC 24 permet de sortir; un allié à 2 m peut tenter le même jet, subit 2d6 VB Toxique. Max. 1 G ou 4 M."
+      },
+      {
+        "Name": "R1 (2) — Pseudopode — renforcé",
+        "Content": "5 DB Toxique (d8+10; critique 8). Portée 2 m."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Cube gélatineux (Gelatinous Cube). Niveau 4, Common. Source SRD 5.1, CR 2. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387770,
+    "CustomFields": []
+  },
+  "Blême": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "M Mort-vivant",
+    "HP": {
+      "Value": 128,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 0,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 6,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 10 m"
+    ],
+    "Abilities": {
+      "Str": 13,
+      "Dex": 17,
+      "Int": 11,
+      "Cha": 8,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [
+      "Nécrotique"
+    ],
+    "DamageImmunities": [
+      "Toxique"
+    ],
+    "ConditionImmunities": [
+      "Empoisonne",
+      "Charme",
+      "Fatigue"
+    ],
+    "Saves": [],
+    "Skills": [],
+    "Senses": [
+      "Vision nocturne 20 m"
+    ],
+    "Languages": [
+      "Common"
+    ],
+    "Challenge": "Common",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "1 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 4; rang Common; équivalent 0.8 PJ; Pioche (1)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 10; zone de contrôle 2 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 150 → 128 PV; offensif 16d6; unités A 16d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Sens particuliers",
+        "Content": "Vision nocturne 20 m."
+      },
+      {
+        "Name": "Résistances majeures",
+        "Content": "Nécrotique. Degré majeur choisi pour la conversion; conditions d’origine conservées."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Morsure",
+        "Content": "d8+4 Perçant; F (13); "
+      },
+      {
+        "Name": "Arme / attaque naturelle — Griffes",
+        "Content": "d6+6 Tranchant; A (17); "
+      },
+      {
+        "Name": "Puanteur",
+        "Content": "Au début du tour d’une créature à 2 m : Résilience DC 13 ou Empoisonne jusqu’au début de son prochain tour. Réussite : immunité à cette puanteur pendant 24 h."
+      },
+      {
+        "Name": "Défi au renvoi",
+        "Content": "Le blême et les goules à 10 m ont avantage aux sauvegardes contre les effets repoussant les morts-vivants."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Morsure",
+        "Content": "5 DB Perçant (d8+4; critique 8). Portée 2 m."
+      },
+      {
+        "Name": "AT (0) — Griffes",
+        "Content": "5 DB Tranchant (d6+6; critique 6). Portée 2 m."
+      },
+      {
+        "Name": "N2 (5) — Griffes paralysantes",
+        "Content": "Cible à 2 m autre qu’un mort-vivant : Résilience DC 17 ou Immobilise et ne peut agir pendant 1 round. Nouveau jet à la fin de son tour."
+      },
+      {
+        "Name": "R1 (2) — Morsure — renforcé",
+        "Content": "7 DB Perçant (d8+4; critique 8). Portée 2 m."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Blême (Ghast). Niveau 4, Common. Source SRD 5.1, CR 2. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387771,
+    "CustomFields": []
+  },
+  "Goule": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "M Mort-vivant",
+    "HP": {
+      "Value": 95,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 0,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 8,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 10 m"
+    ],
+    "Abilities": {
+      "Str": 13,
+      "Dex": 18,
+      "Int": 10,
+      "Cha": 7,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [],
+    "DamageImmunities": [
+      "Toxique"
+    ],
+    "ConditionImmunities": [
+      "Empoisonne",
+      "Charme",
+      "Fatigue"
+    ],
+    "Saves": [],
+    "Skills": [],
+    "Senses": [
+      "Vision nocturne 20 m"
+    ],
+    "Languages": [
+      "Common"
+    ],
+    "Challenge": "Minor",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "1 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 3; rang Minor; équivalent 0.55 PJ; Pioche (1)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 10; zone de contrôle 2 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 105 → 95 PV; offensif 11d6; unités A 11d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Sens particuliers",
+        "Content": "Vision nocturne 20 m."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Morsure",
+        "Content": "d8+3 Perçant; F (13); "
+      },
+      {
+        "Name": "Arme / attaque naturelle — Griffes",
+        "Content": "d6+6 Tranchant; A (18); "
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Morsure",
+        "Content": "4 DB Perçant (d8+3; critique 8). Portée 2 m."
+      },
+      {
+        "Name": "AT (0) — Griffes",
+        "Content": "3.5 DB Tranchant (d6+6; critique 6). Portée 2 m."
+      },
+      {
+        "Name": "N2 (5) — Griffes paralysantes",
+        "Content": "Cible à 2 m autre qu’un elfe ou mort-vivant : Résilience DC 18 ou Immobilise et ne peut agir pendant 1 round. Nouveau jet à la fin de son tour."
+      },
+      {
+        "Name": "R1 (2) — Morsure — renforcé",
+        "Content": "5.5 DB Perçant (d8+3; critique 8). Portée 2 m."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Goule (Ghoul). Niveau 3, Minor. Source SRD 5.1, CR 1. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387772,
+    "CustomFields": []
+  },
+  "Scorpion géant": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "G Bête",
+    "HP": {
+      "Value": 178,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 4,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 8,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 13 m"
+    ],
+    "Abilities": {
+      "Str": 20,
+      "Dex": 18,
+      "Int": 7,
+      "Cha": 6,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [],
+    "DamageImmunities": [],
+    "ConditionImmunities": [],
+    "Saves": [],
+    "Skills": [],
+    "Senses": [
+      "Perception aveugle 20 m"
+    ],
+    "Languages": [],
+    "Challenge": "Common",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "2 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 6; rang Common; équivalent 1 PJ; Pioche (1)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 8; zone de contrôle 2 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 190 → 178 PV; offensif 20d6; unités A 10d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Sens particuliers",
+        "Content": "Perception aveugle 20 m."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Pince",
+        "Content": "d8+8 Contondant; F (20); "
+      },
+      {
+        "Name": "Arme / attaque naturelle — Dard venimeux",
+        "Content": "d10+8 Perçant; F (20); "
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Pince",
+        "Content": "2.5 DB Contondant (d8+8; critique 8). Portée 2 m."
+      },
+      {
+        "Name": "N1 (2) — Saisie des pinces",
+        "Content": "Cible à 2 m : Athlétisme DC 20 ou Agrippe. Deux pinces; une cible par pince. Sortie : Athlétisme DC 20."
+      },
+      {
+        "Name": "R3 (9) — Dard venimeux",
+        "Content": "1 DB Perçant (d10+8; critique 10). + 12d6 VB Toxique. Portée 2 m. Résilience DC 20 : moitié de la composante Toxique."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Scorpion géant (Giant Scorpion). Niveau 6, Common. Source SRD 5.1, CR 3. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387772,
+    "CustomFields": []
+  },
+  "Araignée géante": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "G Bête",
+    "HP": {
+      "Value": 100,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 3,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 8,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 10 m",
+      "climb 10 m"
+    ],
+    "Abilities": {
+      "Str": 15,
+      "Dex": 19,
+      "Int": 8,
+      "Cha": 6,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [],
+    "DamageImmunities": [],
+    "ConditionImmunities": [],
+    "Saves": [],
+    "Skills": [
+      {
+        "Name": "Discrétion",
+        "Modifier": 8
+      }
+    ],
+    "Senses": [
+      "Perception aveugle 3 m",
+      "Vision nocturne 20 m"
+    ],
+    "Languages": [],
+    "Challenge": "Minor",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "1 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 3; rang Minor; équivalent 0.55 PJ; Pioche (1)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 9; zone de contrôle 2 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 105 → 100 PV; offensif 11d6; unités A 11d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Déplacements spéciaux",
+        "Content": "Escalade 10 m."
+      },
+      {
+        "Name": "Sens particuliers",
+        "Content": "Perception aveugle 3 m; Vision nocturne 20 m."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Morsure",
+        "Content": "d8+4 Perçant; F (15); "
+      },
+      {
+        "Name": "Escalade arachnéenne",
+        "Content": "Escalade les surfaces difficiles et plafonds sans jet."
+      },
+      {
+        "Name": "Sens des toiles",
+        "Content": "Détecte toute créature en contact avec la même toile."
+      },
+      {
+        "Name": "Marche sur les toiles",
+        "Content": "Ignore les restrictions de déplacement des toiles."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Morsure — attaque simple",
+        "Content": "3.5 DB Perçant (d8+4; critique 8). Portée 2 m."
+      },
+      {
+        "Name": "R1 (2) — Morsure",
+        "Content": "2 DB Perçant (d8+4; critique 8). + 6d6 VB Toxique. Portée 2 m. Sauvegarde Résilience DC 15 pour diviser la composante Toxique par deux. Si elle réduit la cible à 0 PV : stable mais Empoisonne et paralysée 1 h."
+      },
+      {
+        "Name": "N2 (5) — Toile",
+        "Content": "Cible à 10 m : Athlétisme DC 19 ou Immobilise. Sortie : action et même jet, ou détruire la toile (10 PV; vulnérable Feu, immunisée Contondant, Toxique, Psychique)."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Araignée géante (Giant Spider). Niveau 3, Minor. Source SRD 5.1, CR 1. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387773,
+    "CustomFields": []
+  },
+  "Gobelin": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "P Humanoïde",
+    "HP": {
+      "Value": 42,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 4,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 6,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 10 m"
+    ],
+    "Abilities": {
+      "Str": 11,
+      "Dex": 16,
+      "Int": 10,
+      "Cha": 9,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [],
+    "DamageImmunities": [],
+    "ConditionImmunities": [],
+    "Saves": [],
+    "Skills": [
+      {
+        "Name": "Discrétion",
+        "Modifier": 6
+      }
+    ],
+    "Senses": [
+      "Vision nocturne 20 m"
+    ],
+    "Languages": [
+      "Common",
+      "Goblin"
+    ],
+    "Challenge": "Minion",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "1 Actions, 1 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 1; rang Minion; équivalent 0.25 PJ; Pioche (0)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 10; zone de contrôle 2 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 45 → 42 PV; offensif 5d6; unités A 4.1d6 / BA 0.9d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Sens particuliers",
+        "Content": "Vision nocturne 20 m."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Cimeterre",
+        "Content": "d6+5 Tranchant; A (16); Finesse; Fluide."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Arc court",
+        "Content": "d6+5 Perçant; A (16); "
+      },
+      {
+        "Name": "Équipement source",
+        "Content": "Leather Armor;Shield. Armure passive 4; Déflexion 1. Les armes matérielles de la fiche sont récupérables; les attaques naturelles ne le sont pas."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Cimeterre",
+        "Content": "1 DB Tranchant (d6+5; critique 6; Finesse; Fluide). Portée 2 m."
+      },
+      {
+        "Name": "AT (0) — Arc court",
+        "Content": "1.5 DB Perçant (d6+5; critique 6). Portée 18 m."
+      }
+    ],
+    "BonusActions": [
+      {
+        "Name": "N1 (2) — Évasion agile",
+        "Content": "Se désengage sans attaque d’opportunité, ou se cache si les conditions le permettent."
+      }
+    ],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Gobelin (Goblin). Niveau 1, Minion. Source SRD 5.1, CR 0.25. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387773,
+    "CustomFields": []
+  },
+  "Griffon": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "G Monstruosité",
+    "HP": {
+      "Value": 150,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 0,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 4,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 10 m",
+      "fly 27 m"
+    ],
+    "Abilities": {
+      "Str": 18,
+      "Dex": 15,
+      "Int": 8,
+      "Cha": 8,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [],
+    "DamageImmunities": [],
+    "ConditionImmunities": [],
+    "Saves": [],
+    "Skills": [
+      {
+        "Name": "Perception",
+        "Modifier": -2
+      }
+    ],
+    "Senses": [
+      "Vision nocturne 20 m"
+    ],
+    "Languages": [],
+    "Challenge": "Common",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "2 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 4; rang Common; équivalent 0.8 PJ; Pioche (1)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 9; zone de contrôle 2 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 150 → 150 PV; offensif 16d6; unités A 8d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Déplacements spéciaux",
+        "Content": "Vol 27 m."
+      },
+      {
+        "Name": "Sens particuliers",
+        "Content": "Vision nocturne 20 m."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Bec",
+        "Content": "d8+7 Perçant; F (18); "
+      },
+      {
+        "Name": "Arme / attaque naturelle — Griffes",
+        "Content": "d8+7 Tranchant; F (18); "
+      },
+      {
+        "Name": "Vue aiguisée",
+        "Content": "Avantage à la Perception visuelle."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Bec",
+        "Content": "2 DB Perçant (d8+7; critique 8). Portée 2 m."
+      },
+      {
+        "Name": "AT (0) — Griffes",
+        "Content": "2 DB Tranchant (d8+7; critique 8). Portée 2 m."
+      },
+      {
+        "Name": "R1 (2) — Bec — renforcé",
+        "Content": "3 DB Perçant (d8+7; critique 8). Portée 2 m."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Griffon (Griffon). Niveau 4, Common. Source SRD 5.1, CR 2. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387774,
+    "CustomFields": []
+  },
+  "Garde": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "M Humanoïde",
+    "HP": {
+      "Value": 28,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 4,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 2,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 10 m"
+    ],
+    "Abilities": {
+      "Str": 13,
+      "Dex": 12,
+      "Int": 11,
+      "Cha": 10,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [],
+    "DamageImmunities": [],
+    "ConditionImmunities": [],
+    "Saves": [],
+    "Skills": [
+      {
+        "Name": "Perception",
+        "Modifier": 0
+      }
+    ],
+    "Senses": [],
+    "Languages": [
+      "any one language (usually Common)"
+    ],
+    "Challenge": "Minion",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "1 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 1; rang Minion; équivalent 0.15 PJ; Pioche (0)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 10; zone de contrôle 3 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 30 → 28 PV; offensif 3d6; unités A 3d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Lance / Lancer de lance",
+        "Content": "d8+3 Perçant; F (13); Allonge."
+      },
+      {
+        "Name": "Équipement source",
+        "Content": "Chain Shirt;Shield. Armure passive 4; Déflexion 1. Les armes matérielles de la fiche sont récupérables; les attaques naturelles ne le sont pas."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Lance",
+        "Content": "1 DB Perçant (d8+3; critique 8; Allonge). Portée 3 m."
+      },
+      {
+        "Name": "AT (0) — Lancer de lance",
+        "Content": "1 DB Perçant (d8+3; critique 8; Allonge). Portée 10 m."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Garde (Guard). Niveau 1, Minion. Source SRD 5.1, CR 0.125. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387774,
+    "CustomFields": []
+  },
+  "Géant des collines": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "TG Géant",
+    "HP": {
+      "Value": 243,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 3,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 0,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 13 m"
+    ],
+    "Abilities": {
+      "Str": 24,
+      "Dex": 11,
+      "Int": 10,
+      "Cha": 9,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [],
+    "DamageImmunities": [],
+    "ConditionImmunities": [],
+    "Saves": [],
+    "Skills": [
+      {
+        "Name": "Perception",
+        "Modifier": 0
+      }
+    ],
+    "Senses": [],
+    "Languages": [
+      "Giant"
+    ],
+    "Challenge": "Major",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "2 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 9; rang Major; équivalent 1.35 PJ; Pioche (1)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 10; zone de contrôle 3 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 255 → 243 PV; offensif 27d6; unités A 13.5d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Grande massue / Rocher",
+        "Content": "d12+11 Contondant; F (24); "
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Grande massue",
+        "Content": "2 DB Contondant (d12+11; critique 12). Portée 3 m."
+      },
+      {
+        "Name": "AT (0) — Rocher",
+        "Content": "2 DB Contondant (d12+11; critique 12). Portée 18 m."
+      },
+      {
+        "Name": "R1 (2) — Grande massue — renforcé",
+        "Content": "3 DB Contondant (d12+11; critique 12). Portée 3 m."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Géant des collines (Hill Giant). Niveau 9, Major. Source SRD 5.1, CR 5. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387775,
+    "CustomFields": []
+  },
+  "Hobgobelin": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "M Humanoïde",
+    "HP": {
+      "Value": 69,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 5,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 2,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 10 m"
+    ],
+    "Abilities": {
+      "Str": 13,
+      "Dex": 13,
+      "Int": 11,
+      "Cha": 10,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [],
+    "DamageImmunities": [],
+    "ConditionImmunities": [],
+    "Saves": [],
+    "Skills": [],
+    "Senses": [
+      "Vision nocturne 20 m"
+    ],
+    "Languages": [
+      "Common",
+      "Goblin"
+    ],
+    "Challenge": "Minor",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "1 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 2; rang Minor; équivalent 0.4 PJ; Pioche (1)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 10; zone de contrôle 2 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 75 → 69 PV; offensif 8d6; unités A 8d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Sens particuliers",
+        "Content": "Vision nocturne 20 m."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Épée longue",
+        "Content": "d8+3 Tranchant; F (13); Garde."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Arc long",
+        "Content": "d8+3 Perçant; A (13); "
+      },
+      {
+        "Name": "Avantage martial",
+        "Content": "Une fois par round, une attaque d’arme contre une cible à 2 m d’un allié conscient gagne +0,5 DB."
+      },
+      {
+        "Name": "Équipement source",
+        "Content": "Chain Mail;Shield. Armure passive 5; Déflexion 1. Les armes matérielles de la fiche sont récupérables; les attaques naturelles ne le sont pas."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Épée longue",
+        "Content": "3 DB Tranchant (d8+3; critique 8; Garde). Portée 2 m."
+      },
+      {
+        "Name": "AT (0) — Arc long",
+        "Content": "3 DB Perçant (d8+3; critique 8). Portée 20 m."
+      },
+      {
+        "Name": "R1 (2) — Épée longue — renforcé",
+        "Content": "4 DB Tranchant (d8+3; critique 8; Garde). Portée 2 m."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Hobgobelin (Hobgoblin). Niveau 2, Minor. Source SRD 5.1, CR 0.5. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387775,
+    "CustomFields": []
+  },
+  "Chevalier": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "M Humanoïde",
+    "HP": {
+      "Value": 163,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 5,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 0,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 10 m"
+    ],
+    "Abilities": {
+      "Str": 15,
+      "Dex": 11,
+      "Int": 11,
+      "Cha": 14,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [],
+    "DamageImmunities": [],
+    "ConditionImmunities": [],
+    "Saves": [],
+    "Skills": [],
+    "Senses": [],
+    "Languages": [
+      "any one language (usually Common)"
+    ],
+    "Challenge": "Common",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "2 Actions, 0 Bonus Actions, 1 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 6; rang Common; équivalent 1 PJ; Pioche (1)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 10; zone de contrôle 2 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 190 → 163 PV; offensif 20d6; unités A 8.5d6 / BA 0d6 / R 6d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Espadon",
+        "Content": "d12+5 Tranchant; F (15); Garde."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Arbalète lourde",
+        "Content": "d12+3 Perçant; A (11); Perforant; Recharge."
+      },
+      {
+        "Name": "Bravoure",
+        "Content": "Avantage aux sauvegardes contre Effraye."
+      },
+      {
+        "Name": "Équipement source",
+        "Content": "Plate Armor. Armure passive 5; Déflexion 1. Les armes matérielles de la fiche sont récupérables; les attaques naturelles ne le sont pas."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Espadon",
+        "Content": "2 DB Tranchant (d12+5; critique 12; Garde). Portée 2 m."
+      },
+      {
+        "Name": "AT (0) — Arbalète lourde",
+        "Content": "2.5 DB Perçant (d12+3; critique 12; Perforant; Recharge). Portée 20 m."
+      },
+      {
+        "Name": "N2 (5) — Commandement",
+        "Content": "Pendant 1 round, les alliés à 10 m qui entendent et comprennent le chevalier ajoutent 1d4 à leurs jets de sauvegarde ou de dégâts DB. Ne se cumule pas; cesse si le chevalier est inconscient."
+      },
+      {
+        "Name": "R1 (2) — Espadon — renforcé",
+        "Content": "3 DB Tranchant (d12+5; critique 12; Garde). Portée 2 m."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [
+      {
+        "Name": "AT (0) — Parade",
+        "Content": "Quand une attaque de mêlée visible le touche : réduit les dégâts de 8. Arme en main."
+      }
+    ],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Chevalier (Knight). Niveau 6, Common. Source SRD 5.1, CR 3. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387776,
+    "CustomFields": []
+  },
+  "Kobold": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "P Humanoïde",
+    "HP": {
+      "Value": 30,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 0,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 8,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 10 m"
+    ],
+    "Abilities": {
+      "Str": 10,
+      "Dex": 18,
+      "Int": 9,
+      "Cha": 9,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [],
+    "DamageImmunities": [],
+    "ConditionImmunities": [],
+    "Saves": [],
+    "Skills": [],
+    "Senses": [
+      "Vision nocturne 20 m"
+    ],
+    "Languages": [
+      "Common",
+      "Draconic"
+    ],
+    "Challenge": "Minion",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "1 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 1; rang Minion; équivalent 0.15 PJ; Pioche (0)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 9; zone de contrôle 2 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 30 → 30 PV; offensif 3d6; unités A 3d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Sens particuliers",
+        "Content": "Vision nocturne 20 m."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Dague",
+        "Content": "d4+6 Perçant; A (18); Finesse."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Fronde",
+        "Content": "d4+6 Contondant; A (18); "
+      },
+      {
+        "Name": "Sensibilité solaire",
+        "Content": "Au soleil : désavantage aux attaques et à la Perception visuelle."
+      },
+      {
+        "Name": "Tactique de meute",
+        "Content": "Avantage aux attaques contre une cible située à 2 m ou moins d’un allié conscient de la créature."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Dague",
+        "Content": "1 DB Perçant (d4+6; critique 4; Finesse). Portée 2 m."
+      },
+      {
+        "Name": "AT (0) — Fronde",
+        "Content": "1 DB Contondant (d4+6; critique 4). Portée 12 m."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Kobold (Kobold). Niveau 1, Minion. Source SRD 5.1, CR 0.125. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387776,
+    "CustomFields": []
+  },
+  "Manticore": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "G Monstruosité",
+    "HP": {
+      "Value": 181,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 3,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 6,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 10 m",
+      "fly 17 m"
+    ],
+    "Abilities": {
+      "Str": 17,
+      "Dex": 16,
+      "Int": 10,
+      "Cha": 8,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [],
+    "DamageImmunities": [],
+    "ConditionImmunities": [],
+    "Saves": [],
+    "Skills": [],
+    "Senses": [
+      "Vision nocturne 20 m"
+    ],
+    "Languages": [],
+    "Challenge": "Common",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "2 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 6; rang Common; équivalent 1 PJ; Pioche (1)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 10; zone de contrôle 2 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 190 → 181 PV; offensif 20d6; unités A 10d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Déplacements spéciaux",
+        "Content": "Vol 17 m."
+      },
+      {
+        "Name": "Sens particuliers",
+        "Content": "Vision nocturne 20 m."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Morsure",
+        "Content": "d8+6 Perçant; F (17); "
+      },
+      {
+        "Name": "Arme / attaque naturelle — Griffes",
+        "Content": "d6+6 Tranchant; F (17); "
+      },
+      {
+        "Name": "Arme / attaque naturelle — Épine caudale",
+        "Content": "d8+6 Perçant; A (16); "
+      },
+      {
+        "Name": "Repousse des épines",
+        "Content": "24 épines disponibles; les épines utilisées repoussent au repos long."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Morsure",
+        "Content": "3 DB Perçant (d8+6; critique 8). Portée 2 m."
+      },
+      {
+        "Name": "AT (0) — Griffes",
+        "Content": "3 DB Tranchant (d6+6; critique 6). Portée 2 m."
+      },
+      {
+        "Name": "AT (0) — Épine caudale",
+        "Content": "3 DB Perçant (d8+6; critique 8). Portée 20 m."
+      },
+      {
+        "Name": "R1 (2) — Morsure — renforcé",
+        "Content": "3.5 DB Perçant (d8+6; critique 8). Portée 2 m."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Manticore (Manticore). Niveau 6, Common. Source SRD 5.1, CR 3. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387777,
+    "CustomFields": []
+  },
+  "Momie": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "M Mort-vivant",
+    "HP": {
+      "Value": 140,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 1,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 0,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 7 m"
+    ],
+    "Abilities": {
+      "Str": 18,
+      "Dex": 10,
+      "Int": 9,
+      "Cha": 14,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [
+      "Feu"
+    ],
+    "DamageResistances": [
+      "Contondant non magiques",
+      "Perçant non magiques",
+      "Tranchant non magiques"
+    ],
+    "DamageImmunities": [
+      "Nécrotique",
+      "Toxique"
+    ],
+    "ConditionImmunities": [
+      "Charme",
+      "Fatigue",
+      "Effraye",
+      "Paralyse",
+      "Empoisonne"
+    ],
+    "Saves": [],
+    "Skills": [],
+    "Senses": [
+      "Vision nocturne 20 m"
+    ],
+    "Languages": [
+      "the languages it knew in life"
+    ],
+    "Challenge": "Common",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "1 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 6; rang Common; équivalent 1 PJ; Pioche (1)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 9; zone de contrôle 2 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 190 → 140 PV; offensif 20d6; unités A 20d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Sens particuliers",
+        "Content": "Vision nocturne 20 m."
+      },
+      {
+        "Name": "Résistances majeures",
+        "Content": "Contondant non magiques; Perçant non magiques; Tranchant non magiques. Degré majeur choisi pour la conversion; conditions d’origine conservées."
+      },
+      {
+        "Name": "Vulnérabilités majeures",
+        "Content": "Feu."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Poing putréfiant",
+        "Content": "d8+7 Contondant; F (18); "
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Poing putréfiant — attaque simple",
+        "Content": "5 DB Contondant (d8+7; critique 8). Portée 2 m."
+      },
+      {
+        "Name": "R1 (2) — Poing putréfiant",
+        "Content": "1.5 DB Contondant (d8+7; critique 8). + 5d6 VB Nécrotique. Portée 2 m. Résilience DC 18 ou malédiction : plus aucun soin; PV max -3d6 toutes les 24 h. Mort à 0 PV max. Levée par dissipation de malédiction."
+      },
+      {
+        "Name": "N2 (5) — Regard terrifiant",
+        "Content": "Cible visible à 15 m qui voit la momie : Perspicacité DC 14 ou Effraye 1 round. Échec de 5 ou plus : aussi Immobilise et ne peut agir. Réussite : immunité au regard des momies 24 h."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Momie (Mummy). Niveau 6, Common. Source SRD 5.1, CR 3. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387777,
+    "CustomFields": []
+  },
+  "Gelée ocre": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "G Vase",
+    "HP": {
+      "Value": 113,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 0,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 0,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 3 m",
+      "climb 3 m"
+    ],
+    "Abilities": {
+      "Str": 24,
+      "Dex": 11,
+      "Int": 8,
+      "Cha": 6,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [
+      "Toxique"
+    ],
+    "DamageImmunities": [
+      "Foudre",
+      "Tranchant"
+    ],
+    "ConditionImmunities": [
+      "Aveugle",
+      "Charme",
+      "Fatigue",
+      "Effraye",
+      "ATerre"
+    ],
+    "Saves": [],
+    "Skills": [],
+    "Senses": [
+      "Perception aveugle 20 m (aveugle au-delà)"
+    ],
+    "Languages": [],
+    "Challenge": "Common",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "1 Actions, 0 Bonus Actions, 1 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 4; rang Common; équivalent 0.8 PJ; Pioche (1)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 9; zone de contrôle 2 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 150 → 113 PV; offensif 16d6; unités A 13.6d6 / BA 0d6 / R 4.8d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Déplacements spéciaux",
+        "Content": "Escalade 3 m."
+      },
+      {
+        "Name": "Sens particuliers",
+        "Content": "Perception aveugle 20 m (aveugle au-delà)."
+      },
+      {
+        "Name": "Résistances majeures",
+        "Content": "Toxique. Degré majeur choisi pour la conversion; conditions d’origine conservées."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Pseudopode",
+        "Content": "d8+10 Contondant; F (24); "
+      },
+      {
+        "Name": "Amorphe",
+        "Content": "Se faufile dans des interstices de 3 cm sans pénalité."
+      },
+      {
+        "Name": "Escalade arachnéenne",
+        "Content": "Escalade les surfaces difficiles et plafonds sans jet."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Pseudopode — attaque simple",
+        "Content": "3 DB Contondant (d8+10; critique 8). Portée 2 m."
+      },
+      {
+        "Name": "R1 (2) — Pseudopode",
+        "Content": "3 DB Contondant (d8+10; critique 8). + 3d6 VB Toxique. Portée 2 m."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [
+      {
+        "Name": "AT (0) — Division",
+        "Content": "Quand subit Foudre ou Tranchant, taille M ou plus et au moins 10 PV : se divise en 2 gelées, chacune de taille inférieure et avec la moitié des PV actuels (arrondi inférieur)."
+      }
+    ],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Gelée ocre (Ochre Jelly). Niveau 4, Common. Source SRD 5.1, CR 2. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387777,
+    "CustomFields": []
+  },
+  "Ogre": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "G Géant",
+    "HP": {
+      "Value": 148,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 1,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 0,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 13 m"
+    ],
+    "Abilities": {
+      "Str": 22,
+      "Dex": 10,
+      "Int": 8,
+      "Cha": 9,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [],
+    "DamageImmunities": [],
+    "ConditionImmunities": [],
+    "Saves": [],
+    "Skills": [],
+    "Senses": [
+      "Vision nocturne 20 m"
+    ],
+    "Languages": [
+      "Common",
+      "Giant"
+    ],
+    "Challenge": "Common",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "1 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 4; rang Common; équivalent 0.8 PJ; Pioche (1)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 9; zone de contrôle 2 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 150 → 148 PV; offensif 16d6; unités A 16d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Sens particuliers",
+        "Content": "Vision nocturne 20 m."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Grande massue",
+        "Content": "d12+9 Contondant; F (22); "
+      },
+      {
+        "Name": "Arme / attaque naturelle — Javelot",
+        "Content": "d8+9 Perçant; F (22); "
+      },
+      {
+        "Name": "Équipement source",
+        "Content": "Hide Armor. Armure passive 1; Déflexion 1. Les armes matérielles de la fiche sont récupérables; les attaques naturelles ne le sont pas."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Grande massue",
+        "Content": "3 DB Contondant (d12+9; critique 12). Portée 2 m."
+      },
+      {
+        "Name": "AT (0) — Javelot",
+        "Content": "3.5 DB Perçant (d8+9; critique 8). Portée 12 m."
+      },
+      {
+        "Name": "R1 (2) — Grande massue — renforcé",
+        "Content": "4 DB Contondant (d12+9; critique 12). Portée 2 m."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Ogre (Ogre). Niveau 4, Common. Source SRD 5.1, CR 2. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387778,
+    "CustomFields": []
+  },
+  "Orque": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "M Humanoïde",
+    "HP": {
+      "Value": 71,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 3,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 2,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 10 m"
+    ],
+    "Abilities": {
+      "Str": 16,
+      "Dex": 12,
+      "Int": 9,
+      "Cha": 10,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [],
+    "DamageImmunities": [],
+    "ConditionImmunities": [],
+    "Saves": [],
+    "Skills": [
+      {
+        "Name": "Intimidation",
+        "Modifier": 0
+      }
+    ],
+    "Senses": [
+      "Vision nocturne 20 m"
+    ],
+    "Languages": [
+      "Common",
+      "Orc"
+    ],
+    "Challenge": "Minor",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "1 Actions, 1 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 2; rang Minor; équivalent 0.4 PJ; Pioche (1)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 9; zone de contrôle 2 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 75 → 71 PV; offensif 8d6; unités A 6.56d6 / BA 1.44d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Sens particuliers",
+        "Content": "Vision nocturne 20 m."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Grande hache",
+        "Content": "d12+5 Tranchant; F (16); Brutalité."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Javelot",
+        "Content": "d6+5 Perçant; F (16); "
+      },
+      {
+        "Name": "Équipement source",
+        "Content": "Hide Armor. Armure passive 3; Déflexion 1. Les armes matérielles de la fiche sont récupérables; les attaques naturelles ne le sont pas."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Grande hache",
+        "Content": "1.5 DB Tranchant (d12+5; critique 12; Brutalité). Portée 2 m."
+      },
+      {
+        "Name": "AT (0) — Javelot",
+        "Content": "2.5 DB Perçant (d6+5; critique 6). Portée 10 m."
+      },
+      {
+        "Name": "R1 (2) — Grande hache — renforcé",
+        "Content": "2 DB Tranchant (d12+5; critique 12; Brutalité). Portée 2 m."
+      }
+    ],
+    "BonusActions": [
+      {
+        "Name": "N1 (2) — Agressif",
+        "Content": "Se déplace jusqu’à son mouvement vers un ennemi visible."
+      }
+    ],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Orque (Orc). Niveau 2, Minor. Source SRD 5.1, CR 0.5. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387779,
+    "CustomFields": []
+  },
+  "Hibours": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "G Monstruosité",
+    "HP": {
+      "Value": 181,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 3,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 4,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 13 m"
+    ],
+    "Abilities": {
+      "Str": 21,
+      "Dex": 14,
+      "Int": 8,
+      "Cha": 8,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [],
+    "DamageImmunities": [],
+    "ConditionImmunities": [],
+    "Saves": [],
+    "Skills": [
+      {
+        "Name": "Perception",
+        "Modifier": -2
+      }
+    ],
+    "Senses": [
+      "Vision nocturne 20 m"
+    ],
+    "Languages": [],
+    "Challenge": "Common",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "2 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 6; rang Common; équivalent 1 PJ; Pioche (1)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 9; zone de contrôle 2 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 190 → 181 PV; offensif 20d6; unités A 10d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Sens particuliers",
+        "Content": "Vision nocturne 20 m."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Bec",
+        "Content": "d10+8 Perçant; F (21); "
+      },
+      {
+        "Name": "Arme / attaque naturelle — Griffes",
+        "Content": "d10+8 Tranchant; F (21); "
+      },
+      {
+        "Name": "Sens aiguisés",
+        "Content": "Avantage à la Perception visuelle et olfactive."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Bec",
+        "Content": "2 DB Perçant (d10+8; critique 10). Portée 2 m."
+      },
+      {
+        "Name": "AT (0) — Griffes",
+        "Content": "2 DB Tranchant (d10+8; critique 10). Portée 2 m."
+      },
+      {
+        "Name": "R1 (2) — Bec — renforcé",
+        "Content": "3 DB Perçant (d10+8; critique 10). Portée 2 m."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Hibours (Owlbear). Niveau 6, Common. Source SRD 5.1, CR 3. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387779,
+    "CustomFields": []
+  },
+  "Éclaireur": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "M Humanoïde",
+    "HP": {
+      "Value": 71,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 3,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 2,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 10 m"
+    ],
+    "Abilities": {
+      "Str": 11,
+      "Dex": 13,
+      "Int": 12,
+      "Cha": 11,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [],
+    "DamageImmunities": [],
+    "ConditionImmunities": [],
+    "Saves": [],
+    "Skills": [
+      {
+        "Name": "Survie",
+        "Modifier": 2
+      },
+      {
+        "Name": "Perception",
+        "Modifier": 2
+      },
+      {
+        "Name": "Discrétion",
+        "Modifier": 2
+      }
+    ],
+    "Senses": [],
+    "Languages": [
+      "any one language (usually Common)"
+    ],
+    "Challenge": "Minor",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "1 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 2; rang Minor; équivalent 0.4 PJ; Pioche (1)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 11; zone de contrôle 2 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 75 → 71 PV; offensif 8d6; unités A 8d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Épée courte",
+        "Content": "d6+3 Perçant; A (13); Finesse; Garde."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Arc long",
+        "Content": "d8+3 Perçant; A (13); "
+      },
+      {
+        "Name": "Sens aiguisés",
+        "Content": "Avantage à la Perception visuelle et auditive."
+      },
+      {
+        "Name": "Équipement source",
+        "Content": "Leather Armor. Armure passive 3; Déflexion 1. Les armes matérielles de la fiche sont récupérables; les attaques naturelles ne le sont pas."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Épée courte",
+        "Content": "3.5 DB Perçant (d6+3; critique 6; Finesse; Garde). Portée 2 m."
+      },
+      {
+        "Name": "AT (0) — Arc long",
+        "Content": "3 DB Perçant (d8+3; critique 8). Portée 20 m."
+      },
+      {
+        "Name": "R1 (2) — Épée courte — renforcé",
+        "Content": "4.5 DB Perçant (d6+3; critique 6; Finesse; Garde). Portée 2 m."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Éclaireur (Scout). Niveau 2, Minor. Source SRD 5.1, CR 0.5. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387780,
+    "CustomFields": []
+  },
+  "Ombre": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "M Mort-vivant",
+    "HP": {
+      "Value": 53,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 0,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 6,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 13 m"
+    ],
+    "Abilities": {
+      "Str": 11,
+      "Dex": 17,
+      "Int": 10,
+      "Cha": 9,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [
+      "Radiant"
+    ],
+    "DamageResistances": [
+      "Toxique",
+      "Glace",
+      "Feu",
+      "Foudre",
+      "Force",
+      "Contondant non magiques",
+      "Perçant non magiques",
+      "Tranchant non magiques"
+    ],
+    "DamageImmunities": [
+      "Nécrotique",
+      "Toxique"
+    ],
+    "ConditionImmunities": [
+      "Fatigue",
+      "Effraye",
+      "Agrippe",
+      "Paralyse",
+      "Petrifie",
+      "Empoisonne",
+      "ATerre",
+      "Immobilise"
+    ],
+    "Saves": [],
+    "Skills": [
+      {
+        "Name": "Discrétion",
+        "Modifier": 6
+      }
+    ],
+    "Senses": [
+      "Vision nocturne 20 m"
+    ],
+    "Languages": [],
+    "Challenge": "Minor",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "1 Actions, 1 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 2; rang Minor; équivalent 0.4 PJ; Pioche (1)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 10; zone de contrôle 1.5 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 75 → 53 PV; offensif 8d6; unités A 6.56d6 / BA 1.44d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Sens particuliers",
+        "Content": "Vision nocturne 20 m."
+      },
+      {
+        "Name": "Résistances majeures",
+        "Content": "Toxique; Glace; Feu; Foudre; Force; Contondant non magiques; Perçant non magiques; Tranchant non magiques. Degré majeur choisi pour la conversion; conditions d’origine conservées."
+      },
+      {
+        "Name": "Vulnérabilités majeures",
+        "Content": "Radiant."
+      },
+      {
+        "Name": "Amorphe",
+        "Content": "Se faufile dans des interstices de 3 cm sans pénalité."
+      },
+      {
+        "Name": "Faiblesse solaire",
+        "Content": "Au soleil : désavantage aux attaques, jets de compétence et sauvegardes."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Drain de force — attaque simple",
+        "Content": "5d6 VB Nécrotique. Portée 2 m."
+      },
+      {
+        "Name": "R1 (2) — Drain de force",
+        "Content": "3d6 VB Nécrotique. Portée 2 m. Résilience DC 10 ou Force -1d4 jusqu’au repos court ou long. Mort si Force = 0. Humanoïde non mauvais tué : devient une Ombre après 1d4 h."
+      }
+    ],
+    "BonusActions": [
+      {
+        "Name": "N1 (2) — Furtivité des ombres",
+        "Content": "Se cache en pénombre ou obscurité."
+      }
+    ],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Ombre (Shadow). Niveau 2, Minor. Source SRD 5.1, CR 0.5. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387781,
+    "CustomFields": []
+  },
+  "Squelette": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "M Mort-vivant",
+    "HP": {
+      "Value": 38,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 3,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 6,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 10 m"
+    ],
+    "Abilities": {
+      "Str": 15,
+      "Dex": 17,
+      "Int": 8,
+      "Cha": 6,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [
+      "Contondant"
+    ],
+    "DamageResistances": [],
+    "DamageImmunities": [
+      "Toxique"
+    ],
+    "ConditionImmunities": [
+      "Empoisonne",
+      "Fatigue"
+    ],
+    "Saves": [],
+    "Skills": [],
+    "Senses": [
+      "Vision nocturne 20 m"
+    ],
+    "Languages": [
+      "understands all languages it spoke in life but can't speak"
+    ],
+    "Challenge": "Minion",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "1 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 1; rang Minion; équivalent 0.25 PJ; Pioche (0)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 9; zone de contrôle 2 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 45 → 38 PV; offensif 5d6; unités A 5d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Sens particuliers",
+        "Content": "Vision nocturne 20 m."
+      },
+      {
+        "Name": "Vulnérabilités majeures",
+        "Content": "Contondant."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Épée courte",
+        "Content": "d6+5 Perçant; A (17); Finesse; Garde."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Arc court",
+        "Content": "d6+5 Perçant; A (17); "
+      },
+      {
+        "Name": "Équipement source",
+        "Content": "armor scraps. Armure passive 3; Déflexion 1. Les armes matérielles de la fiche sont récupérables; les attaques naturelles ne le sont pas."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Épée courte",
+        "Content": "1.5 DB Perçant (d6+5; critique 6; Finesse; Garde). Portée 2 m."
+      },
+      {
+        "Name": "AT (0) — Arc court",
+        "Content": "1.5 DB Perçant (d6+5; critique 6). Portée 18 m."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Squelette (Skeleton). Niveau 1, Minion. Source SRD 5.1, CR 0.25. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387781,
+    "CustomFields": []
+  },
+  "Spectre": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "M Mort-vivant",
+    "HP": {
+      "Value": 74,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 0,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 6,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 0 m",
+      "fly 17 m"
+    ],
+    "Abilities": {
+      "Str": 7,
+      "Dex": 16,
+      "Int": 12,
+      "Cha": 13,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [
+      "Toxique",
+      "Glace",
+      "Feu",
+      "Foudre",
+      "Force",
+      "Contondant non magiques",
+      "Perçant non magiques",
+      "Tranchant non magiques"
+    ],
+    "DamageImmunities": [
+      "Nécrotique",
+      "Toxique"
+    ],
+    "ConditionImmunities": [
+      "Charme",
+      "Fatigue",
+      "Agrippe",
+      "Paralyse",
+      "Petrifie",
+      "Empoisonne",
+      "ATerre",
+      "Immobilise",
+      "Inconscient"
+    ],
+    "Saves": [],
+    "Skills": [],
+    "Senses": [
+      "Vision nocturne 20 m"
+    ],
+    "Languages": [
+      "understands all languages it knew in life but can't speak"
+    ],
+    "Challenge": "Minor",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "1 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 3; rang Minor; équivalent 0.55 PJ; Pioche (1)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 11; zone de contrôle 1.5 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 105 → 74 PV; offensif 11d6; unités A 11d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Déplacements spéciaux",
+        "Content": "Vol 17 m. Vol stationnaire possible."
+      },
+      {
+        "Name": "Sens particuliers",
+        "Content": "Vision nocturne 20 m."
+      },
+      {
+        "Name": "Résistances majeures",
+        "Content": "Toxique; Glace; Feu; Foudre; Force; Contondant non magiques; Perçant non magiques; Tranchant non magiques. Degré majeur choisi pour la conversion; conditions d’origine conservées."
+      },
+      {
+        "Name": "Déplacement incorporel",
+        "Content": "Traverse créatures et objets comme terrain difficile. Si termine son tour dans un objet : 2d6 Force."
+      },
+      {
+        "Name": "Sensibilité solaire",
+        "Content": "Au soleil : désavantage aux attaques et à la Perception visuelle."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Drain de vie — attaque simple",
+        "Content": "8d6 VB Nécrotique. Portée 2 m."
+      },
+      {
+        "Name": "R1 (2) — Drain de vie",
+        "Content": "6d6 VB Nécrotique. Portée 2 m. Résilience DC 12 ou réduction des PV max égale aux dégâts subis jusqu’au repos long. Mort si PV max = 0."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Spectre (Specter). Niveau 3, Minor. Source SRD 5.1, CR 1. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387782,
+    "CustomFields": []
+  },
+  "Géant des pierres": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "TG Géant",
+    "HP": {
+      "Value": 295,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 5,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 4,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 13 m"
+    ],
+    "Abilities": {
+      "Str": 22,
+      "Dex": 15,
+      "Int": 11,
+      "Cha": 9,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [],
+    "DamageImmunities": [],
+    "ConditionImmunities": [],
+    "Saves": [],
+    "Skills": [
+      {
+        "Name": "Athlétisme",
+        "Modifier": 12
+      },
+      {
+        "Name": "Perception",
+        "Modifier": 0
+      }
+    ],
+    "Senses": [
+      "Vision nocturne 20 m"
+    ],
+    "Languages": [
+      "Giant"
+    ],
+    "Challenge": "Major",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "2 Actions, 0 Bonus Actions, 1 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 12; rang Major; équivalent 1.7 PJ; Pioche (2)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 10; zone de contrôle 5 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 320 → 295 PV; offensif 34d6; unités A 14.45d6 / BA 0d6 / R 10.2d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Sens particuliers",
+        "Content": "Vision nocturne 20 m."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Grande massue / Rocher",
+        "Content": "d12+10 Contondant; F (22); "
+      },
+      {
+        "Name": "Camouflage rocheux",
+        "Content": "Avantage à la Discrétion dans un terrain rocheux."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Grande massue",
+        "Content": "2.5 DB Contondant (d12+10; critique 12). Portée 5 m."
+      },
+      {
+        "Name": "R2 (5) — Rocher",
+        "Content": "2 DB Contondant (d12+10; critique 12). Portée 18 m. Athlétisme DC 22 ou ATerre."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [
+      {
+        "Name": "N1 (2) — Interception de rocher",
+        "Content": "Quand un rocher ou objet similaire est projeté sur lui : Acrobaties DC 10. Réussite : aucun dégât contondant."
+      }
+    ],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Géant des pierres (Stone Giant). Niveau 12, Major. Source SRD 5.1, CR 7. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387782,
+    "CustomFields": []
+  },
+  "Tarrasque": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "Gig Monstruosité",
+    "HP": {
+      "Value": 645,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 7,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 10,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 13 m"
+    ],
+    "Abilities": {
+      "Str": 24,
+      "Dex": 21,
+      "Int": 14,
+      "Cha": 21,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [],
+    "DamageImmunities": [
+      "Feu",
+      "Toxique",
+      "Contondant non magiques",
+      "Perçant non magiques",
+      "Tranchant non magiques"
+    ],
+    "ConditionImmunities": [
+      "Charme",
+      "Effraye",
+      "Paralyse",
+      "Empoisonne"
+    ],
+    "Saves": [],
+    "Skills": [],
+    "Senses": [
+      "Perception aveugle 40 m"
+    ],
+    "Languages": [],
+    "Challenge": "Calamity",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (3/Day)",
+        "Content": "1 2 3"
+      },
+      {
+        "Name": "Ressources",
+        "Content": "5 Actions, 2 Bonus Actions, 2 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 35; rang Calamity; équivalent 6.5 PJ; Pioche (5)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 12; zone de contrôle 6 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 1220 → 645 PV; offensif 130d6; unités A 17.42d6 / BA 11.7d6 / R 19.5d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Sens particuliers",
+        "Content": "Perception aveugle 40 m."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Morsure / Cornes / Morsure réflexe",
+        "Content": "d12+18 Perçant; F (24); "
+      },
+      {
+        "Name": "Arme / attaque naturelle — Griffes / Griffe réflexe",
+        "Content": "d12+18 Tranchant; F (24); "
+      },
+      {
+        "Name": "Arme / attaque naturelle — Queue",
+        "Content": "d12+18 Contondant; F (24); "
+      },
+      {
+        "Name": "Résistance magique",
+        "Content": "Avantage aux sauvegardes contre la magie."
+      },
+      {
+        "Name": "Carapace réfléchissante",
+        "Content": "Immunisé aux projectiles magiques directs et sorts en ligne qui le ciblent. Sur 6 au d6, renvoie en outre l’effet vers son lanceur."
+      },
+      {
+        "Name": "Siège",
+        "Content": "Dégâts doublés contre objets et structures."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Morsure",
+        "Content": "2 DB Perçant (d12+18; critique 12). Portée 3 m."
+      },
+      {
+        "Name": "N2 (5) — Morsure agrippante",
+        "Content": "Cible à 3 m : Athlétisme DC 24 ou Agrippe et Immobilise. Ne peut mordre une autre cible tant qu’elle est agrippée."
+      },
+      {
+        "Name": "AT (0) — Griffes",
+        "Content": "2 DB Tranchant (d12+18; critique 12). Portée 5 m."
+      },
+      {
+        "Name": "AT (0) — Cornes",
+        "Content": "2 DB Perçant (d12+18; critique 12). Portée 3 m."
+      },
+      {
+        "Name": "R1 (2) — Queue",
+        "Content": "1.5 DB Contondant (d12+18; critique 12). Portée 6 m. Athlétisme DC 24 ou ATerre."
+      },
+      {
+        "Name": "N3 (9) — Avaler",
+        "Content": "Cible G ou moins déjà agrippée : avalée, Aveugle et Immobilise, couvert total vis-à-vis de l’extérieur. Début de chacun des 2 prochains rounds : 8d6 VB Toxique. Si subit au moins 60 dégâts dans un round de l’intérieur, Résilience DC 24 ou régurgite les victimes (ATerre à 3 m). À sa mort, elles sortent après 10 m de déplacement."
+      }
+    ],
+    "BonusActions": [
+      {
+        "Name": "N2 (5) — Présence terrifiante",
+        "Content": "Ennemis choisis à 20 m : Perspicacité DC 21 ou Effraye 1 round. Nouveau jet à la fin du tour, avec désavantage si la tarrasque est visible. Réussite ou fin de l’effet : immunité 24 h."
+      },
+      {
+        "Name": "N1 (2) — Déplacement légendaire",
+        "Content": "Se déplace de la moitié de son mouvement."
+      }
+    ],
+    "Reactions": [
+      {
+        "Name": "AT (0) — Griffe réflexe",
+        "Content": "2.5 DB Tranchant (d12+18; critique 12). Portée 5 m. Quand une créature à portée termine une action ou quitte la zone de contrôle."
+      },
+      {
+        "Name": "R2 (5) — Morsure réflexe",
+        "Content": "4 DB Perçant (d12+18; critique 12). Portée 3 m. Quand une créature à portée termine une action."
+      }
+    ],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Tarrasque (Tarrasque). Niveau 35, Calamity. Source SRD 5.1, CR 30. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387784,
+    "CustomFields": []
+  },
+  "Troll": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "G Géant",
+    "HP": {
+      "Value": 194,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 4,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 4,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 10 m"
+    ],
+    "Abilities": {
+      "Str": 22,
+      "Dex": 15,
+      "Int": 9,
+      "Cha": 8,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [],
+    "DamageImmunities": [],
+    "ConditionImmunities": [],
+    "Saves": [],
+    "Skills": [
+      {
+        "Name": "Perception",
+        "Modifier": -2
+      }
+    ],
+    "Senses": [
+      "Vision nocturne 20 m"
+    ],
+    "Languages": [
+      "Giant"
+    ],
+    "Challenge": "Major",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "2 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 9; rang Major; équivalent 1.35 PJ; Pioche (1)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 9; zone de contrôle 2 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 255 → 194 PV; offensif 27d6; unités A 13.5d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Sens particuliers",
+        "Content": "Vision nocturne 20 m."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Griffes",
+        "Content": "d8+10 Tranchant; F (22); "
+      },
+      {
+        "Name": "Arme / attaque naturelle — Morsure",
+        "Content": "d6+10 Perçant; F (22); "
+      },
+      {
+        "Name": "Odorat aiguisé",
+        "Content": "Avantage à la Perception fondée sur l’odorat."
+      },
+      {
+        "Name": "Régénération",
+        "Content": "Récupère 30 PV au début du round. Feu ou acide : bloque la prochaine régénération. Meurt seulement s’il commence un round à 0 PV sans pouvoir se régénérer."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Griffes",
+        "Content": "3 DB Tranchant (d8+10; critique 8). Portée 2 m."
+      },
+      {
+        "Name": "AT (0) — Morsure",
+        "Content": "3 DB Perçant (d6+10; critique 6). Portée 2 m."
+      },
+      {
+        "Name": "R1 (2) — Griffes — renforcé",
+        "Content": "3.5 DB Tranchant (d8+10; critique 8). Portée 2 m."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Troll (Troll). Niveau 9, Major. Source SRD 5.1, CR 5. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387785,
+    "CustomFields": []
+  },
+  "Vétéran": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "M Humanoïde",
+    "HP": {
+      "Value": 175,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 5,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 4,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 10 m"
+    ],
+    "Abilities": {
+      "Str": 16,
+      "Dex": 14,
+      "Int": 11,
+      "Cha": 10,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [],
+    "DamageImmunities": [],
+    "ConditionImmunities": [],
+    "Saves": [],
+    "Skills": [
+      {
+        "Name": "Athlétisme",
+        "Modifier": 6
+      },
+      {
+        "Name": "Perception",
+        "Modifier": 0
+      }
+    ],
+    "Senses": [],
+    "Languages": [
+      "any one language (usually Common)"
+    ],
+    "Challenge": "Common",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "2 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 6; rang Common; équivalent 1 PJ; Pioche (1)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 10; zone de contrôle 2 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 190 → 175 PV; offensif 20d6; unités A 10d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Épée longue",
+        "Content": "d8+6 Tranchant; F (16); Garde."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Épée courte",
+        "Content": "d6+5 Perçant; A (14); Finesse; Garde."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Arbalète lourde",
+        "Content": "d12+5 Perçant; A (14); Perforant; Recharge."
+      },
+      {
+        "Name": "Équipement source",
+        "Content": "Splint Armor. Armure passive 5; Déflexion 1. Les armes matérielles de la fiche sont récupérables; les attaques naturelles ne le sont pas."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Épée longue",
+        "Content": "3 DB Tranchant (d8+6; critique 8; Garde). Portée 2 m."
+      },
+      {
+        "Name": "AT (0) — Épée courte",
+        "Content": "3.5 DB Perçant (d6+5; critique 6; Finesse; Garde). Portée 2 m."
+      },
+      {
+        "Name": "AT (0) — Arbalète lourde",
+        "Content": "2.5 DB Perçant (d12+5; critique 12; Perforant; Recharge). Portée 20 m."
+      },
+      {
+        "Name": "R1 (2) — Épée longue — renforcé",
+        "Content": "3.5 DB Tranchant (d8+6; critique 8; Garde). Portée 2 m."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Vétéran (Veteran). Niveau 6, Common. Source SRD 5.1, CR 3. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387786,
+    "CustomFields": []
+  },
+  "Élémentaire d’eau": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "G Élémentaire",
+    "HP": {
+      "Value": 192,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 3,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 6,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 10 m",
+      "swim 30 m"
+    ],
+    "Abilities": {
+      "Str": 20,
+      "Dex": 16,
+      "Int": 9,
+      "Cha": 9,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [
+      "Toxique",
+      "Contondant non magiques",
+      "Perçant non magiques",
+      "Tranchant non magiques"
+    ],
+    "DamageImmunities": [
+      "Toxique"
+    ],
+    "ConditionImmunities": [
+      "Fatigue",
+      "Agrippe",
+      "Paralyse",
+      "Petrifie",
+      "Empoisonne",
+      "ATerre",
+      "Immobilise",
+      "Inconscient"
+    ],
+    "Saves": [],
+    "Skills": [],
+    "Senses": [
+      "Vision nocturne 20 m"
+    ],
+    "Languages": [
+      "Aquan"
+    ],
+    "Challenge": "Major",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "2 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 9; rang Major; équivalent 1.35 PJ; Pioche (1)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 9; zone de contrôle 2 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 255 → 192 PV; offensif 27d6; unités A 13.5d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Déplacements spéciaux",
+        "Content": "Nage 30 m."
+      },
+      {
+        "Name": "Sens particuliers",
+        "Content": "Vision nocturne 20 m."
+      },
+      {
+        "Name": "Résistances majeures",
+        "Content": "Toxique; Contondant non magiques; Perçant non magiques; Tranchant non magiques. Degré majeur choisi pour la conversion; conditions d’origine conservées."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Coup",
+        "Content": "d10+9 Contondant; F (20); "
+      },
+      {
+        "Name": "Forme fluide",
+        "Content": "Peut occuper la même zone qu’un ennemi et traverser des interstices de 3 cm."
+      },
+      {
+        "Name": "Gel",
+        "Content": "Si subit des dégâts Glace, mouvement -6 m jusqu’à la fin du prochain round."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Coup",
+        "Content": "3 DB Contondant (d10+9; critique 10). Portée 2 m."
+      },
+      {
+        "Name": "N3 (9) — Submersion",
+        "Content": "Zone : créatures dans son espace. Athlétisme DC 20 : repoussées hors de son espace. Échec : Agrippe et Immobilise, ne respirent plus sauf respiration aquatique. Début de chacun des 2 prochains rounds : 3d6 VB Contondant. Max. 1 G ou 2 M. Sortie ou aide par action Athlétisme DC 20."
+      },
+      {
+        "Name": "R1 (2) — Coup — renforcé",
+        "Content": "3.5 DB Contondant (d10+9; critique 10). Portée 2 m."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Élémentaire d’eau (Water Elemental). Niveau 9, Major. Source SRD 5.1, CR 5. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387787,
+    "CustomFields": []
+  },
+  "Nécrophage": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "M Mort-vivant",
+    "HP": {
+      "Value": 144,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 3,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 2,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 10 m"
+    ],
+    "Abilities": {
+      "Str": 14,
+      "Dex": 13,
+      "Int": 10,
+      "Cha": 14,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [
+      "Nécrotique",
+      "Contondant non magiques non argentés",
+      "Perçant non magiques non argentés",
+      "Tranchant non magiques non argentés"
+    ],
+    "DamageImmunities": [
+      "Toxique"
+    ],
+    "ConditionImmunities": [
+      "Fatigue",
+      "Empoisonne"
+    ],
+    "Saves": [],
+    "Skills": [
+      {
+        "Name": "Perception",
+        "Modifier": 0
+      },
+      {
+        "Name": "Discrétion",
+        "Modifier": 2
+      }
+    ],
+    "Senses": [
+      "Vision nocturne 20 m"
+    ],
+    "Languages": [
+      "the languages it knew in life"
+    ],
+    "Challenge": "Common",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "1 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 6; rang Common; équivalent 1 PJ; Pioche (1)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 10; zone de contrôle 2 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 190 → 144 PV; offensif 20d6; unités A 20d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Sens particuliers",
+        "Content": "Vision nocturne 20 m."
+      },
+      {
+        "Name": "Résistances majeures",
+        "Content": "Nécrotique; Contondant non magiques non argentés; Perçant non magiques non argentés; Tranchant non magiques non argentés. Degré majeur choisi pour la conversion; conditions d’origine conservées."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Épée longue",
+        "Content": "d8+5 Tranchant; F (14); Garde."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Arc long",
+        "Content": "d8+4 Perçant; A (13); "
+      },
+      {
+        "Name": "Sensibilité solaire",
+        "Content": "Au soleil : désavantage aux attaques et à la Perception visuelle."
+      },
+      {
+        "Name": "Équipement source",
+        "Content": "Studded Leather Armor. Armure passive 3; Déflexion 1. Les armes matérielles de la fiche sont récupérables; les attaques naturelles ne le sont pas."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Épée longue",
+        "Content": "6 DB Tranchant (d8+5; critique 8; Garde). Portée 2 m."
+      },
+      {
+        "Name": "AT (0) — Arc long",
+        "Content": "6.5 DB Perçant (d8+4; critique 8). Portée 20 m."
+      },
+      {
+        "Name": "R2 (5) — Drain de vie",
+        "Content": "13d6 VB Nécrotique. Portée 2 m. Résilience DC 10 ou réduction des PV max égale aux dégâts réellement subis jusqu’au repos long. Mort si PV max = 0. Un humanoïde tué se relève zombie sous son contrôle après 24 h (max. 12), sauf corps détruit ou résurrection."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Nécrophage (Wight). Niveau 6, Common. Source SRD 5.1, CR 3. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387787,
+    "CustomFields": []
+  },
+  "Loup": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "M Bête",
+    "HP": {
+      "Value": 43,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 3,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 6,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 13 m"
+    ],
+    "Abilities": {
+      "Str": 14,
+      "Dex": 17,
+      "Int": 8,
+      "Cha": 7,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [],
+    "DamageImmunities": [],
+    "ConditionImmunities": [],
+    "Saves": [],
+    "Skills": [
+      {
+        "Name": "Perception",
+        "Modifier": -2
+      },
+      {
+        "Name": "Discrétion",
+        "Modifier": 6
+      }
+    ],
+    "Senses": [],
+    "Languages": [],
+    "Challenge": "Minion",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "1 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 1; rang Minion; équivalent 0.25 PJ; Pioche (0)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 9; zone de contrôle 2 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 45 → 43 PV; offensif 5d6; unités A 5d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Morsure",
+        "Content": "d6+4 Perçant; F (14); "
+      },
+      {
+        "Name": "Sens aiguisés",
+        "Content": "Avantage à la Perception fondée sur l’ouïe et l’odorat."
+      },
+      {
+        "Name": "Tactique de meute",
+        "Content": "Avantage aux attaques contre une cible située à 2 m ou moins d’un allié conscient de la créature."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Morsure",
+        "Content": "2 DB Perçant (d6+4; critique 6). Portée 2 m."
+      },
+      {
+        "Name": "R1 (2) — Morsure renversante",
+        "Content": "1 DB Perçant (d6+4; critique 6). Portée 2 m. Athlétisme DC 14 ou ATerre."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Loup (Wolf). Niveau 1, Minion. Source SRD 5.1, CR 0.25. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387788,
+    "CustomFields": []
+  },
+  "Âme-en-peine": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "M Mort-vivant",
+    "HP": {
+      "Value": 179,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 0,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 4,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 0 m",
+      "fly 20 m"
+    ],
+    "Abilities": {
+      "Str": 11,
+      "Dex": 15,
+      "Int": 13,
+      "Cha": 15,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [
+      "Toxique",
+      "Glace",
+      "Feu",
+      "Foudre",
+      "Force",
+      "Contondant non magiques non argentés",
+      "Perçant non magiques non argentés",
+      "Tranchant non magiques non argentés"
+    ],
+    "DamageImmunities": [
+      "Nécrotique",
+      "Toxique"
+    ],
+    "ConditionImmunities": [
+      "Charme",
+      "Fatigue",
+      "Agrippe",
+      "Paralyse",
+      "Petrifie",
+      "Empoisonne",
+      "ATerre",
+      "Immobilise"
+    ],
+    "Saves": [],
+    "Skills": [],
+    "Senses": [
+      "Vision nocturne 20 m"
+    ],
+    "Languages": [
+      "the languages it knew in life"
+    ],
+    "Challenge": "Major",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "2 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 9; rang Major; équivalent 1.35 PJ; Pioche (1)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 11; zone de contrôle 1.5 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 255 → 179 PV; offensif 27d6; unités A 13.5d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Déplacements spéciaux",
+        "Content": "Vol 20 m. Vol stationnaire possible."
+      },
+      {
+        "Name": "Sens particuliers",
+        "Content": "Vision nocturne 20 m."
+      },
+      {
+        "Name": "Résistances majeures",
+        "Content": "Toxique; Glace; Feu; Foudre; Force; Contondant non magiques non argentés; Perçant non magiques non argentés; Tranchant non magiques non argentés. Degré majeur choisi pour la conversion; conditions d’origine conservées."
+      },
+      {
+        "Name": "Déplacement incorporel",
+        "Content": "Traverse créatures et objets comme terrain difficile. Si termine son tour dans un objet : 2d6 Force."
+      },
+      {
+        "Name": "Sensibilité solaire",
+        "Content": "Au soleil : désavantage aux attaques et à la Perception visuelle."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Drain de vie — attaque simple",
+        "Content": "10d6 VB Nécrotique. Portée 2 m."
+      },
+      {
+        "Name": "R1 (2) — Drain de vie",
+        "Content": "7d6 VB Nécrotique. Portée 2 m. Résilience DC 13 ou réduction des PV max égale aux dégâts subis jusqu’au repos long. Mort si PV max = 0."
+      },
+      {
+        "Name": "N3 (9) — Créer un spectre",
+        "Content": "Humanoïde mort violemment depuis moins de 1 min à 3 m : crée un Spectre sous son contrôle, sur la case du cadavre ou à proximité. Max. 7 spectres; utiliser la fiche Spectre du pack."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Âme-en-peine (Wraith). Niveau 9, Major. Source SRD 5.1, CR 5. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387788,
+    "CustomFields": []
+  },
+  "Jeune dragon rouge": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "G Dragon",
+    "HP": {
+      "Value": 352,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 5,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": 0,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 13 m",
+      "climb 13 m",
+      "fly 27 m"
+    ],
+    "Abilities": {
+      "Str": 21,
+      "Dex": 10,
+      "Int": 12,
+      "Cha": 18,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [],
+    "DamageImmunities": [
+      "Feu"
+    ],
+    "ConditionImmunities": [],
+    "Saves": [],
+    "Skills": [
+      {
+        "Name": "Perception",
+        "Modifier": 2
+      },
+      {
+        "Name": "Discrétion",
+        "Modifier": 0
+      }
+    ],
+    "Senses": [
+      "Perception aveugle 10 m",
+      "Vision nocturne 40 m"
+    ],
+    "Languages": [
+      "Common",
+      "Draconic"
+    ],
+    "Challenge": "Boss",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "1"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "3 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 16; rang Boss; équivalent 2.3 PJ; Pioche (2)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 11; zone de contrôle 3 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 430 → 352 PV; offensif 46d6; unités A 15.333d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Déplacements spéciaux",
+        "Content": "Escalade 13 m. Vol 27 m."
+      },
+      {
+        "Name": "Sens particuliers",
+        "Content": "Perception aveugle 10 m; Vision nocturne 40 m."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Morsure",
+        "Content": "d12+10 Perçant; F (21); "
+      },
+      {
+        "Name": "Arme / attaque naturelle — Griffes",
+        "Content": "d8+10 Tranchant; F (21); "
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "R1 (2) — Morsure",
+        "Content": "3 DB Perçant (d12+10; critique 12). + 2d6 VB Feu. Portée 3 m."
+      },
+      {
+        "Name": "AT (0) — Griffes",
+        "Content": "3 DB Tranchant (d8+10; critique 8). Portée 2 m."
+      },
+      {
+        "Name": "R3 (9) — Souffle de feu",
+        "Content": "25d6 VB Feu. Zone : cône 10 m. Acrobaties DC 21 : moitié des dégâts."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Jeune dragon rouge (Young Red Dragon). Niveau 16, Boss. Source SRD 5.1, CR 10. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387789,
+    "CustomFields": []
+  },
+  "Zombie": {
+    "Source": "Cardenveil / SRD 5.1 (2014)",
+    "Type": "M Mort-vivant",
+    "HP": {
+      "Value": 40,
+      "Notes": ""
+    },
+    "AC": {
+      "Value": 0,
+      "Notes": "Armure passive Cardenveil"
+    },
+    "InitiativeModifier": -2,
+    "InitiativeAdvantage": false,
+    "Speed": [
+      "walk 7 m"
+    ],
+    "Abilities": {
+      "Str": 22,
+      "Dex": 9,
+      "Int": 7,
+      "Cha": 8,
+      "Con": 0,
+      "Wis": 0
+    },
+    "DamageVulnerabilities": [],
+    "DamageResistances": [],
+    "DamageImmunities": [
+      "Toxique"
+    ],
+    "ConditionImmunities": [
+      "Empoisonne"
+    ],
+    "Saves": [],
+    "Skills": [],
+    "Senses": [
+      "Vision nocturne 20 m"
+    ],
+    "Languages": [
+      "understands all languages it spoke in life but can't speak"
+    ],
+    "Challenge": "Minion",
+    "Traits": [
+      {
+        "Name": "Seuil de Miss",
+        "Content": "2"
+      },
+      {
+        "Name": "Seuil de Critique",
+        "Content": "Maximum du dé DB; aucun critique sur VB."
+      },
+      {
+        "Name": "Ruptures legendaires (0/Day)",
+        "Content": ""
+      },
+      {
+        "Name": "Ressources",
+        "Content": "1 Actions, 0 Bonus Actions, 0 Reactions."
+      },
+      {
+        "Name": "Profil",
+        "Content": "Niveau 1; rang Minion; équivalent 0.25 PJ; Pioche (0)."
+      },
+      {
+        "Name": "Perception et zone de contrôle",
+        "Content": "Seuil de perception 8; zone de contrôle 2 m."
+      },
+      {
+        "Name": "Budget (notes MJ)",
+        "Content": "Vitalité 45 → 40 PV; offensif 5d6; unités A 5d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+      },
+      {
+        "Name": "Sens particuliers",
+        "Content": "Vision nocturne 20 m."
+      },
+      {
+        "Name": "Arme / attaque naturelle — Coup",
+        "Content": "d6+8 Contondant; F (22); "
+      },
+      {
+        "Name": "Endurance morte-vivante",
+        "Content": "Quand tombe à 0 PV, sauf dégâts Radiants ou coup critique : jet de Résilience DC 5 + dégâts subis. Réussite : reste à 1 PV."
+      }
+    ],
+    "Actions": [
+      {
+        "Name": "AT (0) — Coup",
+        "Content": "1.5 DB Contondant (d6+8; critique 6). Portée 2 m."
+      }
+    ],
+    "BonusActions": [],
+    "Reactions": [],
+    "LegendaryActions": [],
+    "MythicActions": [],
+    "Description": "Zombie (Zombie). Niveau 1, Minion. Source SRD 5.1, CR 0.25. CONVERSION ÉDITORIALE V0.1.",
+    "Player": "",
+    "Version": "3.16.2",
+    "ImageURL": "",
+    "LastUpdateMs": 1797420387789,
+    "CustomFields": []
+  }
+}

@@ -1,0 +1,536 @@
+{
+  "schemaVersion": 1,
+  "id": "personnage-lqq0md",
+  "templateId": "cardenveil-standard",
+  "createdAt": "2026-12-18T13:26:56.870Z",
+  "updatedAt": "2026-12-18T13:27:07.205Z",
+  "identity": {
+    "nom": "Aldra Venn",
+    "joueur": "",
+    "niveau": 2,
+    "race": "Demi-Elfe",
+    "alignement": "",
+    "age": "",
+    "taille": "",
+    "poids": "",
+    "yeux": "Gris",
+    "peau": "",
+    "cheveux": ""
+  },
+  "portrait": "",
+  "stats": {
+    "force": 14,
+    "agilite": 12,
+    "esprit": 16,
+    "social": 10
+  },
+  "progression": {
+    "xpDepenses": 0,
+    "xpDisponibles": 0
+  },
+  "derived": {
+    "pvMax": 130,
+    "pvActuels": "",
+    "pvTemporaires": "",
+    "mouvement": 13,
+    "initiative": 2,
+    "perceptionPassive": 16,
+    "seuilSauvegarde": "",
+    "seuilMiss": "",
+    "canalisation": 3,
+    "bonusAttaque": "",
+    "inspiration": "",
+    "fatigue": "",
+    "mort": "",
+    "volonte": 2
+  },
+  "defense": {
+    "parade": 8,
+    "armure": 3,
+    "deflexion": 1,
+    "gardeBonus": 4,
+    "bonus": 3
+  },
+  "resources": {
+    "or": "",
+    "rations": "",
+    "cartesEtTokens": "",
+    "tokens": {
+      "force": 3,
+      "agilite": 2,
+      "esprit": 4,
+      "social": 1
+    }
+  },
+  "skills": {
+    "athletisme": {
+      "trained": true,
+      "bonus": 4
+    },
+    "resilience": {
+      "trained": false,
+      "bonus": 2
+    },
+    "acrobaties": {
+      "trained": true,
+      "bonus": 2
+    },
+    "discretion": {
+      "trained": false,
+      "bonus": 1
+    },
+    "escamotage": {
+      "trained": false,
+      "bonus": 1
+    },
+    "arcanes": {
+      "trained": true,
+      "bonus": 6
+    },
+    "investigation": {
+      "trained": false,
+      "bonus": 3
+    },
+    "perception": {
+      "trained": true,
+      "bonus": 6
+    },
+    "culture": {
+      "trained": false,
+      "bonus": 3
+    },
+    "survie": {
+      "trained": false,
+      "bonus": 3
+    },
+    "persuasion": {
+      "trained": true,
+      "bonus": 0
+    },
+    "tromperie": {
+      "trained": false,
+      "bonus": 0
+    },
+    "intimidation": {
+      "trained": false,
+      "bonus": 0
+    },
+    "representation": {
+      "trained": false,
+      "bonus": 0
+    },
+    "perspicacite": {
+      "trained": false,
+      "bonus": 0
+    },
+    "dressage": {
+      "trained": false,
+      "bonus": 0
+    }
+  },
+  "weapons": [
+    {
+      "nom": "Dague",
+      "de": "1d4",
+      "forceAgi": "Force",
+      "critique": "",
+      "avantage": "",
+      "bonus": "",
+      "perfection": "",
+      "notes": "Finesse, Légère, Lancer (10m), Garde"
+    },
+    {
+      "nom": "Épée longue",
+      "de": "1d8",
+      "forceAgi": "Force",
+      "critique": "",
+      "avantage": "",
+      "bonus": "",
+      "perfection": "",
+      "notes": "Polyvalente (1d10), Garde"
+    }
+  ],
+  "inventory": {
+    "equipement": "",
+    "inventaire": "",
+    "totem": ""
+  },
+  "totem": {
+    "nom": "Miroir brisé",
+    "description": "",
+    "image": ""
+  },
+  "narrative": {
+    "background": "Archiviste itinérante.",
+    "objectif": "Retrouver la bibliothèque engloutie.",
+    "liens": "",
+    "traitsSpeciaux": [],
+    "personnalite": "",
+    "reputation": "Texte Réputation",
+    "education": "",
+    "croyances": "Texte Croyances",
+    "cicatrices": "Texte Cicatrice de vie",
+    "pulsion": "",
+    "maniesEtTics": "",
+    "instinct": "Texte Instinct"
+  },
+  "actions": [],
+  "reactions": [],
+  "tokens": [],
+  "capacities": [
+    {
+      "name": "Éclat",
+      "prepared": false,
+      "image": "data:image/svg+xml;base64,PHN2ZyBkYXRhLWZvcmdlLXBpY3RvPSJkZWxhcG91aXRlLS1iYXJyaWVyIiBkYXRhLWZvcmdlLWNvbG9yPSIjOWUyNTM1IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBmaWxsPSIjOWUyNTM1IiBkPSJNMTEyIDQxYy0yMS42NSAwLTM5IDE3LjM1LTM5IDM5IDAgMjEuNiAxNy4zNSAzOSAzOSAzOSAyMS42IDAgMzktMTcuNCAzOS0zOSAwLTIxLjY1LTE3LjQtMzktMzktMzl6bTI4OCAwYy0yMS42IDAtMzkgMTcuMzUtMzkgMzkgMCAyMS42IDE3LjQgMzkgMzkgMzlzMzktMTcuNCAzOS0zOWMwLTIxLjY1LTE3LjQtMzktMzktMzl6TTExMiA1NWMxMy43IDAgMjUgMTEuMyAyNSAyNXMtMTEuMyAyNS0yNSAyNS0yNS0xMS4zLTI1LTI1IDExLjMtMjUgMjUtMjV6bTI4OCAwYzEzLjcgMCAyNSAxMS4zIDI1IDI1cy0xMS4zIDI1LTI1IDI1LTI1LTExLjMtMjUtMjUgMTEuMy0yNSAyNS0yNXpNODMuMzggMTI5LjJMODAuODcgMTUxaDQ1LjgzbDEuOS0xNi41Yy01LjIgMS42LTEwLjggMi41LTE2LjYgMi41LTEwLjQgMC0yMC4yLTIuOC0yOC42Mi03Ljh6bTM0NS4yMi4xYy04LjQgNC45LTE4LjIgNy43LTI4LjYgNy43LTUuOCAwLTExLjQtLjktMTYuNy0yLjVsMS45IDE2LjVoNDUuOWwtMi41LTIxLjd6TTQxIDE2OXY1Ny4zTDc5LjE4IDE2OUg0MXptNTkuOCAwbC01MS45OCA3OGg0Mi4zNmw1Mi4wMi03OGgtNDIuNHptNjQgMGwtNTIgNzhoNDIuNGw1Mi03OGgtNDIuNHptNjQgMGwtNTIgNzhoNDIuNGw1Mi03OGgtNDIuNHptNjQgMGwtNTIgNzhoNDIuNGw1Mi03OGgtNDIuNHptNjQgMGwtNTIgNzhoNDIuNGw1Mi03OGgtNDIuNHptNjQgMGwtNTIgNzhoNDIuNGw1Mi03OGgtNDIuNHptNTAuMiAyMC44TDQzMi44IDI0N0g0NzF2LTU3LjJ6TTY3LjcxIDI2NWwtNy4xNSA2Mmg0NS44NGw3LjItNjJINjcuNzF6bTMzMC42OSAwbDcuMSA2Mmg0NS45bC03LjEtNjJoLTQ1Ljl6TTQxIDM0NXYxNmg0MzB2LTE2SDQxem0xMy41NiAzNEw0Mi4xIDQ4N2g0NS44OGwxMi40Mi0xMDhINTQuNTZ6bTM1Ni45NCAwTDQyNCA0ODdoNDUuOWwtMTIuNS0xMDhoLTQ1Ljl6Ii8+PC9zdmc+",
+      "description": "",
+      "value": {
+        "main": "",
+        "bonus": ""
+      },
+      "cost": {
+        "color": "heart",
+        "base": 12,
+        "incantationReduction": 6,
+        "colorReduction": 0,
+        "awakeningReduction": 0,
+        "weaponMasteryReduction": 0,
+        "total": 6
+      },
+      "incantation": "Esprit",
+      "save": "",
+      "usage": ""
+    },
+    {
+      "name": "Frappe de zone",
+      "prepared": false,
+      "image": "data:image/svg+xml;base64,PHN2ZyBkYXRhLWZvcmdlLXBpY3RvPSJsb3JjLS1taW5lLWV4cGxvc2lvbiIgZGF0YS1mb3JnZS1jb2xvcj0iIzllMjUzNSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PHBhdGggZmlsbD0iIzllMjUzNSIgZD0iTTI4Ny41ODYgMTUuMjk3bDMuNTA0IDExMC45NjMgMzEuNTM3LTExMC45NjNoLTM1LjA0em0tOTUuNzguMjM4bC0xLjc1IDIzNi4wNDctMTcwLjUzMy00My4zM0wxMzAuNDg2IDM3Ny42OWwtODguNzctNS4xNzQgMTE0LjQzMiAxMTIuMzU3LTQ0LjQ2Ni03NS44NjdMMTg2Ljg5NiA0MTdsLTUxLjc0OC0xMDkuOTQgMTEwLjExNCA3OS45NTYtMTIuNjM1LTE4NS4yMy4wMDIuMDAzIDc1LjIxMiAxNzAuNTcgNzUuODE2LTg5Ljk1LTYuNjIgMTU0LjU4MiA2MC4xNzMtMzkuOTc4LTIwLjM4OCA3OS40ODYgNzUuNzU2LTE0Mi43ODctNzUuOTI0IDEuOTRMNDg3LjMyIDE1NS44N2wtMTMxLjQwMiA3My4wOC0xMi4yNjQtMTM5LjY5LTY1LjQxIDE0MC4zMzYtODYuNDM1LTIxNC4wNmgtLjAwM3pNNDUuNTAzIDQ0LjA5NUwzOS4zNTUgNzUuOTQgMTU0LjI4NSAyMThoLjAwMmwtNzcuNi0xNjYuODM2LTMxLjE4NS03LjA3em00MjIuMjcgMjQuNzc2bC0zMS4xODQgNy4wNy00My43MzggMTA3LjM3IDgxLjA2OC04Mi41OS02LjE0Ny0zMS44NXpNMjc5LjIwOCA0MDMuNjFjLTQwLjE3NiAwLTcyLjcwOCAzMi41MzctNzIuNzA4IDcyLjcxIDAgNS43MjUuNjM2IDEwLjcwNiAxLjg4NyAxNi4wNSA3LjI1LTMyLjU0NSAzNi4wOTctNTYuNjU1IDcwLjgyLTU2LjY1NSAzNC44MiAwIDYzLjY3MyAyMy45NyA3MC44MiA1Ni42NTYgMS4yMTgtNS4yNzcgMS44ODgtMTAuNDA0IDEuODg4LTE2LjA1IDAtNDAuMTc1LTMyLjUzNi03Mi43MS03Mi43MS03Mi43MXoiLz48L3N2Zz4=",
+      "description": "X dégâts de base à chaque créature dans une zone d'effet. La zone est projetée à distance : élément, énergie.",
+      "value": {
+        "main": "X dégâts de base",
+        "bonus": ""
+      },
+      "cost": {
+        "color": "diamond",
+        "base": 18,
+        "incantationReduction": 6,
+        "colorReduction": 0,
+        "awakeningReduction": 0,
+        "weaponMasteryReduction": 0,
+        "total": 12
+      },
+      "incantation": "Esprit",
+      "save": "Acrobaties (moitié des dégâts)",
+      "usage": "Action"
+    },
+    {
+      "name": "Frappe ciblée",
+      "prepared": false,
+      "image": "data:image/svg+xml;base64,PHN2ZyBkYXRhLWZvcmdlLXBpY3RvPSJkZWxhcG91aXRlLS1leWUtdGFyZ2V0IiBkYXRhLWZvcmdlLWNvbG9yPSIjOWUyNTM1IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBmaWxsPSIjOWUyNTM1IiBkPSJNMjU2IDEwNWMtNjAuMjUgMC0xMjQuNzQ5IDM4LjM5LTE2Ny45NDUgNzcuNjYtMzQuOTMxIDMxLjc1Ni01OC43MjIgNjIuMzYtNjYuODggNzMuMzQgOC4xNTggMTAuOTggMzEuOTQ5IDQxLjU4NCA2Ni44OCA3My4zNEMxMzEuMjUgMzY4LjYxIDE5NS43NSA0MDcgMjU2IDQwN3MxMjQuNzQ5LTM4LjM5IDE2Ny45NDUtNzcuNjZjMzQuOTMxLTMxLjc1NiA1OC43MjItNjIuMzYgNjYuODgtNzMuMzQtOC4xNTgtMTAuOTgtMzEuOTQ5LTQxLjU4NC02Ni44OC03My4zNEMzODAuNzUgMTQzLjM5IDMxNi4yNSAxMDUgMjU2IDEwNXptMCAyM2ExMjggMTI4IDAgMCAxIDYzLjQ4NiAxNi45NjlBNDggNDggMCAwIDAgMjg4IDE5MGE0OCA0OCAwIDAgMCAuMDIzLjQ1M0E3Mi4zNjIgNzIuMzYyIDAgMCAwIDI2NSAxODMuNTc2VjE2MGgtMTh2MjMuNTc2Yy0zMy4wMzQgNC4wOTUtNTkuMzMgMzAuMzktNjMuNDI0IDYzLjQyNEgxNjB2MThoMjMuNTc2YzQuMDk1IDMzLjAzNCAzMC4zOSA1OS4zMyA2My40MjQgNjMuNDI0VjM1MmgxOHYtMjMuNTc2YzMzLjAzNC00LjA5NSA1OS4zMy0zMC4zOSA2My40MjQtNjMuNDI0SDM1MnYtMThoLTIzLjU3NmE3Mi4zMyA3Mi4zMyAwIDAgMC0xLjk4LTEwLjAxNEE0OCA0OCAwIDAgMCAzMzYgMjM4YTQ4IDQ4IDAgMCAwIDQxLjAyMy0yMy4xOTVBMTI4IDEyOCAwIDAgMSAzODQgMjU2YTEyOCAxMjggMCAwIDEtMTI4IDEyOCAxMjggMTI4IDAgMCAxLTEyOC0xMjggMTI4IDEyOCAwIDAgMSAxMjgtMTI4em0tOSA3My43MzhWMjI0aDE4di0yMi4yNjJjMjMuMjM3IDMuNzkyIDQxLjQ3IDIyLjAyNSA0NS4yNjIgNDUuMjYySDI4OHYxOGgyMi4yNjJjLTMuNzkyIDIzLjIzNy0yMi4wMjUgNDEuNDctNDUuMjYyIDQ1LjI2MlYyODhoLTE4djIyLjI2MmMtMjMuMjM3LTMuNzkyLTQxLjQ3LTIyLjAyNS00NS4yNjItNDUuMjYySDIyNHYtMThoLTIyLjI2MmMzLjc5Mi0yMy4yMzcgMjIuMDI1LTQxLjQ3IDQ1LjI2Mi00NS4yNjJ6Ii8+PC9zdmc+",
+      "description": "X dégâts de base à une seule cible, plus un effet mineur (marque, saignement, recul…). Trait ciblé : l'effet mineur est élémentaire (brûlure, gel…).",
+      "value": {
+        "main": "X dégâts de base",
+        "bonus": ""
+      },
+      "cost": {
+        "color": "diamond",
+        "base": 16,
+        "incantationReduction": 6,
+        "colorReduction": 0,
+        "awakeningReduction": 0,
+        "weaponMasteryReduction": 0,
+        "total": 10
+      },
+      "incantation": "Esprit",
+      "save": "",
+      "usage": "Bonus action"
+    },
+    {
+      "name": "Contrôle dur",
+      "prepared": false,
+      "image": "data:image/svg+xml;base64,PHN2ZyBkYXRhLWZvcmdlLXBpY3RvPSJsb3JjLS1jcm9zc2VkLWNoYWlucyIgZGF0YS1mb3JnZS1jb2xvcj0iIzI2M2E0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PHBhdGggZmlsbD0iIzI2M2E0MCIgZD0iTTE5LjAyMyAxOS42NzZ2MjcuMkw3NS40OCAxMDQuMzJsMjQuODQyLTI0Ljg0My01OC44MDQtNTkuOEgxOS4wMjN6bTY1LjQxIDMuNDk4Yy00LjQ2OC4wOS04LjM5Mi45LTExLjgzIDIuMjQ0TDE4OS4xNSAxNDEuOTYzYzIuODkzLTcuMzk1IDMuMDg1LTE3LjI0NS0uMTQ2LTI5LjA5NC00LjYxLTE2LjkwOC0xNi4xMDgtMzYuNTk3LTMzLjQwOC01My44OTUtMTcuMy0xNy4zLTM2Ljk5LTI4LjgtNTMuODk3LTMzLjQxLTYuMzQtMS43My0xMi4xMjUtMi40OTUtMTcuMjY1LTIuMzl6bS02My4wOSA1My41MWMtMi44OTQgNy4zOTQtMy4wODggMTcuMjQzLjE0MyAyOS4wOSA0LjYxIDE2LjkwOCAxNi4xMSAzNi41OTggMzMuNDEgNTMuODk4IDE3LjMgMTcuMyAzNi45ODggMjguNzk3IDUzLjg5NSAzMy40MDggMTEuODUgMy4yMzIgMjEuNyAzLjA0IDI5LjA5NS4xNDdMMjEuMzQyIDc2LjY4NHptMTA3LjA3IDMwLjk2bC0yNC43MTYgMjQuNzE3IDExOS41NDUgMTE5LjU0NiAyNC43MTctMjQuNzE3LTExOS41NDYtMTE5LjU0NXptMzY2IDU2LjU3Yy03Ljc2NiAyLjcyNC0xNS42NyA2LjE4Ni0yMy4zNiAxMC42MjYtMjAuMzMyIDExLjczOC0zNS43NTYgMjcuMTM4LTQ0LjEwNiA0MS42MzctNS43MzQgOS45NTYtNy45NDIgMTguOTI4LTcuMjEzIDI2LjM2NWw3NC42OC00Mi45NTN2LTM1LjY3NXptLTI1Ny4wNyAxMS44N2MtNC40NjYuMDktOC4zOS45LTExLjgyNyAyLjI0Nmw3My42MiA3My42MmMxMC42NDgtNS4xNjggMjEuMzY2LTguOTcyIDMxLjc4LTExLjM1OC01Ljc0NC05LjcyNy0xMy4yNTUtMTkuNTUtMjIuNDEtMjguNzA1LTE3LjMtMTcuMy0zNi45OS0yOC44LTUzLjg5Ny0zMy40MS02LjM0LTEuNzMtMTIuMTI2LTIuNDk3LTE3LjI2Ni0yLjM5M3ptLTYyLjY3NyA1My4wOTZjLTIuODk0IDcuMzk0LTMuMDg1IDE3LjI0NC4xNDcgMjkuMDkzIDQuNjEgMTYuOTA3IDE2LjExIDM2LjU5NyAzMy40MSA1My44OTcgNi40MDggNi40MDggMTMuMTQ0IDEyLjAxNCAxOS45NDUgMTYuNzc1IDEuNTUtNy42ODUgNC42ODctMTUuNDQgOS4wMTYtMjIuODYgMS43MDUtMi45MjUgMy42Mi01LjgyMiA1LjctOC42OWwtNjguMjE4LTY4LjIxNXptMzA0LjA2My42NjhMMzM4LjM2IDMxMS4wM2wxNi40MjUgMjguNzUgMTM3Ljg4LTc5LjYyOHYtNi4xMmwtMTMuOTM2LTI0LjE4NHptLTEyMi43ODMgMjYuNDA2Yy0xNi43OS4wNzUtMzcuOTEgNS44NC01OC4yNTggMTcuNTg4LTIwLjM0OCAxMS43NDctMzUuOTAyIDI3LjE1NS00NC4zNjIgNDEuNjU4LTUuNzkgOS45My04LjA2MyAxOC44Ni03LjM5IDI2LjI2bDEzNi40NDUtNzguNzc2Yy02LjA3NC00LjI4Mi0xNC45NDItNi43OC0yNi40MzYtNi43M3ptMTM4LjQ2NyAyMy42MzdsLTM5LjY4NCAyMi45MzZjMy4yMjggMi4zMSA3LjIzIDQuMTMgMTIuMjIgNS4zMiA3LjUzIDEuNzkzIDE3LjAyMiAxLjkyNSAyNy40NjQuMzA3VjI3OS44OXptLTc1LjMyIDQzLjY0M2wtMTM2LjQ0OCA3OC43OGM2LjA3MyA0LjI4MyAxNC45NDMgNi43OCAyNi40MzggNi43MjggMTYuNzktLjA3NCAzNy45MTItNS44NCA1OC4yNi0xNy41ODcgMjAuMzQ3LTExLjc0NyAzNS45LTI3LjE1NCA0NC4zNi00MS42NTggNS43OTMtOS45MyA4LjA2My0xOC44NiA3LjM5LTI2LjI2MnpNMjk2LjUzIDMzNC4xOWwtMTAuNjg2IDYuMTY3LS4wMzctLjAzNy0xMi43MyA3LjM1LjA5LjAwOC0xMTYuOTU2IDY3LjUyNSAxNi40NzIgMjguNTMgMTQwLjMyLTgxLjAxMi0xNi40NzMtMjguNTN6bTEzOC45OTMgNy41NThjLTEuNzQgNS44OTYtNC4zNiAxMS43NzgtNy42NzUgMTcuNDYzLTIuNTA4IDQuMy01LjQ0IDguNTUtOC43NDMgMTIuNzFsNjguNzU0IDY4Ljc1NGMyLjg5Mi03LjM5NCAzLjA4NC0xNy4yNDQtLjE0Ny0yOS4wOTItNC42MS0xNi45MDYtMTYuMTA4LTM2LjU5NS0zMy40MDgtNTMuODk0LTYuMDQyLTYuMDQyLTEyLjM3Ny0xMS4zNi0xOC43ODItMTUuOTR6TTE3Ny40NCAzNjAuMzI2Yy0xNi43OS4wNzUtMzcuOTEgNS44NC01OC4yNTggMTcuNTg4Qzk4LjgzNCAzODkuNjYgODMuMjggNDA1LjA3IDc0LjgyIDQxOS41NzJjLTUuNzkgOS45MjgtOC4wNjIgMTguODYtNy4zOSAyNi4yNmwxMzYuNDQ1LTc4Ljc3NWMtNi4wNzMtNC4yODMtMTQuOTQyLTYuNzgyLTI2LjQzNi02Ljczek00MjcuMiA0MDYuNjFsLTI0LjY3IDI0LjI5IDYyLjQ5IDYyLjk5NmgyNy42NDRWNDcyLjA3TDQyNy4yIDQwNi42MXptLTY2LjEyNCA4Ljk4MmMtMTAuNjE0IDQuNzMtMjEuMjQ0IDguMTEtMzEuNTE0IDEwLjA3NiA1Ljk1NiAxMC44ODggMTQuMTczIDIyLjAxNSAyNC40NTggMzIuMyAxNy4yOTggMTcuMyAzNi45ODcgMjguOCA1My44OTQgMzMuNDEgMTEuODUgMy4yMzMgMjEuNyAzLjA0IDI5LjA5Ni4xNDdsLTc1LjkzNC03NS45MzN6TTIzOS4wOSA0MjcuNjc0bC0xMTQuNTI4IDY2LjEyM2g2NS44MTVjMTguOTYyLTExLjU4NiAzMy41MDUtMjYuMzEgNDEuNTAyLTQwLjE5MyA1LjY0OC05LjgxIDcuODYzLTE4LjYyMiA3LjIxLTI1Ljkzem0tMTE0Ljg1NCA3LjE0NEwyMS43MyA0OTMuODk2aDY1LjQ1Mmw1My4zOTItMzAuODYtMTYuMzM4LTI4LjIxOHoiLz48L3N2Zz4=",
+      "description": "Une cible est immobilisée ou étourdie jusqu'à la fin de son prochain tour. Une sauvegarde réussie annule l'effet. Gel, paralysie mentale : sauvegarde d'Arcanes.",
+      "value": {
+        "main": "",
+        "bonus": ""
+      },
+      "cost": {
+        "color": "club",
+        "base": 16,
+        "incantationReduction": 6,
+        "colorReduction": 0,
+        "awakeningReduction": 0,
+        "weaponMasteryReduction": 0,
+        "total": 10
+      },
+      "incantation": "Esprit",
+      "save": "Arcanes (aucun effet)",
+      "usage": "Action"
+    },
+    {
+      "name": "Emprise persistante",
+      "prepared": false,
+      "image": "data:image/svg+xml;base64,PHN2ZyBkYXRhLWZvcmdlLXBpY3RvPSJsb3JjLS1jdXJsaW5nLXZpbmVzIiBkYXRhLWZvcmdlLWNvbG9yPSIjMjYzYTQwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBmaWxsPSIjMjYzYTQwIiBkPSJNNDM2LjkwNiAyMS4yMmMtOC4wMzIuMDY0LTE3LjU0IDEuMjE3LTI4LjYyNSAzLjcxOCA2NS42MTYgMy4zNDIgMzkuNjY4IDQ4LjI1MiAxLjIyIDY4LjI4LTMwLjkzMiA3LjU2NC01NC44OCAyMi43MS02Ni41IDM4LjM3Ni0yLjk5IDQuMDMyLTUuMjc3IDguMjEtNi4yMiAxMi45Ny0uNTMgMi42ODQtLjUxNSA1LjcwMy4yMiA4LjU5Mi02LjgyMyAzLjAzNi0xMi4xMTQgNy43MzItMTUuMTU2IDEzLjY1Ni05LjYwOCAxOC43MTMgMi43MDUgNDUuMjU0IDQ0LjY4NyA0NC4zNzUtMzQuNTIyLTUuNTIyLTI5Ljg3LTUwLjYyIDExLjg3Ni0zOC42MjVsLjAzLS4wOTNjMS4yNDYuNDcyIDIuNTIuOTEyIDMuODQ1IDEuMzQzIDQ1LjYwMyAxNC44MDUgNTguMDY3IDQzLjY2NSA1NC44NzYgNjEuNDY4LTEuNTk1IDguOTAzLTYuNTY0IDE1LjE4LTE0LjU5NCAxNy45Ny04LjAzIDIuNzktMjAuMjMgMi4wNTItMzYuMjgtNy40Mzh2LjAzMmMtOC44NzQtNS42MDMtMTguNDc2LTkuMjM3LTI4LjI1LTEwLjUzLTEyLjAwMy0xLjU5LTI0LjM2NS42MjgtMzUuMDMyIDYuOTY3bC0uMTI1LS4xNTVjLTM4LjA2NSAyNC4yNDMtNTUuOTg1LTE5LjMxNy0yMy4yMi0zNC45Ny00Mi4wODUgMTEuNDctMzkuNjIgMzcuNTg2LTI0LjUzIDUzLjQwNyA0Ljg5MiA1LjEyNCAxMC41NjMgOC43MzYgMTcuMDYzIDEwLjI4Mi0zNi4zMjQgMjguMy03OS41NzIgMzcuNDc4LTEwNy40MzggMzAuMTg3LTE0LjUxNC0zLjc5Ni0yNC41MTQtMTEuMzUtMjkuNDM4LTIyLjY1NS00LjA1My05LjMwNy00Ljg0OC0yMi4wMDMuMjItMzguNjU2IDEuODk2IDMuOTA4IDQuNTkzIDcuNDY1IDcuOTY4IDEwLjY4NiAxNS44MTggMTUuMDg2IDQxLjkzIDE3LjU4NyA1My40MDYtMjQuNS0xNS42NTUgMzIuNzYzLTU5LjI0MyAxNC44MS0zNS0yMy4yNWwtLjAzLS4wM2M0Ljk5Ni00LjU3NCAxMC41NDQtOS4xODIgMTYuNzE4LTEzLjc4MiAxMC43NC04LjAwNCAxOC4wODMtMTcuOTQgMjIuMjUtMjguNzIgMi4wMTIgMS44MzUgNC4xNyAzLjQgNi40MzcgNC42OSA5LjAyNyA1LjEyIDE5LjYyMiA1LjMxNCAyOC40NyAxLjQ2NyAxNy42NjctNy42OCAyOC42MTMtMjkuOTggMjIuNjI1LTU2LjU5My0uMDEtLjA0LS4wMjItLjA4My0uMDMtLjEyNC01LjkxMi00My44NzQgNDAuNzItNDIuMjggNDEuNjU1LTYuMTI2IDUuMjMtMzMuNzYtOC44NDctNDYuMjctMjUuMDk0LTQ2LjYyNC0uNTY4LS4wMTMtMS4xNDUtLjAxOC0xLjcyIDAtNC4wMS4xMi04LjExLjk3LTEyLjA2IDIuMzc0LTE3Ljk5MiA2LjQwOC0yOS4wNTcgMjMuMzg4LTIxIDU0LjUzMiA0LjUyNiAxOS45NDgtMy44NTQgMzEuOTc1LTExLjgxMyAzNS40MzYtMy45OCAxLjczLTcuNzc3IDEuNjk3LTExLjgxMy0uNTk0LTQuMDM2LTIuMjktOC42My03LjM3LTExLjgxMy0xNy4zMTJoLS4wM2MtMS44ODQtMTkuNTMtMTEuNTktMzguODktMjYuMTg4LTU1LjgxMy0yNS44MjMtMjkuOTMtNjcuNTkyLTUyLjkzNi0xMTMuNS01My0xLjQ4Mi0uMDAyLTIuOTguMDE3LTQuNDcuMDYzLTYuODA3LjIxLTEzLjcyNC45MzYtMjAuNjU2IDIuMjItMTMuNTU1IDIuNTA4LTI0LjA1NSA3LjktMzEuMDMyIDE1LjUtNi45NzYgNy41OTYtMTAuMDYgMTcuNTE2LTguNjg3IDI2LjkwNSAyLjc0OCAxOC43NzggMjEuNjYyIDMzLjUxOCA0OC42MjUgMzQuNTYzdi0uMDk0YzQxLjU3NCA2LjE5NyAyOC4xNDUgNDkuMDU0LTYgNDAuODQ0IDM5LjIyNCAxNy4zMDUgNTMuNDY2LTQuMTg2IDUxLjc1LTI1LjU5NEMxMTMuMDAzIDk4LjIxNiAxMDAuNTIgODQuNDU4IDY5LjQ3IDgzYy0yMC44MDItLjgwNi0yOS43NDItMTAuODE2LTMwLjg3Ni0xOC41NjMtLjU2Ny0zLjg3My40MTMtNy42NTYgNC0xMS41NjIgMy41ODYtMy45MDYgMTAuMTIyLTcuODMgMjAuNjU2LTkuNzggMzAuOTk0LTUuNzM4IDYxLjYwNiAxLjg2IDg2LjUgMTYuMjUtNS4xMzUgMS44NTYtOS43MDYgNS4wNDUtMTMuNzUgOS4yOC0xNS4wOSAxNS44MjItMTcuNTkgNDEuOTM1IDI0LjUgNTMuNDA2LTMyLjc2Ny0xNS42NS0xNC44NDYtNTkuMjEgMjMuMjItMzQuOTY4bC4wMy0uMDNjLjE4NC4yMS4zOC40MTMuNTYzLjYyNCAxMy4xODYgMTUuMjg2IDIwLjk4NyAzMi4yNzcgMjEuOTA2IDQ3LjI1LjkxNyAxNC45NzMtNC4xMTUgMjcuOTg1LTE4LjgxNCAzOC45MzgtMjcuOTEgMjAuOC00NS42MTIgNDIuNTA1LTU0LjU2MiA2My40Ny03LjAyIDEzLjM2Ni0xNC43IDE4LjM3NS0yMS41MyAxOS43NS03LjAxIDEuNDA3LTE0LjM4LTEuMDAzLTIwLjcyLTYuMzQ1LTYuMzQtNS4zNDMtMTEuMTA0LTEzLjUxLTEyLjI1LTIxLjY1Ny0xLjE0Ni04LjE1LjcyNy0xNi4xMyA4LjI1LTIzLjc1bC0uMDYzLS4wNjNjMTYuMjQ2LTE3LjA5NyAyOC40NTgtMTEuODIgMjUuOTA3IDE2LjYyNSAxNS41MzItMjYuOTAyIDIuODA0LTQyLjM1LTEzLjg0My00Mi4zNDQtOC42MDQuMDA0LTE4LjIzNyA0LjEyOC0yNS41NjMgMTIuOTQtMTEuMTgzIDExLjQ5My0xNS4wMyAyNi4xLTEzLjE4NiAzOS4yMTggMS4wOTIgNy43NjYgMy45ODMgMTUuMDQgOC4xNTYgMjEuNDA2LTE0Ljg2NCAzLjY5NS0yNC4wNzIgMTUuNzk1LTI3LjI4IDI5LTUuNzQgMjMuNjQzIDYuMzY3IDUwLjIwNCA1My4zMSAzNy44NDQtNDAuMjgyIDMuMTQ3LTQ1LjMyNi02MC4yOCAyLjU2NC00NS4xODhsLjAzLS4wOTRjNS44NDYgMS42IDEyLjA3IDEuOTg3IDE4LjM3Ni43MiAzLjcyNi0uNzUgNy4zNzUtMi4wNzUgMTAuOTA2LTMuOTcuNjU1IDIwLjAzIDEwLjA5IDM3LjYwNSAyNS40MzggNDguODc1IDguMjk0IDYuMDkgMTguMDk4IDEwLjQyMyAyOSAxMi43NSAyOC4zNCAxMC4yMzUgMzcuNTc4IDMzLjA0IDM0LjEyNSA1Mi42OS0zLjY1IDIwLjc2My0yMC44NTUgMzguNTM2LTU1LjA2NCAzMy43MTd2LS4wM2MtNDUuOTYtMTAuMTk1LTI3LjA2My01NS41ODYgOC42NTYtNDIuOTctMTIuMzQ3LTcuMDU2LTIyLjUyNy05LjgyLTMwLjcxOC05LjYyNS0xOC4wMjIuNDI4LTI2LjM3OCAxNS4yOTUtMjYuNzUgMzAuOTctLjM5IDE2LjczMyA3Ljg3NCAzMC42NzUgMzAuMDYyIDM3LjU5MyAzMy42NDggMjMuOTk0LTExLjg4NSA2MC4wNi0zNy4yMiAzMC40MzggMjQuOTMgNDIuNzQ2IDUyLjc4NiAzMi4zMzIgNjUuNjkgMTEuMTU2IDYuOC0xMS4xNjcgOS4wMzQtMjUuNDY4IDIuNS0zOC4yODMgMTEuODE0LS40MTMgMjIuMjgyLTMuMzg0IDMxLjA5My04LjIxOC43OSAxMi45MDcgNy41MjIgMjEuNzA2IDE3Ljc4IDI3LjMxIDE4Ljc1MiAxMC4yNDMgNDQuMDMyIDUuOTg1IDQ0LjIyLTM2LjY1NS02LjQ4NSAzNC44Ni01Mi4wNjggMjkuMDE1LTM4Ljk0LTEyLjkzOCAzLjUtNS45NjYgNS45MDUtMTIuNDc4IDcuMDk1LTE5LjI1IDMuMzI3LTE4LjkzLTIuNTktMzkuNjA0LTE3LjU2My01NS4xMjUgMTguMzEzLTIuNzE0IDM4LjEwMi0xMC4xNyA1OC4xMjUtMjMuMTI1LjAxMy40MzguMDA0Ljg3OC4wMzIgMS4zMTMuODcgMTMuNzUyIDguOTEgMjUuMTk1IDE5LjQzNiAzMi41MyAxMC41MjUgNy4zMzcgMjMuNzggMTEuMDY0IDM3LjAzIDkuNDQgMTMuMjU0LTEuNjI3IDI2LjQ5My05LjIwMyAzNC42OS0yMy4xOWwtLjA5NS0uMDZjMTIuNDA4LTIwLjk5IDIuNjE3LTQ1LjQ1LTE1LjI4LTQ0Ljc4My03LjMuMjczLTE1Ljk1NCA0LjczMi0yNC45NyAxNS4zMTMgMjYuODItMTIuMzM0IDM1Ljk4LTEuOTE1IDI0LjM3NiAyMC4xNTZsLS4xNTYtLjA5NGMtNS40MTQgOS4yNC0xMi42NzYgMTMuMDkyLTIwLjg0NCAxNC4wOTQtOC4xNjggMS4wMDItMTcuMjYyLTEuNDQ3LTI0LjA2Mi02LjE4Ny02LjgtNC43NC0xMS4wNDgtMTEuMjc0LTExLjUtMTguNDA4LS4zOTYtNi4yNDIgMS44NTYtMTMuODc2IDEwLjM0NC0yMi43OC4wMy0uMDMyLjA2NC0uMDYzLjA5My0uMDk0IDIuODg0LTIuNjY3IDUuNzYyLTUuNDYgOC42MjYtOC4zNzUgMjIuNzc4LTE3LjQ5IDQ4LjM3NC0xNS44OTIgNjguNjg4LTIuNDM4IDE4LjIwNyAxMi4wNiAzMS42MTYgMzMuOTU4IDMyIDYxLjcyLS44NDYgMTUuNjgtNS4xMTQgMzMuMTQ4LTE0LjEyNSA1Mi4xMjRsLS4wOTUtLjA2NGMtMjUuODEgMzkuODY3LTkwLjYzNyA2NS41MTctNzUuMjItNi41LTQyLjI3IDgwLjQ3IDIzLjk3IDg1LjY1NSA3MS4yMiAzMy41OTQtNDEuNTM1IDY5LjgxNSA5LjI2NSAxMDAuNCA0OC4xNTYgNTkuMTU2LTM4LjI0MyAxNi45OS01MS40MTQtMjAuOTI3LTMwLjk2Ny03MC41OTRoLjAzYzQuNzQ0LTkuMDI1IDguNTI0LTE3Ljg2OCAxMS40Ny0yNi41bC4yNS4wOTRjMjAuODQtNDAuMDIzIDU4LjE0LTExLjI1IDM3LjU5MyAxOC42ODggMzAuNzEtMzAuOTc3IDE1LjUwNi01Mi4zNDYtNS40Ny01OC41LTguMzItMi40MzYtMTYuNTA0LTIuMjk2LTI0LjE1NSAxLjI4LjAyNy0xLjk4OC0uMDEtMy45NTYtLjA5Mi01LjkwNXYtLjE1OGMuNDQ0LTI0LjM3Mi02LjA5Mi00NS42NDctMTYuNzgyLTYyLjI1IDUuMzMtLjAwMiAxMC4zNzItLjgxNyAxNS4wMy0yLjQzNyAxNC40NzgtNS4wMzIgMjQuMjI1LTE3LjY5MiAyNi44NDUtMzIuMzEzLjQxMy0yLjMuNjY3LTQuNjU0Ljc1LTcuMDMuMDAyLS4wMiAwLS4wNDMgMC0uMDYzIDYuNjQ3LTIyLjc3MiAyNC4yNS0yMy45MyAzNi41MzMgMi41Ni0uMDAzLTM1LjM3LTI1LjM4My00MC43MDctNDEuNzUtMjcuOTM2LTguOTcyLTIwLjA3Ni0yOS41OTYtMzkuMjE3LTYzLTUwLjA2My0xMC4yMS0zLjMxMy0xNC43OTgtNy40ODYtMTYuNDM4LTEwLjQwNS0xLjY0LTIuOTItMS42MDgtNS4zNTIuMzc1LTkuMzEzIDMuODc2LTcuNzQgMTcuNDY3LTE3LjU5IDMyLjU2My0xOS45NjguMTU4LS4wMjMuMzEtLjA0LjQ2OC0uMDYzIDU0LjMyMi03LjY1IDg4LjU3NiAxNS4wNTYgNjEuOTcgNDcuOTcgNDkuOTA2LTI2Ljg5MyAzMy40OTgtODMuODk0LTQ0LjY4OC02MS44NDQgNTQuNzA1LTI4LjE0NiA3MC44Mi04MS42NDcgMTQuNTk0LTgxLjE4N3oiLz48L3N2Zz4=",
+      "description": "Tant que vous maintenez votre concentration, une zone gêne les créatures qui y entrent ou y commencent leur tour : terrain difficile, désavantage ou dégâts légers. Zone brisée, débris : les créatures y sont ralenties.",
+      "value": {
+        "main": "",
+        "bonus": ""
+      },
+      "cost": {
+        "color": "club",
+        "base": 16,
+        "incantationReduction": 4,
+        "colorReduction": 0,
+        "awakeningReduction": 0,
+        "weaponMasteryReduction": 0,
+        "total": 12
+      },
+      "incantation": "Force",
+      "save": "",
+      "usage": "Action / Concentration"
+    },
+    {
+      "name": "Réaction protectrice",
+      "prepared": false,
+      "image": "data:image/svg+xml;base64,PHN2ZyBkYXRhLWZvcmdlLXBpY3RvPSJkZWxhcG91aXRlLS1iYXJyaWVyIiBkYXRhLWZvcmdlLWNvbG9yPSIjOWUyNTM1IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBmaWxsPSIjOWUyNTM1IiBkPSJNMTEyIDQxYy0yMS42NSAwLTM5IDE3LjM1LTM5IDM5IDAgMjEuNiAxNy4zNSAzOSAzOSAzOSAyMS42IDAgMzktMTcuNCAzOS0zOSAwLTIxLjY1LTE3LjQtMzktMzktMzl6bTI4OCAwYy0yMS42IDAtMzkgMTcuMzUtMzkgMzkgMCAyMS42IDE3LjQgMzkgMzkgMzlzMzktMTcuNCAzOS0zOWMwLTIxLjY1LTE3LjQtMzktMzktMzl6TTExMiA1NWMxMy43IDAgMjUgMTEuMyAyNSAyNXMtMTEuMyAyNS0yNSAyNS0yNS0xMS4zLTI1LTI1IDExLjMtMjUgMjUtMjV6bTI4OCAwYzEzLjcgMCAyNSAxMS4zIDI1IDI1cy0xMS4zIDI1LTI1IDI1LTI1LTExLjMtMjUtMjUgMTEuMy0yNSAyNS0yNXpNODMuMzggMTI5LjJMODAuODcgMTUxaDQ1LjgzbDEuOS0xNi41Yy01LjIgMS42LTEwLjggMi41LTE2LjYgMi41LTEwLjQgMC0yMC4yLTIuOC0yOC42Mi03Ljh6bTM0NS4yMi4xYy04LjQgNC45LTE4LjIgNy43LTI4LjYgNy43LTUuOCAwLTExLjQtLjktMTYuNy0yLjVsMS45IDE2LjVoNDUuOWwtMi41LTIxLjd6TTQxIDE2OXY1Ny4zTDc5LjE4IDE2OUg0MXptNTkuOCAwbC01MS45OCA3OGg0Mi4zNmw1Mi4wMi03OGgtNDIuNHptNjQgMGwtNTIgNzhoNDIuNGw1Mi03OGgtNDIuNHptNjQgMGwtNTIgNzhoNDIuNGw1Mi03OGgtNDIuNHptNjQgMGwtNTIgNzhoNDIuNGw1Mi03OGgtNDIuNHptNjQgMGwtNTIgNzhoNDIuNGw1Mi03OGgtNDIuNHptNjQgMGwtNTIgNzhoNDIuNGw1Mi03OGgtNDIuNHptNTAuMiAyMC44TDQzMi44IDI0N0g0NzF2LTU3LjJ6TTY3LjcxIDI2NWwtNy4xNSA2Mmg0NS44NGw3LjItNjJINjcuNzF6bTMzMC42OSAwbDcuMSA2Mmg0NS45bC03LjEtNjJoLTQ1Ljl6TTQxIDM0NXYxNmg0MzB2LTE2SDQxem0xMy41NiAzNEw0Mi4xIDQ4N2g0NS44OGwxMi40Mi0xMDhINTQuNTZ6bTM1Ni45NCAwTDQyNCA0ODdoNDUuOWwtMTIuNS0xMDhoLTQ1Ljl6Ii8+PC9zdmc+",
+      "description": "En réaction à une attaque contre vous ou un allié à portée, réduisez ses dégâts de moitié ; avec un surcoût, annulez-la entièrement. Vous encaissez ou bloquez le coup.",
+      "value": {
+        "main": "Réduction de moitié ou annulation",
+        "bonus": ""
+      },
+      "cost": {
+        "color": "heart",
+        "base": 16,
+        "incantationReduction": 4,
+        "colorReduction": 0,
+        "awakeningReduction": 0,
+        "weaponMasteryReduction": 0,
+        "total": 12
+      },
+      "incantation": "Force",
+      "save": "",
+      "usage": "Réaction"
+    },
+    {
+      "name": "Renforcement",
+      "prepared": false,
+      "image": "data:image/svg+xml;base64,PHN2ZyBkYXRhLWZvcmdlLXBpY3RvPSJsb3JjLS1hdXJhIiBkYXRhLWZvcmdlLWNvbG9yPSIjOWUyNTM1IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBmaWxsPSIjOWUyNTM1IiBkPSJNMzIwLjkzOCAxMy4yOGMtMTYuNjQ2IDM0LjU4NC0zOC40NjYgNjAuMTU3LTYzLjA5NCA2MC4xNTctMjQuNTIyIDAtNDcuMDM1LTI1LjI3NS02My42NTYtNTkuNTkzLjM2NiAzOS4zNTgtOS43MSA5MC44ODQtMzAuOTM4IDEwNS4xMjUtMjEuMjI4IDE0LjI0LTQ5LjY0LTEyLjAwMi03OC44NDQtMzIuMTI2IDE3LjQ1NSAzNC4wNCA0Mi4wOTUgNjcuNSAyOS43OCA5Mi4yOC0xMi4yMSAyNC41NzYtNTkuMTcyIDM1Ljk2LTkyLjg3NCAzNS42MjYgMjkuMzM4IDE5LjI5IDc4Ljg0MiA0NS44MDMgNzguODQ0IDc0LjE4OC4wMDIgMjguMzg0LTQ5LjUwNCA1My43MS03OC44NDQgNzMgMzMuNzAyLS4zMzMgODAuNjYzIDExLjYxMiA5Mi44NzYgMzYuMTg3IDEyLjIyNyAyNC42MS05LjAzIDU2LjMxLTMzLjc1IDg1LjU2MyA0NC44MjYtMTUuNDEzIDY1LjE0Mi01LjczNSA4NS4zNzQgMTAuODEyaDMxLjc1Yy00Mi43NC0zNS40MTMtNzIuMDYyLTEwNy44MjgtNzIuMDYyLTE5MS41NjMtLjAwMi0xMTguNjIgNTguOTItMjE0LjkwNiAxMzEuNDA2LTIxNC45MDYgNzIuNDg4IDAgMTMxLjQwNiA5Ni4yOSAxMzEuNDA2IDIxNC45MDcgMCA4My43NC0yOS4zMTcgMTU2LjE1My03Mi4wNjIgMTkxLjU2M2gyNy4zMTNjMTkuODQ3LTE0LjYyIDM5Ljc5Ni0yNS42NSA4OS42ODctOS4yOC0yNi4yMzMtMzAuMjY0LTQyLjItNjIuNDg0LTI5Ljk3LTg3LjA5NSAxMi4yNTctMjQuNjY1IDU2LjY1OC0zNi42MTIgOTAuNTMzLTM2LjE4OC0yOS40LTE5LjI5Ny03NS4zNDQtNDQuNTg0LTc1LjM0NC03MyAwLTI4LjQxNSA0NS45NDMtNTQuODkgNzUuMzQyLTc0LjE4Ny0zMy44NzQuNDI0LTc4LjI3My0xMC45NjItOTAuNTMtMzUuNjI1LTEyLjMxNS0yNC43OCA5Ljk4Mi01OC4yNCAyNy40MzctOTIuMjgtMjkuMjAyIDIwLjEyLTU3LjU4MyA0Ni4zODUtNzguODQ1IDMyLjEyNC0yMS4yNjItMTQuMjYzLTMxLjM4Mi02Ni4xMy0zMC45MzgtMTA1LjY5em0tNjguOTcgOTMuNzVjLTE5LjU2IDIuNTQzLTM3LjM0MyAyNS41NjQtMzcuMzQzIDU1LjQwNyAwIDE2LjQ0NyA1LjY3IDMwLjk4NiAxNCA0MS4wMzJsMTAuMTU2IDEyLjIxOC0xNS41OTMgMi45MzdjLTEwLjgxNSAyLjAzNS0xOC43NDMgNy43MzctMjUuNTMgMTcuMDYzLTYuNzkgOS4zMjUtMTEuOTg0IDIyLjM0NC0xNS42MjYgMzcuMzQzLTYuNTg1IDI3LjEyOC04LjA3OCA2MC4yNC04LjMxIDg5LjQ3aDM2LjA5M2wuNjU2IDguNjU2IDkuMTI0IDEyMi41NjNoNzYuMTg3bDguMDk1LTEyMi41LjU2My04LjcyaDM0LjM3NWMtLjAyNi0yOS41OTItLjQ0LTYzLjE2Ni02LjQwNy05MC41LTMuMjk1LTE1LjA5NS04LjI4Ny0yOC4wOTYtMTUuMTU2LTM3LjMxMy02Ljg3LTkuMjE2LTE1LjEzMy0xNC44OTctMjcuMjgtMTYuNzhsLTE1Ljk0LTIuNDcgMTAuMDY0LTEyLjU5M2M3Ljk3LTkuOTk2IDEzLjM3NS0yNC4zNiAxMy4zNzUtNDAuNDA2LS4wMDItMzEuODE3LTE5Ljg4NC01NS4zMTMtNDEuNDQtNTUuMzEzLTIuNTQgMC0zLjk2LS4xMDMtNC4wMy0uMDk0aC0uMDN6Ii8+PC9zdmc+",
+      "description": "Jusqu'à la fin du round suivant, vous ou un allié gagnez un avantage : jets, dégâts, armure ou mouvement. Vigueur : armure ou dégâts.",
+      "value": {
+        "main": "+1 avantage ou + Mod. aux dégâts",
+        "bonus": ""
+      },
+      "cost": {
+        "color": "heart",
+        "base": 14,
+        "incantationReduction": 4,
+        "colorReduction": 0,
+        "awakeningReduction": 0,
+        "weaponMasteryReduction": 0,
+        "total": 10
+      },
+      "incantation": "Force",
+      "save": "",
+      "usage": "Bonus action"
+    },
+    {
+      "name": "Mobilité",
+      "prepared": false,
+      "image": "data:image/svg+xml;base64,PHN2ZyBkYXRhLWZvcmdlLXBpY3RvPSJsb3JjLS10ZWxlcG9ydCIgZGF0YS1mb3JnZS1jb2xvcj0iIzI2M2E0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PHBhdGggZmlsbD0iIzI2M2E0MCIgZD0iTTI0OS4zMzQgMjIuNzE3Yy0xOC42NCAyLjQyNC0zNS42NzcgMjMuNTc0LTM3LjA0MyA1MS40OXYuMDJjLS4wNTcgMS4xODYtLjA5NyAyLjM4LS4wOTcgMy41OSAwIDE2LjM2MiA1LjY1OCAzMC44MjcgMTMuOTQyIDQwLjgxOGwxMC4xMjcgMTIuMjEzLTE1LjU5MiAyLjkzM2MtMTAuNzUgMi4wMjUtMTguNjIyIDcuNzAyLTI1LjM3MyAxNi45NzgtMi4yODUgMy4xNC00LjM4NCA2LjcwNy02LjMxIDEwLjYyLTU3LjU0LTYuNDQtOTcuOTEtMjEuMDYtOTcuOTEtMzcuOTUyIDAtMTcuMzYzIDQyLjY0Ny0zMS45ODMgMTAyLjc1LTM3Ljk3LS4yMTMtMi41MS0uMzIzLTUuMDU3LS4zMjMtNy42MzZ2LS4wMDJjMC0uODQuMDI0LTEuNjc0LjA0Ny0yLjUxLTk2LjQzIDYuNzctMTY3LjI5OCAyOS4xNS0xNjcuMyA1NS43MS0uMDAyIDI1LjMzIDY0LjQ2MiA0Ni44NiAxNTQuMDc0IDU0LjY3LS4xOS43NDItLjM5NCAxLjQ2NS0uNTc2IDIuMjE2LTIuMzYgOS43Mi00LjA1IDIwLjIyLTUuMjY4IDMxLjAzLS4wMSAwLS4wMiAwLS4wMy4wMDItLjQxOCAzLjY1My0uNzggNy4zNC0xLjA5NSAxMS4wNDZsLjA1LS4wMDVjLTEuMzE2IDE1Ljc3Ny0xLjc3MiAzMS44OC0xLjg5MyA0Ni45NWgzNS44OTRsMi4xMTUgMjguNGMtNjguMjQtNC45OTQtMTE4LjQ0NC0yMS4wMDQtMTE4LjQ0NC0zOS44NDMgMC0xMy4yNDMgMjQuODMtMjQuODkgNjMuMjctMzIuMzMuMy00LjA1Ni42Ni04LjExNSAxLjA3Ni0xMi4xNjItNzYuNDIgOS4zNTMtMTI5LjE3IDI5LjE2OC0xMjkuMTcyIDUyLjA4Ni0uMDAyIDI4LjE3IDc5LjcxIDUxLjY0MyAxODUuMDk4IDU2Ljc2OGw1Ljk0IDc5Ljc3YzEwLjUgMi42NDggMjQuODQgNC4xNjIgMzkuMDE3IDQuMDY4IDEzLjc5LS4wOTIgMjcuMjM1LTEuNzEgMzYuNDUtNGw1LjI2My03OS44NDZjMTA1LjMwOC01LjE0IDE4NC45MzUtMjguNjA1IDE4NC45MzUtNTYuNzYgMC0yMy4wMTMtNTMuMTk2LTQyLjg5NS0xMzAuMTMtNTIuMi4zMDQgNC4wMi41NTcgOC4wNDcuNzU1IDEyLjA3IDM4Ljg4MyA3LjQzIDYzLjk2NSAxOS4xNyA2My45NjUgMzIuNTM2IDAgMTguODQtNDkuODA0IDM0Ljg1LTExNy45MDggMzkuODQ0bDEuODctMjguNDAyaDM0LjE4Yy0uMDEyLTE1LjExMy0uMTI3LTMxLjI3LTEuMDMzLTQ3LjA5NC4wMSAwIC4wMi4wMDIuMDMyLjAwNC0uMjE0LTMuNjg3LS40NzItNy4zNTItLjc4Mi0xMC45ODZsLS4wMi0uMDAyYy0uOTQtMTEuMTU3LTIuMzY3LTIxLjk4NC00LjU0Ni0zMS45NjctLjA5LS40MDUtLjE4NC0uODAzLS4yNzUtMS4yMDYgODkuNTE4LTcuODI2IDE1My44OTMtMjkuMzQ0IDE1My44OTMtNTQuNjU2IDAtMjYuNzg3LTcyLjA3Ni00OS4zMzItMTY5Ljc3LTU1Ljg4Ny4wMjUuODk1LjA1MyAxLjc4OC4wNTMgMi42ODggMCAyLjUtLjEwNCA0Ljk3LS4zMDQgNy40MDcgNjEuMTkgNS44MzYgMTA0LjYxIDIwLjYxIDEwNC42MSAzOC4yIDAgMTYuODA1LTM5LjYzMyAzMS4zNTUtOTYuNTI0IDM3Ljg0OC0yLjAxLTQuMjgzLTQuMjYtOC4xNS02Ljc2Mi0xMS41MDUtNi44My05LjE2Ny0xNS4wNjMtMTQuODEtMjcuMTQtMTYuNjgybC0xNS45MTMtMi40NyAxMC4wMzctMTIuNTljNi45MjgtOC42OSAxMS45MTItMjAuNzE1IDEzLjA1Ny0zNC4yNjhoLjAwMmMuMTYzLTEuOTUuMjUtMy45My4yNS01LjkzOCAwLS43Ny0uMDIyLTEuNTMyLS4wNDgtMi4yOS0uMDE1LS40OC0uMDMzLS45NTgtLjA1Ny0xLjQzNGgtLjAwMmMtMS40OC0yOS43NDUtMjAuNTA3LTUxLjMtNDEuMDc2LTUxLjMtMi41MjggMC0zLjk2Ni0uMDg3LTQuMDMtLjA4aC0uMDAzek0xOTQuNTQgMzU1LjgyMmMtOTcuMTEgNi42NTUtMTY4LjU3MyAyOS4xMS0xNjguNTczIDU1LjggMCAzMS45MzIgMTAyLjI0MyA1Ny44MTUgMjI4LjM2NyA1Ny44MTVTNDgyLjcgNDQzLjU1NSA0ODIuNyA0MTEuNjIzYzAtMjYuNjA4LTcxLjAyLTQ5LjAwNC0xNjcuNjctNTUuNzM2bC0uNjU1IDkuOTNjNjAuMzYzIDYuMDU1IDEwMy4wNzQgMjAuOTU2IDEwMy4wNzQgMzguMzk0IDAgMjIuODEtNzMuMDMyIDQxLjI5OC0xNjMuMTIgNDEuMjk4LTkwLjA4OCAwLTE2My4xMi0xOC40OS0xNjMuMTItNDEuMjk3IDAtMTcuNTMzIDQzLjE4LTMyLjUwMiAxMDQuMDctMzguNDkzbC0uNzQtOS44OTV6Ii8+PC9zdmc+",
+      "description": "Déplacez-vous d'une distance significative sans provoquer d'attaque d'opportunité, puis effectuez une action mineure. Charge ou bond : vous finissez au contact.",
+      "value": {
+        "main": "Déplacement",
+        "bonus": ""
+      },
+      "cost": {
+        "color": "spade",
+        "base": 14,
+        "incantationReduction": 4,
+        "colorReduction": 0,
+        "awakeningReduction": 0,
+        "weaponMasteryReduction": 0,
+        "total": 10
+      },
+      "incantation": "Force",
+      "save": "",
+      "usage": "Bonus action"
+    },
+    {
+      "name": "Capacité signature",
+      "prepared": false,
+      "image": "data:image/svg+xml;base64,PHN2ZyBkYXRhLWZvcmdlLXBpY3RvPSJsb3JjLS1leHRyYWN0aW9uLW9yYiIgZGF0YS1mb3JnZS1jb2xvcj0iIzI2M2E0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PHBhdGggZmlsbD0iIzI2M2E0MCIgZD0iTTI1My45OCAxNi41NjhjLTE5Ljc1NC4xOS0zOS44IDIuODQ3LTU5Ljc1IDguMTk0LTEzLjE0IDMuNTItMjUuNzE3IDguMDg1LTM3LjY5NSAxMy41NTQtMTQuNDM0LTEyLjc2NC0zMy4zNzYtMjAuNTQtNTQuMDktMjAuNTQtNDUuMDYgMC04MS43OSAzNi43My04MS43OSA4MS43OSAwIDIwLjIxNCA3LjQwNiAzOC43MzYgMTkuNjI0IDUzLjAzNEMxNi4zNTMgMjAyLjQxIDkuNDIgMjYwLjY3NSAyNC44MjcgMzE4LjE3MmMzNC4yMTYgMTI3LjY5NSAxNjUuNzE1IDIwMy42MTQgMjkzLjQxIDE2OS4zOTggMTI3LjY5NS0zNC4yMTYgMjAzLjYxNy0xNjUuNzEzIDE2OS40LTI5My40MDhDNDU4Ljc3IDg2LjQyIDM2MC42NDMgMTUuNTM2IDI1My45OCAxNi41Njh6bTQuNTk4IDE4LjY1M2M0NC45OTMuNDMyIDg4LjEwNCAxNC43IDEyMy45OTYgMzkuN0wxODIuMDQgODAuNzRjLTIuNC0xMC4xMDMtNi42ODQtMTkuNDg4LTEyLjQ1Mi0yNy43NyA5LjQ0Ni00LjAxIDE5LjI3Ny03LjQyNiAyOS40NzYtMTAuMTYgMTguNDMtNC45MzcgMzYuOTMtNy40IDU1LjE1NS03LjU4NyAxLjQ1NC0uMDE1IDIuOTA3LS4wMTYgNC4zNTgtLjAwMnptLTE1Ni4xMzMgMS4yMzVjMzQuOTY1IDAgNjMuMTEyIDI4LjE0NiA2My4xMTIgNjMuMTEgMCAzNC45NjctMjguMTQ3IDYzLjExLTYzLjExMiA2My4xMXMtNjMuMTEtMjguMTQzLTYzLjExLTYzLjExYzAtMzQuOTY0IDI4LjE0NS02My4xMSA2My4xMS02My4xMXpNNDA3Ljc5MyA5NS4zOWM5LjY4NyA5LjEyMiAxOC41OSAxOS4xNTggMjYuNTYyIDMwLjAyNGwtMTM4Ljc0Mi0yNy41NCAxMTIuMTgtMi40ODN6bS0yMjMuNTggMi45NGwyNjIuNjY0IDQ2LjE2MmM2LjQ4NiAxMS4xIDEyLjA3IDIyLjg5IDE2LjYyNSAzNS4zMDdMMzM1LjAxIDE2MS4zMzdsMTQwLjI2NyA2Ni4yMjVjMS42NzIgMTIuNjQ3IDIuMjMyIDI1LjI0NCAxLjczIDM3LjY3NUwxODAuMTggMTI0LjkzNmMyLjYyLTcuOTk1IDQuMDU2LTE2LjUxNyA0LjA1Ni0yNS4zNyAwLS40MTQtLjAxNy0uODIzLS4wMjMtMS4yMzZ6bS0xMi44NDggNDUuMTYybDI3OS42NjIgMjE2LjkwNmMtNy4zMjYgMTMuNjg4LTE2LjA4NCAyNi41OTYtMjYuMTM2IDM4LjQ5TDI2Ni42MTYgMjY1LjI2bDEyOS4xMyAxNjIuMjZjLTEyLjU0NCAxMC4yMTctMjYuMzI4IDE5LjEzNC00MS4yMDIgMjYuNDk4bC0yMDMuNzgtMjg4LjUzNmM4LjE0Ny01Ljk5IDE1LjE0LTEzLjQ1NSAyMC42MDItMjEuOTl6TTU0LjYxMyAxNjUuODI4YzYuODc0IDQuOTggMTQuNTQ4IDguOTE0IDIyLjc4MyAxMS41OEw0OC4wNiAzMzAuMDMzYy0xLjkyOC01LjQ1LTMuNjYtMTEuMDE3LTUuMTgzLTE2LjY5Ny0xMy42OTQtNTEuMTA3LTguMzI3LTEwMi43OCAxMS43MzYtMTQ3LjUwOHptNzYuMTAyIDEwLjQ4TDI0OC44NCA0NzYuOTljLTE5LjA1LS42Mi0zNy43MjYtMy43MTYtNTUuNjE3LTkuMDVsLTUxLjMzLTE1NC45NiAyLjQ3MiAxMzMuNjk4Yy0xNi40NTgtOS42NjQtMzEuNjc1LTIxLjQ0NS00NS4yLTM1LjEwMkw5NS45MiAxODEuMDk2YzIuMTUzLjE3IDQuMzI3LjI2IDYuNTIzLjI2IDkuOTMgMCAxOS40NTMtMS43ODYgMjguMjctNS4wNXptMTcxLjk4IDM0LjgxbDE3MC40NyA4Ny4wNjhjLTIuMTc3IDExLjIxOC01LjIyMiAyMi4yLTkuMDcgMzIuODYzbC0xNjEuNC0xMTkuOTN6TTgwLjUxOCAyNTQuODI1bDQuMDEgMTQwLjQxNmMtOS4wMDQtMTEuMTE1LTE2Ljk5Mi0yMy4xOTYtMjMuNzg2LTM2LjE0MmwxOS43NzYtMTA0LjI3NHptMTI3LjIxIDM5LjlMMzIzLjQ5IDQ2Ni41NThjLTMuMzIzIDEuMDYtNi42ODMgMi4wNTQtMTAuMDg4IDIuOTY2LTkuMzk1IDIuNTE4LTE4LjgxIDQuMzg0LTI4LjE5NyA1LjY0TDIwNy43MyAyOTQuNzI2eiIvPjwvc3ZnPg==",
+      "description": "Un effet qui sort de l'ordinaire et interagit avec votre Totem ou avec les cartes : pioche, échange, blocage ou cristallisation. La magie altère les règles : couleur, valeur ou enseigne d'une carte.",
+      "value": {
+        "main": "",
+        "bonus": ""
+      },
+      "cost": {
+        "color": "spade",
+        "base": 17,
+        "incantationReduction": 6,
+        "colorReduction": 0,
+        "awakeningReduction": 0,
+        "weaponMasteryReduction": 0,
+        "total": 11
+      },
+      "incantation": "Esprit",
+      "save": "",
+      "usage": "Action"
+    }
+  ],
+  "notes": "",
+  "abilityControls": {
+    "cardMin": "",
+    "cardMax": "",
+    "knownAbilities": 9,
+    "maxPreparedAbilities": "",
+    "colorReductions": {
+      "spade": 0,
+      "heart": 0,
+      "diamond": 0,
+      "club": 0
+    }
+  },
+  "weaponMasteries": [],
+  "elementalMasteries": [],
+  "equipment": {
+    "casque": {
+      "nom": "",
+      "raretePrix": "",
+      "deflexion": "",
+      "volonte": "",
+      "enchantement": "",
+      "description": ""
+    },
+    "plastron": {
+      "nom": "Plastron",
+      "raretePrix": "",
+      "deflexion": 1,
+      "armure": 3,
+      "enchantement": "",
+      "description": ""
+    },
+    "gantelets": {
+      "nom": "",
+      "raretePrix": "",
+      "deflexion": "",
+      "initiative": "",
+      "enchantement": "",
+      "description": ""
+    },
+    "bottes": {
+      "nom": "Bottes",
+      "raretePrix": "",
+      "deflexion": "",
+      "vitesse": 2,
+      "enchantement": "",
+      "description": ""
+    },
+    "anneau": {
+      "nom": "",
+      "raretePrix": "",
+      "enchantement": "",
+      "description": ""
+    },
+    "amulette": {
+      "nom": "",
+      "raretePrix": "",
+      "enchantement": "",
+      "description": ""
+    },
+    "cape": {
+      "nom": "",
+      "raretePrix": "",
+      "enchantement": "",
+      "description": ""
+    }
+  },
+  "inventoryItems": [
+    {
+      "type": "Arme",
+      "slot": "off",
+      "family": "Épées droites",
+      "weaponName": "Dague",
+      "name": "Dague",
+      "raretePrix": "",
+      "description": "",
+      "degats": "1d4 tranchant/perçant",
+      "parade": "",
+      "attributs": "Finesse, Légère, Lancer (10m), Garde",
+      "familySummary": "Tranchant ou perçant au choix ; parade au dé/2 (Force possible) ; parer une mêlée donne l'avantage à la prochaine attaque.",
+      "catalystColor": "",
+      "equipmentData": {
+        "nom": "",
+        "raretePrix": "",
+        "deflexion": "",
+        "enchantement": "",
+        "description": ""
+      }
+    },
+    {
+      "type": "Arme",
+      "slot": "main",
+      "family": "Épées droites",
+      "weaponName": "Épée longue",
+      "name": "Épée longue",
+      "raretePrix": "",
+      "description": "",
+      "degats": "1d8 tranchant/perçant",
+      "parade": 4,
+      "attributs": "Polyvalente (1d10), Garde",
+      "familySummary": "Tranchant ou perçant au choix ; parade au dé/2 (Force possible) ; parer une mêlée donne l'avantage à la prochaine attaque.",
+      "catalystColor": "",
+      "equipmentData": {
+        "nom": "",
+        "raretePrix": "",
+        "deflexion": "",
+        "enchantement": "",
+        "description": ""
+      }
+    },
+    {
+      "type": "Équipement",
+      "slot": "bottes",
+      "family": "Équipement",
+      "weaponName": "",
+      "name": "Bottes",
+      "raretePrix": "",
+      "description": "",
+      "degats": "",
+      "parade": "",
+      "attributs": "Déflexion + Vitesse (bottes)",
+      "familySummary": "",
+      "catalystColor": "",
+      "equipmentData": {
+        "nom": "Bottes",
+        "raretePrix": "",
+        "deflexion": "",
+        "enchantement": "",
+        "description": "",
+        "vitesse": 2
+      }
+    },
+    {
+      "type": "Équipement",
+      "slot": "plastron",
+      "family": "Équipement",
+      "weaponName": "",
+      "name": "Plastron",
+      "raretePrix": "",
+      "description": "",
+      "degats": "",
+      "parade": "",
+      "attributs": "Déflexion + Armure (plastron)",
+      "familySummary": "",
+      "catalystColor": "",
+      "equipmentData": {
+        "nom": "Plastron",
+        "raretePrix": "",
+        "deflexion": 1,
+        "enchantement": "",
+        "description": "",
+        "armure": 3
+      }
+    }
+  ],
+  "feats": []
+}

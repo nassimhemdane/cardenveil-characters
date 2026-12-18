@@ -7,6 +7,8 @@
   const broadcastRoll=(data)=>roll3D(data);
   import { tooltip } from './tooltip.js';
   import ActionDiamonds from './ActionDiamonds.svelte';
+  import StatTiles from '../shared/StatTiles.svelte';
+  import AttackControls from '../shared/AttackControls.svelte';
   import {
     STAT_COLORS,
     STAT_LABELS,
@@ -532,24 +534,7 @@
           </div>
         </div>
       </div>
-      <div class="grid grid-cols-4 gap-1.5 mt-2">
-        {#each ['force', 'agilite', 'esprit', 'social'] as stat}
-          <div
-            onclick={() => doRoll(STAT_LABELS[stat] || stat, `d20${statMod(stat) >= 0 ? '+' + statMod(stat) : statMod(stat)}`, { zoomCrit: true })}
-            role="button"
-            tabindex="0"
-            onkeydown={(e) => e.key === 'Enter' && doRoll(STAT_LABELS[stat] || stat, `d20${statMod(stat) >= 0 ? '+' + statMod(stat) : statMod(stat)}`, { zoomCrit: true })}
-            use:tooltip={`Jet de ${STAT_LABELS[stat] || stat} (d20) · Compétences : ${SKILL_GROUPS.find((g) => g.stat === stat)?.skills.map((sk) => SKILL_LABELS[sk] || sk).join(', ') || '—'}`}
-            class="bg-[#111827] rounded-md px-1.5 py-1 text-center cursor-pointer hover:bg-[#1f2937] transition-colors"
-          >
-            <div class="text-[7px] font-bold text-[#9ca3af]">{(STAT_LABELS[stat] || stat).toUpperCase()}</div>
-            <div class="text-sm font-bold leading-tight" style="color: {STAT_COLORS[stat]}">
-              {toNumber(sheet.stats?.[stat])}
-              <span class="text-[10px] text-white">{fmt(statMod(stat))}</span>
-            </div>
-          </div>
-        {/each}
-      </div>
+      <StatTiles items={['force','agilite','esprit','social'].map(stat=>({key:stat,label:STAT_LABELS[stat],value:toNumber(sheet.stats?.[stat]),modifier:statMod(stat),expression:`d20${fmt(statMod(stat))}`}))} onroll={item=>doRoll(item.label,item.expression,{zoomCrit:true})}/>
       <!-- Combat values: Parade (static), Initiative + Vitesse (click-to-roll d20) -->
       <div class="grid grid-cols-5 gap-1.5 mt-1.5">
         <div class="bg-[#111827] rounded-md px-1.5 py-1 text-center">
@@ -719,41 +704,7 @@
                 <span class="text-[9px] font-bold text-[#9ca3af]">À PORTÉE MAXIMALE (3 m) — Finesse</span>
               </label>
             {/if}
-            <div>
-              <div class="flex items-center justify-between">
-                <span class="text-[8px] font-bold text-[#9ca3af]">AVANTAGE / DÉSAVANTAGE</span>
-                <span
-                  class={`text-[10px] font-bold ${attackAdv > 0 ? 'text-[#4ade80]' : attackAdv < 0 ? 'text-[#f87171]' : 'text-[#9ca3af]'}`}
-                >
-                  {attackAdv === 0 ? 'NEUTRE' : `${attackAdv > 0 ? '+' : ''}${attackAdv}`}
-                </span>
-              </div>
-              <input
-                type="range" min="-7" max="7" step="1" bind:value={attackAdv}
-                oninput={saveAttackSettings}
-                class="w-full accent-indigo-500 h-1.5"
-              />
-              <div class="text-[9px] text-[#9ca3af]">
-                {attackCalc.diceCount} dés · {attackKeepLabel || "garder l'unique"} · {attackLevelLabel}{attackEngagement > 0 ? ' (après engagement)' : ''}
-              </div>
-            </div>
-            <div>
-              <div class="flex items-center justify-between">
-                <span class="text-[8px] font-bold text-[#9ca3af]">ENGAGEMENT</span>
-                <span class="text-[10px] font-bold text-indigo-300">
-                  {attackEngagement === 0
-                    ? 'AUCUN'
-                    : attackCalc.hybrideEngagement
-                      ? `${attackEngagement} · +${attackCalc.hybrideEngagement.force} Force +${attackCalc.hybrideEngagement.agilite} Agilité`
-                      : `${attackEngagement} · ${fmt(attackCalc.engagementMod)} ${STAT_LABELS[attackCalc.engagementStat] || ''}${attackCalc.finesse ? ' ×(1+crits)' : ''}`}
-                </span>
-              </div>
-              <input
-                type="range" min="0" max="7" step="1" bind:value={attackEngagement}
-                oninput={saveAttackSettings}
-                class="w-full accent-indigo-500 h-1.5"
-              />
-            </div>
+            <AttackControls bind:advantage={attackAdv} bind:engagement={attackEngagement} onchange={saveAttackSettings} preview={`${attackCalc.diceCount} dés · ${attackKeepLabel || "garder l'unique"} · ${attackLevelLabel}`} engagementLabel={attackCalc.hybrideEngagement ? `${attackEngagement} · +${attackCalc.hybrideEngagement.force} Force +${attackCalc.hybrideEngagement.agilite} Agilité` : `${attackEngagement} · ${fmt(attackCalc.engagementMod)} ${STAT_LABELS[attackCalc.engagementStat] || ''}`}/>
             <div class="text-[9px] text-[#9ca3af] leading-snug">
               <div>Jet : {attackCalc.diceCount}d{attackCalc.sides}{attackKeepLabel ? ` · ${attackKeepLabel}` : ''} · {attackCalc.brute ? 'pas de critique (Brute)' : `crit ${attackCalc.critFrom}+${attackCalc.gobelin ? ` (max ${attackCalc.maxCrits} critiques)` : ''}`}</div>
               <div>Dégâts : {attackCalc.hybride

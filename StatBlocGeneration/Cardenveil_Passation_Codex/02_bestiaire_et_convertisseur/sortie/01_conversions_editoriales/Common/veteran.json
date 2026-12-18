@@ -1,0 +1,119 @@
+{
+  "Source": "Cardenveil / SRD 5.1 (2014)",
+  "Type": "M Humanoïde",
+  "HP": {
+    "Value": 175,
+    "Notes": ""
+  },
+  "AC": {
+    "Value": 5,
+    "Notes": "Armure passive Cardenveil"
+  },
+  "InitiativeModifier": 4,
+  "InitiativeAdvantage": false,
+  "Speed": [
+    "walk 10 m"
+  ],
+  "Abilities": {
+    "Str": 16,
+    "Dex": 14,
+    "Int": 11,
+    "Cha": 10,
+    "Con": 0,
+    "Wis": 0
+  },
+  "DamageVulnerabilities": [],
+  "DamageResistances": [],
+  "DamageImmunities": [],
+  "ConditionImmunities": [],
+  "Saves": [],
+  "Skills": [
+    {
+      "Name": "Athlétisme",
+      "Modifier": 6
+    },
+    {
+      "Name": "Perception",
+      "Modifier": 0
+    }
+  ],
+  "Senses": [],
+  "Languages": [
+    "any one language (usually Common)"
+  ],
+  "Challenge": "Common",
+  "Traits": [
+    {
+      "Name": "Seuil de Miss",
+      "Content": "1"
+    },
+    {
+      "Name": "Seuil de Critique",
+      "Content": "Maximum du dé DB; aucun critique sur VB."
+    },
+    {
+      "Name": "Ruptures legendaires (0/Day)",
+      "Content": ""
+    },
+    {
+      "Name": "Ressources",
+      "Content": "2 Actions, 0 Bonus Actions, 0 Reactions."
+    },
+    {
+      "Name": "Profil",
+      "Content": "Niveau 6; rang Common; équivalent 1 PJ; Pioche (1)."
+    },
+    {
+      "Name": "Perception et zone de contrôle",
+      "Content": "Seuil de perception 10; zone de contrôle 2 m."
+    },
+    {
+      "Name": "Budget (notes MJ)",
+      "Content": "Vitalité 190 → 175 PV; offensif 20d6; unités A 10d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+    },
+    {
+      "Name": "Arme / attaque naturelle — Épée longue",
+      "Content": "d8+6 Tranchant; F (16); Garde."
+    },
+    {
+      "Name": "Arme / attaque naturelle — Épée courte",
+      "Content": "d6+5 Perçant; A (14); Finesse; Garde."
+    },
+    {
+      "Name": "Arme / attaque naturelle — Arbalète lourde",
+      "Content": "d12+5 Perçant; A (14); Perforant; Recharge."
+    },
+    {
+      "Name": "Équipement source",
+      "Content": "Splint Armor. Armure passive 5; Déflexion 1. Les armes matérielles de la fiche sont récupérables; les attaques naturelles ne le sont pas."
+    }
+  ],
+  "Actions": [
+    {
+      "Name": "AT (0) — Épée longue",
+      "Content": "3 DB Tranchant (d8+6; critique 8; Garde). Portée 2 m."
+    },
+    {
+      "Name": "AT (0) — Épée courte",
+      "Content": "3.5 DB Perçant (d6+5; critique 6; Finesse; Garde). Portée 2 m."
+    },
+    {
+      "Name": "AT (0) — Arbalète lourde",
+      "Content": "2.5 DB Perçant (d12+5; critique 12; Perforant; Recharge). Portée 20 m."
+    },
+    {
+      "Name": "R1 (2) — Épée longue — renforcé",
+      "Content": "3.5 DB Tranchant (d8+6; critique 8; Garde). Portée 2 m."
+    }
+  ],
+  "BonusActions": [],
+  "Reactions": [],
+  "LegendaryActions": [],
+  "MythicActions": [],
+  "Description": "Vétéran (Veteran). Niveau 6, Common. Source SRD 5.1, CR 3. CONVERSION ÉDITORIALE V0.1.",
+  "Player": "",
+  "Version": "3.16.2",
+  "ImageURL": "",
+  "LastUpdateMs": 1797420387786,
+  "CustomFields": []
+}

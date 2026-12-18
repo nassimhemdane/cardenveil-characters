@@ -1,0 +1,1491 @@
+{
+ "source": "web/public/data/characters.json + web/public/pictos/mapping.json (scripts/export_forge_capacity_bank.py)",
+ "characters": 68,
+ "capacities": 554,
+ "profiles": {
+  "esprit": 9,
+  "esprit-social": 9,
+  "agilite-esprit": 8,
+  "agilite-esprit-social": 6,
+  "esprit-force": 6,
+  "force-esprit": 5,
+  "force-esprit-social": 4,
+  "force-agilite-esprit": 4,
+  "agilite": 4,
+  "esprit-agilite": 3,
+  "force-social": 3,
+  "social-agilite": 2,
+  "social-esprit": 2,
+  "agilite-social": 2,
+  "force-agilite": 1
+ },
+ "costs": {
+  "byColor": {
+   "club": {
+    "n": 129,
+    "mean": 15.1,
+    "median": 15
+   },
+   "diamond": {
+    "n": 143,
+    "mean": 17.9,
+    "median": 18
+   },
+   "heart": {
+    "n": 143,
+    "mean": 15.3,
+    "median": 15
+   },
+   "spade": {
+    "n": 139,
+    "mean": 15,
+    "median": 14
+   }
+  },
+  "byColorUsage": {
+   "club/action": {
+    "n": 60,
+    "mean": 15.7,
+    "median": 16.0
+   },
+   "club/bonus": {
+    "n": 46,
+    "mean": 14.3,
+    "median": 14.0
+   },
+   "club/reaction": {
+    "n": 23,
+    "mean": 15.2,
+    "median": 15
+   },
+   "diamond/action": {
+    "n": 108,
+    "mean": 18.2,
+    "median": 18.0
+   },
+   "diamond/bonus": {
+    "n": 27,
+    "mean": 16.3,
+    "median": 16
+   },
+   "diamond/other": {
+    "n": 1,
+    "mean": 11,
+    "median": 11
+   },
+   "diamond/reaction": {
+    "n": 7,
+    "mean": 19.7,
+    "median": 20
+   },
+   "heart/action": {
+    "n": 10,
+    "mean": 16.1,
+    "median": 18.5
+   },
+   "heart/bonus": {
+    "n": 71,
+    "mean": 14.8,
+    "median": 14
+   },
+   "heart/reaction": {
+    "n": 62,
+    "mean": 15.6,
+    "median": 15.5
+   },
+   "spade/action": {
+    "n": 21,
+    "mean": 17.9,
+    "median": 17
+   },
+   "spade/bonus": {
+    "n": 95,
+    "mean": 14.2,
+    "median": 14
+   },
+   "spade/reaction": {
+    "n": 23,
+    "mean": 15.7,
+    "median": 15
+   }
+  },
+  "byRole": {
+   "buff": {
+    "n": 330,
+    "mean": 15.3,
+    "median": 15.0
+   },
+   "club/buff": {
+    "n": 67,
+    "mean": 14.6,
+    "median": 14
+   },
+   "club/damage": {
+    "n": 65,
+    "mean": 15.3,
+    "median": 15
+   },
+   "club/hard-control": {
+    "n": 49,
+    "mean": 15.2,
+    "median": 16
+   },
+   "club/heal": {
+    "n": 1,
+    "mean": 12,
+    "median": 12
+   },
+   "club/mobility": {
+    "n": 40,
+    "mean": 14.6,
+    "median": 15.0
+   },
+   "club/protection": {
+    "n": 17,
+    "mean": 15.4,
+    "median": 15
+   },
+   "club/soft-control": {
+    "n": 44,
+    "mean": 14.6,
+    "median": 14.0
+   },
+   "club/special": {
+    "n": 4,
+    "mean": 17.8,
+    "median": 17.5
+   },
+   "club/summon": {
+    "n": 16,
+    "mean": 16.5,
+    "median": 17.0
+   },
+   "club/zone": {
+    "n": 69,
+    "mean": 15.0,
+    "median": 15
+   },
+   "damage": {
+    "n": 344,
+    "mean": 16.4,
+    "median": 16.0
+   },
+   "diamond/buff": {
+    "n": 61,
+    "mean": 17.3,
+    "median": 17
+   },
+   "diamond/damage": {
+    "n": 138,
+    "mean": 17.8,
+    "median": 18.0
+   },
+   "diamond/hard-control": {
+    "n": 6,
+    "mean": 19.5,
+    "median": 20.0
+   },
+   "diamond/heal": {
+    "n": 4,
+    "mean": 22.2,
+    "median": 22.5
+   },
+   "diamond/mobility": {
+    "n": 49,
+    "mean": 18.2,
+    "median": 18
+   },
+   "diamond/protection": {
+    "n": 11,
+    "mean": 18.5,
+    "median": 17
+   },
+   "diamond/soft-control": {
+    "n": 12,
+    "mean": 19.2,
+    "median": 20.0
+   },
+   "diamond/special": {
+    "n": 2,
+    "mean": 16,
+    "median": 16.0
+   },
+   "diamond/summon": {
+    "n": 23,
+    "mean": 18.5,
+    "median": 18
+   },
+   "diamond/zone": {
+    "n": 71,
+    "mean": 17.7,
+    "median": 18
+   },
+   "hard-control": {
+    "n": 62,
+    "mean": 15.7,
+    "median": 16.0
+   },
+   "heal": {
+    "n": 42,
+    "mean": 15.8,
+    "median": 15.0
+   },
+   "heart/buff": {
+    "n": 88,
+    "mean": 15.2,
+    "median": 15.0
+   },
+   "heart/damage": {
+    "n": 92,
+    "mean": 15.7,
+    "median": 15.0
+   },
+   "heart/hard-control": {
+    "n": 3,
+    "mean": 19.3,
+    "median": 18
+   },
+   "heart/heal": {
+    "n": 32,
+    "mean": 15.1,
+    "median": 15.0
+   },
+   "heart/mobility": {
+    "n": 25,
+    "mean": 15.5,
+    "median": 16
+   },
+   "heart/protection": {
+    "n": 42,
+    "mean": 15.9,
+    "median": 16.0
+   },
+   "heart/soft-control": {
+    "n": 12,
+    "mean": 16.3,
+    "median": 16.0
+   },
+   "heart/special": {
+    "n": 5,
+    "mean": 15.2,
+    "median": 16
+   },
+   "heart/summon": {
+    "n": 29,
+    "mean": 15.2,
+    "median": 15
+   },
+   "heart/zone": {
+    "n": 44,
+    "mean": 16.7,
+    "median": 17.5
+   },
+   "mobility": {
+    "n": 169,
+    "mean": 15.8,
+    "median": 15
+   },
+   "protection": {
+    "n": 88,
+    "mean": 15.8,
+    "median": 15.5
+   },
+   "soft-control": {
+    "n": 96,
+    "mean": 15.5,
+    "median": 15.0
+   },
+   "spade/buff": {
+    "n": 114,
+    "mean": 14.8,
+    "median": 14.0
+   },
+   "spade/damage": {
+    "n": 49,
+    "mean": 15.1,
+    "median": 14
+   },
+   "spade/hard-control": {
+    "n": 4,
+    "mean": 13.2,
+    "median": 13.5
+   },
+   "spade/heal": {
+    "n": 5,
+    "mean": 15.4,
+    "median": 16
+   },
+   "spade/mobility": {
+    "n": 55,
+    "mean": 14.8,
+    "median": 14
+   },
+   "spade/protection": {
+    "n": 18,
+    "mean": 14.1,
+    "median": 14.0
+   },
+   "spade/soft-control": {
+    "n": 28,
+    "mean": 15.0,
+    "median": 14.0
+   },
+   "spade/special": {
+    "n": 4,
+    "mean": 18,
+    "median": 19.0
+   },
+   "spade/summon": {
+    "n": 40,
+    "mean": 15.5,
+    "median": 14.5
+   },
+   "spade/zone": {
+    "n": 52,
+    "mean": 16.1,
+    "median": 15.0
+   },
+   "special": {
+    "n": 15,
+    "mean": 16.7,
+    "median": 17
+   },
+   "summon": {
+    "n": 108,
+    "mean": 16.2,
+    "median": 16.0
+   },
+   "zone": {
+    "n": 236,
+    "mean": 16.4,
+    "median": 16.0
+   }
+  }
+ },
+ "usages": {
+  "diamond/action": 108,
+  "spade/bonus": 95,
+  "heart/bonus": 71,
+  "heart/reaction": 62,
+  "club/action": 60,
+  "club/bonus": 46,
+  "diamond/bonus": 27,
+  "club/reaction": 23,
+  "spade/reaction": 23,
+  "spade/action": 21,
+  "heart/action": 10,
+  "diamond/reaction": 7,
+  "diamond/other": 1
+ },
+ "roles": {
+  "damage": 344,
+  "buff": 330,
+  "zone": 236,
+  "mobility": 169,
+  "summon": 108,
+  "soft-control": 96,
+  "protection": 88,
+  "hard-control": 62,
+  "heal": 42,
+  "special": 15
+ },
+ "concentration": 87,
+ "iconsByRole": {
+  "buff": [
+   "/pictos/gi/lorc--teleport.svg",
+   "/pictos/gi/delapouite--jump-across.svg",
+   "/pictos/gi/lorc--worried-eyes.svg",
+   "/pictos/gi/delapouite--double-fish.svg",
+   "/pictos/gi/delapouite--blindfold.svg"
+  ],
+  "concentration": [
+   "/pictos/gi/delapouite--triquetra.svg",
+   "/pictos/gi/lorc--flaming-claw.svg",
+   "/pictos/gi/lorc--spark-spirit.svg",
+   "/pictos/gi/delapouite--skeletal-hand.svg",
+   "/pictos/gi/delapouite--theater-curtains.svg"
+  ],
+  "damage": [
+   "/pictos/gi/lorc--mine-explosion.svg",
+   "/pictos/gi/lorc--wave-crest.svg",
+   "/pictos/gi/delapouite--double-fish.svg",
+   "/pictos/gi/lorc--ice-bolt.svg",
+   "/pictos/gi/lorc--worried-eyes.svg"
+  ],
+  "hard-control": [
+   "/pictos/gi/delapouite--bowen-knot.svg",
+   "/pictos/gi/skoll--mounted-knight.svg",
+   "/pictos/gi/lorc--wave-strike.svg",
+   "/pictos/gi/lorc--imp-laugh.svg",
+   "/pictos/gi/lorc--stomp.svg"
+  ],
+  "heal": [
+   "/pictos/gi/lorc--life-in-the-balance.svg",
+   "/pictos/gi/lorc--aura.svg",
+   "/pictos/gi/lorc--saphir.svg",
+   "/pictos/gi/lorc--fizzing-flask.svg",
+   "/pictos/gi/lorc--needle-jaws.svg"
+  ],
+  "mobility": [
+   "/pictos/gi/lorc--teleport.svg",
+   "/pictos/gi/delapouite--jump-across.svg",
+   "/pictos/gi/lorc--worried-eyes.svg",
+   "/pictos/gi/skoll--mounted-knight.svg",
+   "/pictos/gi/delapouite--boulder-dash.svg"
+  ],
+  "protection": [
+   "/pictos/gi/delapouite--barrier.svg",
+   "/pictos/gi/lorc--moebius-trefoil.svg",
+   "/pictos/gi/delapouite--arrow-cursor.svg",
+   "/pictos/gi/delapouite--direction-signs.svg",
+   "/pictos/gi/delapouite--cloud-download.svg"
+  ],
+  "soft-control": [
+   "/pictos/gi/delapouite--blindfold.svg",
+   "/pictos/gi/lorc--worried-eyes.svg",
+   "/pictos/gi/delapouite--cloud-download.svg",
+   "/pictos/gi/delapouite--bowen-knot.svg",
+   "/pictos/gi/skoll--mounted-knight.svg"
+  ],
+  "special": [
+   "/pictos/gi/delapouite--skeletal-hand.svg",
+   "/pictos/gi/lorc--suspicious.svg",
+   "/pictos/gi/lorc--teleport.svg",
+   "/pictos/gi/delapouite--double-fish.svg",
+   "/pictos/gi/lorc--harpoon-chain.svg"
+  ],
+  "summon": [
+   "/pictos/gi/delapouite--barrier.svg",
+   "/pictos/gi/delapouite--double-fish.svg",
+   "/pictos/gi/delapouite--base-dome.svg",
+   "/pictos/gi/delapouite--skeletal-hand.svg",
+   "/pictos/gi/delapouite--resize.svg"
+  ],
+  "zone": [
+   "/pictos/gi/lorc--worried-eyes.svg",
+   "/pictos/gi/lorc--wave-crest.svg",
+   "/pictos/gi/lorc--mine-explosion.svg",
+   "/pictos/gi/lorc--teleport.svg",
+   "/pictos/gi/delapouite--boulder-dash.svg"
+  ]
+ },
+ "examples": {
+  "buff/action": [
+   {
+    "name": "Xenoglocy",
+    "character": "afreaux-shaufeois",
+    "color": "diamond",
+    "incantation": "esprit",
+    "description": "Utilise l’énergie canalisée dans Layline pour déchainer toute ta puissance arcanique. Si tu as effectué une Action/Bonus Action/Réaction dans Leyline le round précédent et que tu n’en est pas sorti en"
+   },
+   {
+    "name": "Sporelynx",
+    "character": "agaric",
+    "color": "spade",
+    "incantation": "esprit",
+    "description": "Tu invoques un lynx fongique de 50 PV et 15 m de déplacement, capable de devenir invisible. Il possède une morsure infligeant 2d10 dégâts, un bond de 6 m, et partage sa vision avec toi, t’accordant l’"
+   },
+   {
+    "name": "Fiole Miraculeuse",
+    "character": "aldric",
+    "color": "heart",
+    "incantation": "esprit",
+    "description": "Lancez un buff de +4 agilité à deux creature proches à 10 mètres. Le buff utilise votre concentration et dure jusqu’à 3 tours."
+   },
+   {
+    "name": "Poids du Néant",
+    "character": "amethyste",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "Toutes les créatures polarisées se retrouvent plaquées au sol. En bonus action, elles feront un jet de sauvegarde d’athletisme à chaque tour pour se relever jusqu’à max 2 rounds. Sinon elles seront co"
+   }
+  ],
+  "buff/bonus": [
+   {
+    "name": "Rebuttal",
+    "character": "afreaux-shaufeois",
+    "color": "heart",
+    "incantation": "esprit",
+    "description": "Invoquez un bouclier arcanique de points de vie temporaires sur vous même. À 0 points de vie temporaires, le bouclier explose dans votre zone de contrôle et inflige des dégâts arcaniques."
+   },
+   {
+    "name": "Leyline",
+    "character": "afreaux-shaufeois",
+    "color": "heart",
+    "incantation": "esprit",
+    "description": "Invoquez Leyline, une rune de 3m de diamètre. Quand vous êtes à l’intérieur, vous pouvez lancer n’importe quelle capacité en réaction ou bonus action quelque soit son coût en actions. Vous pouvez la d"
+   },
+   {
+    "name": "Enochian",
+    "character": "afreaux-shaufeois",
+    "color": "spade",
+    "incantation": "esprit",
+    "description": "Ciblez une créature à portée avec une malédiction : celle-ci subit quelques dégâts et devient Maudite. Elle a désavantage à tous ses jets pendant 1 round."
+   },
+   {
+    "name": "Transpose",
+    "character": "afreaux-shaufeois",
+    "color": "spade",
+    "incantation": "esprit",
+    "description": "Naviguez entre les réalités, vous vous téléportez a un endroit a 18m. Si Leyline est invoquée, elle se téléporte avec vous au même endroit."
+   }
+  ],
+  "buff/other": [
+   {
+    "name": "Regard de l’Abîme",
+    "character": "n-akhmoc",
+    "color": "diamond",
+    "incantation": "esprit",
+    "description": "Toute créature regardant dans votre direction subit 1.5 × Modificateur d’Esprit d6 dégâts psychiques, alliés inclus. Pour chaque tour passé à vous regarder pendant que vous maintenez votre concentrati"
+   }
+  ],
+  "buff/reaction": [
+   {
+    "name": "Hoplà geiss !",
+    "character": "agaric",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "Tu invoques un champignon de 2 m de diamètre qui projette les créatures situées en dessous de 5 m en hauteur. Il peut servir de surface de rebond pour des projectiles alliés ou de bouclier pour bloque"
+   },
+   {
+    "name": "Appel Gravitationnel",
+    "character": "amethyste",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "Deplacez brusquement une personne a portée (18m) de 6m en utilisant la télkinaisie. La personne déplacée peut subir des attaques d’opportunité."
+   },
+   {
+    "name": "Champ d’Inertie",
+    "character": "amethyste",
+    "color": "heart",
+    "incantation": "esprit",
+    "description": "Invoquez un bouclier de champ gravitationnel vous octroyant, à vous ou à la personne que vous ciblez à 10 m, 30 points de vie temporaires."
+   },
+   {
+    "name": "Pedrododo",
+    "character": "azella",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "Utilisez votre réaction ou bonus action pour vous cacher dans votre tortue, si moins de 5m. Utilisez votre bonus action pour en sortir. Si la tortue est defaite, vous en sortez."
+   }
+  ],
+  "concentration/action": [
+   {
+    "name": "Racines sismiques",
+    "character": "agaric",
+    "color": "diamond",
+    "incantation": "esprit",
+    "description": "En utilisant ta concentration, tu te transformes en racines tranchantes et rampantes pour un maximum de 5 tours. Tu te déplaces sous terre, sur les murs ou plafond. Tu te déplace de 1.5 mouvement infl"
+   },
+   {
+    "name": "Sporelynx",
+    "character": "agaric",
+    "color": "spade",
+    "incantation": "esprit",
+    "description": "Tu invoques un lynx fongique de 50 PV et 15 m de déplacement, capable de devenir invisible. Il possède une morsure infligeant 2d10 dégâts, un bond de 6 m, et partage sa vision avec toi, t’accordant l’"
+   },
+   {
+    "name": "Rayon de Soleil",
+    "character": "aiden-grim",
+    "color": "diamond",
+    "incantation": "esprit",
+    "description": "Invoquez un rayon de soleil de 10 m infligeant des dégâts de feu. Vous pouvez le maintenir jusqu’à 5 tours et utiliser votre réaction pour le déplacer. Les ennemis touchés voient leur armure fondre."
+   },
+   {
+    "name": "Fiole Miraculeuse",
+    "character": "aldric",
+    "color": "heart",
+    "incantation": "esprit",
+    "description": "Lancez un buff de +4 agilité à deux creature proches à 10 mètres. Le buff utilise votre concentration et dure jusqu’à 3 tours."
+   }
+  ],
+  "concentration/bonus": [
+   {
+    "name": "Leyline",
+    "character": "afreaux-shaufeois",
+    "color": "heart",
+    "incantation": "esprit",
+    "description": "Invoquez Leyline, une rune de 3m de diamètre. Quand vous êtes à l’intérieur, vous pouvez lancer n’importe quelle capacité en réaction ou bonus action quelque soit son coût en actions. Vous pouvez la d"
+   },
+   {
+    "name": "Spirit, HELP!",
+    "character": "anain-proviste",
+    "color": "spade",
+    "incantation": "esprit",
+    "description": "Utilisez votre concentration pour que casper provoque les ennemis a 5m autour de vous. Confere désavantage aux ennemies provoqués, et avantage contre les ennemis provoquées qui vous ont attaqué."
+   },
+   {
+    "name": "Valse écarlate",
+    "character": "arios-von-nosferatus",
+    "color": "heart",
+    "incantation": "agilite",
+    "description": "Double votre Mouvement, donne Avantage aux jets d'Acrobaties et Désavantage aux attaques contre vous. Utilisez votre concentration pour un maximum de 5 rounds. Si on vous attaque dans cette forme, vou"
+   },
+   {
+    "name": "Agrippement ensanglanté",
+    "character": "arios-von-nosferatus",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "Créez une main de sang qui est liée à vous et que vous pouvez déplacer dans un rayon de 7m. Utilisez votre concentration pour maintenir cette main jusqu'à 5 rounds. La main peut attaquer en bonus acti"
+   }
+  ],
+  "concentration/other": [
+   {
+    "name": "Regard de l’Abîme",
+    "character": "n-akhmoc",
+    "color": "diamond",
+    "incantation": "esprit",
+    "description": "Toute créature regardant dans votre direction subit 1.5 × Modificateur d’Esprit d6 dégâts psychiques, alliés inclus. Pour chaque tour passé à vous regarder pendant que vous maintenez votre concentrati"
+   }
+  ],
+  "concentration/reaction": [
+   {
+    "name": "Ô Flammy!",
+    "character": "aiden-grim",
+    "color": "spade",
+    "incantation": "esprit",
+    "description": "Invoquez un élémentaire de feu. Il se déplace de 9 m, possède 50 PV et agit chaque tour. Il explose à sa mort ou si vous utilisez votre réaction."
+   },
+   {
+    "name": "Gelda’h",
+    "character": "brah-him",
+    "color": "spade",
+    "incantation": "esprit",
+    "description": "Utilisez votre concentration pour avoir une apparence humaine indéfiniment. En reprennant votre forme d’origine, vous appliquez un effet de frightened dans un cercle de 5m de rayon atours de vous pend"
+   },
+   {
+    "name": "Cupid’ounn",
+    "character": "brah-him",
+    "color": "spade",
+    "incantation": "esprit",
+    "description": "Reliez jusqu’à 3 créatures par un pacte pendent 1 tour. Les créatures doivent être à moins de 7m d’entre elles. Si une créature subit des dégâts, les autres dans le pacte subissent les mêmes dégâts. V"
+   },
+   {
+    "name": "Ô Flammy!",
+    "character": "chillisy",
+    "color": "spade",
+    "incantation": "esprit",
+    "description": "Invoquez un élémentaire de feu. Il se déplace de 9 m, possède 50 PV et agit chaque tour. Il explose à sa mort ou si vous utilisez votre réaction."
+   }
+  ],
+  "damage/action": [
+   {
+    "name": "Xenoglocy",
+    "character": "afreaux-shaufeois",
+    "color": "diamond",
+    "incantation": "esprit",
+    "description": "Utilise l’énergie canalisée dans Layline pour déchainer toute ta puissance arcanique. Si tu as effectué une Action/Bonus Action/Réaction dans Leyline le round précédent et que tu n’en est pas sorti en"
+   },
+   {
+    "name": "Arcane II",
+    "character": "afreaux-shaufeois",
+    "color": "diamond",
+    "incantation": "esprit",
+    "description": "Lancez une boule d’énergie arcanique qui fait d’énormes dégâts dans un cercle de 5m de diamètre."
+   },
+   {
+    "name": "Arcane I",
+    "character": "afreaux-shaufeois",
+    "color": "diamond",
+    "incantation": "esprit",
+    "description": "Lancez deux projectiles arcaniques faisant des dégâts ciblés."
+   },
+   {
+    "name": "Polyglot",
+    "character": "afreaux-shaufeois",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "Déchaine la foudre arcanique sur un point, toute créature autour de ce point dans un diamètre de 5m subit quelques dégâts et se voit paralysée."
+   }
+  ],
+  "damage/bonus": [
+   {
+    "name": "Rebuttal",
+    "character": "afreaux-shaufeois",
+    "color": "heart",
+    "incantation": "esprit",
+    "description": "Invoquez un bouclier arcanique de points de vie temporaires sur vous même. À 0 points de vie temporaires, le bouclier explose dans votre zone de contrôle et inflige des dégâts arcaniques."
+   },
+   {
+    "name": "Enochian",
+    "character": "afreaux-shaufeois",
+    "color": "spade",
+    "incantation": "esprit",
+    "description": "Ciblez une créature à portée avec une malédiction : celle-ci subit quelques dégâts et devient Maudite. Elle a désavantage à tous ses jets pendant 1 round."
+   },
+   {
+    "name": "Big Shiitake Energy",
+    "character": "agaric",
+    "color": "heart",
+    "incantation": "esprit",
+    "description": "En mangeant ou en faisant manger un champignon à une créature à portée, tu la transformes en géant de 10 m jusqu’à la fin de son prochain tour. Elle subit deux fois moins de dégâts, double sa vitesse "
+   },
+   {
+    "name": "Boogie Rebond",
+    "character": "aiden-grim",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "Sautez en l’air et en atterrissant créez une onde de choc dans un cercle de 5 m projetant les ennemis à 4 m."
+   }
+  ],
+  "damage/other": [
+   {
+    "name": "Regard de l’Abîme",
+    "character": "n-akhmoc",
+    "color": "diamond",
+    "incantation": "esprit",
+    "description": "Toute créature regardant dans votre direction subit 1.5 × Modificateur d’Esprit d6 dégâts psychiques, alliés inclus. Pour chaque tour passé à vous regarder pendant que vous maintenez votre concentrati"
+   }
+  ],
+  "damage/reaction": [
+   {
+    "name": "Erase",
+    "character": "afreaux-shaufeois",
+    "color": "heart",
+    "incantation": "esprit",
+    "description": "En réaction a une attaque, naviguez entre les réalités pour faire rater l’attaque (1/2 dégâts si AOE). Si vous êtes à l’intérieur de Leyline, votre disparition aveugle dans votre zone de contrôle."
+   },
+   {
+    "name": "Between the lines",
+    "character": "afreaux-shaufeois",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "En réaction, faites surgir de Leyline une aura de peur qui fait toutes les créatures à 5m de rayon les faisant fuir de la moitié de leur vitesse de déplacement et les apeurant. Si en réaction a une at"
+   },
+   {
+    "name": "Dôme de Cristal",
+    "character": "aiden-grim",
+    "color": "heart",
+    "incantation": "esprit",
+    "description": "Protégez une créature alliée avec un bouclier instantané de glace annulant tous les dégâts subits."
+   },
+   {
+    "name": "Guérison d’Urgence",
+    "character": "aldric",
+    "color": "heart",
+    "incantation": "esprit",
+    "description": "Quand une creature subit des dégâts, en réaction soignez la d’un montant egale à la moitié des dégâts subits et dissipe tout les effets negatifs non phyisques."
+   }
+  ],
+  "hard-control/action": [
+   {
+    "name": "Polyglot",
+    "character": "afreaux-shaufeois",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "Déchaine la foudre arcanique sur un point, toute créature autour de ce point dans un diamètre de 5m subit quelques dégâts et se voit paralysée."
+   },
+   {
+    "name": "Flash Flask",
+    "character": "aldric",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "Lancez une flasque qui, à l’impact, fait un effet sonore étourdissant les créatures pendant 1 tour dans un cercle de 2m a portée de 18m."
+   },
+   {
+    "name": "Fracture",
+    "character": "amethyste",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "Lancez une onde de choc avec votre arme dans un cone de 4.5 metres devant vous infligeant quelques dégâts et projettant les ennemis de 4m et infligeant l’état Prone. les ennemis projetés contre un obs"
+   },
+   {
+    "name": "Poids du Néant",
+    "character": "amethyste",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "Toutes les créatures polarisées se retrouvent plaquées au sol. En bonus action, elles feront un jet de sauvegarde d’athletisme à chaque tour pour se relever jusqu’à max 2 rounds. Sinon elles seront co"
+   }
+  ],
+  "hard-control/bonus": [
+   {
+    "name": "Big Shiitake Energy",
+    "character": "agaric",
+    "color": "heart",
+    "incantation": "esprit",
+    "description": "En mangeant ou en faisant manger un champignon à une créature à portée, tu la transformes en géant de 10 m jusqu’à la fin de son prochain tour. Elle subit deux fois moins de dégâts, double sa vitesse "
+   },
+   {
+    "name": "Porté risqué",
+    "character": "azella",
+    "color": "club",
+    "incantation": "agilite",
+    "description": "Grimpez sur une créature, la créature ne ressent aucun poids, et si vous êtes a plus de 5m d’une créature ennemie,’elle ne vous voit pas. Les ennemeis peuvent vous cibler mais ils auront désavantage e"
+   },
+   {
+    "name": "Rosa Obstrigilis",
+    "character": "edmound",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "Plantez votre bouquet au sol, dans un rayon de 5m autour de vous vont jaillir des racines épineuses qui attirent toutes les créatures dans votre zone de contrôle et les met à Terre. Si en état de Ronc"
+   },
+   {
+    "name": "Pétalidrift",
+    "character": "esterelle",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "Tu utilises ta concentration pour faire pleuvoir des pétales glissants dans un rayon de 5 m autour de toi pendant maximum 5 tours. Toute créature qui s’y déplace doit réussir un jet de sauvegarde ou t"
+   }
+  ],
+  "hard-control/reaction": [
+   {
+    "name": "Justice de la Confrérie des Nains Puissants !",
+    "character": "anain-proviste",
+    "color": "diamond",
+    "incantation": "force",
+    "description": "Utilisez votre action pour lancer votre hache vers le ciel, vous pouvez utiliser votre réaction pour la faire tomber sur un ennemi qui bouge lui infligeant de tres lourds dégâts et knoquant prone les "
+   },
+   {
+    "name": "Tubercule de Pomme de Terre",
+    "character": "chillisy",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "En réaction à un mouvement adverse, faites jaillir des racines sous l’adversaire le faisant trébucher et Prone."
+   },
+   {
+    "name": "Bouquet surprise",
+    "character": "claclown",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "En réaction au déplacement d'une créature alliée, faites apparaître des fleurs dans ses mains. Les fleurs font éternuer et pleurer les créatures ennemies à 3 m. (appliquant un equivalent de sommeil)."
+   },
+   {
+    "name": "Rosa Silentii",
+    "character": "edmound",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "En réaction au lancement d'une capacité par une créature Roncée, faites éclore un bouquet de roses de la bouche de la créature interrompant sa capacité. La créature regardera vers le ciel se considéra"
+   }
+  ],
+  "heal/action": [
+   {
+    "name": "Halo de lumière",
+    "character": "aiden-grim",
+    "color": "heart",
+    "incantation": "esprit",
+    "description": "Invoquez une lumière radiante soignant toutes les créatures alliées dans un rayon de 3 m autour de vous d’un montant égal à 3 × Mod Esprit d6."
+   },
+   {
+    "name": "Wandering Flame",
+    "character": "aziel",
+    "color": "diamond",
+    "incantation": "esprit",
+    "description": "Lancez une flamme qui rebondit jusqu’à 4 fois.\n\nSur un ennemi, elle inflige une quantité croissante de dégâts :\n\n1er rebond : 1 valeur brute\n\n2e rebond : 2 valeurs brutes\n\n3e rebond : 3 valeurs brutes"
+   },
+   {
+    "name": "Halo de lumière",
+    "character": "chillisy",
+    "color": "heart",
+    "incantation": "esprit",
+    "description": "Invoquez une lumière radiante soignant toutes les créatures alliées dans un rayon de 3 m autour de vous d’un montant égal à 3 × Mod Esprit d6."
+   },
+   {
+    "name": "Explosion cinétique",
+    "character": "garreth",
+    "color": "diamond",
+    "incantation": "force",
+    "description": "Consommez vos charges pour provoquer une gigantesque onde de choc de 5m de rayon autours de vous en frappant vos deux poings. Infligez vos dégâts de base, augmentés d’une fois vos dégâts de base pour "
+   }
+  ],
+  "heal/bonus": [
+   {
+    "name": "Morsure sanguinaire",
+    "character": "arios-von-nosferatus",
+    "color": "heart",
+    "incantation": "esprit",
+    "description": "Mordez un allié ou un ennemi pour aspirer son sang et récupérer des points de vie. Si c'est un ennemi faites lui mod esprit x D6 dégâts."
+   },
+   {
+    "name": "Bronzeforce",
+    "character": "baurgalmir-volmerkekya",
+    "color": "heart",
+    "incantation": "esprit",
+    "description": "Connectez vous a tout ce qui vous entoure, vous avez avantage à tout vos jets tant que vous êtes concentré. Si vous ratez un jet dans cet état, gagnez Mod Esprit points de vie."
+   },
+   {
+    "name": "égocentrique",
+    "character": "biwa",
+    "color": "heart",
+    "incantation": "social",
+    "description": "Concentrez-vous sur votre propre grandeur. Chaque fois que vous réussissez un jet, soignez-vous de Mod Social d6. Sur un critique, soignez-vous du double.\n\nLorsqu’un allié vous flatte ou interagit pos"
+   },
+   {
+    "name": "Friandises",
+    "character": "claclown",
+    "color": "spade",
+    "incantation": "esprit",
+    "description": "Transformez jusqu'à 3 objets non vivants et non équipés en friandises. Une fois mangé, chaque objet soigne Mod. Esprit d6 (3d6) PV. Une friandise peut être mangée ou donnée à manger à un allié en Bonu"
+   }
+  ],
+  "heal/reaction": [
+   {
+    "name": "Guérison d’Urgence",
+    "character": "aldric",
+    "color": "heart",
+    "incantation": "esprit",
+    "description": "Quand une creature subit des dégâts, en réaction soignez la d’un montant egale à la moitié des dégâts subits et dissipe tout les effets negatifs non phyisques."
+   },
+   {
+    "name": "Nainbulance",
+    "character": "anain-proviste",
+    "color": "heart",
+    "incantation": "esprit",
+    "description": "Lancez le sort en réaction quand une créature subit des dégâts, pour la soigner d’un montant égal à 75 % des dégâts reçus."
+   },
+   {
+    "name": "Lahii’rahmoo",
+    "character": "brah-him",
+    "color": "spade",
+    "incantation": "esprit",
+    "description": "Quand vous tombez inconscient, vous pouvez utiliser votre réaction pour laisser le contrôle de votre corps à votre frère siamois. Vous regagnez 1 pv, pouvez marcher à 4 pates (mouvement/3) et ne lance"
+   },
+   {
+    "name": "Rosa Ferrum",
+    "character": "edmound",
+    "color": "heart",
+    "incantation": "esprit",
+    "description": "En réaction à une attaque contre vous, plantez votre bouquet au sol, vous rendant indéplaçable et invoquant à 3m autour de vous un jardin de roses qui agit comme un bouclier réduisant 50% des dégâts. "
+   }
+  ],
+  "mobility/action": [
+   {
+    "name": "Racines sismiques",
+    "character": "agaric",
+    "color": "diamond",
+    "incantation": "esprit",
+    "description": "En utilisant ta concentration, tu te transformes en racines tranchantes et rampantes pour un maximum de 5 tours. Tu te déplaces sous terre, sur les murs ou plafond. Tu te déplace de 1.5 mouvement infl"
+   },
+   {
+    "name": "Sporelynx",
+    "character": "agaric",
+    "color": "spade",
+    "incantation": "esprit",
+    "description": "Tu invoques un lynx fongique de 50 PV et 15 m de déplacement, capable de devenir invisible. Il possède une morsure infligeant 2d10 dégâts, un bond de 6 m, et partage sa vision avec toi, t’accordant l’"
+   },
+   {
+    "name": "Kamykose",
+    "character": "agaric",
+    "color": "diamond",
+    "incantation": "esprit",
+    "description": "Pour chaque zone de 2 m² infectée par ta mycose, tu invoques un Kamyconide difforme : petite créature fongique grotesque (7 PV, déplacement 9 m). Chaque Kamyconide peut mordre (Mod Esprit D6dégâts et "
+   },
+   {
+    "name": "Rayon de Soleil",
+    "character": "aiden-grim",
+    "color": "diamond",
+    "incantation": "esprit",
+    "description": "Invoquez un rayon de soleil de 10 m infligeant des dégâts de feu. Vous pouvez le maintenir jusqu’à 5 tours et utiliser votre réaction pour le déplacer. Les ennemis touchés voient leur armure fondre."
+   }
+  ],
+  "mobility/bonus": [
+   {
+    "name": "Leyline",
+    "character": "afreaux-shaufeois",
+    "color": "heart",
+    "incantation": "esprit",
+    "description": "Invoquez Leyline, une rune de 3m de diamètre. Quand vous êtes à l’intérieur, vous pouvez lancer n’importe quelle capacité en réaction ou bonus action quelque soit son coût en actions. Vous pouvez la d"
+   },
+   {
+    "name": "Transpose",
+    "character": "afreaux-shaufeois",
+    "color": "spade",
+    "incantation": "esprit",
+    "description": "Naviguez entre les réalités, vous vous téléportez a un endroit a 18m. Si Leyline est invoquée, elle se téléporte avec vous au même endroit."
+   },
+   {
+    "name": "TchouTchou l’Eau",
+    "character": "aiden-grim",
+    "color": "spade",
+    "incantation": "esprit",
+    "description": "Faites déplacer une créature alliée dans un rayon de 8 m en créant un flux aqueux transportant la créature jusqu’à 10 m."
+   },
+   {
+    "name": "Boogie Rebond",
+    "character": "aiden-grim",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "Sautez en l’air et en atterrissant créez une onde de choc dans un cercle de 5 m projetant les ennemis à 4 m."
+   }
+  ],
+  "mobility/reaction": [
+   {
+    "name": "Between the lines",
+    "character": "afreaux-shaufeois",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "En réaction, faites surgir de Leyline une aura de peur qui fait toutes les créatures à 5m de rayon les faisant fuir de la moitié de leur vitesse de déplacement et les apeurant. Si en réaction a une at"
+   },
+   {
+    "name": "Ô Flammy!",
+    "character": "aiden-grim",
+    "color": "spade",
+    "incantation": "esprit",
+    "description": "Invoquez un élémentaire de feu. Il se déplace de 9 m, possède 50 PV et agit chaque tour. Il explose à sa mort ou si vous utilisez votre réaction."
+   },
+   {
+    "name": "Appel Gravitationnel",
+    "character": "amethyste",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "Deplacez brusquement une personne a portée (18m) de 6m en utilisant la télkinaisie. La personne déplacée peut subir des attaques d’opportunité."
+   },
+   {
+    "name": "Altération sanguine",
+    "character": "arios-von-nosferatus",
+    "color": "spade",
+    "incantation": "esprit",
+    "description": "En réaction à une créature blessée, fluidifiez son sang pour provoquer une Hémorragie ou coagulez-le pour la Ralentir.\nFluidifier: la créature subit Mod esprit dégâts par mètre parcouru durant le roun"
+   }
+  ],
+  "protection/action": [
+   {
+    "name": "Racines sismiques",
+    "character": "agaric",
+    "color": "diamond",
+    "incantation": "esprit",
+    "description": "En utilisant ta concentration, tu te transformes en racines tranchantes et rampantes pour un maximum de 5 tours. Tu te déplaces sous terre, sur les murs ou plafond. Tu te déplace de 1.5 mouvement infl"
+   },
+   {
+    "name": "Putréfaction sporifique",
+    "character": "agaric",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "Tu invoques un gros champignon qui explose et libère un gaz nauséabond sur 5 m de rayon. Les créatures à l’intérieur sont aveuglées et le terrain devient difficile. L’explosion fait fuir les personnes"
+   },
+   {
+    "name": "Enchaînement sanglant",
+    "character": "arios-von-nosferatus",
+    "color": "diamond",
+    "incantation": "agilite",
+    "description": "Attaquez jusqu'à 3 créatures différentes en bondissant de l'une à l'autre. Les créatures doivent etre à un maximum de 5m.\nSi Valse écarlate est active, la portée devient 10m et vous faites des dégâts "
+   },
+   {
+    "name": "Bam-Bam Ballet",
+    "character": "arthurion",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "Corrompez momentanément toutes les armes flottantes ou bindées, et attaquez avec. Les armes en plus de leurs effets basiques appliquent des conditions : le Marteau, Prone ; les Dagues, Frightened ; l’"
+   }
+  ],
+  "protection/bonus": [
+   {
+    "name": "Rebuttal",
+    "character": "afreaux-shaufeois",
+    "color": "heart",
+    "incantation": "esprit",
+    "description": "Invoquez un bouclier arcanique de points de vie temporaires sur vous même. À 0 points de vie temporaires, le bouclier explose dans votre zone de contrôle et inflige des dégâts arcaniques."
+   },
+   {
+    "name": "Enochian",
+    "character": "afreaux-shaufeois",
+    "color": "spade",
+    "incantation": "esprit",
+    "description": "Ciblez une créature à portée avec une malédiction : celle-ci subit quelques dégâts et devient Maudite. Elle a désavantage à tous ses jets pendant 1 round."
+   },
+   {
+    "name": "Truffiflex",
+    "character": "agaric",
+    "color": "heart",
+    "incantation": "esprit",
+    "description": "Tu fais apparaître des champignons comestibles. Les créatures qui en mangent gagnent des PV temporaires et deviennent immunisées à tes capacités."
+   },
+   {
+    "name": "Sang Renforcé",
+    "character": "aldric",
+    "color": "heart",
+    "incantation": "esprit",
+    "description": "Invoquez un bouclier donnant 30 points de vie temporaires à une créature alliée à 18 m."
+   }
+  ],
+  "protection/reaction": [
+   {
+    "name": "Hoplà geiss !",
+    "character": "agaric",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "Tu invoques un champignon de 2 m de diamètre qui projette les créatures situées en dessous de 5 m en hauteur. Il peut servir de surface de rebond pour des projectiles alliés ou de bouclier pour bloque"
+   },
+   {
+    "name": "Dôme de Cristal",
+    "character": "aiden-grim",
+    "color": "heart",
+    "incantation": "esprit",
+    "description": "Protégez une créature alliée avec un bouclier instantané de glace annulant tous les dégâts subits."
+   },
+   {
+    "name": "Champ d’Inertie",
+    "character": "amethyste",
+    "color": "heart",
+    "incantation": "esprit",
+    "description": "Invoquez un bouclier de champ gravitationnel vous octroyant, à vous ou à la personne que vous ciblez à 10 m, 30 points de vie temporaires."
+   },
+   {
+    "name": "Wraithshield",
+    "character": "aziel",
+    "color": "heart",
+    "incantation": "esprit",
+    "description": "Le gardien intercepte une attaque dirigée contre vous.\n\nSi l'attaque est une AOE, les dégâts sont simplement divisés par deux."
+   }
+  ],
+  "soft-control/action": [
+   {
+    "name": "Putréfaction sporifique",
+    "character": "agaric",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "Tu invoques un gros champignon qui explose et libère un gaz nauséabond sur 5 m de rayon. Les créatures à l’intérieur sont aveuglées et le terrain devient difficile. L’explosion fait fuir les personnes"
+   },
+   {
+    "name": "Cœur du Néant",
+    "character": "amethyste",
+    "color": "diamond",
+    "incantation": "esprit",
+    "description": "Lancez un trou noir de magie gravitationelle à portée de 18m, a l’impact, le trou noir attire toutes les créatures à 5m a son épicentre et explose infligeant de lourds dégâts."
+   },
+   {
+    "name": "Liens sanglants",
+    "character": "arios-von-nosferatus",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "Projetez des liens de sang sur une créature à 10 m. La cible est Immobilisée pendant 1 round.\n\nVous pouvez utiliser vos liens pour vous attirer jusqu'à la cible. Vous pouvez également les accrocher à "
+   },
+   {
+    "name": "Qui est-ce ?",
+    "character": "azella",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "Plongez sur un groupe et créer la confusion en déguisant tout le monde alternant les apparances des gens pour les échanger entre eux. (Dans un cercle de 5m de diametre). Les créatures doivent performe"
+   }
+  ],
+  "soft-control/bonus": [
+   {
+    "name": "Enochian",
+    "character": "afreaux-shaufeois",
+    "color": "spade",
+    "incantation": "esprit",
+    "description": "Ciblez une créature à portée avec une malédiction : celle-ci subit quelques dégâts et devient Maudite. Elle a désavantage à tous ses jets pendant 1 round."
+   },
+   {
+    "name": "Spirit, HELP!",
+    "character": "anain-proviste",
+    "color": "spade",
+    "incantation": "esprit",
+    "description": "Utilisez votre concentration pour que casper provoque les ennemis a 5m autour de vous. Confere désavantage aux ennemies provoqués, et avantage contre les ennemis provoquées qui vous ont attaqué."
+   },
+   {
+    "name": "Secousse Tellurique",
+    "character": "anain-proviste",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "projetez une onde de choc dans un cone de 4m repoussant les ennemis de 4m."
+   },
+   {
+    "name": "Valse écarlate",
+    "character": "arios-von-nosferatus",
+    "color": "heart",
+    "incantation": "agilite",
+    "description": "Double votre Mouvement, donne Avantage aux jets d'Acrobaties et Désavantage aux attaques contre vous. Utilisez votre concentration pour un maximum de 5 rounds. Si on vous attaque dans cette forme, vou"
+   }
+  ],
+  "soft-control/reaction": [
+   {
+    "name": "Erase",
+    "character": "afreaux-shaufeois",
+    "color": "heart",
+    "incantation": "esprit",
+    "description": "En réaction a une attaque, naviguez entre les réalités pour faire rater l’attaque (1/2 dégâts si AOE). Si vous êtes à l’intérieur de Leyline, votre disparition aveugle dans votre zone de contrôle."
+   },
+   {
+    "name": "Between the lines",
+    "character": "afreaux-shaufeois",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "En réaction, faites surgir de Leyline une aura de peur qui fait toutes les créatures à 5m de rayon les faisant fuir de la moitié de leur vitesse de déplacement et les apeurant. Si en réaction a une at"
+   },
+   {
+    "name": "Altération sanguine",
+    "character": "arios-von-nosferatus",
+    "color": "spade",
+    "incantation": "esprit",
+    "description": "En réaction à une créature blessée, fluidifiez son sang pour provoquer une Hémorragie ou coagulez-le pour la Ralentir.\nFluidifier: la créature subit Mod esprit dégâts par mètre parcouru durant le roun"
+   },
+   {
+    "name": "Shadehunter",
+    "character": "baurgalmir-volmerkekya",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "En réaction a une attaque d’une créature adverse, votre hibou fonce lui picorer les yeux et l’aveugle avant l’attaque lui donnant désavantage. La créature reste aveuglée pendant 1 round et subit quelq"
+   }
+  ],
+  "special/action": [
+   {
+    "name": "Enchaînement sanglant",
+    "character": "arios-von-nosferatus",
+    "color": "diamond",
+    "incantation": "agilite",
+    "description": "Attaquez jusqu'à 3 créatures différentes en bondissant de l'une à l'autre. Les créatures doivent etre à un maximum de 5m.\nSi Valse écarlate est active, la portée devient 10m et vous faites des dégâts "
+   },
+   {
+    "name": "Qui est-ce ?",
+    "character": "azella",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "Plongez sur un groupe et créer la confusion en déguisant tout le monde alternant les apparances des gens pour les échanger entre eux. (Dans un cercle de 5m de diametre). Les créatures doivent performe"
+   },
+   {
+    "name": "Échange vital",
+    "character": "kal-sgeil",
+    "color": "heart",
+    "incantation": "esprit",
+    "description": "Choisissez : vous infliger des dégâts pour soigner les créatures dans un rayon de 5 m autour de vous: infligez vous votre valeur brute mod esprit d6 et soignez de 3 mod esprit d6 autour de vous.\nou bl"
+   },
+   {
+    "name": "Ping",
+    "character": "rene-decartes",
+    "color": "diamond",
+    "incantation": "esprit",
+    "description": "Vous infligez à une créature une intense sensation de torture psychique, lui causant des dégâts psychiques.\n\nLes dégâts dépendent de la valeur de vos cartes bloquées.\n\nValeur = (Valeur Blackjack / 5) "
+   }
+  ],
+  "special/bonus": [
+   {
+    "name": "Agrippement ensanglanté",
+    "character": "arios-von-nosferatus",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "Créez une main de sang qui est liée à vous et que vous pouvez déplacer dans un rayon de 7m. Utilisez votre concentration pour maintenir cette main jusqu'à 5 rounds. La main peut attaquer en bonus acti"
+   },
+   {
+    "name": "Double émotionnel",
+    "character": "kal-sgeil",
+    "color": "spade",
+    "incantation": "esprit",
+    "description": "Invoquez un double nécessitant votre concentration. Le double possède les deux émotions complémentaires : motrice et réactionnaire. Lorsque vous changez d’émotion, il reste toujours complémentaire à v"
+   },
+   {
+    "name": "Le Pacte",
+    "character": "willow",
+    "color": "spade",
+    "incantation": "esprit",
+    "description": "Faites un pacte avec une créature alliée ou ennemie. Echangez une de vos capacités avec celle de la cible.\nEn cas de créature alliée, vous echangez une de vos capacité avec l'une des siennes. Si des e"
+   },
+   {
+    "name": "Draftgänger",
+    "character": "zahaar",
+    "color": "spade",
+    "incantation": "esprit",
+    "description": "Créez une distortion, de celle-ci et de toutes les autres sort un clone\n\n(max mod Esprit) qui durent 2 rounds. Vous pouvez sur le moment et a chaque\n\ndébut de tour, echanger votre position avec l’un d"
+   }
+  ],
+  "special/reaction": [
+   {
+    "name": "Wallahma’ana",
+    "character": "brah-him",
+    "color": "spade",
+    "incantation": "esprit",
+    "description": "Créez un clone dans votre portée qui trompe les ennemis échouant un jet de sauvegarde, le clone dure un tour. Vous pouvez utiliser votre réaction pour échanger avec ce clone."
+   },
+   {
+    "name": "Mirage refraction",
+    "character": "caspian",
+    "color": "heart",
+    "incantation": "agilite",
+    "description": "En réaction, profitez de la confusion pour echanger de position avec l’un de vos mirage, le mirage peut prendre une attaque a votre place. Vous prennez la moitié des dégâts si AOE."
+   },
+   {
+    "name": "Substitution",
+    "character": "felix",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "Vous créez une chambre sphérique de 18 mètres autour de vous. À l’intérieur, vous pouvez échanger instantanément la position de deux créatures ou objets. Vous pouvez choisir d’utiliser votre concentra"
+   },
+   {
+    "name": "Coup de théatre",
+    "character": "willow",
+    "color": "heart",
+    "incantation": "esprit",
+    "description": "-En Réaction, Vous pouvez echanger votre position avec un spectre.\n\nCette téléportation peut être utilisée pour éviter une attaque en faisant en sorte que le spectre la prenne à votre place, si AOE vo"
+   }
+  ],
+  "summon/action": [
+   {
+    "name": "Putréfaction sporifique",
+    "character": "agaric",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "Tu invoques un gros champignon qui explose et libère un gaz nauséabond sur 5 m de rayon. Les créatures à l’intérieur sont aveuglées et le terrain devient difficile. L’explosion fait fuir les personnes"
+   },
+   {
+    "name": "Sporelynx",
+    "character": "agaric",
+    "color": "spade",
+    "incantation": "esprit",
+    "description": "Tu invoques un lynx fongique de 50 PV et 15 m de déplacement, capable de devenir invisible. Il possède une morsure infligeant 2d10 dégâts, un bond de 6 m, et partage sa vision avec toi, t’accordant l’"
+   },
+   {
+    "name": "Kamykose",
+    "character": "agaric",
+    "color": "diamond",
+    "incantation": "esprit",
+    "description": "Pour chaque zone de 2 m² infectée par ta mycose, tu invoques un Kamyconide difforme : petite créature fongique grotesque (7 PV, déplacement 9 m). Chaque Kamyconide peut mordre (Mod Esprit D6dégâts et "
+   },
+   {
+    "name": "Halo de lumière",
+    "character": "aiden-grim",
+    "color": "heart",
+    "incantation": "esprit",
+    "description": "Invoquez une lumière radiante soignant toutes les créatures alliées dans un rayon de 3 m autour de vous d’un montant égal à 3 × Mod Esprit d6."
+   }
+  ],
+  "summon/bonus": [
+   {
+    "name": "Rebuttal",
+    "character": "afreaux-shaufeois",
+    "color": "heart",
+    "incantation": "esprit",
+    "description": "Invoquez un bouclier arcanique de points de vie temporaires sur vous même. À 0 points de vie temporaires, le bouclier explose dans votre zone de contrôle et inflige des dégâts arcaniques."
+   },
+   {
+    "name": "Leyline",
+    "character": "afreaux-shaufeois",
+    "color": "heart",
+    "incantation": "esprit",
+    "description": "Invoquez Leyline, une rune de 3m de diamètre. Quand vous êtes à l’intérieur, vous pouvez lancer n’importe quelle capacité en réaction ou bonus action quelque soit son coût en actions. Vous pouvez la d"
+   },
+   {
+    "name": "Transpose",
+    "character": "afreaux-shaufeois",
+    "color": "spade",
+    "incantation": "esprit",
+    "description": "Naviguez entre les réalités, vous vous téléportez a un endroit a 18m. Si Leyline est invoquée, elle se téléporte avec vous au même endroit."
+   },
+   {
+    "name": "TchouTchou l’Eau",
+    "character": "aiden-grim",
+    "color": "spade",
+    "incantation": "esprit",
+    "description": "Faites déplacer une créature alliée dans un rayon de 8 m en créant un flux aqueux transportant la créature jusqu’à 10 m."
+   }
+  ],
+  "summon/reaction": [
+   {
+    "name": "Hoplà geiss !",
+    "character": "agaric",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "Tu invoques un champignon de 2 m de diamètre qui projette les créatures situées en dessous de 5 m en hauteur. Il peut servir de surface de rebond pour des projectiles alliés ou de bouclier pour bloque"
+   },
+   {
+    "name": "Dôme de Cristal",
+    "character": "aiden-grim",
+    "color": "heart",
+    "incantation": "esprit",
+    "description": "Protégez une créature alliée avec un bouclier instantané de glace annulant tous les dégâts subits."
+   },
+   {
+    "name": "Ô Flammy!",
+    "character": "aiden-grim",
+    "color": "spade",
+    "incantation": "esprit",
+    "description": "Invoquez un élémentaire de feu. Il se déplace de 9 m, possède 50 PV et agit chaque tour. Il explose à sa mort ou si vous utilisez votre réaction."
+   },
+   {
+    "name": "Champ d’Inertie",
+    "character": "amethyste",
+    "color": "heart",
+    "incantation": "esprit",
+    "description": "Invoquez un bouclier de champ gravitationnel vous octroyant, à vous ou à la personne que vous ciblez à 10 m, 30 points de vie temporaires."
+   }
+  ],
+  "zone/action": [
+   {
+    "name": "Polyglot",
+    "character": "afreaux-shaufeois",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "Déchaine la foudre arcanique sur un point, toute créature autour de ce point dans un diamètre de 5m subit quelques dégâts et se voit paralysée."
+   },
+   {
+    "name": "Champipouf",
+    "character": "agaric",
+    "color": "diamond",
+    "incantation": "esprit",
+    "description": "Tu lances un champignon explosif jusqu’à 18 m. À l’impact, il crée une zone empoisonnée de 5 m de rayon. Toute créature dans l’AOE subit des dégâts de poison."
+   },
+   {
+    "name": "Putréfaction sporifique",
+    "character": "agaric",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "Tu invoques un gros champignon qui explose et libère un gaz nauséabond sur 5 m de rayon. Les créatures à l’intérieur sont aveuglées et le terrain devient difficile. L’explosion fait fuir les personnes"
+   },
+   {
+    "name": "Bad trip",
+    "character": "agaric",
+    "color": "spade",
+    "incantation": "esprit",
+    "description": "Tu consumes un champignon et expires un nuage violet dans un cône de 9 m. Les créatures ratant leur sauvegarde sombrent en hystérie et attaquent la personne la plus proche."
+   }
+  ],
+  "zone/bonus": [
+   {
+    "name": "Rebuttal",
+    "character": "afreaux-shaufeois",
+    "color": "heart",
+    "incantation": "esprit",
+    "description": "Invoquez un bouclier arcanique de points de vie temporaires sur vous même. À 0 points de vie temporaires, le bouclier explose dans votre zone de contrôle et inflige des dégâts arcaniques."
+   },
+   {
+    "name": "TchouTchou l’Eau",
+    "character": "aiden-grim",
+    "color": "spade",
+    "incantation": "esprit",
+    "description": "Faites déplacer une créature alliée dans un rayon de 8 m en créant un flux aqueux transportant la créature jusqu’à 10 m."
+   },
+   {
+    "name": "Spirit, HELP!",
+    "character": "anain-proviste",
+    "color": "spade",
+    "incantation": "esprit",
+    "description": "Utilisez votre concentration pour que casper provoque les ennemis a 5m autour de vous. Confere désavantage aux ennemies provoqués, et avantage contre les ennemis provoquées qui vous ont attaqué."
+   },
+   {
+    "name": "Secousse Tellurique",
+    "character": "anain-proviste",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "projetez une onde de choc dans un cone de 4m repoussant les ennemis de 4m."
+   }
+  ],
+  "zone/reaction": [
+   {
+    "name": "Erase",
+    "character": "afreaux-shaufeois",
+    "color": "heart",
+    "incantation": "esprit",
+    "description": "En réaction a une attaque, naviguez entre les réalités pour faire rater l’attaque (1/2 dégâts si AOE). Si vous êtes à l’intérieur de Leyline, votre disparition aveugle dans votre zone de contrôle."
+   },
+   {
+    "name": "Between the lines",
+    "character": "afreaux-shaufeois",
+    "color": "club",
+    "incantation": "esprit",
+    "description": "En réaction, faites surgir de Leyline une aura de peur qui fait toutes les créatures à 5m de rayon les faisant fuir de la moitié de leur vitesse de déplacement et les apeurant. Si en réaction a une at"
+   },
+   {
+    "name": "Ô Flammy!",
+    "character": "aiden-grim",
+    "color": "spade",
+    "incantation": "esprit",
+    "description": "Invoquez un élémentaire de feu. Il se déplace de 9 m, possède 50 PV et agit chaque tour. Il explose à sa mort ou si vous utilisez votre réaction."
+   },
+   {
+    "name": "Gelda’h",
+    "character": "brah-him",
+    "color": "spade",
+    "incantation": "esprit",
+    "description": "Utilisez votre concentration pour avoir une apparence humaine indéfiniment. En reprennant votre forme d’origine, vous appliquez un effet de frightened dans un cercle de 5m de rayon atours de vous pend"
+   }
+  ]
+ }
+}

@@ -26,7 +26,7 @@ function rich(value){
 /** Extract a plain title without exposing HTML in headings or attributes. */
 function plain(v){const t=document.createElement('template');t.innerHTML=rich(v);return t.content.textContent.trim();}
 /** Only generated local assets are allowed as image sources. */
-function picture(ref,cls=''){return typeof ref==='string'&&ref.startsWith('/assets/')?`<img class="${cls}" src="${escapeText(ref)}" alt="Illustration">`:'';}
+function picture(ref,cls=''){return typeof ref==='string'&&(ref.startsWith('/assets/')||ref.startsWith('/pictos/gi/'))?`<img class="${cls}" src="${escapeText(ref)}" alt="Illustration">`:'';}
 /** Construct a measured sheet block from generated safe markup. */
 function element(html){const t=document.createElement('template');t.innerHTML=html;return t.content.firstElementChild;}
 /** Render all supplied nested game values, including zero, with explicit labels. */
@@ -163,13 +163,14 @@ async function loadImages(c){
 }
 /** Public entry point also used by the browser regression audit. */
 async function renderSheet(c,blank=false){
-  await loadImages(c);
+  if(!c.isCreature||document.querySelector("#print-view").value==="cards")await loadImages(c);
   const cardMode=document.querySelector('#print-view').value==='cards';
   document.querySelector('#card-options').hidden=!cardMode;
   document.querySelector('#card-print-hint').hidden=!cardMode;
   const deck=cardMode?AbilityCards.render(c,{format:document.querySelector('#card-format').value,blank}):null;
   if(deck&&document.querySelector('#card-format').value!=='auto')document.querySelector('#card-format').value=deck.format;
-  const count=deck?deck.pages:layout(c,9,blank);
+  if(c.isCreature)document.querySelector('.npc-download').hidden=cardMode||blank;
+  const count=deck?deck.pages:c.isCreature?await creaturePreview(c,blank):layout(c,9,blank);
   document.body.dataset.view=cardMode?'cards':'sheet';
   if(deck)document.body.dataset.cardFormat=deck.format;
   activeCharacter=c;blankMode=blank;
@@ -178,6 +179,7 @@ async function renderSheet(c,blank=false){
   if(overflow)throw Error('A sheet exceeds the A4 page size.');
   document.title=`${plain(c.identity.nom)} — A4 sheet`;
   document.querySelector('#print-status').textContent=`${count} A4 sheets`;
+  if(c.isCreature&&!deck)document.querySelector('#print-status').textContent='1 A4 sheet';
   if(deck)document.querySelector('#print-status').textContent+=` · ${deck.format==='compact'?'9':'4'} cards / front`;
   document.querySelector('#print-button').disabled=count===0;
   const blankButton=document.querySelector('#blank-button');
@@ -200,6 +202,12 @@ document.querySelector('#blank-button').addEventListener('click',async()=>{
   finally{button.disabled=false;}
 });
 document.querySelector('#print-button').addEventListener('click',()=>window.print());
-if(!new URLSearchParams(location.search).has('audit'))fetch('/data/characters.json').then(r=>{if(!r.ok)throw Error('Catalogue unavailable');return r.json();}).then(data=>{
-  const id=new URLSearchParams(location.search).get('character');const c=data.find(c=>c.id===id);if(!c)throw Error('Character not found');return renderSheet(c);
+const creatureId=new URLSearchParams(location.search).get('creature');
+if(creatureId!==null){
+  loadCreature(creatureId).catch(error=>{
+    document.querySelector('#print-status').textContent=error.message;
+    document.body.dataset.error=error.message;
+  });
+}else if(!new URLSearchParams(location.search).has('audit'))fetch('/data/characters.json').then(r=>{if(!r.ok)throw Error('Catalogue unavailable');return r.json();}).then(data=>{
+  const id=new URLSearchParams(location.search).get('character');const c=data.find(c=>c.id===id);if(!c&&id)return loadCreature(id);if(!c)throw Error('Select a character or creature from the catalogue.');return renderSheet(c);
 }).catch(error=>{document.querySelector('#print-status').textContent=error.message;document.body.dataset.error=error.message;});

@@ -1,0 +1,110 @@
+{
+  "Source": "Cardenveil / SRD 5.1 (2014)",
+  "Type": "G Bête",
+  "HP": {
+    "Value": 103,
+    "Notes": ""
+  },
+  "AC": {
+    "Value": 1,
+    "Notes": "Armure passive Cardenveil"
+  },
+  "InitiativeModifier": 0,
+  "InitiativeAdvantage": false,
+  "Speed": [
+    "walk 13 m",
+    "climb 10 m"
+  ],
+  "Abilities": {
+    "Str": 20,
+    "Dex": 11,
+    "Int": 9,
+    "Cha": 8,
+    "Con": 0,
+    "Wis": 0
+  },
+  "DamageVulnerabilities": [],
+  "DamageResistances": [],
+  "DamageImmunities": [],
+  "ConditionImmunities": [],
+  "Saves": [],
+  "Skills": [
+    {
+      "Name": "Perception",
+      "Modifier": -2
+    }
+  ],
+  "Senses": [],
+  "Languages": [],
+  "Challenge": "Minor",
+  "Traits": [
+    {
+      "Name": "Seuil de Miss",
+      "Content": "1"
+    },
+    {
+      "Name": "Seuil de Critique",
+      "Content": "Maximum du dé DB; aucun critique sur VB."
+    },
+    {
+      "Name": "Ruptures legendaires (0/Day)",
+      "Content": ""
+    },
+    {
+      "Name": "Ressources",
+      "Content": "1 Actions, 0 Bonus Actions, 0 Reactions."
+    },
+    {
+      "Name": "Profil",
+      "Content": "Niveau 3; rang Minor; équivalent 0.55 PJ; Pioche (1)."
+    },
+    {
+      "Name": "Perception et zone de contrôle",
+      "Content": "Seuil de perception 9; zone de contrôle 2 m."
+    },
+    {
+      "Name": "Budget (notes MJ)",
+      "Content": "Vitalité 105 → 103 PV; offensif 11d6; unités A 11d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+    },
+    {
+      "Name": "Déplacements spéciaux",
+      "Content": "Escalade 10 m."
+    },
+    {
+      "Name": "Arme / attaque naturelle — Morsure",
+      "Content": "d8+7 Perçant; F (20); "
+    },
+    {
+      "Name": "Arme / attaque naturelle — Griffes",
+      "Content": "d8+7 Tranchant; F (20); "
+    },
+    {
+      "Name": "Odorat aiguisé",
+      "Content": "Avantage à la Perception fondée sur l’odorat."
+    }
+  ],
+  "Actions": [
+    {
+      "Name": "AT (0) — Morsure",
+      "Content": "3 DB Perçant (d8+7; critique 8). Portée 2 m."
+    },
+    {
+      "Name": "AT (0) — Griffes",
+      "Content": "3 DB Tranchant (d8+7; critique 8). Portée 2 m."
+    },
+    {
+      "Name": "R1 (2) — Morsure — renforcé",
+      "Content": "3.5 DB Perçant (d8+7; critique 8). Portée 2 m."
+    }
+  ],
+  "BonusActions": [],
+  "Reactions": [],
+  "LegendaryActions": [],
+  "MythicActions": [],
+  "Description": "Ours brun (Brown Bear). Niveau 3, Minor. Source SRD 5.1, CR 1. CONVERSION ÉDITORIALE V0.1.",
+  "Player": "",
+  "Version": "3.16.2",
+  "ImageURL": "",
+  "LastUpdateMs": 1797420387763,
+  "CustomFields": []
+}

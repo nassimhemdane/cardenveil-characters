@@ -1,0 +1,113 @@
+{
+  "Source": "Cardenveil / SRD 5.1 (2014)",
+  "Type": "G Vase",
+  "HP": {
+    "Value": 150,
+    "Notes": ""
+  },
+  "AC": {
+    "Value": 0,
+    "Notes": "Armure passive Cardenveil"
+  },
+  "InitiativeModifier": -2,
+  "InitiativeAdvantage": false,
+  "Speed": [
+    "walk 5 m"
+  ],
+  "Abilities": {
+    "Str": 24,
+    "Dex": 9,
+    "Int": 10,
+    "Cha": 6,
+    "Con": 0,
+    "Wis": 0
+  },
+  "DamageVulnerabilities": [],
+  "DamageResistances": [],
+  "DamageImmunities": [],
+  "ConditionImmunities": [
+    "Aveugle",
+    "Charme",
+    "Sourd",
+    "Fatigue",
+    "Effraye",
+    "ATerre"
+  ],
+  "Saves": [],
+  "Skills": [],
+  "Senses": [
+    "Perception aveugle 20 m (aveugle au-delà)"
+  ],
+  "Languages": [],
+  "Challenge": "Common",
+  "Traits": [
+    {
+      "Name": "Seuil de Miss",
+      "Content": "2"
+    },
+    {
+      "Name": "Seuil de Critique",
+      "Content": "Maximum du dé DB; aucun critique sur VB."
+    },
+    {
+      "Name": "Ruptures legendaires (0/Day)",
+      "Content": ""
+    },
+    {
+      "Name": "Ressources",
+      "Content": "1 Actions, 0 Bonus Actions, 0 Reactions."
+    },
+    {
+      "Name": "Profil",
+      "Content": "Niveau 4; rang Common; équivalent 0.8 PJ; Pioche (1)."
+    },
+    {
+      "Name": "Perception et zone de contrôle",
+      "Content": "Seuil de perception 10; zone de contrôle 2 m."
+    },
+    {
+      "Name": "Budget (notes MJ)",
+      "Content": "Vitalité 150 → 150 PV; offensif 16d6; unités A 16d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+    },
+    {
+      "Name": "Sens particuliers",
+      "Content": "Perception aveugle 20 m (aveugle au-delà)."
+    },
+    {
+      "Name": "Arme / attaque naturelle — Pseudopode",
+      "Content": "d8+10 Toxique; F (24); "
+    },
+    {
+      "Name": "Cube de gel",
+      "Content": "Occupe tout son espace. Entrer dans son espace déclenche Engloutissement avec désavantage; appliquer ses règles sans coût additionnel."
+    },
+    {
+      "Name": "Transparence",
+      "Content": "Immobile et n’ayant pas attaqué : Perception DC 15 pour le repérer; le traverser sans le voir surprend."
+    }
+  ],
+  "Actions": [
+    {
+      "Name": "AT (0) — Pseudopode",
+      "Content": "3.5 DB Toxique (d8+10; critique 8). Portée 2 m."
+    },
+    {
+      "Name": "N3 (9) — Engloutissement",
+      "Content": "Zone : déplacement jusqu’au mouvement. Acrobaties DC 9 : repousse la cible de 2 m sur un côté. Échec : cible engloutie, Immobilise et ne respire plus; suit le cube, couvert total depuis l’extérieur. Au début des 2 prochains rounds : 2d6 VB Toxique. Une action Athlétisme DC 24 permet de sortir; un allié à 2 m peut tenter le même jet, subit 2d6 VB Toxique. Max. 1 G ou 4 M."
+    },
+    {
+      "Name": "R1 (2) — Pseudopode — renforcé",
+      "Content": "5 DB Toxique (d8+10; critique 8). Portée 2 m."
+    }
+  ],
+  "BonusActions": [],
+  "Reactions": [],
+  "LegendaryActions": [],
+  "MythicActions": [],
+  "Description": "Cube gélatineux (Gelatinous Cube). Niveau 4, Common. Source SRD 5.1, CR 2. CONVERSION ÉDITORIALE V0.1.",
+  "Player": "",
+  "Version": "3.16.2",
+  "ImageURL": "",
+  "LastUpdateMs": 1797420387770,
+  "CustomFields": []
+}

@@ -1,0 +1,149 @@
+{
+  "Source": "Cardenveil / SRD 5.1 (2014)",
+  "Type": "TG Dragon",
+  "HP": {
+    "Value": 603,
+    "Notes": ""
+  },
+  "AC": {
+    "Value": 6,
+    "Notes": "Armure passive Cardenveil"
+  },
+  "InitiativeModifier": 0,
+  "InitiativeAdvantage": false,
+  "Speed": [
+    "walk 13 m",
+    "burrow 10 m",
+    "fly 27 m"
+  ],
+  "Abilities": {
+    "Str": 24,
+    "Dex": 10,
+    "Int": 16,
+    "Cha": 20,
+    "Con": 0,
+    "Wis": 0
+  },
+  "DamageVulnerabilities": [],
+  "DamageResistances": [],
+  "DamageImmunities": [
+    "Foudre"
+  ],
+  "ConditionImmunities": [],
+  "Saves": [],
+  "Skills": [
+    {
+      "Name": "Perception",
+      "Modifier": 6
+    },
+    {
+      "Name": "Discrétion",
+      "Modifier": 0
+    }
+  ],
+  "Senses": [
+    "Perception aveugle 20 m",
+    "Vision nocturne 40 m"
+  ],
+  "Languages": [
+    "Common",
+    "Draconic"
+  ],
+  "Challenge": "Boss",
+  "Traits": [
+    {
+      "Name": "Seuil de Miss",
+      "Content": "1"
+    },
+    {
+      "Name": "Seuil de Critique",
+      "Content": "Maximum du dé DB; aucun critique sur VB."
+    },
+    {
+      "Name": "Ruptures legendaires (3/Day)",
+      "Content": "1 2 3"
+    },
+    {
+      "Name": "Ressources",
+      "Content": "4 Actions, 2 Bonus Actions, 2 Reactions."
+    },
+    {
+      "Name": "Profil",
+      "Content": "Niveau 25; rang Boss; équivalent 4 PJ; Pioche (4)."
+    },
+    {
+      "Name": "Perception et zone de contrôle",
+      "Content": "Seuil de perception 13; zone de contrôle 5 m."
+    },
+    {
+      "Name": "Budget (notes MJ)",
+      "Content": "Vitalité 750 → 603 PV; offensif 80d6; unités A 14d6 / BA 6d6 / R 12d6 (pondération R 50%)."
+    },
+    {
+      "Name": "Déplacements spéciaux",
+      "Content": "Fouissement 10 m. Vol 27 m."
+    },
+    {
+      "Name": "Sens particuliers",
+      "Content": "Perception aveugle 20 m; Vision nocturne 40 m."
+    },
+    {
+      "Name": "Arme / attaque naturelle — Morsure",
+      "Content": "d12+15 Perçant; F (24); "
+    },
+    {
+      "Name": "Arme / attaque naturelle — Griffes",
+      "Content": "d10+15 Tranchant; F (24); "
+    },
+    {
+      "Name": "Arme / attaque naturelle — Queue / Coup de queue réflexe",
+      "Content": "d12+15 Contondant; F (24); "
+    }
+  ],
+  "Actions": [
+    {
+      "Name": "R1 (2) — Morsure",
+      "Content": "2 DB Perçant (d12+15; critique 12). + 3d6 VB Foudre. Portée 3 m."
+    },
+    {
+      "Name": "AT (0) — Griffes",
+      "Content": "2 DB Tranchant (d10+15; critique 10). Portée 2 m."
+    },
+    {
+      "Name": "AT (0) — Queue",
+      "Content": "2 DB Contondant (d12+15; critique 12). Portée 5 m."
+    },
+    {
+      "Name": "R3 (9) — Souffle de foudre",
+      "Content": "22d6 VB Foudre. Zone : ligne 27 m × 1,5 m. Acrobaties DC 24 : moitié des dégâts."
+    }
+  ],
+  "BonusActions": [
+    {
+      "Name": "N2 (5) — Présence terrifiante",
+      "Content": "Ennemis choisis à 20 m conscients de sa présence : Perspicacité DC 20 ou Effraye 1 round. Nouveau jet en fin de tour; réussite ou fin de l’effet : immunité 24 h."
+    },
+    {
+      "Name": "N2 (5) — Battement d’ailes",
+      "Content": "4d6 VB Contondant. Zone : rayon 3 m. Acrobaties DC 10 : annule dégâts et ATerre. Échec : ATerre; le dragon peut ensuite voler sur la moitié de son déplacement."
+    },
+    {
+      "Name": "N1 (2) — Détection",
+      "Content": "Effectue un jet de Perception."
+    }
+  ],
+  "Reactions": [
+    {
+      "Name": "AT (0) — Coup de queue réflexe",
+      "Content": "1.5 DB Contondant (d12+15; critique 12). Portée 5 m. Quand une créature à portée termine une action ou se déplace hors de la zone de contrôle."
+    }
+  ],
+  "LegendaryActions": [],
+  "MythicActions": [],
+  "Description": "Dragon bleu adulte (Adult Blue Dragon). Niveau 25, Boss. Source SRD 5.1, CR 16. CONVERSION ÉDITORIALE V0.1.",
+  "Player": "",
+  "Version": "3.16.2",
+  "ImageURL": "",
+  "LastUpdateMs": 1797420387757,
+  "CustomFields": []
+}

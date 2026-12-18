@@ -1,14 +1,12 @@
 """Verify that character pages expose real sheet content without executing JavaScript."""
 
-import functools
 import importlib
+import os
 import json
 import re
 import shutil
 import subprocess
-import threading
 from html.parser import HTMLParser
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import pytest
@@ -77,6 +75,12 @@ def generator(monkeypatch):
 def test_all_character_pages_contain_visible_content(generator, monkeypatch, tmp_path):
     """Build all archives in isolation and verify their HTML plus hydration payloads."""
     build = importlib.import_module("build")
+    # The bilingual publisher also reads the site's hand-maintained HTML shells.
+    for relative in ['index.html', 'print.html', 'gm/index.html',
+                     *importlib.import_module('localization').SCRIPTS]:
+        target = tmp_path / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / 'web/public' / relative, target)
     for name, directory in {
         "PUBLIC": tmp_path,
         "DATA": tmp_path / "data",
@@ -155,58 +159,16 @@ def test_reject_path_traversal(generator):
 
 
 def test_static_routes_in_browser(tmp_path):
-    """Check direct hydration, legacy links and real catalogue anchors in Chromium."""
-    browser = next(
-        (
-            str(p)
-            for p in [
-                Path("C:/Program Files/Google/Chrome/Application/chrome.exe"),
-                Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"),
-            ]
-            if p.is_file()
-        ),
-        shutil.which("chromium"),
-    )
-    public = ROOT / "web/public"
-    if not browser or not (public / "personnages/zotaru/index.html").is_file():
-        pytest.skip("Build the catalogue and install Chromium for route checks")
-    server = ThreadingHTTPServer(
-        ("127.0.0.1", 0), functools.partial(SimpleHTTPRequestHandler, directory=str(public))
-    )
-    threading.Thread(target=server.serve_forever, daemon=True).start()
-    try:
-        for index, route in enumerate(
-            [
-                "/personnages/zotaru/",
-                "/?character=zotaru&tab=narrative",
-                "/",
-            ]
-        ):
-            result = subprocess.run(
-                [
-                    browser,
-                    "--headless",
-                    "--disable-gpu",
-                    "--no-first-run",
-                    f"--user-data-dir={tmp_path / str(index)}",
-                    "--virtual-time-budget=10000",
-                    "--dump-dom",
-                    f"http://127.0.0.1:{server.server_port}{route}",
-                ],
-                capture_output=True,
-                encoding="utf-8",
-                errors="replace",
-                timeout=60,
-            )
-            assert result.returncode == 0, result.stderr[-1000:]
-            if route == "/":
-                assert 'class="character-link" href="/personnages/zotaru/"' in result.stdout
-            else:
-                assert 'class="hero"' in result.stdout
-                assert 'data-tab="abilities"' in result.stdout
-                assert "Zotaru" in result.stdout
-                if "narrative" in route:
-                    assert 'data-tab="narrative" class="active"' in result.stdout
-    finally:
-        server.shutdown()
-        server.server_close()
+    """Use the same CDP browser harness as the interactive app on Windows."""
+    browser = next((str(p) for p in [
+        Path("C:/Program Files/Google/Chrome/Application/chrome.exe"),
+        Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"),
+    ] if p.is_file()), shutil.which("chromium"))
+    node = shutil.which("node")
+    if not browser or not node or not (ROOT / "web/public/personnages/zotaru/index.html").is_file():
+        pytest.skip("Build the catalogue and install Node/Chromium for route checks")
+    result = subprocess.run([node, str(ROOT / "web/atelier-app/tests/static-routes-browser.mjs")],
+                            cwd=ROOT, env={**os.environ, "CHROME_PATH": browser},
+                            capture_output=True, encoding="utf-8", errors="replace", timeout=90)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "PASS:" in result.stdout

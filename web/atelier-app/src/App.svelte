@@ -1,8 +1,14 @@
 <script>
+  import {choosePayment} from './initiativeHand.js';
+  import menuTemplate from '../../navigation.html?raw';
+  import '../../navigation.css';
+  const siteMenu = menuTemplate.replace('__CURRENT__', '/atelier/')
+    .replace('href="/atelier/"', 'href="/atelier/" aria-current="page"');
   import { onMount } from 'svelte';
   import CharacterSheet from './vendor/CharacterSheet.svelte';
   import PluginHand from './PluginHand.svelte';
   import DiceOverlay from './DiceOverlay.svelte';
+  import InitiativeOverlay from './InitiativeOverlay.svelte';
   import CompactBubble from './CompactBubble.svelte';
   import VirtualTable from './VirtualTable.svelte';
   import {roll3D} from './diceService.js';
@@ -20,12 +26,64 @@
   let selectedCard = $derived(player ? [...player.hand, ...player.crystallized].find(c => c.id === selected) : null);
   let pendingExchange = $derived(game?.pendingExchanges?.[0]);
   let sequence = Promise.resolve();
+  const cardsOnly=new URLSearchParams(location.search).has('cardsOnly');
+  // Limit this view only, including any race and spirit bonuses.
+  let initiativeLimit=$state(6);
+  const receipts = new Map();
+  onMount(()=>{
+    if(!cardsOnly)return;
+    const listen = event=>{
+      if(event.origin!==location.origin || event.source!==parent)return;
+      const {type,limit,amount,color,paymentId}=event.data||{};
+      if(type==='initiative-limit' && Number.isInteger(limit) && limit>0 && limit<=52) initiativeLimit=limit;
+      if(!game || !paymentId || offline)return;
+      if(type==='initiative-pay'){
+        const cards=choosePayment(player,amount,color);
+        if(!cards.length){
+          parent.postMessage({type:'initiative-paid',message:'Cartes insuffisantes'},location.origin);
+          return;
+        }
+        let next=JSON.parse(JSON.stringify(game));
+        for(const card of cards)next=reduce(next,{type:'DISCARD',cardId:card.id});
+        if(next.players[ACTOR].hand.length!==player.hand.length-cards.length)return;
+        receipts.set(paymentId,JSON.parse(JSON.stringify(cards)));
+        if(receipts.size>100)receipts.delete(receipts.keys().next().value);
+        persist(next);
+        parent.postMessage({type:'initiative-paid',message:cards.map(c=>c.value+c.suit).join(' ')},location.origin);
+      }
+      if(type==='initiative-refund' && receipts.has(paymentId)){
+        const next=JSON.parse(JSON.stringify(game));
+        for(const card of receipts.get(paymentId)){
+          const i=next.discard.findIndex(c=>c.id===card.id);
+          if(i>=0)next.players[ACTOR].hand.push(...next.discard.splice(i,1));
+        }
+        receipts.delete(paymentId);
+        persist(next);
+      }
+    };
+    window.addEventListener('message',listen);
+    return ()=>window.removeEventListener('message',listen);
+  });
+  function initiativePlayer(p){
+    return {...p,maxHandSize:initiativeLimit-(handCap(p)-(p.maxHandSize??3))};
+  }
   let handVisible=$state(false),compactEnabled=$state(false);
+  let initiativeVisible=$state(false);
+  function setInitiativeVisible(visible){initiativeVisible=visible;try{localStorage.setItem('cardenveil-atelier-initiative-overlay',String(visible));}catch{}}
   let panelOrder=$state(['sheet','map','mj','history']), draggedPanel=$state(''), panelDropTarget=$state(null);
   let dockNode=$state(null),dockHeight=$state(0);
   let headerNode=$state(null),navBottom=$state(72);
   $effect(()=>{const node=headerNode;if(!node)return;const update=()=>navBottom=Math.max(0,node.getBoundingClientRect().bottom);update();const observer=new ResizeObserver(update);observer.observe(node);window.addEventListener('scroll',update,{passive:true});return()=>{observer.disconnect();window.removeEventListener('scroll',update);};});
   $effect(()=>{const node=dockNode;if(!node){dockHeight=0;return;}const update=()=>dockHeight=node.getBoundingClientRect().height;update();const observer=new ResizeObserver(update);observer.observe(node);return()=>observer.disconnect();});
+  $effect(()=>{
+    if(!cardsOnly || !dockNode)return;
+    const dock=dockNode;
+    const send=()=>window.parent.postMessage({type:'atelier-hand-height',height:Math.ceil(dock.getBoundingClientRect().height),folded},location.origin);
+    const observer=new ResizeObserver(send);
+    observer.observe(dock);
+    send();
+    return ()=>observer.disconnect();
+  });
   const tokenNames = {force:'Force',agilite:'Agilité',esprit:'Esprit',social:'Social'};
   const combatNames = {force:'Double frappe',agilite:'Courber',esprit:'Réverbération',social:'Attaque alliée'};
   function panelDragOver(event,target){event.preventDefault();const summary=event.currentTarget.querySelector(':scope>summary'),rect=(summary||event.currentTarget).getBoundingClientRect();panelDropTarget={id:target,after:event.clientY>rect.top+rect.height/2};}
@@ -38,7 +96,14 @@
   }
   function dispatch(action) {
     if (offline || !game) return;
-    const next = reduce(JSON.parse(JSON.stringify(game)), action);
+    const copy=JSON.parse(JSON.stringify(game));
+    if(cardsOnly) copy.players[ACTOR]=initiativePlayer(copy.players[ACTOR]);
+    const next = reduce(copy, action);
+    if(cardsOnly){
+      const updated=next.players[ACTOR];
+      if(updated.hand.length>initiativeLimit && updated.hand.length>player.hand.length)return;
+      updated.maxHandSize=player.maxHandSize;
+    }
     if (JSON.stringify(next) === JSON.stringify(game)) { error = 'Action indisponible : vérifiez les cartes, les jetons et la limite de main.'; return; }
     error = ''; persist(next);
   }
@@ -58,6 +123,8 @@
     persist(next);
   }
   onMount(() => {
+    if(cardsOnly){handVisible=true;folded=true;document.documentElement.classList.add('atelier-cards-only');}
+    try { initiativeVisible=localStorage.getItem('cardenveil-atelier-initiative-overlay')==='true'; } catch {}
     let disposed = false;
     try { const stored=JSON.parse(localStorage.getItem('cardenveil-atelier-panel-order')); if(Array.isArray(stored)&&stored.length===4)panelOrder=stored; } catch {}
     const onOffline = () => offline = true, onOnline = () => offline = false;
@@ -65,6 +132,13 @@
     const clearPanelDrag = () => document.querySelectorAll('.page-accordion.drop-before,.page-accordion.drop-after').forEach(node=>node.classList.remove('drop-before','drop-after'));
     window.addEventListener('offline',onOffline); window.addEventListener('online',onOnline);
     document.addEventListener('dragover',onPanelDrag);document.addEventListener('dragend',clearPanelDrag);document.addEventListener('drop',clearPanelDrag);
+    const rollChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('cardenveil-rolls') : null;
+    if (rollChannel) rollChannel.onmessage = async event => {
+      const data=event.data;
+      if(data?.type!=='ROLL'||!Array.isArray(data.rolls)||!data.rolls.length)return;
+      try { await roll3D({label:data.label||'Jet Initiative',formula:data.formula||'',rolls:data.rolls,diceTypes:data.diceTypes,total:Number(data.total)||0,playerId:'initiative'}); }
+      catch(e) { error=`Jet Initiative non affiché : ${e.message}`; }
+    };
     const off = listen('sheet', row => { const old = sheet; applySheet(row, old); });
     (async () => {
       try {
@@ -78,7 +152,7 @@
         if (requested) { await loadCatalogue(); catalogueId = requested; await openCatalogueCharacter(); }
       } catch(e) { error = `Impossible d'ouvrir la sauvegarde locale : ${e.message}`; }
     })();
-    return () => { disposed = true; off(); window.removeEventListener('offline',onOffline); window.removeEventListener('online',onOnline);document.removeEventListener('dragover',onPanelDrag);document.removeEventListener('dragend',clearPanelDrag);document.removeEventListener('drop',clearPanelDrag); };
+    return () => { disposed = true; off(); rollChannel?.close(); window.removeEventListener('offline',onOffline); window.removeEventListener('online',onOnline);document.removeEventListener('dragover',onPanelDrag);document.removeEventListener('dragend',clearPanelDrag);document.removeEventListener('drop',clearPanelDrag); };
   });
   async function loadCatalogue() {
     if (catalogue.length) return;
@@ -140,8 +214,9 @@
   }
 </script>
 
-<header bind:this={headerNode} class="sandbox-header"><a class="brand" href="/">CARDENVEIL</a><nav aria-label="Navigation principale"><a href="/">Personnages</a><a href="/statistiques/">Statistiques</a><a href="/regles/">Règles & docs</a><a href="/atelier/" aria-current="page">Atelier</a><a href="/gm/">Agent MJ</a></nav></header>
+<header bind:this={headerNode} class="sandbox-header" id="cv-navigation">{@html siteMenu}</header>
 <main class="sandbox">
+  <details class="target-accordion"><summary><strong>Options d’affichage</strong></summary><div class="target-content"><label><input type="checkbox" checked={initiativeVisible} onchange={event=>setInitiativeVisible(event.currentTarget.checked)}> Afficher la vue joueurs Initiative en superposition</label></div></details>
   {#if error}<div class="notice error" role="alert">{error}<button onclick={() => error = ''} aria-label="Fermer le message">×</button></div>{/if}
   {#if offline}<div class="notice" role="status">Vous êtes hors connexion. La dernière main est conservée ; les commandes reprendront au retour du réseau.</div>{/if}
   {#if !ready}<p role="status">{error ? 'Le stockage du navigateur doit être autorisé pour ouvrir l’Atelier.' : 'Ouverture de l’Atelier…'}</p>{:else}
@@ -166,10 +241,12 @@
   {/if}
 </main>
 {#if ready && handVisible}
-<div bind:this={dockNode} class="hand-dock" class:is-folded={folded} aria-label="Main flottante"><PluginHand disabled={offline} {player} {game} {selected} {folded} {pick} {dispatch} onfold={() => folded=!folded} onreplace={()=>{replace=true;drawer=true;}} onexchange={beginExchange} ontoken={(key,mode)=>{if(mode==='combat')dispatch({type:'SPEND_TOKEN',token:key});else if(key==='social')beginExchange();else if(key==='agilite'){agility=true;if(!selectedCard)error='Sélectionnez une carte pour choisir une enseigne.';}else dispatch({type:key==='force'?'DRAW_FORCE':'USE_ESPRIT'});}} onreorder={(fromId,toId)=>{const from=player.hand.findIndex(c=>c.id===fromId),to=player.hand.findIndex(c=>c.id===toId);if(from<0||to<0||from===to)return;const next=JSON.parse(JSON.stringify(game));const [card]=next.players[ACTOR].hand.splice(from,1);next.players[ACTOR].hand.splice(to,0,card);persist(next);}} /></div>
+<div bind:this={dockNode} class="hand-dock" class:is-folded={folded} aria-label="Main flottante"><PluginHand disabled={offline} player={cardsOnly?initiativePlayer(player):player} {game} {selected} {folded} {pick} {dispatch} onfold={() => folded=!folded} ontoken={(key,mode)=>{if(mode==='combat')dispatch({type:'SPEND_TOKEN',token:key});else if(key==='social')beginExchange();else if(key==='agilite'){agility=true;if(!selectedCard)error='Sélectionnez une carte pour choisir une enseigne.';}else dispatch({type:key==='force'?'DRAW_FORCE':'USE_ESPRIT'});}} onreorder={(fromId,toId)=>{const from=player.hand.findIndex(c=>c.id===fromId),to=player.hand.findIndex(c=>c.id===toId);if(from<0||to<0||from===to)return;const next=JSON.parse(JSON.stringify(game));const [card]=next.players[ACTOR].hand.splice(from,1);next.players[ACTOR].hand.splice(to,0,card);persist(next);}} /></div>
 {/if}
 {#if ready}<nav class="edge-tools" aria-label="Outils flottants">
+  <button style={`left:12px;right:auto;top:${navBottom+12}px`} class="edge-toggle initiative-toggle" aria-label={initiativeVisible?'Masquer Initiative':'Afficher Initiative'} title={initiativeVisible?'Masquer Initiative':'Afficher Initiative'} aria-pressed={initiativeVisible} aria-expanded={initiativeVisible} aria-controls="initiative-player-panel" onclick={()=>setInitiativeVisible(!initiativeVisible)}><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 3v18M3 9h18M3 15h18M12 6h5M12 12h5M12 18h5"/></svg></button>
   <button style={`bottom:${handVisible?dockHeight+24:20}px`} class="edge-toggle hand-toggle" aria-label={handVisible?'Masquer la main':'Afficher la main'} title={handVisible?'Masquer la main':'Afficher la main'} aria-pressed={handVisible} onclick={()=>handVisible=!handVisible}><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="8" y="5" width="12" height="16" rx="2"/><path d="M6 18 2 4a2 2 0 0 1 1.4-2.4L12 0"/><path d="m14 9 3 3-3 3-3-3z"/></svg></button>
   <button style={`top:${navBottom+12}px`} class="edge-toggle compact-toggle" aria-label={compactEnabled?'Masquer le compact':'Afficher le compact'} title={compactEnabled?'Masquer le compact':'Afficher le compact'} aria-pressed={compactEnabled} onclick={()=>compactEnabled=!compactEnabled}><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="8" r="2.5"/><path d="M8 15c0-4 8-4 8 0M8 18h8"/></svg></button>
 </nav><CompactBubble enabled={compactEnabled} onAction={dispatch} />{/if}
 <DiceOverlay />
+{#if initiativeVisible}<InitiativeOverlay top={navBottom+12} onclose={()=>setInitiativeVisible(false)} />{/if}

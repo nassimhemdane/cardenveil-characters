@@ -1,0 +1,127 @@
+{
+  "Source": "Cardenveil / SRD 5.1 (2014)",
+  "Type": "G Vase",
+  "HP": {
+    "Value": 150,
+    "Notes": ""
+  },
+  "AC": {
+    "Value": 0,
+    "Notes": "Armure passive Cardenveil"
+  },
+  "InitiativeModifier": 2,
+  "InitiativeAdvantage": false,
+  "Speed": [
+    "walk 7 m",
+    "climb 7 m"
+  ],
+  "Abilities": {
+    "Str": 24,
+    "Dex": 13,
+    "Int": 9,
+    "Cha": 6,
+    "Con": 0,
+    "Wis": 0
+  },
+  "DamageVulnerabilities": [],
+  "DamageResistances": [],
+  "DamageImmunities": [
+    "Toxique",
+    "Glace",
+    "Foudre",
+    "Tranchant"
+  ],
+  "ConditionImmunities": [
+    "Aveugle",
+    "Charme",
+    "Fatigue",
+    "Effraye",
+    "ATerre"
+  ],
+  "Saves": [],
+  "Skills": [],
+  "Senses": [
+    "Perception aveugle 20 m (aveugle au-delà)"
+  ],
+  "Languages": [],
+  "Challenge": "Common",
+  "Traits": [
+    {
+      "Name": "Seuil de Miss",
+      "Content": "1"
+    },
+    {
+      "Name": "Seuil de Critique",
+      "Content": "Maximum du dé DB; aucun critique sur VB."
+    },
+    {
+      "Name": "Ruptures legendaires (0/Day)",
+      "Content": ""
+    },
+    {
+      "Name": "Ressources",
+      "Content": "1 Actions, 0 Bonus Actions, 1 Reactions."
+    },
+    {
+      "Name": "Profil",
+      "Content": "Niveau 7; rang Common; équivalent 1.15 PJ; Pioche (1)."
+    },
+    {
+      "Name": "Perception et zone de contrôle",
+      "Content": "Seuil de perception 9; zone de contrôle 2 m."
+    },
+    {
+      "Name": "Budget (notes MJ)",
+      "Content": "Vitalité 215 → 150 PV; offensif 23d6; unités A 19.55d6 / BA 0d6 / R 6.9d6 (pondération R 50%)."
+    },
+    {
+      "Name": "Déplacements spéciaux",
+      "Content": "Escalade 7 m."
+    },
+    {
+      "Name": "Sens particuliers",
+      "Content": "Perception aveugle 20 m (aveugle au-delà)."
+    },
+    {
+      "Name": "Arme / attaque naturelle — Pseudopode corrosif",
+      "Content": "d8+10 Toxique; F (24); "
+    },
+    {
+      "Name": "Amorphe",
+      "Content": "Se faufile dans des interstices de 3 cm sans pénalité."
+    },
+    {
+      "Name": "Escalade arachnéenne",
+      "Content": "Escalade les surfaces difficiles et plafonds sans jet."
+    },
+    {
+      "Name": "Corrosion",
+      "Content": "Contact ou coup de mêlée à 2 m : 1d6 VB Toxique; arme non magique en bois ou métal : -1 aux dégâts permanent (détruite à -5). Munitions non magiques détruites. Dissout 5 cm de bois ou métal non magique par round."
+    }
+  ],
+  "Actions": [
+    {
+      "Name": "AT (0) — Pseudopode corrosif — attaque simple",
+      "Content": "4 DB Toxique (d8+10; critique 8). Portée 2 m."
+    },
+    {
+      "Name": "R1 (2) — Pseudopode corrosif",
+      "Content": "5 DB Toxique (d8+10; critique 8). Portée 2 m. Armure non magique de la cible : Armure -1 permanent; détruite à 0."
+    }
+  ],
+  "BonusActions": [],
+  "Reactions": [
+    {
+      "Name": "AT (0) — Division",
+      "Content": "Quand subit Foudre ou Tranchant, taille M ou plus et au moins 10 PV : se divise en 2 poudings, chacun de taille inférieure et avec la moitié des PV actuels (arrondi inférieur)."
+    }
+  ],
+  "LegendaryActions": [],
+  "MythicActions": [],
+  "Description": "Pouding noir (Black Pudding). Niveau 7, Common. Source SRD 5.1, CR 4. CONVERSION ÉDITORIALE V0.1.",
+  "Player": "",
+  "Version": "3.16.2",
+  "ImageURL": "",
+  "LastUpdateMs": 1797420387762,
+  "CustomFields": []
+}

@@ -141,8 +141,8 @@ def document(title: str, body: str, extra: str = "", *, head: str = "", descript
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/static-sheet.css"></head><body>
 <header class="site-header"><a class="brand" href="/">CARDENVEIL</a>
-<nav><a href="/">Catalogue</a> <a href="/statistiques/">Statistiques</a> <a href="/regles/">Règles & docs</a>
-<a href="/gm/">Agent MJ</a> <a href="/personnages/">Toutes les fiches</a></nav></header>
+<nav><a href="/">Personnages</a><a href="/statistiques/">Statistiques</a><a href="/regles/">Règles & docs</a>
+<a href="/atelier/">Atelier</a><a href="/combat/">Combat</a><a href="/initiative/">Initiative</a><a href="/gm/">Agent MJ</a></nav></header>
 <main id="app">{body}</main>{extra}</body></html>'''
 
 

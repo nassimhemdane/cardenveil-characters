@@ -12,6 +12,12 @@ secrets*.json
 # Python
 node_modules/
 web/public/atelier/
+web/public/forge/
+web/public/combat/
+web/public/initiative/
+web/public/bestiaire/
+web/initiative-app/.codebase-memory/
+web/initiative-app/[a.code
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -72,3 +78,9 @@ web/public/_headers
 
 # Captures et validations visuelles temporaires
 web/*-check.png
+
+# Aventures commerciales traduites : usage local uniquement, jamais publiées
+PDF traduction/
+web/public/aventures/
+web/bestiaire/aventures/
+web/combat-checks/

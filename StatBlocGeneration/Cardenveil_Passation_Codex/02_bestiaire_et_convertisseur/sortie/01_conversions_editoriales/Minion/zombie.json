@@ -1,0 +1,100 @@
+{
+  "Source": "Cardenveil / SRD 5.1 (2014)",
+  "Type": "M Mort-vivant",
+  "HP": {
+    "Value": 40,
+    "Notes": ""
+  },
+  "AC": {
+    "Value": 0,
+    "Notes": "Armure passive Cardenveil"
+  },
+  "InitiativeModifier": -2,
+  "InitiativeAdvantage": false,
+  "Speed": [
+    "walk 7 m"
+  ],
+  "Abilities": {
+    "Str": 22,
+    "Dex": 9,
+    "Int": 7,
+    "Cha": 8,
+    "Con": 0,
+    "Wis": 0
+  },
+  "DamageVulnerabilities": [],
+  "DamageResistances": [],
+  "DamageImmunities": [
+    "Toxique"
+  ],
+  "ConditionImmunities": [
+    "Empoisonne"
+  ],
+  "Saves": [],
+  "Skills": [],
+  "Senses": [
+    "Vision nocturne 20 m"
+  ],
+  "Languages": [
+    "understands all languages it spoke in life but can't speak"
+  ],
+  "Challenge": "Minion",
+  "Traits": [
+    {
+      "Name": "Seuil de Miss",
+      "Content": "2"
+    },
+    {
+      "Name": "Seuil de Critique",
+      "Content": "Maximum du dé DB; aucun critique sur VB."
+    },
+    {
+      "Name": "Ruptures legendaires (0/Day)",
+      "Content": ""
+    },
+    {
+      "Name": "Ressources",
+      "Content": "1 Actions, 0 Bonus Actions, 0 Reactions."
+    },
+    {
+      "Name": "Profil",
+      "Content": "Niveau 1; rang Minion; équivalent 0.25 PJ; Pioche (0)."
+    },
+    {
+      "Name": "Perception et zone de contrôle",
+      "Content": "Seuil de perception 8; zone de contrôle 2 m."
+    },
+    {
+      "Name": "Budget (notes MJ)",
+      "Content": "Vitalité 45 → 40 PV; offensif 5d6; unités A 5d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+    },
+    {
+      "Name": "Sens particuliers",
+      "Content": "Vision nocturne 20 m."
+    },
+    {
+      "Name": "Arme / attaque naturelle — Coup",
+      "Content": "d6+8 Contondant; F (22); "
+    },
+    {
+      "Name": "Endurance morte-vivante",
+      "Content": "Quand tombe à 0 PV, sauf dégâts Radiants ou coup critique : jet de Résilience DC 5 + dégâts subis. Réussite : reste à 1 PV."
+    }
+  ],
+  "Actions": [
+    {
+      "Name": "AT (0) — Coup",
+      "Content": "1.5 DB Contondant (d6+8; critique 6). Portée 2 m."
+    }
+  ],
+  "BonusActions": [],
+  "Reactions": [],
+  "LegendaryActions": [],
+  "MythicActions": [],
+  "Description": "Zombie (Zombie). Niveau 1, Minion. Source SRD 5.1, CR 0.25. CONVERSION ÉDITORIALE V0.1.",
+  "Player": "",
+  "Version": "3.16.2",
+  "ImageURL": "",
+  "LastUpdateMs": 1797420387789,
+  "CustomFields": []
+}

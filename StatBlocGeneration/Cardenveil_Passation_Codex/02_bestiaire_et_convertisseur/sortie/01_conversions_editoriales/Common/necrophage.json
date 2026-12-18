@@ -1,0 +1,135 @@
+{
+  "Source": "Cardenveil / SRD 5.1 (2014)",
+  "Type": "M Mort-vivant",
+  "HP": {
+    "Value": 144,
+    "Notes": ""
+  },
+  "AC": {
+    "Value": 3,
+    "Notes": "Armure passive Cardenveil"
+  },
+  "InitiativeModifier": 2,
+  "InitiativeAdvantage": false,
+  "Speed": [
+    "walk 10 m"
+  ],
+  "Abilities": {
+    "Str": 14,
+    "Dex": 13,
+    "Int": 10,
+    "Cha": 14,
+    "Con": 0,
+    "Wis": 0
+  },
+  "DamageVulnerabilities": [],
+  "DamageResistances": [
+    "Nécrotique",
+    "Contondant non magiques non argentés",
+    "Perçant non magiques non argentés",
+    "Tranchant non magiques non argentés"
+  ],
+  "DamageImmunities": [
+    "Toxique"
+  ],
+  "ConditionImmunities": [
+    "Fatigue",
+    "Empoisonne"
+  ],
+  "Saves": [],
+  "Skills": [
+    {
+      "Name": "Perception",
+      "Modifier": 0
+    },
+    {
+      "Name": "Discrétion",
+      "Modifier": 2
+    }
+  ],
+  "Senses": [
+    "Vision nocturne 20 m"
+  ],
+  "Languages": [
+    "the languages it knew in life"
+  ],
+  "Challenge": "Common",
+  "Traits": [
+    {
+      "Name": "Seuil de Miss",
+      "Content": "1"
+    },
+    {
+      "Name": "Seuil de Critique",
+      "Content": "Maximum du dé DB; aucun critique sur VB."
+    },
+    {
+      "Name": "Ruptures legendaires (0/Day)",
+      "Content": ""
+    },
+    {
+      "Name": "Ressources",
+      "Content": "1 Actions, 0 Bonus Actions, 0 Reactions."
+    },
+    {
+      "Name": "Profil",
+      "Content": "Niveau 6; rang Common; équivalent 1 PJ; Pioche (1)."
+    },
+    {
+      "Name": "Perception et zone de contrôle",
+      "Content": "Seuil de perception 10; zone de contrôle 2 m."
+    },
+    {
+      "Name": "Budget (notes MJ)",
+      "Content": "Vitalité 190 → 144 PV; offensif 20d6; unités A 20d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+    },
+    {
+      "Name": "Sens particuliers",
+      "Content": "Vision nocturne 20 m."
+    },
+    {
+      "Name": "Résistances majeures",
+      "Content": "Nécrotique; Contondant non magiques non argentés; Perçant non magiques non argentés; Tranchant non magiques non argentés. Degré majeur choisi pour la conversion; conditions d’origine conservées."
+    },
+    {
+      "Name": "Arme / attaque naturelle — Épée longue",
+      "Content": "d8+5 Tranchant; F (14); Garde."
+    },
+    {
+      "Name": "Arme / attaque naturelle — Arc long",
+      "Content": "d8+4 Perçant; A (13); "
+    },
+    {
+      "Name": "Sensibilité solaire",
+      "Content": "Au soleil : désavantage aux attaques et à la Perception visuelle."
+    },
+    {
+      "Name": "Équipement source",
+      "Content": "Studded Leather Armor. Armure passive 3; Déflexion 1. Les armes matérielles de la fiche sont récupérables; les attaques naturelles ne le sont pas."
+    }
+  ],
+  "Actions": [
+    {
+      "Name": "AT (0) — Épée longue",
+      "Content": "6 DB Tranchant (d8+5; critique 8; Garde). Portée 2 m."
+    },
+    {
+      "Name": "AT (0) — Arc long",
+      "Content": "6.5 DB Perçant (d8+4; critique 8). Portée 20 m."
+    },
+    {
+      "Name": "R2 (5) — Drain de vie",
+      "Content": "13d6 VB Nécrotique. Portée 2 m. Résilience DC 10 ou réduction des PV max égale aux dégâts réellement subis jusqu’au repos long. Mort si PV max = 0. Un humanoïde tué se relève zombie sous son contrôle après 24 h (max. 12), sauf corps détruit ou résurrection."
+    }
+  ],
+  "BonusActions": [],
+  "Reactions": [],
+  "LegendaryActions": [],
+  "MythicActions": [],
+  "Description": "Nécrophage (Wight). Niveau 6, Common. Source SRD 5.1, CR 3. CONVERSION ÉDITORIALE V0.1.",
+  "Player": "",
+  "Version": "3.16.2",
+  "ImageURL": "",
+  "LastUpdateMs": 1797420387787,
+  "CustomFields": []
+}

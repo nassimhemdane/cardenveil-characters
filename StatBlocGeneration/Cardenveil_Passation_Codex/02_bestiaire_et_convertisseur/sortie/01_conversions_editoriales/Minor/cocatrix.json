@@ -1,0 +1,103 @@
+{
+  "Source": "Cardenveil / SRD 5.1 (2014)",
+  "Type": "P Monstruosité",
+  "HP": {
+    "Value": 75,
+    "Notes": ""
+  },
+  "AC": {
+    "Value": 0,
+    "Notes": "Armure passive Cardenveil"
+  },
+  "InitiativeModifier": 6,
+  "InitiativeAdvantage": false,
+  "Speed": [
+    "walk 7 m",
+    "fly 13 m"
+  ],
+  "Abilities": {
+    "Str": 13,
+    "Dex": 17,
+    "Int": 10,
+    "Cha": 7,
+    "Con": 0,
+    "Wis": 0
+  },
+  "DamageVulnerabilities": [],
+  "DamageResistances": [],
+  "DamageImmunities": [],
+  "ConditionImmunities": [],
+  "Saves": [],
+  "Skills": [],
+  "Senses": [
+    "Vision nocturne 20 m"
+  ],
+  "Languages": [],
+  "Challenge": "Minor",
+  "Traits": [
+    {
+      "Name": "Seuil de Miss",
+      "Content": "1"
+    },
+    {
+      "Name": "Seuil de Critique",
+      "Content": "Maximum du dé DB; aucun critique sur VB."
+    },
+    {
+      "Name": "Ruptures legendaires (0/Day)",
+      "Content": ""
+    },
+    {
+      "Name": "Ressources",
+      "Content": "1 Actions, 0 Bonus Actions, 0 Reactions."
+    },
+    {
+      "Name": "Profil",
+      "Content": "Niveau 2; rang Minor; équivalent 0.4 PJ; Pioche (1)."
+    },
+    {
+      "Name": "Perception et zone de contrôle",
+      "Content": "Seuil de perception 10; zone de contrôle 2 m."
+    },
+    {
+      "Name": "Budget (notes MJ)",
+      "Content": "Vitalité 75 → 75 PV; offensif 8d6; unités A 8d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+    },
+    {
+      "Name": "Déplacements spéciaux",
+      "Content": "Vol 13 m."
+    },
+    {
+      "Name": "Sens particuliers",
+      "Content": "Vision nocturne 20 m."
+    },
+    {
+      "Name": "Arme / attaque naturelle — Morsure",
+      "Content": "d4+5 Perçant; A (17); "
+    }
+  ],
+  "Actions": [
+    {
+      "Name": "AT (0) — Morsure",
+      "Content": "3.5 DB Perçant (d4+5; critique 4). Portée 2 m."
+    },
+    {
+      "Name": "N2 (5) — Morsure pétrifiante",
+      "Content": "Cible à 2 m : Arcanes DC 10 ou Immobilise. Même jet à la fin de son prochain tour; échec = Petrifie 24 h, réussite = fin de l’effet."
+    },
+    {
+      "Name": "R1 (2) — Morsure — renforcé",
+      "Content": "4.5 DB Perçant (d4+5; critique 4). Portée 2 m."
+    }
+  ],
+  "BonusActions": [],
+  "Reactions": [],
+  "LegendaryActions": [],
+  "MythicActions": [],
+  "Description": "Cocatrix (Cockatrice). Niveau 2, Minor. Source SRD 5.1, CR 0.5. CONVERSION ÉDITORIALE V0.1.",
+  "Player": "",
+  "Version": "3.16.2",
+  "ImageURL": "",
+  "LastUpdateMs": 1797420387765,
+  "CustomFields": []
+}

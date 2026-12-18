@@ -1,0 +1,123 @@
+{
+  "Source": "Cardenveil / SRD 5.1 (2014)",
+  "Type": "M Mort-vivant",
+  "HP": {
+    "Value": 140,
+    "Notes": ""
+  },
+  "AC": {
+    "Value": 1,
+    "Notes": "Armure passive Cardenveil"
+  },
+  "InitiativeModifier": 0,
+  "InitiativeAdvantage": false,
+  "Speed": [
+    "walk 7 m"
+  ],
+  "Abilities": {
+    "Str": 18,
+    "Dex": 10,
+    "Int": 9,
+    "Cha": 14,
+    "Con": 0,
+    "Wis": 0
+  },
+  "DamageVulnerabilities": [
+    "Feu"
+  ],
+  "DamageResistances": [
+    "Contondant non magiques",
+    "Perçant non magiques",
+    "Tranchant non magiques"
+  ],
+  "DamageImmunities": [
+    "Nécrotique",
+    "Toxique"
+  ],
+  "ConditionImmunities": [
+    "Charme",
+    "Fatigue",
+    "Effraye",
+    "Paralyse",
+    "Empoisonne"
+  ],
+  "Saves": [],
+  "Skills": [],
+  "Senses": [
+    "Vision nocturne 20 m"
+  ],
+  "Languages": [
+    "the languages it knew in life"
+  ],
+  "Challenge": "Common",
+  "Traits": [
+    {
+      "Name": "Seuil de Miss",
+      "Content": "1"
+    },
+    {
+      "Name": "Seuil de Critique",
+      "Content": "Maximum du dé DB; aucun critique sur VB."
+    },
+    {
+      "Name": "Ruptures legendaires (0/Day)",
+      "Content": ""
+    },
+    {
+      "Name": "Ressources",
+      "Content": "1 Actions, 0 Bonus Actions, 0 Reactions."
+    },
+    {
+      "Name": "Profil",
+      "Content": "Niveau 6; rang Common; équivalent 1 PJ; Pioche (1)."
+    },
+    {
+      "Name": "Perception et zone de contrôle",
+      "Content": "Seuil de perception 9; zone de contrôle 2 m."
+    },
+    {
+      "Name": "Budget (notes MJ)",
+      "Content": "Vitalité 190 → 140 PV; offensif 20d6; unités A 20d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+    },
+    {
+      "Name": "Sens particuliers",
+      "Content": "Vision nocturne 20 m."
+    },
+    {
+      "Name": "Résistances majeures",
+      "Content": "Contondant non magiques; Perçant non magiques; Tranchant non magiques. Degré majeur choisi pour la conversion; conditions d’origine conservées."
+    },
+    {
+      "Name": "Vulnérabilités majeures",
+      "Content": "Feu."
+    },
+    {
+      "Name": "Arme / attaque naturelle — Poing putréfiant",
+      "Content": "d8+7 Contondant; F (18); "
+    }
+  ],
+  "Actions": [
+    {
+      "Name": "AT (0) — Poing putréfiant — attaque simple",
+      "Content": "5 DB Contondant (d8+7; critique 8). Portée 2 m."
+    },
+    {
+      "Name": "R1 (2) — Poing putréfiant",
+      "Content": "1.5 DB Contondant (d8+7; critique 8). + 5d6 VB Nécrotique. Portée 2 m. Résilience DC 18 ou malédiction : plus aucun soin; PV max -3d6 toutes les 24 h. Mort à 0 PV max. Levée par dissipation de malédiction."
+    },
+    {
+      "Name": "N2 (5) — Regard terrifiant",
+      "Content": "Cible visible à 15 m qui voit la momie : Perspicacité DC 14 ou Effraye 1 round. Échec de 5 ou plus : aussi Immobilise et ne peut agir. Réussite : immunité au regard des momies 24 h."
+    }
+  ],
+  "BonusActions": [],
+  "Reactions": [],
+  "LegendaryActions": [],
+  "MythicActions": [],
+  "Description": "Momie (Mummy). Niveau 6, Common. Source SRD 5.1, CR 3. CONVERSION ÉDITORIALE V0.1.",
+  "Player": "",
+  "Version": "3.16.2",
+  "ImageURL": "",
+  "LastUpdateMs": 1797420387777,
+  "CustomFields": []
+}

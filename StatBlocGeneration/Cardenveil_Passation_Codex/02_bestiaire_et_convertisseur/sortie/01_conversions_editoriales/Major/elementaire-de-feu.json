@@ -1,0 +1,132 @@
+{
+  "Source": "Cardenveil / SRD 5.1 (2014)",
+  "Type": "G Élémentaire",
+  "HP": {
+    "Value": 192,
+    "Notes": ""
+  },
+  "AC": {
+    "Value": 0,
+    "Notes": "Armure passive Cardenveil"
+  },
+  "InitiativeModifier": 10,
+  "InitiativeAdvantage": false,
+  "Speed": [
+    "walk 17 m"
+  ],
+  "Abilities": {
+    "Str": 16,
+    "Dex": 20,
+    "Int": 10,
+    "Cha": 8,
+    "Con": 0,
+    "Wis": 0
+  },
+  "DamageVulnerabilities": [],
+  "DamageResistances": [
+    "Contondant non magiques",
+    "Perçant non magiques",
+    "Tranchant non magiques"
+  ],
+  "DamageImmunities": [
+    "Feu",
+    "Toxique"
+  ],
+  "ConditionImmunities": [
+    "Fatigue",
+    "Agrippe",
+    "Paralyse",
+    "Petrifie",
+    "Empoisonne",
+    "ATerre",
+    "Immobilise",
+    "Inconscient"
+  ],
+  "Saves": [],
+  "Skills": [],
+  "Senses": [
+    "Vision nocturne 20 m"
+  ],
+  "Languages": [
+    "Ignan"
+  ],
+  "Challenge": "Major",
+  "Traits": [
+    {
+      "Name": "Seuil de Miss",
+      "Content": "1"
+    },
+    {
+      "Name": "Seuil de Critique",
+      "Content": "Maximum du dé DB; aucun critique sur VB."
+    },
+    {
+      "Name": "Ruptures legendaires (0/Day)",
+      "Content": ""
+    },
+    {
+      "Name": "Ressources",
+      "Content": "2 Actions, 0 Bonus Actions, 0 Reactions."
+    },
+    {
+      "Name": "Profil",
+      "Content": "Niveau 9; rang Major; équivalent 1.35 PJ; Pioche (1)."
+    },
+    {
+      "Name": "Perception et zone de contrôle",
+      "Content": "Seuil de perception 10; zone de contrôle 2 m."
+    },
+    {
+      "Name": "Budget (notes MJ)",
+      "Content": "Vitalité 255 → 192 PV; offensif 27d6; unités A 13.5d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+    },
+    {
+      "Name": "Sens particuliers",
+      "Content": "Vision nocturne 20 m."
+    },
+    {
+      "Name": "Résistances majeures",
+      "Content": "Contondant non magiques; Perçant non magiques; Tranchant non magiques. Degré majeur choisi pour la conversion; conditions d’origine conservées."
+    },
+    {
+      "Name": "Arme / attaque naturelle — Contact brûlant",
+      "Content": "d8+7 Feu; F (16); "
+    },
+    {
+      "Name": "Forme fluide",
+      "Content": "Peut occuper la même zone qu’un ennemi et traverser des interstices de 3 cm."
+    },
+    {
+      "Name": "Forme de feu",
+      "Content": "Contact ou attaque de mêlée à 2 m, ou première entrée dans l’espace d’une cible par round : 1d6 VB Feu. En entrant dans l’espace, l’enflamme également comme Contact brûlant."
+    },
+    {
+      "Name": "Lumière",
+      "Content": "Lumière vive 10 m, pénombre 10 m de plus."
+    },
+    {
+      "Name": "Sensibilité à l’eau",
+      "Content": "Subit 1 dégât Glace par 1,5 m parcouru dans l’eau ou 4 L d’eau projetés."
+    }
+  ],
+  "Actions": [
+    {
+      "Name": "AT (0) — Contact brûlant — attaque simple",
+      "Content": "3.5 DB Feu (d8+7; critique 8). Portée 2 m."
+    },
+    {
+      "Name": "R1 (2) — Contact brûlant",
+      "Content": "2.5 DB Feu (d8+7; critique 8). Portée 2 m. Enflamme : 1d6 VB Feu au début du prochain tour de la cible, puis chaque round tant que non éteint (action)."
+    }
+  ],
+  "BonusActions": [],
+  "Reactions": [],
+  "LegendaryActions": [],
+  "MythicActions": [],
+  "Description": "Élémentaire de feu (Fire Elemental). Niveau 9, Major. Source SRD 5.1, CR 5. CONVERSION ÉDITORIALE V0.1.",
+  "Player": "",
+  "Version": "3.16.2",
+  "ImageURL": "",
+  "LastUpdateMs": 1797420387768,
+  "CustomFields": []
+}

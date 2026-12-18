@@ -1,0 +1,99 @@
+{
+  "Source": "Cardenveil / SRD 5.1 (2014)",
+  "Type": "TG Géant",
+  "HP": {
+    "Value": 243,
+    "Notes": ""
+  },
+  "AC": {
+    "Value": 3,
+    "Notes": "Armure passive Cardenveil"
+  },
+  "InitiativeModifier": 0,
+  "InitiativeAdvantage": false,
+  "Speed": [
+    "walk 13 m"
+  ],
+  "Abilities": {
+    "Str": 24,
+    "Dex": 11,
+    "Int": 10,
+    "Cha": 9,
+    "Con": 0,
+    "Wis": 0
+  },
+  "DamageVulnerabilities": [],
+  "DamageResistances": [],
+  "DamageImmunities": [],
+  "ConditionImmunities": [],
+  "Saves": [],
+  "Skills": [
+    {
+      "Name": "Perception",
+      "Modifier": 0
+    }
+  ],
+  "Senses": [],
+  "Languages": [
+    "Giant"
+  ],
+  "Challenge": "Major",
+  "Traits": [
+    {
+      "Name": "Seuil de Miss",
+      "Content": "1"
+    },
+    {
+      "Name": "Seuil de Critique",
+      "Content": "Maximum du dé DB; aucun critique sur VB."
+    },
+    {
+      "Name": "Ruptures legendaires (0/Day)",
+      "Content": ""
+    },
+    {
+      "Name": "Ressources",
+      "Content": "2 Actions, 0 Bonus Actions, 0 Reactions."
+    },
+    {
+      "Name": "Profil",
+      "Content": "Niveau 9; rang Major; équivalent 1.35 PJ; Pioche (1)."
+    },
+    {
+      "Name": "Perception et zone de contrôle",
+      "Content": "Seuil de perception 10; zone de contrôle 3 m."
+    },
+    {
+      "Name": "Budget (notes MJ)",
+      "Content": "Vitalité 255 → 243 PV; offensif 27d6; unités A 13.5d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+    },
+    {
+      "Name": "Arme / attaque naturelle — Grande massue / Rocher",
+      "Content": "d12+11 Contondant; F (24); "
+    }
+  ],
+  "Actions": [
+    {
+      "Name": "AT (0) — Grande massue",
+      "Content": "2 DB Contondant (d12+11; critique 12). Portée 3 m."
+    },
+    {
+      "Name": "AT (0) — Rocher",
+      "Content": "2 DB Contondant (d12+11; critique 12). Portée 18 m."
+    },
+    {
+      "Name": "R1 (2) — Grande massue — renforcé",
+      "Content": "3 DB Contondant (d12+11; critique 12). Portée 3 m."
+    }
+  ],
+  "BonusActions": [],
+  "Reactions": [],
+  "LegendaryActions": [],
+  "MythicActions": [],
+  "Description": "Géant des collines (Hill Giant). Niveau 9, Major. Source SRD 5.1, CR 5. CONVERSION ÉDITORIALE V0.1.",
+  "Player": "",
+  "Version": "3.16.2",
+  "ImageURL": "",
+  "LastUpdateMs": 1797420387775,
+  "CustomFields": []
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "templateId": "cardenveil-npc",
+  "id": "choufleur",
+  "portrait": "/bestiaire-assets/choufleur.png",
+  "identity": { "nom": "Choufleur", "niveau": 19, "tier": 5 },
+  "stats": { "force": 22, "agilite": 8, "esprit": 18, "social": 16 },
+  "derived": { "pvMax": 370, "mouvement": 9, "initiative": -2, "zoneControle": 1.5, "seuilMiss": 2, "seuilCritique": 3 },
+  "defense": { "armure": 4, "parade": 10, "resistancesMineures": [], "resistancesMajeures": [], "immunites": [], "vulnerabilitesMineures": [], "vulnerabilitesMajeures": [] },
+  "legendaryBreaks": { "nombre": 3 },
+  "resources": { "actions": 2, "bonusActions": 2, "reactions": 2 },
+  "weapons": [
+    { "id": "hache", "nom": "Hache", "de": 12, "caracteristique": "force", "bonusDegats": 0, "typeDegats": ["tranchant"] }
+  ],
+  "directive": {
+    "description": "Rancune : Choufleur attaque prioritairement la créature lui ayant infligé le plus de dégâts.",
+    "prioritesCiblage": ["Créature lui ayant infligé le plus de dégâts."]
+  },
+  "passives": { "pioche": 3 },
+  "totem": {
+    "nom": "Infestation",
+    "description": "Choufleur peut bloquer une carte de n'importe quelle couleur pour renforcer sa prochaine attaque de ronces. Les créatures touchées effectuent un jet de sauvegarde d'Arcanes (DC 18). En cas d'échec, elles deviennent Infestées. Si l'attaque ne touche aucune créature, la carte est défaussée. Les capacités nécessitant une cible infestée requièrent de débloquer une carte.\n\nCondition — Infesté : Une créature infestée subit un nombre de dégâts perçants égal au modificateur d'Esprit de Choufleur pour chaque mètre parcouru, soit 4 dégâts par mètre. La créature peut utiliser sa Bonus Action pour effectuer un jet de Survie (DC 18). En cas de réussite, elle retire l'infestation."
+  },
+  "capacities": [
+    { "id": "coup-de-hache", "name": "Coup de hache", "description": "Choufleur frappe une créature avec sa hache.\n\nDégâts : 2,5 DB tranchants.\nPortée : 1,5 m.", "usage": "Action", "code": "AT", "cost": { "color": null, "total": 0 }, "resourceCost": { "actions": 1, "bonusActions": 0, "reactions": 0 }, "damage": [{ "mode": "DB", "value": 2.5, "weaponId": "hache", "damageType": "tranchant" }] },
+    { "id": "eruption-de-ronces", "name": "Éruption de ronces", "description": "Choufleur frappe le sol avec sa hache et fait émerger des ronces autour de lui.\n\nDégâts : 13d6 VB perçants.\nRayon : 3 m.", "usage": "Action", "code": "R1", "cost": { "color": "red", "total": 4 }, "resourceCost": { "actions": 1, "bonusActions": 0, "reactions": 0 }, "damage": [{ "mode": "VB", "value": 13, "damageType": "percant" }] },
+    { "id": "ruee-depines", "name": "Ruée d'épines", "description": "Choufleur effectue une ruée en faisant surgir des ronces sur son passage.\n\nDégâts : 10d6 VB perçants.\nDistance : 15 m.\nImmobilise les créatures sur son chemin pendant 1 round.", "usage": "Action", "code": "N3", "cost": { "color": "black", "total": 14 }, "resourceCost": { "actions": 1, "bonusActions": 0, "reactions": 0 }, "damage": [{ "mode": "VB", "value": 10, "damageType": "percant" }] },
+    { "id": "tentacule-de-ronces", "name": "Tentacule de ronces", "description": "Choufleur sacrifie 30 PV pour invoquer une tentacule de ronces.\n\nCoût supplémentaire : 30 PV.\nPoints de vie de la tentacule : 30.\nDégâts : 27d6 VB perçants.\nZone : cône de 10 m.\nConcentration.\nMaximum : 1 tentacule simultanément.\n\nÀ sa création et au début de chaque round, la tentacule s'étend et prépare une attaque dans un cône de 10 m.\n\nL'orientation du cône est fixée lors de la préparation de l'attaque, mais sa position suit les déplacements de Choufleur.\n\nL'attaque se déclenche à la fin du round.\n\nLa tentacule peut être détruite avant le déclenchement de son attaque.", "usage": "Action", "code": "R3", "cost": { "color": "red", "total": 14 }, "resourceCost": { "actions": 1, "bonusActions": 0, "reactions": 0 }, "damage": [{ "mode": "VB", "value": 27, "damageType": "percant" }], "concentration": true },
+    { "id": "attaque-secondaire", "name": "Attaque secondaire", "description": "Choufleur effectue une attaque secondaire avec sa hache.\n\nDégâts : 1 DB tranchant.\nPortée : 1,5 m.", "usage": "Bonus Action", "code": "AT", "cost": { "color": null, "total": 0 }, "resourceCost": { "actions": 0, "bonusActions": 1, "reactions": 0 }, "damage": [{ "mode": "DB", "value": 1, "weaponId": "hache", "damageType": "tranchant" }] },
+    { "id": "hache-extensible", "name": "Hache extensible", "description": "Choufleur étend sa hache à l'aide de ronces, saisit une créature et l'attire jusqu'à sa portée de mêlée.\n\nDégâts : 0,5 DB tranchant.\nPortée maximale : 10 m.", "usage": "Bonus Action", "code": "N1", "cost": { "color": "black", "total": 4 }, "resourceCost": { "actions": 0, "bonusActions": 1, "reactions": 0 }, "damage": [{ "mode": "DB", "value": 0.5, "weaponId": "hache", "damageType": "tranchant" }] },
+    { "id": "detonation-des-ronces", "name": "Détonation des ronces", "description": "Choufleur fait exploser les ronces infestant les créatures.\n\nDégâts : 13d6 VB perçants.\nAffecte toutes les créatures infestées.\nNécessite de débloquer une carte.\nConsomme l'infestation de toutes les créatures affectées.", "usage": "Bonus Action", "code": "R2", "cost": { "color": "red", "total": 9 }, "resourceCost": { "actions": 0, "bonusActions": 1, "reactions": 0 }, "damage": [{ "mode": "VB", "value": 13, "damageType": "percant" }] },
+    { "id": "attaque-dopportunite", "name": "Attaque d'opportunité", "description": "Choufleur effectue une attaque d'opportunité avec sa hache.\n\nDégâts : 1,5 DB tranchant.\nPortée : 1,5 m.", "usage": "Réaction", "code": "AT", "cost": { "color": null, "total": 0 }, "resourceCost": { "actions": 0, "bonusActions": 0, "reactions": 1 }, "damage": [{ "mode": "DB", "value": 1.5, "weaponId": "hache", "damageType": "tranchant" }] },
+    { "id": "parade", "name": "Parade", "description": "Choufleur pare une attaque avec sa hache.\n\nRéduit les dégâts subis de 10.\nChoufleur recule de 3 m.", "usage": "Réaction", "cost": { "color": null, "total": 0 }, "resourceCost": { "actions": 0, "bonusActions": 0, "reactions": 1 }, "damage": [] },
+    { "id": "bouclier-de-ronces", "name": "Bouclier de ronces", "description": "Choufleur génère un bouclier de ronces pour se protéger d'une attaque.\n\nDivise par deux les dégâts subis.\nNe fonctionne pas contre les dégâts de feu.", "usage": "Réaction", "code": "N2", "cost": { "color": "black", "total": 9 }, "resourceCost": { "actions": 0, "bonusActions": 0, "reactions": 1 }, "damage": [] },
+    { "id": "plaquage-epineux", "name": "Plaquage épineux", "description": "Lorsqu'une créature infestée se déplace à 10 m ou moins d'un mur, Choufleur la plaque contre celui-ci à l'aide de ses ronces.\n\nImmobilise la créature pendant 1 round.\nNécessite de débloquer une carte.\nConsomme l'infestation.\nAucun dégât direct.", "usage": "Réaction", "code": "N2", "cost": { "color": "black", "total": 9 }, "resourceCost": { "actions": 0, "bonusActions": 0, "reactions": 1 }, "damage": [], "trigger": "Une créature infestée se déplace à 10 m ou moins d'un mur." }
+  ],
+  "abstract": {
+    "budgetCaracteristiques": 64,
+    "budgetVitalite": 370,
+    "economieActions": 3,
+    "budgetOffensif": { "global": 44, "action": 13, "bonusAction": 5, "reaction": 8 }
+  },
+  "notes": "1 DB ≈ 3,74d6."
+}

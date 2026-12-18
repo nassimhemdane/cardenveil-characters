@@ -1,0 +1,102 @@
+{
+  "Source": "Cardenveil / SRD 5.1 (2014)",
+  "Type": "G Bête",
+  "HP": {
+    "Value": 178,
+    "Notes": ""
+  },
+  "AC": {
+    "Value": 4,
+    "Notes": "Armure passive Cardenveil"
+  },
+  "InitiativeModifier": 8,
+  "InitiativeAdvantage": false,
+  "Speed": [
+    "walk 13 m"
+  ],
+  "Abilities": {
+    "Str": 20,
+    "Dex": 18,
+    "Int": 7,
+    "Cha": 6,
+    "Con": 0,
+    "Wis": 0
+  },
+  "DamageVulnerabilities": [],
+  "DamageResistances": [],
+  "DamageImmunities": [],
+  "ConditionImmunities": [],
+  "Saves": [],
+  "Skills": [],
+  "Senses": [
+    "Perception aveugle 20 m"
+  ],
+  "Languages": [],
+  "Challenge": "Common",
+  "Traits": [
+    {
+      "Name": "Seuil de Miss",
+      "Content": "1"
+    },
+    {
+      "Name": "Seuil de Critique",
+      "Content": "Maximum du dé DB; aucun critique sur VB."
+    },
+    {
+      "Name": "Ruptures legendaires (0/Day)",
+      "Content": ""
+    },
+    {
+      "Name": "Ressources",
+      "Content": "2 Actions, 0 Bonus Actions, 0 Reactions."
+    },
+    {
+      "Name": "Profil",
+      "Content": "Niveau 6; rang Common; équivalent 1 PJ; Pioche (1)."
+    },
+    {
+      "Name": "Perception et zone de contrôle",
+      "Content": "Seuil de perception 8; zone de contrôle 2 m."
+    },
+    {
+      "Name": "Budget (notes MJ)",
+      "Content": "Vitalité 190 → 178 PV; offensif 20d6; unités A 10d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+    },
+    {
+      "Name": "Sens particuliers",
+      "Content": "Perception aveugle 20 m."
+    },
+    {
+      "Name": "Arme / attaque naturelle — Pince",
+      "Content": "d8+8 Contondant; F (20); "
+    },
+    {
+      "Name": "Arme / attaque naturelle — Dard venimeux",
+      "Content": "d10+8 Perçant; F (20); "
+    }
+  ],
+  "Actions": [
+    {
+      "Name": "AT (0) — Pince",
+      "Content": "2.5 DB Contondant (d8+8; critique 8). Portée 2 m."
+    },
+    {
+      "Name": "N1 (2) — Saisie des pinces",
+      "Content": "Cible à 2 m : Athlétisme DC 20 ou Agrippe. Deux pinces; une cible par pince. Sortie : Athlétisme DC 20."
+    },
+    {
+      "Name": "R3 (9) — Dard venimeux",
+      "Content": "1 DB Perçant (d10+8; critique 10). + 12d6 VB Toxique. Portée 2 m. Résilience DC 20 : moitié de la composante Toxique."
+    }
+  ],
+  "BonusActions": [],
+  "Reactions": [],
+  "LegendaryActions": [],
+  "MythicActions": [],
+  "Description": "Scorpion géant (Giant Scorpion). Niveau 6, Common. Source SRD 5.1, CR 3. CONVERSION ÉDITORIALE V0.1.",
+  "Player": "",
+  "Version": "3.16.2",
+  "ImageURL": "",
+  "LastUpdateMs": 1797420387772,
+  "CustomFields": []
+}

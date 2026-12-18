@@ -16,6 +16,7 @@ from rules_pages import build_rules
 from rag_index import build_rag_index
 from static_pages import character_url, write_character, write_index
 from statistics_pages import write_statistics
+from bestiaire_pages import integrate_bestiaire_page, write_bestiary
 
 from cardenveil.serialization import character_from_archive, character_to_dict
 
@@ -26,6 +27,10 @@ PUBLIC = WEB / "public"
 DATA = PUBLIC / "data"
 ASSETS = PUBLIC / "assets"
 DOWNLOADS = PUBLIC / "downloads"
+# The 48 editorial NPC conversions stay untouched in the passation folder; the build reads them in place.
+BESTIARY = ROOT / "StatBlocGeneration" / "Cardenveil_Passation_Codex"
+BESTIARY_SOURCE = BESTIARY / "02_bestiaire_et_convertisseur" / "sortie"
+BESTIARY_IMAGES = BESTIARY / "03_images" / "images_48.json"
 
 
 def _write_versioned_asset(member: str, content: bytes) -> str:
@@ -140,6 +145,21 @@ def build() -> None:
         shutil.copy2(headers, PUBLIC / "_headers")
     from atelier_page import integrate_atelier_page
     integrate_atelier_page(PUBLIC)
+    from initiative_page import integrate_initiative_page
+    integrate_initiative_page(PUBLIC)
+    from combat_page import integrate_combat_page
+    integrate_combat_page(PUBLIC)
+    if BESTIARY_SOURCE.is_dir():
+        creatures = write_bestiary(PUBLIC, BESTIARY_SOURCE, BESTIARY_IMAGES)
+        integrate_bestiaire_page(PUBLIC)
+        print(f"Generated {len(creatures)} bestiary creatures in {PUBLIC / 'bestiaire'}")
+        from aventures_pages import write_adventures
+        adventures = write_adventures(PUBLIC, {entry["id"] for entry in creatures})
+        print(f"Generated {adventures} translated adventure(s) in {PUBLIC / 'aventures'}")
+    else:
+        print(f"Bestiary source missing, pages skipped: {BESTIARY_SOURCE}")
+    from navigation import publish_navigation
+    publish_navigation(PUBLIC)
     print(f"Generated {len(characters)} characters in {PUBLIC}")
 
 

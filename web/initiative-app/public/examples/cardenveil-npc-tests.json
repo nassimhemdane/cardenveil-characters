@@ -1,0 +1,230 @@
+[
+  {
+    "templateId": "cardenveil-npc",
+    "schemaVersion": 1,
+    "id": "test-soldat-cire",
+    "identity": {
+      "nom": "Soldat de cire — test partiel",
+      "tier": 2,
+      "typeCreature": "Mort-vivant"
+    },
+    "derived": { "pvMax": 30 },
+    "capacities": [
+      {
+        "name": "Entaille",
+        "usage": "Action",
+        "code": "AT",
+        "description": "Inflige 3d6 dégâts tranchants. Test de caractéristique : +2. Autre formule : 2d8 + 3."
+      }
+    ],
+    "notes": "Exemple de test, sans valeur d'équilibrage officielle. Aucun dégât structuré : utiliser les formules cliquables de la description."
+  },
+  {
+    "templateId": "cardenveil-npc",
+    "schemaVersion": 1,
+    "id": "test-sbire-cire",
+    "identity": {
+      "nom": "Sbire de cire — test essaim",
+      "tier": 1,
+      "taille": "P",
+      "typeCreature": "Construction"
+    },
+    "derived": { "pvMax": 8 },
+    "defense": { "armure": 1 },
+    "weapons": [
+      {
+        "id": "griffe",
+        "nom": "Griffe",
+        "de": "d6",
+        "caracteristique": "force",
+        "bonusDegats": 0,
+        "typeDegats": ["tranchant"],
+        "proprietes": []
+      }
+    ],
+    "capacities": [
+      {
+        "id": "griffer",
+        "name": "Griffer",
+        "usage": "Action",
+        "code": "AT",
+        "description": "Une attaque par Sbire. Le texte 1d6 reste cliquable pour un jet simple.",
+        "damage": [
+          {
+            "mode": "DB",
+            "value": 1,
+            "weaponId": "griffe",
+            "damageType": "tranchant"
+          }
+        ]
+      }
+    ],
+    "directive": {
+      "description": "Protéger la porte.",
+      "prioritesCiblage": ["Intrus le plus proche"],
+      "conditionsDefaite": "Le sceau est brisé."
+    },
+    "narrative": { "origine": "Prototype d'essai" },
+    "notes": "Ajouter ce modèle deux fois : action, mouvement et sauvegarde collectifs ; PV et dégâts individuels."
+  },
+  {
+    "templateId": "cardenveil-npc",
+    "schemaVersion": 1,
+    "id": "test-regent-cire",
+    "identity": {
+      "nom": "Régent de cire — test complet",
+      "tier": 5,
+      "niveau": 8,
+      "taille": "G",
+      "typeCreature": "Construction"
+    },
+    "stats": { "force": 18, "agilite": 8, "esprit": 16, "social": 14 },
+    "derived": { "pvMax": 180, "zoneControle": 3 },
+    "defense": {
+      "armure": 4,
+      "resistancesMineures": ["froid"],
+      "resistancesMajeures": ["poison"],
+      "immunites": ["peur"],
+      "vulnerabilitesMineures": ["feu"],
+      "vulnerabilitesMajeures": ["radiant"]
+    },
+    "skills": { "maitrisees": ["Athlétisme", "Perception", "Intimidation"] },
+    "resources": { "actions": 2, "bonusActions": 1, "reactions": 2 },
+    "legendaryBreaks": {
+      "nombre": 3,
+      "sacrificeSupplementaire": "Briser un sceau de cire (confirmation du MJ)."
+    },
+    "weapons": [
+      {
+        "id": "lame",
+        "nom": "Lame souple",
+        "de": "1d8",
+        "caracteristique": "Force",
+        "bonusDegats": 2,
+        "typeDegats": ["tranchant"],
+        "proprietes": ["Finesse"]
+      }
+    ],
+    "equipment": {
+      "armure": { "nom": "Carapace de cire", "deflexion": 2 },
+      "autres": [{ "nom": "Sceau royal", "description": "Butin matériel." }]
+    },
+    "directive": {
+      "description": "Garder le cœur de l'atelier. Un test +3 peut révéler son objectif.",
+      "prioritesCiblage": ["Porteur de feu", "Cible isolée"],
+      "conditionsDefaite": "PV à zéro ou destruction du cœur."
+    },
+    "passives": {
+      "pioche": 2,
+      "modesDeplacement": ["marche", "escalade"],
+      "sens": ["vision dans le noir"],
+      "effetsRegionaux": ["Les bougies se rallument."],
+      "traits": [
+        {
+          "nom": "Cire vive",
+          "description": "Tester le parseur avec 2d6 + 4 et +3."
+        }
+      ]
+    },
+    "totem": {
+      "nom": "Cœur du four",
+      "description": "Test de contenu libre, cartes de toute couleur. Résolution MJ."
+    },
+    "capacities": [
+      {
+        "id": "frappe",
+        "name": "Frappe simple",
+        "usage": "Action",
+        "code": "AT",
+        "description": "1 DB. Comparer avec le jet simple 1d8 + 6.",
+        "damage": [
+          {
+            "mode": "DB",
+            "value": 1,
+            "weaponId": "lame",
+            "damageType": "tranchant"
+          }
+        ]
+      },
+      {
+        "id": "double",
+        "name": "Double frappe indépendante",
+        "usage": "Action",
+        "code": "R1",
+        "resourceCost": { "actions": 1, "bonusActions": 1 },
+        "description": "Deux DB indépendants, 4 points de cartes rouges, une Action et une Bonus Action.",
+        "damage": [
+          { "mode": "DB", "value": 1, "weaponId": "lame" },
+          { "mode": "DB", "value": 1, "weaponId": "lame" }
+        ]
+      },
+      {
+        "id": "four",
+        "name": "Fournaise VB",
+        "usage": "Action",
+        "code": "N2",
+        "description": "10d6 VB, sans Miss ni Critique. Deux avantages lancent 14d6 et conservent les 10 meilleurs.",
+        "incantation": "Esprit",
+        "save": {
+          "skill": "acrobaties",
+          "effectOnSuccess": "Moitié des dégâts"
+        },
+        "concentration": true,
+        "damage": [{ "mode": "VB", "value": 10, "damageType": "feu" }]
+      },
+      {
+        "id": "garde",
+        "name": "Garde de cire",
+        "usage": "Bonus Action",
+        "cost": { "total": 0, "color": null },
+        "description": "Exemple d'effet sans dégâts : accorder 2d6 PV temporaires manuellement."
+      },
+      {
+        "id": "riposte",
+        "name": "Riposte fixe",
+        "usage": "Réaction",
+        "code": "R1",
+        "trigger": "Une créature vient de le toucher.",
+        "description": "15 dégâts fixes après confirmation du déclencheur.",
+        "damage": [{ "mode": "FIXED", "value": 15, "damageType": "feu" }]
+      },
+      {
+        "id": "ultime",
+        "name": "Frappe du cœur",
+        "usage": "Action",
+        "code": "R3",
+        "description": "2 DB sur un seul jet, disponible en phase Cœur découvert.",
+        "damage": [{ "mode": "DB", "value": 2, "weaponId": "lame" }]
+      }
+    ],
+    "phases": [
+      {
+        "id": "coeur",
+        "nom": "Cœur découvert",
+        "declencheur": "Le MJ confirme que la carapace a été brisée.",
+        "description": "Activer cette phase manuellement. La Frappe du cœur est débloquée, la garde désactivée.",
+        "modifications": {
+          "instructionMJ": "Adapter l'armure selon la fiction."
+        },
+        "capacitesDebloquees": ["ultime"],
+        "capacitesDesactivees": ["garde"]
+      }
+    ],
+    "loot": {
+      "feats": [
+        { "nom": "Mémoire de cire", "description": "Récompense d'exemple." }
+      ]
+    },
+    "abstract": {
+      "equivalentPj": 2,
+      "budgetVitalite": 180,
+      "budgetOffensif": { "action": 10, "bonusAction": 4, "reaction": 8 }
+    },
+    "narrative": {
+      "objectif": "Protéger son créateur",
+      "secret": { "mot": "Aube" }
+    },
+    "extensionDeTest": { "preserver": false, "zero": 0, "vide": "" },
+    "notes": "Créature technique de test. Les nombres ne constituent pas une proposition d'équilibrage officielle."
+  }
+]

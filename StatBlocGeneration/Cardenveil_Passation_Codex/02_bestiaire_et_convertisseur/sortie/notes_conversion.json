@@ -1,0 +1,3860 @@
+[
+  {
+    "name": "Dragon bleu adulte",
+    "source_name": "Adult Blue Dragon",
+    "source_cr": 16.0,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "adult-blue-dragon",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 25,
+    "rank": "Boss",
+    "equivalent_players": 4,
+    "stats": {
+      "F": 24,
+      "A": 10,
+      "E": 16,
+      "S": 20
+    },
+    "stat_budget": 70,
+    "initial_vitality": 750,
+    "final_hp": 603,
+    "armor": 6,
+    "corrections": {
+      "targeted_defenses": 75.0,
+      "armor": 72.0,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 80.0,
+    "resources": {
+      "A": 4,
+      "BA": 2,
+      "R": 2,
+      "draw": 4
+    },
+    "unit_budgets_d6": {
+      "A": 14,
+      "BA": 6,
+      "R": 12
+    },
+    "effective_sum": 80.0,
+    "action_audit": [
+      {
+        "name": "Morsure",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 14,
+        "actual_direct_d6": 14.861,
+        "deviation_d6": 0.861,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Griffes",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 10.5,
+        "actual_direct_d6": 11.149,
+        "deviation_d6": 0.649,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Queue",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 10.5,
+        "actual_direct_d6": 11.861,
+        "deviation_d6": 1.361,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Souffle de foudre",
+        "section": "Actions",
+        "tier": "R3",
+        "cost": 9,
+        "target_d6": 22.4,
+        "actual_direct_d6": 22,
+        "deviation_d6": -0.4,
+        "mode": "VB",
+        "part": 1
+      },
+      {
+        "name": "Présence terrifiante",
+        "section": "BonusActions",
+        "tier": "N2",
+        "cost": 5,
+        "target_d6": 0.0,
+        "actual_direct_d6": 0,
+        "deviation_d6": 0.0,
+        "mode": "none",
+        "part": 0
+      },
+      {
+        "name": "Battement d’ailes",
+        "section": "BonusActions",
+        "tier": "N2",
+        "cost": 5,
+        "target_d6": 3.9,
+        "actual_direct_d6": 4,
+        "deviation_d6": 0.1,
+        "mode": "VB",
+        "part": 0.5
+      },
+      {
+        "name": "Détection",
+        "section": "BonusActions",
+        "tier": "N1",
+        "cost": 2,
+        "target_d6": 0,
+        "actual_direct_d6": 0,
+        "deviation_d6": 0,
+        "mode": "none",
+        "part": 0
+      },
+      {
+        "name": "Coup de queue réflexe",
+        "section": "Reactions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 9.0,
+        "actual_direct_d6": 8.896,
+        "deviation_d6": -0.104,
+        "mode": "DB",
+        "part": 1
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Boss/dragon-bleu-adulte.json"
+  },
+  {
+    "name": "Élémentaire d’air",
+    "source_name": "Air Elemental",
+    "source_cr": 5.0,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "air-elemental",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 9,
+    "rank": "Major",
+    "equivalent_players": 1.35,
+    "stats": {
+      "F": 16,
+      "A": 22,
+      "E": 9,
+      "S": 7
+    },
+    "stat_budget": 54,
+    "initial_vitality": 255,
+    "final_hp": 192,
+    "armor": 0,
+    "corrections": {
+      "targeted_defenses": 63.28,
+      "armor": 0.0,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 27.0,
+    "resources": {
+      "A": 2,
+      "BA": 0,
+      "R": 0,
+      "draw": 1
+    },
+    "unit_budgets_d6": {
+      "A": 13.5,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 27.0,
+    "action_audit": [
+      {
+        "name": "Coup",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 10.125,
+        "actual_direct_d6": 11.801,
+        "deviation_d6": 1.676,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Tourbillon",
+        "section": "Actions",
+        "tier": "R2",
+        "cost": 5,
+        "target_d6": 8.775,
+        "actual_direct_d6": 9,
+        "deviation_d6": 0.225,
+        "mode": "VB",
+        "part": 0.5
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Major/elementaire-dair.json"
+  },
+  {
+    "name": "Ankheg",
+    "source_name": "Ankheg",
+    "source_cr": 2.0,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "ankheg",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 4,
+    "rank": "Common",
+    "equivalent_players": 0.8,
+    "stats": {
+      "F": 19,
+      "A": 14,
+      "E": 9,
+      "S": 7
+    },
+    "stat_budget": 49,
+    "initial_vitality": 150,
+    "final_hp": 143,
+    "armor": 3,
+    "corrections": {
+      "targeted_defenses": 0.0,
+      "armor": 7.2,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 16.0,
+    "resources": {
+      "A": 1,
+      "BA": 0,
+      "R": 0,
+      "draw": 1
+    },
+    "unit_budgets_d6": {
+      "A": 16.0,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 16.0,
+    "action_audit": [
+      {
+        "name": "Morsure — attaque simple",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 12.0,
+        "actual_direct_d6": 12.735,
+        "deviation_d6": 0.735,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Morsure",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 16.0,
+        "actual_direct_d6": 16.735,
+        "deviation_d6": 0.735,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Morsure agrippante",
+        "section": "Actions",
+        "tier": "N1",
+        "cost": 2,
+        "target_d6": 0.0,
+        "actual_direct_d6": 0,
+        "deviation_d6": 0.0,
+        "mode": "none",
+        "part": 0
+      },
+      {
+        "name": "Projection acide",
+        "section": "Actions",
+        "tier": "R3",
+        "cost": 9,
+        "target_d6": 25.6,
+        "actual_direct_d6": 26,
+        "deviation_d6": 0.4,
+        "mode": "VB",
+        "part": 1
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Common/ankheg.json"
+  },
+  {
+    "name": "Bandit",
+    "source_name": "Bandit",
+    "source_cr": 0.125,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "bandit",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 1,
+    "rank": "Minion",
+    "equivalent_players": 0.15,
+    "stats": {
+      "F": 12,
+      "A": 13,
+      "E": 11,
+      "S": 10
+    },
+    "stat_budget": 46,
+    "initial_vitality": 30,
+    "final_hp": 29,
+    "armor": 2,
+    "corrections": {
+      "targeted_defenses": 0.0,
+      "armor": 0.9,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 3.0,
+    "resources": {
+      "A": 1,
+      "BA": 0,
+      "R": 0,
+      "draw": 0
+    },
+    "unit_budgets_d6": {
+      "A": 3.0,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 3.0,
+    "action_audit": [
+      {
+        "name": "Cimeterre",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 2.25,
+        "actual_direct_d6": 1.924,
+        "deviation_d6": -0.326,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Arbalète légère",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 2.25,
+        "actual_direct_d6": 2.184,
+        "deviation_d6": -0.066,
+        "mode": "DB",
+        "part": 1
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Minion/bandit.json"
+  },
+  {
+    "name": "Capitaine bandit",
+    "source_name": "Bandit Captain",
+    "source_cr": 2.0,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "bandit-captain",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 4,
+    "rank": "Common",
+    "equivalent_players": 0.8,
+    "stats": {
+      "F": 12,
+      "A": 14,
+      "E": 11,
+      "S": 12
+    },
+    "stat_budget": 49,
+    "initial_vitality": 150,
+    "final_hp": 130,
+    "armor": 4,
+    "corrections": {
+      "targeted_defenses": 0.0,
+      "armor": 9.6,
+      "regeneration": 0.0,
+      "parry": 10.5,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 16.0,
+    "resources": {
+      "A": 2,
+      "BA": 0,
+      "R": 1,
+      "draw": 1
+    },
+    "unit_budgets_d6": {
+      "A": 6.8,
+      "BA": 0,
+      "R": 4.8
+    },
+    "effective_sum": 16.0,
+    "action_audit": [
+      {
+        "name": "Cimeterre",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 5.1,
+        "actual_direct_d6": 4.914,
+        "deviation_d6": -0.186,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Dague",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 5.1,
+        "actual_direct_d6": 5.357,
+        "deviation_d6": 0.257,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Lancer de dague",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 5.1,
+        "actual_direct_d6": 5.357,
+        "deviation_d6": 0.257,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Parade",
+        "section": "Reactions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 0.0,
+        "actual_direct_d6": 0,
+        "deviation_d6": 0.0,
+        "mode": "none",
+        "part": 0
+      },
+      {
+        "name": "Cimeterre — renforcé",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 6.8,
+        "actual_direct_d6": 7.371,
+        "deviation_d6": 0.571,
+        "mode": "DB",
+        "part": 1
+      }
+    ],
+    "review_flags": [
+      "Parade valorisée sur une attaque par round; protection active dans budget non définie."
+    ],
+    "file": "01_conversions_editoriales/Common/capitaine-bandit.json"
+  },
+  {
+    "name": "Basilic",
+    "source_name": "Basilisk",
+    "source_cr": 3.0,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "basilisk",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 6,
+    "rank": "Common",
+    "equivalent_players": 1.0,
+    "stats": {
+      "F": 22,
+      "A": 12,
+      "E": 7,
+      "S": 10
+    },
+    "stat_budget": 51,
+    "initial_vitality": 190,
+    "final_hp": 184,
+    "armor": 2,
+    "corrections": {
+      "targeted_defenses": 0.0,
+      "armor": 6.0,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 20.0,
+    "resources": {
+      "A": 1,
+      "BA": 0,
+      "R": 0,
+      "draw": 1
+    },
+    "unit_budgets_d6": {
+      "A": 20.0,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 20.0,
+    "action_audit": [
+      {
+        "name": "Morsure venimeuse — attaque simple",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 15.0,
+        "actual_direct_d6": 16.577,
+        "deviation_d6": 1.577,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Morsure venimeuse",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 20.0,
+        "actual_direct_d6": 20.893,
+        "deviation_d6": 0.893,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Regard pétrifiant",
+        "section": "Actions",
+        "tier": "N3",
+        "cost": 9,
+        "target_d6": 0.0,
+        "actual_direct_d6": 0,
+        "deviation_d6": 0.0,
+        "mode": "none",
+        "part": 0
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Common/basilic.json"
+  },
+  {
+    "name": "Berserker",
+    "source_name": "Berserker",
+    "source_cr": 2.0,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "berserker",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 4,
+    "rank": "Common",
+    "equivalent_players": 0.8,
+    "stats": {
+      "F": 17,
+      "A": 13,
+      "E": 10,
+      "S": 9
+    },
+    "stat_budget": 49,
+    "initial_vitality": 150,
+    "final_hp": 143,
+    "armor": 3,
+    "corrections": {
+      "targeted_defenses": 0.0,
+      "armor": 7.2,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 16.0,
+    "resources": {
+      "A": 1,
+      "BA": 0,
+      "R": 0,
+      "draw": 1
+    },
+    "unit_budgets_d6": {
+      "A": 16.0,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 16.0,
+    "action_audit": [
+      {
+        "name": "Grande hache",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 12.0,
+        "actual_direct_d6": 13.098,
+        "deviation_d6": 1.098,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Grande hache — renforcé",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 16.0,
+        "actual_direct_d6": 16.841,
+        "deviation_d6": 0.841,
+        "mode": "DB",
+        "part": 1
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Common/berserker.json"
+  },
+  {
+    "name": "Pouding noir",
+    "source_name": "Black Pudding",
+    "source_cr": 4.0,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "black-pudding",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 7,
+    "rank": "Common",
+    "equivalent_players": 1.15,
+    "stats": {
+      "F": 24,
+      "A": 13,
+      "E": 9,
+      "S": 6
+    },
+    "stat_budget": 52,
+    "initial_vitality": 215,
+    "final_hp": 150,
+    "armor": 0,
+    "corrections": {
+      "targeted_defenses": 64.69,
+      "armor": 0.0,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 23.0,
+    "resources": {
+      "A": 1,
+      "BA": 0,
+      "R": 1,
+      "draw": 1
+    },
+    "unit_budgets_d6": {
+      "A": 19.55,
+      "BA": 0,
+      "R": 6.9
+    },
+    "effective_sum": 23.0,
+    "action_audit": [
+      {
+        "name": "Pseudopode corrosif — attaque simple",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 14.663,
+        "actual_direct_d6": 15.735,
+        "deviation_d6": 1.072,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Pseudopode corrosif",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 19.55,
+        "actual_direct_d6": 19.668,
+        "deviation_d6": 0.118,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Division",
+        "section": "Reactions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 0.0,
+        "actual_direct_d6": 0,
+        "deviation_d6": 0.0,
+        "mode": "none",
+        "part": 0
+      }
+    ],
+    "review_flags": [
+      "Dégâts persistants et déclenchements multiples : estimation sur trois rounds, à tester."
+    ],
+    "file": "01_conversions_editoriales/Common/pouding-noir.json"
+  },
+  {
+    "name": "Ours brun",
+    "source_name": "Brown Bear",
+    "source_cr": 1.0,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "brown-bear",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 3,
+    "rank": "Minor",
+    "equivalent_players": 0.55,
+    "stats": {
+      "F": 20,
+      "A": 11,
+      "E": 9,
+      "S": 8
+    },
+    "stat_budget": 48,
+    "initial_vitality": 105,
+    "final_hp": 103,
+    "armor": 1,
+    "corrections": {
+      "targeted_defenses": 0.0,
+      "armor": 1.65,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 11.0,
+    "resources": {
+      "A": 1,
+      "BA": 0,
+      "R": 0,
+      "draw": 1
+    },
+    "unit_budgets_d6": {
+      "A": 11.0,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 11.0,
+    "action_audit": [
+      {
+        "name": "Morsure",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 8.25,
+        "actual_direct_d6": 9.551,
+        "deviation_d6": 1.301,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Griffes",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 8.25,
+        "actual_direct_d6": 9.551,
+        "deviation_d6": 1.301,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Morsure — renforcé",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 11.0,
+        "actual_direct_d6": 11.143,
+        "deviation_d6": 0.143,
+        "mode": "DB",
+        "part": 1
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Minor/ours-brun.json"
+  },
+  {
+    "name": "Gobelinours",
+    "source_name": "Bugbear",
+    "source_cr": 1.0,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "bugbear",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 3,
+    "rank": "Minor",
+    "equivalent_players": 0.55,
+    "stats": {
+      "F": 15,
+      "A": 14,
+      "E": 10,
+      "S": 9
+    },
+    "stat_budget": 48,
+    "initial_vitality": 105,
+    "final_hp": 98,
+    "armor": 4,
+    "corrections": {
+      "targeted_defenses": 0.0,
+      "armor": 6.6,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 11.0,
+    "resources": {
+      "A": 1,
+      "BA": 0,
+      "R": 0,
+      "draw": 1
+    },
+    "unit_budgets_d6": {
+      "A": 11.0,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 11.0,
+    "action_audit": [
+      {
+        "name": "Étoile du matin",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 8.25,
+        "actual_direct_d6": 8.518,
+        "deviation_d6": 0.268,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Javelot",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 8.25,
+        "actual_direct_d6": 8.419,
+        "deviation_d6": 0.169,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Étoile du matin — renforcé",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 11.0,
+        "actual_direct_d6": 12.168,
+        "deviation_d6": 1.168,
+        "mode": "DB",
+        "part": 1
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Minor/gobelinours.json"
+  },
+  {
+    "name": "Cocatrix",
+    "source_name": "Cockatrice",
+    "source_cr": 0.5,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "cockatrice",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 2,
+    "rank": "Minor",
+    "equivalent_players": 0.4,
+    "stats": {
+      "F": 13,
+      "A": 17,
+      "E": 10,
+      "S": 7
+    },
+    "stat_budget": 47,
+    "initial_vitality": 75,
+    "final_hp": 75,
+    "armor": 0,
+    "corrections": {
+      "targeted_defenses": 0.0,
+      "armor": 0.0,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 8.0,
+    "resources": {
+      "A": 1,
+      "BA": 0,
+      "R": 0,
+      "draw": 1
+    },
+    "unit_budgets_d6": {
+      "A": 8.0,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 8.0,
+    "action_audit": [
+      {
+        "name": "Morsure",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 6.0,
+        "actual_direct_d6": 6.833,
+        "deviation_d6": 0.833,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Morsure pétrifiante",
+        "section": "Actions",
+        "tier": "N2",
+        "cost": 5,
+        "target_d6": 0.0,
+        "actual_direct_d6": 0,
+        "deviation_d6": 0.0,
+        "mode": "none",
+        "part": 0
+      },
+      {
+        "name": "Morsure — renforcé",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 8.0,
+        "actual_direct_d6": 8.786,
+        "deviation_d6": 0.786,
+        "mode": "DB",
+        "part": 1
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Minor/cocatrix.json"
+  },
+  {
+    "name": "Loup sanguinaire",
+    "source_name": "Dire Wolf",
+    "source_cr": 1.0,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "dire-wolf",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 3,
+    "rank": "Minor",
+    "equivalent_players": 0.55,
+    "stats": {
+      "F": 17,
+      "A": 16,
+      "E": 8,
+      "S": 7
+    },
+    "stat_budget": 48,
+    "initial_vitality": 105,
+    "final_hp": 100,
+    "armor": 3,
+    "corrections": {
+      "targeted_defenses": 0.0,
+      "armor": 4.95,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 11.0,
+    "resources": {
+      "A": 1,
+      "BA": 0,
+      "R": 0,
+      "draw": 1
+    },
+    "unit_budgets_d6": {
+      "A": 11.0,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 11.0,
+    "action_audit": [
+      {
+        "name": "Morsure",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 8.25,
+        "actual_direct_d6": 9.393,
+        "deviation_d6": 1.143,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Morsure renversante",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 5.5,
+        "actual_direct_d6": 5.367,
+        "deviation_d6": -0.133,
+        "mode": "DB",
+        "part": 0.5
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Minor/loup-sanguinaire.json"
+  },
+  {
+    "name": "Élémentaire de terre",
+    "source_name": "Earth Elemental",
+    "source_cr": 5.0,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "earth-elemental",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 9,
+    "rank": "Major",
+    "equivalent_players": 1.35,
+    "stats": {
+      "F": 24,
+      "A": 12,
+      "E": 11,
+      "S": 7
+    },
+    "stat_budget": 54,
+    "initial_vitality": 255,
+    "final_hp": 197,
+    "armor": 5,
+    "corrections": {
+      "targeted_defenses": 37.97,
+      "armor": 20.25,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 27.0,
+    "resources": {
+      "A": 2,
+      "BA": 0,
+      "R": 0,
+      "draw": 1
+    },
+    "unit_budgets_d6": {
+      "A": 13.5,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 27.0,
+    "action_audit": [
+      {
+        "name": "Coup",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 10.125,
+        "actual_direct_d6": 9.766,
+        "deviation_d6": -0.359,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Coup — renforcé",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 13.5,
+        "actual_direct_d6": 14.649,
+        "deviation_d6": 1.149,
+        "mode": "DB",
+        "part": 1
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Major/elementaire-de-terre.json"
+  },
+  {
+    "name": "Élémentaire de feu",
+    "source_name": "Fire Elemental",
+    "source_cr": 5.0,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "fire-elemental",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 9,
+    "rank": "Major",
+    "equivalent_players": 1.35,
+    "stats": {
+      "F": 16,
+      "A": 20,
+      "E": 10,
+      "S": 8
+    },
+    "stat_budget": 54,
+    "initial_vitality": 255,
+    "final_hp": 192,
+    "armor": 0,
+    "corrections": {
+      "targeted_defenses": 63.28,
+      "armor": 0.0,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 27.0,
+    "resources": {
+      "A": 2,
+      "BA": 0,
+      "R": 0,
+      "draw": 1
+    },
+    "unit_budgets_d6": {
+      "A": 13.5,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 27.0,
+    "action_audit": [
+      {
+        "name": "Contact brûlant — attaque simple",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 10.125,
+        "actual_direct_d6": 11.143,
+        "deviation_d6": 1.018,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Contact brûlant",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 6.75,
+        "actual_direct_d6": 7.959,
+        "deviation_d6": 1.209,
+        "mode": "DB",
+        "part": 0.5
+      }
+    ],
+    "review_flags": [
+      "Dégâts persistants et déclenchements multiples : estimation sur trois rounds, à tester."
+    ],
+    "file": "01_conversions_editoriales/Major/elementaire-de-feu.json"
+  },
+  {
+    "name": "Géant du feu",
+    "source_name": "Fire Giant",
+    "source_cr": 9.0,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "fire-giant",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 15,
+    "rank": "Major",
+    "equivalent_players": 2.1,
+    "stats": {
+      "F": 24,
+      "A": 9,
+      "E": 13,
+      "S": 14
+    },
+    "stat_budget": 60,
+    "initial_vitality": 395,
+    "final_hp": 324,
+    "armor": 5,
+    "corrections": {
+      "targeted_defenses": 39.38,
+      "armor": 31.5,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 42.0,
+    "resources": {
+      "A": 2,
+      "BA": 0,
+      "R": 0,
+      "draw": 2
+    },
+    "unit_budgets_d6": {
+      "A": 21.0,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 42.0,
+    "action_audit": [
+      {
+        "name": "Espadon",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 15.75,
+        "actual_direct_d6": 16.841,
+        "deviation_d6": 1.091,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Rocher",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 15.75,
+        "actual_direct_d6": 16.841,
+        "deviation_d6": 1.091,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Espadon — renforcé",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 21.0,
+        "actual_direct_d6": 21.653,
+        "deviation_d6": 0.653,
+        "mode": "DB",
+        "part": 1
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Major/geant-du-feu.json"
+  },
+  {
+    "name": "Géant du givre",
+    "source_name": "Frost Giant",
+    "source_cr": 8.0,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "frost-giant",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 13,
+    "rank": "Major",
+    "equivalent_players": 1.9,
+    "stats": {
+      "F": 24,
+      "A": 10,
+      "E": 11,
+      "S": 13
+    },
+    "stat_budget": 58,
+    "initial_vitality": 355,
+    "final_hp": 297,
+    "armor": 4,
+    "corrections": {
+      "targeted_defenses": 35.62,
+      "armor": 22.8,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 38.0,
+    "resources": {
+      "A": 2,
+      "BA": 0,
+      "R": 0,
+      "draw": 2
+    },
+    "unit_budgets_d6": {
+      "A": 19.0,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 38.0,
+    "action_audit": [
+      {
+        "name": "Grande hache",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 14.25,
+        "actual_direct_d6": 15.942,
+        "deviation_d6": 1.692,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Rocher",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 14.25,
+        "actual_direct_d6": 15.435,
+        "deviation_d6": 1.185,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Grande hache — renforcé",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 19.0,
+        "actual_direct_d6": 21.255,
+        "deviation_d6": 2.255,
+        "mode": "DB",
+        "part": 1
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Major/geant-du-givre.json"
+  },
+  {
+    "name": "Cube gélatineux",
+    "source_name": "Gelatinous Cube",
+    "source_cr": 2.0,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "gelatinous-cube",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 4,
+    "rank": "Common",
+    "equivalent_players": 0.8,
+    "stats": {
+      "F": 24,
+      "A": 9,
+      "E": 10,
+      "S": 6
+    },
+    "stat_budget": 49,
+    "initial_vitality": 150,
+    "final_hp": 150,
+    "armor": 0,
+    "corrections": {
+      "targeted_defenses": 0.0,
+      "armor": 0.0,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 16.0,
+    "resources": {
+      "A": 1,
+      "BA": 0,
+      "R": 0,
+      "draw": 1
+    },
+    "unit_budgets_d6": {
+      "A": 16.0,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 16.0,
+    "action_audit": [
+      {
+        "name": "Pseudopode",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 12.0,
+        "actual_direct_d6": 12.268,
+        "deviation_d6": 0.268,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Engloutissement",
+        "section": "Actions",
+        "tier": "N3",
+        "cost": 9,
+        "target_d6": 0.0,
+        "actual_direct_d6": 0,
+        "deviation_d6": 0.0,
+        "mode": "VB",
+        "part": 0
+      },
+      {
+        "name": "Pseudopode — renforcé",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 16.0,
+        "actual_direct_d6": 17.526,
+        "deviation_d6": 1.526,
+        "mode": "DB",
+        "part": 1
+      }
+    ],
+    "review_flags": [
+      "Dégâts persistants et déclenchements multiples : estimation sur trois rounds, à tester."
+    ],
+    "file": "01_conversions_editoriales/Common/cube-gelatineux.json"
+  },
+  {
+    "name": "Blême",
+    "source_name": "Ghast",
+    "source_cr": 2.0,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "ghast",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 4,
+    "rank": "Common",
+    "equivalent_players": 0.8,
+    "stats": {
+      "F": 13,
+      "A": 17,
+      "E": 11,
+      "S": 8
+    },
+    "stat_budget": 49,
+    "initial_vitality": 150,
+    "final_hp": 128,
+    "armor": 0,
+    "corrections": {
+      "targeted_defenses": 22.5,
+      "armor": 0.0,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 16.0,
+    "resources": {
+      "A": 1,
+      "BA": 0,
+      "R": 0,
+      "draw": 1
+    },
+    "unit_budgets_d6": {
+      "A": 16.0,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 16.0,
+    "action_audit": [
+      {
+        "name": "Morsure",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 12.0,
+        "actual_direct_d6": 12.168,
+        "deviation_d6": 0.168,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Griffes",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 12.0,
+        "actual_direct_d6": 12.905,
+        "deviation_d6": 0.905,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Griffes paralysantes",
+        "section": "Actions",
+        "tier": "N2",
+        "cost": 5,
+        "target_d6": 0.0,
+        "actual_direct_d6": 0,
+        "deviation_d6": 0.0,
+        "mode": "none",
+        "part": 0
+      },
+      {
+        "name": "Morsure — renforcé",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 16.0,
+        "actual_direct_d6": 17.036,
+        "deviation_d6": 1.036,
+        "mode": "DB",
+        "part": 1
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Common/bleme.json"
+  },
+  {
+    "name": "Goule",
+    "source_name": "Ghoul",
+    "source_cr": 1.0,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "ghoul",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 3,
+    "rank": "Minor",
+    "equivalent_players": 0.55,
+    "stats": {
+      "F": 13,
+      "A": 18,
+      "E": 10,
+      "S": 7
+    },
+    "stat_budget": 48,
+    "initial_vitality": 105,
+    "final_hp": 95,
+    "armor": 0,
+    "corrections": {
+      "targeted_defenses": 10.31,
+      "armor": 0.0,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 11.0,
+    "resources": {
+      "A": 1,
+      "BA": 0,
+      "R": 0,
+      "draw": 1
+    },
+    "unit_budgets_d6": {
+      "A": 11.0,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 11.0,
+    "action_audit": [
+      {
+        "name": "Morsure",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 8.25,
+        "actual_direct_d6": 8.735,
+        "deviation_d6": 0.485,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Griffes",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 8.25,
+        "actual_direct_d6": 9.033,
+        "deviation_d6": 0.783,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Griffes paralysantes",
+        "section": "Actions",
+        "tier": "N2",
+        "cost": 5,
+        "target_d6": 0.0,
+        "actual_direct_d6": 0,
+        "deviation_d6": 0.0,
+        "mode": "none",
+        "part": 0
+      },
+      {
+        "name": "Morsure — renforcé",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 11.0,
+        "actual_direct_d6": 12.01,
+        "deviation_d6": 1.01,
+        "mode": "DB",
+        "part": 1
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Minor/goule.json"
+  },
+  {
+    "name": "Scorpion géant",
+    "source_name": "Giant Scorpion",
+    "source_cr": 3.0,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "giant-scorpion",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 6,
+    "rank": "Common",
+    "equivalent_players": 1.0,
+    "stats": {
+      "F": 20,
+      "A": 18,
+      "E": 7,
+      "S": 6
+    },
+    "stat_budget": 51,
+    "initial_vitality": 190,
+    "final_hp": 178,
+    "armor": 4,
+    "corrections": {
+      "targeted_defenses": 0.0,
+      "armor": 12.0,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 20.0,
+    "resources": {
+      "A": 2,
+      "BA": 0,
+      "R": 0,
+      "draw": 1
+    },
+    "unit_budgets_d6": {
+      "A": 10.0,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 20.0,
+    "action_audit": [
+      {
+        "name": "Pince",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 7.5,
+        "actual_direct_d6": 8.584,
+        "deviation_d6": 1.084,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Saisie des pinces",
+        "section": "Actions",
+        "tier": "N1",
+        "cost": 2,
+        "target_d6": 0.0,
+        "actual_direct_d6": 0,
+        "deviation_d6": 0.0,
+        "mode": "none",
+        "part": 0
+      },
+      {
+        "name": "Dard venimeux",
+        "section": "Actions",
+        "tier": "R3",
+        "cost": 9,
+        "target_d6": 16.0,
+        "actual_direct_d6": 15.775,
+        "deviation_d6": -0.225,
+        "mode": "DB",
+        "part": 1
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Common/scorpion-geant.json"
+  },
+  {
+    "name": "Araignée géante",
+    "source_name": "Giant Spider",
+    "source_cr": 1.0,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "giant-spider",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 3,
+    "rank": "Minor",
+    "equivalent_players": 0.55,
+    "stats": {
+      "F": 15,
+      "A": 19,
+      "E": 8,
+      "S": 6
+    },
+    "stat_budget": 48,
+    "initial_vitality": 105,
+    "final_hp": 100,
+    "armor": 3,
+    "corrections": {
+      "targeted_defenses": 0.0,
+      "armor": 4.95,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 11.0,
+    "resources": {
+      "A": 1,
+      "BA": 0,
+      "R": 0,
+      "draw": 1
+    },
+    "unit_budgets_d6": {
+      "A": 11.0,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 11.0,
+    "action_audit": [
+      {
+        "name": "Morsure — attaque simple",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 8.25,
+        "actual_direct_d6": 8.518,
+        "deviation_d6": 0.268,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Morsure",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 11.0,
+        "actual_direct_d6": 10.867,
+        "deviation_d6": -0.133,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Toile",
+        "section": "Actions",
+        "tier": "N2",
+        "cost": 5,
+        "target_d6": 0.0,
+        "actual_direct_d6": 0,
+        "deviation_d6": 0.0,
+        "mode": "none",
+        "part": 0
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Minor/araignee-geante.json"
+  },
+  {
+    "name": "Gobelin",
+    "source_name": "Goblin",
+    "source_cr": 0.25,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "goblin",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 1,
+    "rank": "Minion",
+    "equivalent_players": 0.25,
+    "stats": {
+      "F": 11,
+      "A": 16,
+      "E": 10,
+      "S": 9
+    },
+    "stat_budget": 46,
+    "initial_vitality": 45,
+    "final_hp": 42,
+    "armor": 4,
+    "corrections": {
+      "targeted_defenses": 0.0,
+      "armor": 3.0,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 5.0,
+    "resources": {
+      "A": 1,
+      "BA": 1,
+      "R": 0,
+      "draw": 0
+    },
+    "unit_budgets_d6": {
+      "A": 4.1,
+      "BA": 0.9,
+      "R": 0
+    },
+    "effective_sum": 5.0,
+    "action_audit": [
+      {
+        "name": "Cimeterre",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 3.075,
+        "actual_direct_d6": 2.514,
+        "deviation_d6": -0.561,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Arc court",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 3.075,
+        "actual_direct_d6": 3.514,
+        "deviation_d6": 0.439,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Évasion agile",
+        "section": "BonusActions",
+        "tier": "N1",
+        "cost": 2,
+        "target_d6": 0.0,
+        "actual_direct_d6": 0,
+        "deviation_d6": 0.0,
+        "mode": "none",
+        "part": 0
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Minion/gobelin.json"
+  },
+  {
+    "name": "Griffon",
+    "source_name": "Griffon",
+    "source_cr": 2.0,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "griffon",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 4,
+    "rank": "Common",
+    "equivalent_players": 0.8,
+    "stats": {
+      "F": 18,
+      "A": 15,
+      "E": 8,
+      "S": 8
+    },
+    "stat_budget": 49,
+    "initial_vitality": 150,
+    "final_hp": 150,
+    "armor": 0,
+    "corrections": {
+      "targeted_defenses": 0.0,
+      "armor": 0.0,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 16.0,
+    "resources": {
+      "A": 2,
+      "BA": 0,
+      "R": 0,
+      "draw": 1
+    },
+    "unit_budgets_d6": {
+      "A": 8.0,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 16.0,
+    "action_audit": [
+      {
+        "name": "Bec",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 6.0,
+        "actual_direct_d6": 6.367,
+        "deviation_d6": 0.367,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Griffes",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 6.0,
+        "actual_direct_d6": 6.367,
+        "deviation_d6": 0.367,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Bec — renforcé",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 8.0,
+        "actual_direct_d6": 9.551,
+        "deviation_d6": 1.551,
+        "mode": "DB",
+        "part": 1
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Common/griffon.json"
+  },
+  {
+    "name": "Garde",
+    "source_name": "Guard",
+    "source_cr": 0.125,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "guard",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 1,
+    "rank": "Minion",
+    "equivalent_players": 0.15,
+    "stats": {
+      "F": 13,
+      "A": 12,
+      "E": 11,
+      "S": 10
+    },
+    "stat_budget": 46,
+    "initial_vitality": 30,
+    "final_hp": 28,
+    "armor": 4,
+    "corrections": {
+      "targeted_defenses": 0.0,
+      "armor": 1.8,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 3.0,
+    "resources": {
+      "A": 1,
+      "BA": 0,
+      "R": 0,
+      "draw": 0
+    },
+    "unit_budgets_d6": {
+      "A": 3.0,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 3.0,
+    "action_audit": [
+      {
+        "name": "Lance",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 2.25,
+        "actual_direct_d6": 2.184,
+        "deviation_d6": -0.066,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Lancer de lance",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 2.25,
+        "actual_direct_d6": 2.184,
+        "deviation_d6": -0.066,
+        "mode": "DB",
+        "part": 1
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Minion/garde.json"
+  },
+  {
+    "name": "Géant des collines",
+    "source_name": "Hill Giant",
+    "source_cr": 5.0,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "hill-giant",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 9,
+    "rank": "Major",
+    "equivalent_players": 1.35,
+    "stats": {
+      "F": 24,
+      "A": 11,
+      "E": 10,
+      "S": 9
+    },
+    "stat_budget": 54,
+    "initial_vitality": 255,
+    "final_hp": 243,
+    "armor": 3,
+    "corrections": {
+      "targeted_defenses": 0.0,
+      "armor": 12.15,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 27.0,
+    "resources": {
+      "A": 2,
+      "BA": 0,
+      "R": 0,
+      "draw": 1
+    },
+    "unit_budgets_d6": {
+      "A": 13.5,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 27.0,
+    "action_audit": [
+      {
+        "name": "Grande massue",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 10.125,
+        "actual_direct_d6": 9.766,
+        "deviation_d6": -0.359,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Rocher",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 10.125,
+        "actual_direct_d6": 9.766,
+        "deviation_d6": -0.359,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Grande massue — renforcé",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 13.5,
+        "actual_direct_d6": 14.649,
+        "deviation_d6": 1.149,
+        "mode": "DB",
+        "part": 1
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Major/geant-des-collines.json"
+  },
+  {
+    "name": "Hobgobelin",
+    "source_name": "Hobgoblin",
+    "source_cr": 0.5,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "hobgoblin",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 2,
+    "rank": "Minor",
+    "equivalent_players": 0.4,
+    "stats": {
+      "F": 13,
+      "A": 13,
+      "E": 11,
+      "S": 10
+    },
+    "stat_budget": 47,
+    "initial_vitality": 75,
+    "final_hp": 69,
+    "armor": 5,
+    "corrections": {
+      "targeted_defenses": 0.0,
+      "armor": 6.0,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 8.0,
+    "resources": {
+      "A": 1,
+      "BA": 0,
+      "R": 0,
+      "draw": 1
+    },
+    "unit_budgets_d6": {
+      "A": 8.0,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 8.0,
+    "action_audit": [
+      {
+        "name": "Épée longue",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 6.0,
+        "actual_direct_d6": 6.551,
+        "deviation_d6": 0.551,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Arc long",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 6.0,
+        "actual_direct_d6": 6.551,
+        "deviation_d6": 0.551,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Épée longue — renforcé",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 8.0,
+        "actual_direct_d6": 8.735,
+        "deviation_d6": 0.735,
+        "mode": "DB",
+        "part": 1
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Minor/hobgobelin.json"
+  },
+  {
+    "name": "Chevalier",
+    "source_name": "Knight",
+    "source_cr": 3.0,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "knight",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 6,
+    "rank": "Common",
+    "equivalent_players": 1.0,
+    "stats": {
+      "F": 15,
+      "A": 11,
+      "E": 11,
+      "S": 14
+    },
+    "stat_budget": 51,
+    "initial_vitality": 190,
+    "final_hp": 163,
+    "armor": 5,
+    "corrections": {
+      "targeted_defenses": 0.0,
+      "armor": 15.0,
+      "regeneration": 0.0,
+      "parry": 12.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 20.0,
+    "resources": {
+      "A": 2,
+      "BA": 0,
+      "R": 1,
+      "draw": 1
+    },
+    "unit_budgets_d6": {
+      "A": 8.5,
+      "BA": 0,
+      "R": 6.0
+    },
+    "effective_sum": 20.0,
+    "action_audit": [
+      {
+        "name": "Espadon",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 6.375,
+        "actual_direct_d6": 6.623,
+        "deviation_d6": 0.248,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Arbalète lourde",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 6.375,
+        "actual_direct_d6": 6.97,
+        "deviation_d6": 0.595,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Commandement",
+        "section": "Actions",
+        "tier": "N2",
+        "cost": 5,
+        "target_d6": 0.0,
+        "actual_direct_d6": 0,
+        "deviation_d6": 0.0,
+        "mode": "none",
+        "part": 0
+      },
+      {
+        "name": "Parade",
+        "section": "Reactions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 0.0,
+        "actual_direct_d6": 0,
+        "deviation_d6": 0.0,
+        "mode": "none",
+        "part": 0
+      },
+      {
+        "name": "Espadon — renforcé",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 8.5,
+        "actual_direct_d6": 9.935,
+        "deviation_d6": 1.435,
+        "mode": "DB",
+        "part": 1
+      }
+    ],
+    "review_flags": [
+      "Parade valorisée sur une attaque par round; protection active dans budget non définie."
+    ],
+    "file": "01_conversions_editoriales/Common/chevalier.json"
+  },
+  {
+    "name": "Kobold",
+    "source_name": "Kobold",
+    "source_cr": 0.125,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "kobold",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 1,
+    "rank": "Minion",
+    "equivalent_players": 0.15,
+    "stats": {
+      "F": 10,
+      "A": 18,
+      "E": 9,
+      "S": 9
+    },
+    "stat_budget": 46,
+    "initial_vitality": 30,
+    "final_hp": 30,
+    "armor": 0,
+    "corrections": {
+      "targeted_defenses": 0.0,
+      "armor": 0.0,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 3.0,
+    "resources": {
+      "A": 1,
+      "BA": 0,
+      "R": 0,
+      "draw": 0
+    },
+    "unit_budgets_d6": {
+      "A": 3.0,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 3.0,
+    "action_audit": [
+      {
+        "name": "Dague",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 2.25,
+        "actual_direct_d6": 2.548,
+        "deviation_d6": 0.298,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Fronde",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 2.25,
+        "actual_direct_d6": 2.167,
+        "deviation_d6": -0.083,
+        "mode": "DB",
+        "part": 1
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Minion/kobold.json"
+  },
+  {
+    "name": "Manticore",
+    "source_name": "Manticore",
+    "source_cr": 3.0,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "manticore",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 6,
+    "rank": "Common",
+    "equivalent_players": 1.0,
+    "stats": {
+      "F": 17,
+      "A": 16,
+      "E": 10,
+      "S": 8
+    },
+    "stat_budget": 51,
+    "initial_vitality": 190,
+    "final_hp": 181,
+    "armor": 3,
+    "corrections": {
+      "targeted_defenses": 0.0,
+      "armor": 9.0,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 20.0,
+    "resources": {
+      "A": 2,
+      "BA": 0,
+      "R": 0,
+      "draw": 1
+    },
+    "unit_budgets_d6": {
+      "A": 10.0,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 20.0,
+    "action_audit": [
+      {
+        "name": "Morsure",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 7.5,
+        "actual_direct_d6": 8.801,
+        "deviation_d6": 1.301,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Griffes",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 7.5,
+        "actual_direct_d6": 7.743,
+        "deviation_d6": 0.243,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Épine caudale",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 7.5,
+        "actual_direct_d6": 8.801,
+        "deviation_d6": 1.301,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Morsure — renforcé",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 10.0,
+        "actual_direct_d6": 10.268,
+        "deviation_d6": 0.268,
+        "mode": "DB",
+        "part": 1
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Common/manticore.json"
+  },
+  {
+    "name": "Momie",
+    "source_name": "Mummy",
+    "source_cr": 3.0,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "mummy",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 6,
+    "rank": "Common",
+    "equivalent_players": 1.0,
+    "stats": {
+      "F": 18,
+      "A": 10,
+      "E": 9,
+      "S": 14
+    },
+    "stat_budget": 51,
+    "initial_vitality": 190,
+    "final_hp": 140,
+    "armor": 1,
+    "corrections": {
+      "targeted_defenses": 46.88,
+      "armor": 3.0,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 20.0,
+    "resources": {
+      "A": 1,
+      "BA": 0,
+      "R": 0,
+      "draw": 1
+    },
+    "unit_budgets_d6": {
+      "A": 20.0,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 20.0,
+    "action_audit": [
+      {
+        "name": "Poing putréfiant — attaque simple",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 15.0,
+        "actual_direct_d6": 15.918,
+        "deviation_d6": 0.918,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Poing putréfiant",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 10.0,
+        "actual_direct_d6": 9.776,
+        "deviation_d6": -0.224,
+        "mode": "DB",
+        "part": 0.5
+      },
+      {
+        "name": "Regard terrifiant",
+        "section": "Actions",
+        "tier": "N2",
+        "cost": 5,
+        "target_d6": 0.0,
+        "actual_direct_d6": 0,
+        "deviation_d6": 0.0,
+        "mode": "none",
+        "part": 0
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Common/momie.json"
+  },
+  {
+    "name": "Gelée ocre",
+    "source_name": "Ochre Jelly",
+    "source_cr": 2.0,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "ochre-jelly",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 4,
+    "rank": "Common",
+    "equivalent_players": 0.8,
+    "stats": {
+      "F": 24,
+      "A": 11,
+      "E": 8,
+      "S": 6
+    },
+    "stat_budget": 49,
+    "initial_vitality": 150,
+    "final_hp": 113,
+    "armor": 0,
+    "corrections": {
+      "targeted_defenses": 37.5,
+      "armor": 0.0,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 16.0,
+    "resources": {
+      "A": 1,
+      "BA": 0,
+      "R": 1,
+      "draw": 1
+    },
+    "unit_budgets_d6": {
+      "A": 13.6,
+      "BA": 0,
+      "R": 4.8
+    },
+    "effective_sum": 16.0,
+    "action_audit": [
+      {
+        "name": "Pseudopode — attaque simple",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 10.2,
+        "actual_direct_d6": 11.801,
+        "deviation_d6": 1.601,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Pseudopode",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 13.6,
+        "actual_direct_d6": 14.801,
+        "deviation_d6": 1.201,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Division",
+        "section": "Reactions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 0.0,
+        "actual_direct_d6": 0,
+        "deviation_d6": 0.0,
+        "mode": "none",
+        "part": 0
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Common/gelee-ocre.json"
+  },
+  {
+    "name": "Ogre",
+    "source_name": "Ogre",
+    "source_cr": 2.0,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "ogre",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 4,
+    "rank": "Common",
+    "equivalent_players": 0.8,
+    "stats": {
+      "F": 22,
+      "A": 10,
+      "E": 8,
+      "S": 9
+    },
+    "stat_budget": 49,
+    "initial_vitality": 150,
+    "final_hp": 148,
+    "armor": 1,
+    "corrections": {
+      "targeted_defenses": 0.0,
+      "armor": 2.4,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 16.0,
+    "resources": {
+      "A": 1,
+      "BA": 0,
+      "R": 0,
+      "draw": 1
+    },
+    "unit_budgets_d6": {
+      "A": 16.0,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 16.0,
+    "action_audit": [
+      {
+        "name": "Grande massue",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 12.0,
+        "actual_direct_d6": 13.078,
+        "deviation_d6": 1.078,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Javelot",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 12.0,
+        "actual_direct_d6": 12.893,
+        "deviation_d6": 0.893,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Grande massue — renforcé",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 16.0,
+        "actual_direct_d6": 17.437,
+        "deviation_d6": 1.437,
+        "mode": "DB",
+        "part": 1
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Common/ogre.json"
+  },
+  {
+    "name": "Orque",
+    "source_name": "Orc",
+    "source_cr": 0.5,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "orc",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 2,
+    "rank": "Minor",
+    "equivalent_players": 0.4,
+    "stats": {
+      "F": 16,
+      "A": 12,
+      "E": 9,
+      "S": 10
+    },
+    "stat_budget": 47,
+    "initial_vitality": 75,
+    "final_hp": 71,
+    "armor": 3,
+    "corrections": {
+      "targeted_defenses": 0.0,
+      "armor": 3.6,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 8.0,
+    "resources": {
+      "A": 1,
+      "BA": 1,
+      "R": 0,
+      "draw": 1
+    },
+    "unit_budgets_d6": {
+      "A": 6.56,
+      "BA": 1.44,
+      "R": 0
+    },
+    "effective_sum": 8.0,
+    "action_audit": [
+      {
+        "name": "Grande hache",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 4.92,
+        "actual_direct_d6": 5.221,
+        "deviation_d6": 0.301,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Javelot",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 4.92,
+        "actual_direct_d6": 5.857,
+        "deviation_d6": 0.937,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Agressif",
+        "section": "BonusActions",
+        "tier": "N1",
+        "cost": 2,
+        "target_d6": 0.0,
+        "actual_direct_d6": 0,
+        "deviation_d6": 0.0,
+        "mode": "none",
+        "part": 0
+      },
+      {
+        "name": "Grande hache — renforcé",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 6.56,
+        "actual_direct_d6": 6.961,
+        "deviation_d6": 0.401,
+        "mode": "DB",
+        "part": 1
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Minor/orque.json"
+  },
+  {
+    "name": "Hibours",
+    "source_name": "Owlbear",
+    "source_cr": 3.0,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "owlbear",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 6,
+    "rank": "Common",
+    "equivalent_players": 1.0,
+    "stats": {
+      "F": 21,
+      "A": 14,
+      "E": 8,
+      "S": 8
+    },
+    "stat_budget": 51,
+    "initial_vitality": 190,
+    "final_hp": 181,
+    "armor": 3,
+    "corrections": {
+      "targeted_defenses": 0.0,
+      "armor": 9.0,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 20.0,
+    "resources": {
+      "A": 2,
+      "BA": 0,
+      "R": 0,
+      "draw": 1
+    },
+    "unit_budgets_d6": {
+      "A": 10.0,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 20.0,
+    "action_audit": [
+      {
+        "name": "Bec",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 7.5,
+        "actual_direct_d6": 7.549,
+        "deviation_d6": 0.049,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Griffes",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 7.5,
+        "actual_direct_d6": 7.549,
+        "deviation_d6": 0.049,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Bec — renforcé",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 10.0,
+        "actual_direct_d6": 11.324,
+        "deviation_d6": 1.324,
+        "mode": "DB",
+        "part": 1
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Common/hibours.json"
+  },
+  {
+    "name": "Éclaireur",
+    "source_name": "Scout",
+    "source_cr": 0.5,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "scout",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 2,
+    "rank": "Minor",
+    "equivalent_players": 0.4,
+    "stats": {
+      "F": 11,
+      "A": 13,
+      "E": 12,
+      "S": 11
+    },
+    "stat_budget": 47,
+    "initial_vitality": 75,
+    "final_hp": 71,
+    "armor": 3,
+    "corrections": {
+      "targeted_defenses": 0.0,
+      "armor": 3.6,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 8.0,
+    "resources": {
+      "A": 1,
+      "BA": 0,
+      "R": 0,
+      "draw": 1
+    },
+    "unit_budgets_d6": {
+      "A": 8.0,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 8.0,
+    "action_audit": [
+      {
+        "name": "Épée courte",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 6.0,
+        "actual_direct_d6": 6.733,
+        "deviation_d6": 0.733,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Arc long",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 6.0,
+        "actual_direct_d6": 6.551,
+        "deviation_d6": 0.551,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Épée courte — renforcé",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 8.0,
+        "actual_direct_d6": 8.657,
+        "deviation_d6": 0.657,
+        "mode": "DB",
+        "part": 1
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Minor/eclaireur.json"
+  },
+  {
+    "name": "Ombre",
+    "source_name": "Shadow",
+    "source_cr": 0.5,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "shadow",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 2,
+    "rank": "Minor",
+    "equivalent_players": 0.4,
+    "stats": {
+      "F": 11,
+      "A": 17,
+      "E": 10,
+      "S": 9
+    },
+    "stat_budget": 47,
+    "initial_vitality": 75,
+    "final_hp": 53,
+    "armor": 0,
+    "corrections": {
+      "targeted_defenses": 22.5,
+      "armor": 0.0,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 8.0,
+    "resources": {
+      "A": 1,
+      "BA": 1,
+      "R": 0,
+      "draw": 1
+    },
+    "unit_budgets_d6": {
+      "A": 6.56,
+      "BA": 1.44,
+      "R": 0
+    },
+    "effective_sum": 8.0,
+    "action_audit": [
+      {
+        "name": "Drain de force — attaque simple",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 4.92,
+        "actual_direct_d6": 5,
+        "deviation_d6": 0.08,
+        "mode": "VB",
+        "part": 1
+      },
+      {
+        "name": "Drain de force",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 3.28,
+        "actual_direct_d6": 3,
+        "deviation_d6": -0.28,
+        "mode": "VB",
+        "part": 0.5
+      },
+      {
+        "name": "Furtivité des ombres",
+        "section": "BonusActions",
+        "tier": "N1",
+        "cost": 2,
+        "target_d6": 0.0,
+        "actual_direct_d6": 0,
+        "deviation_d6": 0.0,
+        "mode": "none",
+        "part": 0
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Minor/ombre.json"
+  },
+  {
+    "name": "Squelette",
+    "source_name": "Skeleton",
+    "source_cr": 0.25,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "skeleton",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 1,
+    "rank": "Minion",
+    "equivalent_players": 0.25,
+    "stats": {
+      "F": 15,
+      "A": 17,
+      "E": 8,
+      "S": 6
+    },
+    "stat_budget": 46,
+    "initial_vitality": 45,
+    "final_hp": 38,
+    "armor": 3,
+    "corrections": {
+      "targeted_defenses": 4.69,
+      "armor": 2.25,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 5.0,
+    "resources": {
+      "A": 1,
+      "BA": 0,
+      "R": 0,
+      "draw": 0
+    },
+    "unit_budgets_d6": {
+      "A": 5.0,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 5.0,
+    "action_audit": [
+      {
+        "name": "Épée courte",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 3.75,
+        "actual_direct_d6": 3.771,
+        "deviation_d6": 0.021,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Arc court",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 3.75,
+        "actual_direct_d6": 3.514,
+        "deviation_d6": -0.236,
+        "mode": "DB",
+        "part": 1
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Minion/squelette.json"
+  },
+  {
+    "name": "Spectre",
+    "source_name": "Specter",
+    "source_cr": 1.0,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "specter",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 3,
+    "rank": "Minor",
+    "equivalent_players": 0.55,
+    "stats": {
+      "F": 7,
+      "A": 16,
+      "E": 12,
+      "S": 13
+    },
+    "stat_budget": 48,
+    "initial_vitality": 105,
+    "final_hp": 74,
+    "armor": 0,
+    "corrections": {
+      "targeted_defenses": 30.94,
+      "armor": 0.0,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 11.0,
+    "resources": {
+      "A": 1,
+      "BA": 0,
+      "R": 0,
+      "draw": 1
+    },
+    "unit_budgets_d6": {
+      "A": 11.0,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 11.0,
+    "action_audit": [
+      {
+        "name": "Drain de vie — attaque simple",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 8.25,
+        "actual_direct_d6": 8,
+        "deviation_d6": -0.25,
+        "mode": "VB",
+        "part": 1
+      },
+      {
+        "name": "Drain de vie",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 5.5,
+        "actual_direct_d6": 6,
+        "deviation_d6": 0.5,
+        "mode": "VB",
+        "part": 0.5
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Minor/spectre.json"
+  },
+  {
+    "name": "Géant des pierres",
+    "source_name": "Stone Giant",
+    "source_cr": 7.0,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "stone-giant",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 12,
+    "rank": "Major",
+    "equivalent_players": 1.7,
+    "stats": {
+      "F": 22,
+      "A": 15,
+      "E": 11,
+      "S": 9
+    },
+    "stat_budget": 57,
+    "initial_vitality": 320,
+    "final_hp": 295,
+    "armor": 5,
+    "corrections": {
+      "targeted_defenses": 0.0,
+      "armor": 25.5,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 34.0,
+    "resources": {
+      "A": 2,
+      "BA": 0,
+      "R": 1,
+      "draw": 2
+    },
+    "unit_budgets_d6": {
+      "A": 14.45,
+      "BA": 0,
+      "R": 10.2
+    },
+    "effective_sum": 34.0,
+    "action_audit": [
+      {
+        "name": "Grande massue",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 10.837,
+        "actual_direct_d6": 11.553,
+        "deviation_d6": 0.716,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Rocher",
+        "section": "Actions",
+        "tier": "R2",
+        "cost": 5,
+        "target_d6": 9.393,
+        "actual_direct_d6": 9.242,
+        "deviation_d6": -0.15,
+        "mode": "DB",
+        "part": 0.5
+      },
+      {
+        "name": "Interception de rocher",
+        "section": "Reactions",
+        "tier": "N1",
+        "cost": 2,
+        "target_d6": 0.0,
+        "actual_direct_d6": 0,
+        "deviation_d6": 0.0,
+        "mode": "none",
+        "part": 0
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Major/geant-des-pierres.json"
+  },
+  {
+    "name": "Tarrasque",
+    "source_name": "Tarrasque",
+    "source_cr": 30.0,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "tarrasque",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 35,
+    "rank": "Calamity",
+    "equivalent_players": 6.5,
+    "stats": {
+      "F": 24,
+      "A": 21,
+      "E": 14,
+      "S": 21
+    },
+    "stat_budget": 80,
+    "initial_vitality": 1220,
+    "final_hp": 645,
+    "armor": 7,
+    "corrections": {
+      "targeted_defenses": 365.62,
+      "armor": 136.5,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 73.12
+    },
+    "offensive_budget_d6": 130.0,
+    "resources": {
+      "A": 5,
+      "BA": 2,
+      "R": 2,
+      "draw": 5
+    },
+    "unit_budgets_d6": {
+      "A": 17.42,
+      "BA": 11.7,
+      "R": 19.5
+    },
+    "effective_sum": 130.0,
+    "action_audit": [
+      {
+        "name": "Morsure",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 13.065,
+        "actual_direct_d6": 13.433,
+        "deviation_d6": 0.368,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Morsure agrippante",
+        "section": "Actions",
+        "tier": "N2",
+        "cost": 5,
+        "target_d6": 0.0,
+        "actual_direct_d6": 0,
+        "deviation_d6": 0.0,
+        "mode": "none",
+        "part": 0
+      },
+      {
+        "name": "Griffes",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 13.065,
+        "actual_direct_d6": 13.433,
+        "deviation_d6": 0.368,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Cornes",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 13.065,
+        "actual_direct_d6": 13.433,
+        "deviation_d6": 0.368,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Queue",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 8.71,
+        "actual_direct_d6": 10.075,
+        "deviation_d6": 1.365,
+        "mode": "DB",
+        "part": 0.5
+      },
+      {
+        "name": "Présence terrifiante",
+        "section": "BonusActions",
+        "tier": "N2",
+        "cost": 5,
+        "target_d6": 0.0,
+        "actual_direct_d6": 0,
+        "deviation_d6": 0.0,
+        "mode": "none",
+        "part": 0
+      },
+      {
+        "name": "Déplacement légendaire",
+        "section": "BonusActions",
+        "tier": "N1",
+        "cost": 2,
+        "target_d6": 0.0,
+        "actual_direct_d6": 0,
+        "deviation_d6": 0.0,
+        "mode": "none",
+        "part": 0
+      },
+      {
+        "name": "Avaler",
+        "section": "Actions",
+        "tier": "N3",
+        "cost": 9,
+        "target_d6": 0.0,
+        "actual_direct_d6": 0,
+        "deviation_d6": 0.0,
+        "mode": "none",
+        "part": 0
+      },
+      {
+        "name": "Griffe réflexe",
+        "section": "Reactions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 14.625,
+        "actual_direct_d6": 16.791,
+        "deviation_d6": 2.166,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Morsure réflexe",
+        "section": "Reactions",
+        "tier": "R2",
+        "cost": 5,
+        "target_d6": 25.35,
+        "actual_direct_d6": 26.866,
+        "deviation_d6": 1.516,
+        "mode": "DB",
+        "part": 1
+      }
+    ],
+    "review_flags": [
+      "Dégâts persistants et déclenchements multiples : estimation sur trois rounds, à tester.",
+      "Part des sorts réfléchissables estimée à 15% des dégâts entrants; à tester."
+    ],
+    "file": "01_conversions_editoriales/Calamity/tarrasque.json"
+  },
+  {
+    "name": "Troll",
+    "source_name": "Troll",
+    "source_cr": 5.0,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "troll",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 9,
+    "rank": "Major",
+    "equivalent_players": 1.35,
+    "stats": {
+      "F": 22,
+      "A": 15,
+      "E": 9,
+      "S": 8
+    },
+    "stat_budget": 54,
+    "initial_vitality": 255,
+    "final_hp": 194,
+    "armor": 4,
+    "corrections": {
+      "targeted_defenses": 0.0,
+      "armor": 16.2,
+      "regeneration": 45.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 27.0,
+    "resources": {
+      "A": 2,
+      "BA": 0,
+      "R": 0,
+      "draw": 1
+    },
+    "unit_budgets_d6": {
+      "A": 13.5,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 27.0,
+    "action_audit": [
+      {
+        "name": "Griffes",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 10.125,
+        "actual_direct_d6": 11.801,
+        "deviation_d6": 1.676,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Morsure",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 10.125,
+        "actual_direct_d6": 10.6,
+        "deviation_d6": 0.475,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Griffes — renforcé",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 13.5,
+        "actual_direct_d6": 13.768,
+        "deviation_d6": 0.268,
+        "mode": "DB",
+        "part": 1
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Major/troll.json"
+  },
+  {
+    "name": "Vétéran",
+    "source_name": "Veteran",
+    "source_cr": 3.0,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "veteran",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 6,
+    "rank": "Common",
+    "equivalent_players": 1.0,
+    "stats": {
+      "F": 16,
+      "A": 14,
+      "E": 11,
+      "S": 10
+    },
+    "stat_budget": 51,
+    "initial_vitality": 190,
+    "final_hp": 175,
+    "armor": 5,
+    "corrections": {
+      "targeted_defenses": 0.0,
+      "armor": 15.0,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 20.0,
+    "resources": {
+      "A": 2,
+      "BA": 0,
+      "R": 0,
+      "draw": 1
+    },
+    "unit_budgets_d6": {
+      "A": 10.0,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 20.0,
+    "action_audit": [
+      {
+        "name": "Épée longue",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 7.5,
+        "actual_direct_d6": 8.801,
+        "deviation_d6": 1.301,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Épée courte",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 7.5,
+        "actual_direct_d6": 8.6,
+        "deviation_d6": 1.1,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Arbalète lourde",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 7.5,
+        "actual_direct_d6": 8.279,
+        "deviation_d6": 0.779,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Épée longue — renforcé",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 10.0,
+        "actual_direct_d6": 10.268,
+        "deviation_d6": 0.268,
+        "mode": "DB",
+        "part": 1
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Common/veteran.json"
+  },
+  {
+    "name": "Élémentaire d’eau",
+    "source_name": "Water Elemental",
+    "source_cr": 5.0,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "water-elemental",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 9,
+    "rank": "Major",
+    "equivalent_players": 1.35,
+    "stats": {
+      "F": 20,
+      "A": 16,
+      "E": 9,
+      "S": 9
+    },
+    "stat_budget": 54,
+    "initial_vitality": 255,
+    "final_hp": 192,
+    "armor": 3,
+    "corrections": {
+      "targeted_defenses": 50.62,
+      "armor": 12.15,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 27.0,
+    "resources": {
+      "A": 2,
+      "BA": 0,
+      "R": 0,
+      "draw": 1
+    },
+    "unit_budgets_d6": {
+      "A": 13.5,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 27.0,
+    "action_audit": [
+      {
+        "name": "Coup",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 10.125,
+        "actual_direct_d6": 12.095,
+        "deviation_d6": 1.97,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Submersion",
+        "section": "Actions",
+        "tier": "N3",
+        "cost": 9,
+        "target_d6": 0.0,
+        "actual_direct_d6": 0,
+        "deviation_d6": 0.0,
+        "mode": "VB",
+        "part": 0
+      },
+      {
+        "name": "Coup — renforcé",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 13.5,
+        "actual_direct_d6": 14.111,
+        "deviation_d6": 0.611,
+        "mode": "DB",
+        "part": 1
+      }
+    ],
+    "review_flags": [
+      "Dégâts persistants et déclenchements multiples : estimation sur trois rounds, à tester."
+    ],
+    "file": "01_conversions_editoriales/Major/elementaire-deau.json"
+  },
+  {
+    "name": "Nécrophage",
+    "source_name": "Wight",
+    "source_cr": 3.0,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "wight",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 6,
+    "rank": "Common",
+    "equivalent_players": 1.0,
+    "stats": {
+      "F": 14,
+      "A": 13,
+      "E": 10,
+      "S": 14
+    },
+    "stat_budget": 51,
+    "initial_vitality": 190,
+    "final_hp": 144,
+    "armor": 3,
+    "corrections": {
+      "targeted_defenses": 37.5,
+      "armor": 9.0,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 20.0,
+    "resources": {
+      "A": 1,
+      "BA": 0,
+      "R": 0,
+      "draw": 1
+    },
+    "unit_budgets_d6": {
+      "A": 20.0,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 20.0,
+    "action_audit": [
+      {
+        "name": "Épée longue",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 15.0,
+        "actual_direct_d6": 16.102,
+        "deviation_d6": 1.102,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Arc long",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 15.0,
+        "actual_direct_d6": 15.819,
+        "deviation_d6": 0.819,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Drain de vie",
+        "section": "Actions",
+        "tier": "R2",
+        "cost": 5,
+        "target_d6": 13.0,
+        "actual_direct_d6": 13,
+        "deviation_d6": 0.0,
+        "mode": "VB",
+        "part": 0.5
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Common/necrophage.json"
+  },
+  {
+    "name": "Loup",
+    "source_name": "Wolf",
+    "source_cr": 0.25,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "wolf",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 1,
+    "rank": "Minion",
+    "equivalent_players": 0.25,
+    "stats": {
+      "F": 14,
+      "A": 17,
+      "E": 8,
+      "S": 7
+    },
+    "stat_budget": 46,
+    "initial_vitality": 45,
+    "final_hp": 43,
+    "armor": 3,
+    "corrections": {
+      "targeted_defenses": 0.0,
+      "armor": 2.25,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 5.0,
+    "resources": {
+      "A": 1,
+      "BA": 0,
+      "R": 0,
+      "draw": 0
+    },
+    "unit_budgets_d6": {
+      "A": 5.0,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 5.0,
+    "action_audit": [
+      {
+        "name": "Morsure",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 3.75,
+        "actual_direct_d6": 4.21,
+        "deviation_d6": 0.46,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Morsure renversante",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 2.5,
+        "actual_direct_d6": 2.105,
+        "deviation_d6": -0.395,
+        "mode": "DB",
+        "part": 0.5
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Minion/loup.json"
+  },
+  {
+    "name": "Âme-en-peine",
+    "source_name": "Wraith",
+    "source_cr": 5.0,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "wraith",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 9,
+    "rank": "Major",
+    "equivalent_players": 1.35,
+    "stats": {
+      "F": 11,
+      "A": 15,
+      "E": 13,
+      "S": 15
+    },
+    "stat_budget": 54,
+    "initial_vitality": 255,
+    "final_hp": 179,
+    "armor": 0,
+    "corrections": {
+      "targeted_defenses": 75.94,
+      "armor": 0.0,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 27.0,
+    "resources": {
+      "A": 2,
+      "BA": 0,
+      "R": 0,
+      "draw": 1
+    },
+    "unit_budgets_d6": {
+      "A": 13.5,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 27.0,
+    "action_audit": [
+      {
+        "name": "Drain de vie — attaque simple",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 10.125,
+        "actual_direct_d6": 10,
+        "deviation_d6": -0.125,
+        "mode": "VB",
+        "part": 1
+      },
+      {
+        "name": "Drain de vie",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 6.75,
+        "actual_direct_d6": 7,
+        "deviation_d6": 0.25,
+        "mode": "VB",
+        "part": 0.5
+      },
+      {
+        "name": "Créer un spectre",
+        "section": "Actions",
+        "tier": "N3",
+        "cost": 9,
+        "target_d6": 0.0,
+        "actual_direct_d6": 0,
+        "deviation_d6": 0.0,
+        "mode": "none",
+        "part": 0
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Major/ame-en-peine.json"
+  },
+  {
+    "name": "Jeune dragon rouge",
+    "source_name": "Young Red Dragon",
+    "source_cr": 10.0,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "young-red-dragon",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 16,
+    "rank": "Boss",
+    "equivalent_players": 2.3,
+    "stats": {
+      "F": 21,
+      "A": 10,
+      "E": 12,
+      "S": 18
+    },
+    "stat_budget": 61,
+    "initial_vitality": 430,
+    "final_hp": 352,
+    "armor": 5,
+    "corrections": {
+      "targeted_defenses": 43.12,
+      "armor": 34.5,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 46.0,
+    "resources": {
+      "A": 3,
+      "BA": 0,
+      "R": 0,
+      "draw": 2
+    },
+    "unit_budgets_d6": {
+      "A": 15.333,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 45.999,
+    "action_audit": [
+      {
+        "name": "Morsure",
+        "section": "Actions",
+        "tier": "R1",
+        "cost": 2,
+        "target_d6": 15.333,
+        "actual_direct_d6": 15.864,
+        "deviation_d6": 0.531,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Griffes",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 11.5,
+        "actual_direct_d6": 11.801,
+        "deviation_d6": 0.301,
+        "mode": "DB",
+        "part": 1
+      },
+      {
+        "name": "Souffle de feu",
+        "section": "Actions",
+        "tier": "R3",
+        "cost": 9,
+        "target_d6": 24.533,
+        "actual_direct_d6": 25,
+        "deviation_d6": 0.467,
+        "mode": "VB",
+        "part": 1
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Boss/jeune-dragon-rouge.json"
+  },
+  {
+    "name": "Zombie",
+    "source_name": "Zombie",
+    "source_cr": 0.25,
+    "source_url": "https://raw.githubusercontent.com/5e-bits/5e-database/main/src/2014/en/5e-SRD-Monsters.json",
+    "source_index": "zombie",
+    "status": "CONVERSION ÉDITORIALE V0.1",
+    "level": 1,
+    "rank": "Minion",
+    "equivalent_players": 0.25,
+    "stats": {
+      "F": 22,
+      "A": 9,
+      "E": 7,
+      "S": 8
+    },
+    "stat_budget": 46,
+    "initial_vitality": 45,
+    "final_hp": 40,
+    "armor": 0,
+    "corrections": {
+      "targeted_defenses": 4.69,
+      "armor": 0.0,
+      "regeneration": 0.0,
+      "parry": 0.0,
+      "reflection": 0
+    },
+    "offensive_budget_d6": 5.0,
+    "resources": {
+      "A": 1,
+      "BA": 0,
+      "R": 0,
+      "draw": 0
+    },
+    "unit_budgets_d6": {
+      "A": 5.0,
+      "BA": 0,
+      "R": 0
+    },
+    "effective_sum": 5.0,
+    "action_audit": [
+      {
+        "name": "Coup",
+        "section": "Actions",
+        "tier": "AT",
+        "cost": 0,
+        "target_d6": 3.75,
+        "actual_direct_d6": 3.871,
+        "deviation_d6": 0.121,
+        "mode": "DB",
+        "part": 1
+      }
+    ],
+    "review_flags": [],
+    "file": "01_conversions_editoriales/Minion/zombie.json"
+  }
+]

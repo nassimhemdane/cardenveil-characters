@@ -108,7 +108,7 @@ export function pickAttackWeapon(weapons = [], preferredName = '') {
  * @returns {null|{level, diceCount, keep, sides, weaponBonus, engagementMod,
  *   engagementStat, finesse, hache}}
  */
-export function attackPreview(weapon, stats = {}, { advantage = 0, engagement = 0, bonus, race, amplitude = false, finesse: finesseOption } = {}) {
+export function attackPreview(weapon, stats = {}, { advantage = 0, engagement = 0, bonus, race, amplitude = false, finesse: finesseOption, maxCrits: criticalCap } = {}) {
   const match = String(weapon?.de ?? '').match(/(\d*)\s*d\s*(\d+)/i);
   if (!match) return null;
   const sides = parseInt(match[2], 10);
@@ -139,7 +139,7 @@ export function attackPreview(weapon, stats = {}, { advantage = 0, engagement = 
     sides,
     // Gobelin (doc §16): crit from dé − 1, capped at 3 crits per basic attack
     critFrom: gobelin ? Math.max(2, sides - 1) : sides,
-    maxCrits: gobelin ? GOBELIN_MAX_CRITS : null,
+    maxCrits: gobelin ? GOBELIN_MAX_CRITS : criticalCap ?? null,
     gobelin,
     weaponBonus: bonus === undefined || bonus === null || bonus === '' ? toNumber(weapon?.bonus) : toNumber(bonus),
     engagementMod: hybrideEngagement ? hybrideEngagement.force + hybrideEngagement.agilite : statMod(stats, eStat),
@@ -223,7 +223,7 @@ export async function runAttack(weapon, stats = {}, opts = {}, rollStage) {
       critCount++;
       // Advantage decays one level per explosion (§8); désavantage explosions
       // are always a plain 1dX (§9).
-      const keepNext = level > 0 && remainingLevel - 1 > 0 ? 'max' : null;
+      const keepNext = opts.decayAdvantage === false ? null : level > 0 && remainingLevel - 1 > 0 ? 'max' : null;
       const pool = keepNext ? 1 + 2 * (Math.abs(remainingLevel) - 1) : 1;
       const kept2 = await stage(pool, keepNext);
       breakdown.push(`Explosion : ${pool}d${sides} [${stages[stages.length - 1].dice.join(', ')}] — gardé ${kept2}${kept2 === sides ? ' → CRIT' : ''}`);

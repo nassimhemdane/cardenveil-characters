@@ -1,4 +1,5 @@
 <script>
+  import {ShieldCheck} from '@lucide/svelte';
   import { ACTION_CHECKS, STAT_COLORS } from './characterSheet.js';
 
   // Rulebook color classes: guide-force (Force), guide-agilite (Agilité),
@@ -6,11 +7,17 @@
 
   let {
     checks = {},
+    resources = null,
+    reversible = false,
     onToggle = () => {},
     compact = false,
     class: rootClass = 'flex items-center justify-center'
   } = $props();
 
+  let pipStates=$state({}),pipCounts=$state({});
+  $effect(()=>{if(reversible&&resources)for(const resource of resources){const maximum=Math.min(30,Math.max(0,resource.maximum??resource.current??0));if(pipCounts[resource.key]!==resource.current||pipStates[resource.key]?.length!==maximum){pipStates={...pipStates,[resource.key]:Array.from({length:maximum},(_,i)=>i<resource.current)};pipCounts={...pipCounts,[resource.key]:resource.current};}}});
+  function pipOn(resource,i){return reversible?(pipStates[resource.key]?.[i]??i<resource.current):i<resource.current;}
+  function togglePip(resource,i){if(!reversible){onToggle(resource.key);return;}const previous=pipStates[resource.key]||Array.from({length:resource.maximum},(_,n)=>n<resource.current),next=previous.map((value,n)=>n===i?!value:value),count=next.filter(Boolean).length;pipStates={...pipStates,[resource.key]:next};pipCounts={...pipCounts,[resource.key]:count};onToggle(resource.key,i,count);}
   // ─── Combat actions reference (shown after a long hover) ───
   const ACTION_RULES = [
     {
@@ -235,6 +242,9 @@
 
 <svelte:window onkeydown={(e) => e.key === 'Escape' && close()} />
 
+{#if resources}
+ <div class="cv-resource-row">{#each resources as resource}<div><small>{resource.label}</small><div class="cv-pips">{#each Array.from({length:Math.min(30,Math.max(0,resource.maximum??resource.current??0))}) as _,i}<button type="button" class:available={pipOn(resource,i)} class:shield={resource.key==='rupture'} aria-label={`${resource.label} ${i+1}`} aria-pressed={pipOn(resource,i)} disabled={!reversible&&(resource.disabled||i>=resource.current)} onclick={()=>togglePip(resource,i)}>{#if resource.key==='rupture'}<ShieldCheck size={14}/>{:else}{pipOn(resource,i)?'✓':'–'}{/if}</button>{/each}</div></div>{/each}</div>
+{:else}
 <div class={rootClass}>
   {#each ACTION_CHECKS as ac}
     <button
@@ -263,6 +273,7 @@
     class="shrink-0 w-4 h-4 rounded-full border border-[#4b5563] bg-[#111827] text-[#9ca3af] hover:text-white hover:border-[#9ca3af] text-[9px] font-bold leading-none flex items-center justify-center transition-colors"
   >?</button>
 </div>
+{/if}
 
 {#if panelVisible}
   <div
@@ -310,6 +321,7 @@
 {/if}
 
 <style>
+  .cv-resource-row{display:flex;flex-direction:row;flex-wrap:wrap;gap:12px;justify-content:space-between;font-family:inherit}.cv-resource-row small{display:block;font-size:9px;color:var(--muted,#646961);text-transform:uppercase}.cv-resource-row small span{margin-left:3px}.cv-pips{display:flex;flex-direction:row;gap:4px;margin-top:4px}.cv-pips button{width:24px;height:24px;padding:0;border:1px solid var(--line,#e3e5e1);border-radius:5px;background:var(--surface,#fff);color:var(--muted,#646961);font-size:15px;font-weight:600;line-height:20px;cursor:pointer}.cv-pips button.available{color:var(--surface,#fff);background:var(--agilite,#187647);border-color:transparent}.cv-pips button:disabled{cursor:default}
   .scrollbar-thin::-webkit-scrollbar {
     width: 4px;
   }

@@ -1,0 +1,113 @@
+{
+  "Source": "Cardenveil / SRD 5.1 (2014)",
+  "Type": "TG Géant",
+  "HP": {
+    "Value": 324,
+    "Notes": ""
+  },
+  "AC": {
+    "Value": 5,
+    "Notes": "Armure passive Cardenveil"
+  },
+  "InitiativeModifier": -2,
+  "InitiativeAdvantage": false,
+  "Speed": [
+    "walk 10 m"
+  ],
+  "Abilities": {
+    "Str": 24,
+    "Dex": 9,
+    "Int": 13,
+    "Cha": 14,
+    "Con": 0,
+    "Wis": 0
+  },
+  "DamageVulnerabilities": [],
+  "DamageResistances": [],
+  "DamageImmunities": [
+    "Feu"
+  ],
+  "ConditionImmunities": [],
+  "Saves": [],
+  "Skills": [
+    {
+      "Name": "Athlétisme",
+      "Modifier": 14
+    },
+    {
+      "Name": "Perception",
+      "Modifier": 2
+    }
+  ],
+  "Senses": [],
+  "Languages": [
+    "Giant"
+  ],
+  "Challenge": "Major",
+  "Traits": [
+    {
+      "Name": "Seuil de Miss",
+      "Content": "2"
+    },
+    {
+      "Name": "Seuil de Critique",
+      "Content": "Maximum du dé DB; aucun critique sur VB."
+    },
+    {
+      "Name": "Ruptures legendaires (0/Day)",
+      "Content": ""
+    },
+    {
+      "Name": "Ressources",
+      "Content": "2 Actions, 0 Bonus Actions, 0 Reactions."
+    },
+    {
+      "Name": "Profil",
+      "Content": "Niveau 15; rang Major; équivalent 2.1 PJ; Pioche (2)."
+    },
+    {
+      "Name": "Perception et zone de contrôle",
+      "Content": "Seuil de perception 11; zone de contrôle 3 m."
+    },
+    {
+      "Name": "Budget (notes MJ)",
+      "Content": "Vitalité 395 → 324 PV; offensif 42d6; unités A 21d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+    },
+    {
+      "Name": "Arme / attaque naturelle — Espadon",
+      "Content": "d12+12 Tranchant; F (24); Garde."
+    },
+    {
+      "Name": "Arme / attaque naturelle — Rocher",
+      "Content": "d12+12 Contondant; F (24); "
+    },
+    {
+      "Name": "Équipement source",
+      "Content": "Plate Armor. Armure passive 5; Déflexion 1. Les armes matérielles de la fiche sont récupérables; les attaques naturelles ne le sont pas."
+    }
+  ],
+  "Actions": [
+    {
+      "Name": "AT (0) — Espadon",
+      "Content": "3.5 DB Tranchant (d12+12; critique 12; Garde). Portée 3 m."
+    },
+    {
+      "Name": "AT (0) — Rocher",
+      "Content": "3.5 DB Contondant (d12+12; critique 12). Portée 18 m."
+    },
+    {
+      "Name": "R1 (2) — Espadon — renforcé",
+      "Content": "4.5 DB Tranchant (d12+12; critique 12; Garde). Portée 3 m."
+    }
+  ],
+  "BonusActions": [],
+  "Reactions": [],
+  "LegendaryActions": [],
+  "MythicActions": [],
+  "Description": "Géant du feu (Fire Giant). Niveau 15, Major. Source SRD 5.1, CR 9. CONVERSION ÉDITORIALE V0.1.",
+  "Player": "",
+  "Version": "3.16.2",
+  "ImageURL": "",
+  "LastUpdateMs": 1797420387769,
+  "CustomFields": []
+}

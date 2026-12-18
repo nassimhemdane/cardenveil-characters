@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "include": ["/api/recommendation-config", "/api/recommendations", "/api/locale"],
+  "include": ["/api/recommendation-config", "/api/recommendations", "/api/locale", "/api/initiative"],
   "exclude": []
 }

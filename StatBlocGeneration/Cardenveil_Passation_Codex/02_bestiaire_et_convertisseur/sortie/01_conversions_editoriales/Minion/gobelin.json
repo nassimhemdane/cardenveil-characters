@@ -1,0 +1,115 @@
+{
+  "Source": "Cardenveil / SRD 5.1 (2014)",
+  "Type": "P Humanoïde",
+  "HP": {
+    "Value": 42,
+    "Notes": ""
+  },
+  "AC": {
+    "Value": 4,
+    "Notes": "Armure passive Cardenveil"
+  },
+  "InitiativeModifier": 6,
+  "InitiativeAdvantage": false,
+  "Speed": [
+    "walk 10 m"
+  ],
+  "Abilities": {
+    "Str": 11,
+    "Dex": 16,
+    "Int": 10,
+    "Cha": 9,
+    "Con": 0,
+    "Wis": 0
+  },
+  "DamageVulnerabilities": [],
+  "DamageResistances": [],
+  "DamageImmunities": [],
+  "ConditionImmunities": [],
+  "Saves": [],
+  "Skills": [
+    {
+      "Name": "Discrétion",
+      "Modifier": 6
+    }
+  ],
+  "Senses": [
+    "Vision nocturne 20 m"
+  ],
+  "Languages": [
+    "Common",
+    "Goblin"
+  ],
+  "Challenge": "Minion",
+  "Traits": [
+    {
+      "Name": "Seuil de Miss",
+      "Content": "1"
+    },
+    {
+      "Name": "Seuil de Critique",
+      "Content": "Maximum du dé DB; aucun critique sur VB."
+    },
+    {
+      "Name": "Ruptures legendaires (0/Day)",
+      "Content": ""
+    },
+    {
+      "Name": "Ressources",
+      "Content": "1 Actions, 1 Bonus Actions, 0 Reactions."
+    },
+    {
+      "Name": "Profil",
+      "Content": "Niveau 1; rang Minion; équivalent 0.25 PJ; Pioche (0)."
+    },
+    {
+      "Name": "Perception et zone de contrôle",
+      "Content": "Seuil de perception 10; zone de contrôle 2 m."
+    },
+    {
+      "Name": "Budget (notes MJ)",
+      "Content": "Vitalité 45 → 42 PV; offensif 5d6; unités A 4.1d6 / BA 0.9d6 / R 0d6 (pondération R 50%)."
+    },
+    {
+      "Name": "Sens particuliers",
+      "Content": "Vision nocturne 20 m."
+    },
+    {
+      "Name": "Arme / attaque naturelle — Cimeterre",
+      "Content": "d6+5 Tranchant; A (16); Finesse; Fluide."
+    },
+    {
+      "Name": "Arme / attaque naturelle — Arc court",
+      "Content": "d6+5 Perçant; A (16); "
+    },
+    {
+      "Name": "Équipement source",
+      "Content": "Leather Armor;Shield. Armure passive 4; Déflexion 1. Les armes matérielles de la fiche sont récupérables; les attaques naturelles ne le sont pas."
+    }
+  ],
+  "Actions": [
+    {
+      "Name": "AT (0) — Cimeterre",
+      "Content": "1 DB Tranchant (d6+5; critique 6; Finesse; Fluide). Portée 2 m."
+    },
+    {
+      "Name": "AT (0) — Arc court",
+      "Content": "1.5 DB Perçant (d6+5; critique 6). Portée 18 m."
+    }
+  ],
+  "BonusActions": [
+    {
+      "Name": "N1 (2) — Évasion agile",
+      "Content": "Se désengage sans attaque d’opportunité, ou se cache si les conditions le permettent."
+    }
+  ],
+  "Reactions": [],
+  "LegendaryActions": [],
+  "MythicActions": [],
+  "Description": "Gobelin (Goblin). Niveau 1, Minion. Source SRD 5.1, CR 0.25. CONVERSION ÉDITORIALE V0.1.",
+  "Player": "",
+  "Version": "3.16.2",
+  "ImageURL": "",
+  "LastUpdateMs": 1797420387773,
+  "CustomFields": []
+}

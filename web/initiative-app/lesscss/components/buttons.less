@@ -1,0 +1,191 @@
+@button-inner: 2.6rem;
+@button-padding: 0.75rem;
+
+.far {
+  .far();
+  font-family: @font-family-sans-serif;
+  font-weight: normal;
+
+  &:before {
+    font-family: "Font Awesome 5 Free";
+  }
+}
+
+.fas {
+  .fas();
+  font-family: @font-family-sans-serif;
+  font-weight: normal;
+
+  &:before {
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+  }
+}
+
+.fa-text {
+  .fas();
+  font-family: @font-family-sans-serif;
+  font-weight: normal;
+
+  &:before {
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    margin-right: @medium-spacer;
+  }
+}
+
+.c-button--icon-and-text .fas {
+  margin-right: @small-spacer;
+}
+
+.c-toggle {
+  display: flex;
+  flex-flow: row;
+  align-items: center;
+  background: none;
+  border: none;
+}
+
+.c-toggle__icon {
+  color: var(--text-face);
+  font-size: 150%;
+}
+
+.c-toggle__icon,
+.c-toggle__label {
+  padding: @small-spacer;
+}
+
+.far-clickable {
+  cursor: pointer;
+  .far();
+
+  &:hover {
+    color: var(--button-text-hover);
+  }
+}
+
+.fa-clickable {
+  cursor: pointer;
+  .fas();
+
+  &:hover {
+    color: var(--button-text-hover);
+  }
+}
+
+.statblock-editor {
+  .fa-clickable {
+    padding: @medium-spacer;
+  }
+}
+
+.small-button {
+  .fa-clickable();
+  padding: @medium-spacer;
+  border-radius: @border-radius;
+  border: 1px solid var(--light-border);
+}
+
+.button() {
+  .colors(var(--button-text), var(--button-face), var(--dark-border));
+
+  &:hover {
+    .colors(var(--button-text-hover), var(--hover-white), var(--red));
+  }
+  cursor: pointer;
+  display: inline-block;
+  border-width: 1px;
+  border-style: solid;
+  margin: 0;
+  font-size: 14px;
+  min-width: @button-inner;
+  min-height: @button-inner;
+  padding: @button-padding;
+  text-align: center;
+  text-decoration: none;
+  border-radius: @border-radius;
+  transition: background-color @transition-hover;
+}
+
+.button,
+.c-button {
+  .button();
+}
+
+.commands-encounter,
+.commands-combatant,
+.commands-library-manager {
+  .c-button {
+    .colors(var(--text-inverted), var(--page-bg-inverted), transparent);
+
+    &:hover {
+      background-color: var(--hover-grey);
+    }
+  }
+}
+
+button.button {
+  height: 43px;
+}
+
+.c-button--disabled {
+  cursor: unset;
+}
+
+.condition-reference,
+.rollable,
+.spell-reference {
+  cursor: pointer;
+  border-bottom: 1px dashed;
+  margin-bottom: -1px;
+}
+
+.hidden-input {
+  opacity: 0;
+  overflow: hidden;
+  position: absolute;
+  z-index: -1;
+}
+
+.c-info {
+  margin: @small-spacer;
+}
+
+.tippy-content a {
+  color: inherit;
+}
+
+.button-expires {
+  position: relative;
+  overflow: hidden; /* keeps the fill inside the button shape */
+}
+
+.button-expires::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 100%;
+  border-bottom: 4px solid var(--dark-red);
+  animation: fill-expire 8s linear forwards;
+}
+
+@keyframes fill-expire {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes text-color-expire {
+  from {
+    color: inherit;
+  }
+  to {
+    color: var(--text-inverted);
+  }
+}

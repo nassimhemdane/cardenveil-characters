@@ -1,0 +1,329 @@
+{
+  "templateId": "cardenveil-npc",
+  "schemaVersion": 1,
+  "id": "creature-afmlwn",
+  "portrait": null,
+  "identity": {
+    "nom": "Gargouille de test",
+    "niveau": 7,
+    "tier": 3,
+    "taille": "M",
+    "typeCreature": "Construct"
+  },
+  "stats": {
+    "force": 18,
+    "agilite": 12,
+    "esprit": 8,
+    "social": 8
+  },
+  "derived": {
+    "pvMax": 160,
+    "mouvement": 10,
+    "initiative": 2,
+    "zoneControle": 1.5,
+    "seuilMiss": 1,
+    "seuilCritique": 1,
+    "seuilPerception": 9
+  },
+  "skills": {
+    "maitrisees": [
+      "perception"
+    ]
+  },
+  "defense": {
+    "armure": 0,
+    "resistancesMineures": [],
+    "resistancesMajeures": [
+      "feu"
+    ],
+    "immunites": [],
+    "vulnerabilitesMineures": [],
+    "vulnerabilitesMajeures": []
+  },
+  "legendaryBreaks": {
+    "nombre": 1,
+    "sacrificeSupplementaire": null
+  },
+  "resources": {
+    "actions": 1,
+    "bonusActions": 1,
+    "reactions": 1
+  },
+  "weapons": [
+    {
+      "id": "epee-longue",
+      "nom": "Épée longue",
+      "de": 8,
+      "caracteristique": "force",
+      "bonusDegats": 0,
+      "typeDegats": [
+        "tranchant"
+      ],
+      "proprietes": [
+        "Polyvalente (1d10)",
+        "Garde"
+      ]
+    },
+    {
+      "id": "arme-2",
+      "nom": "Griffes",
+      "de": 6,
+      "caracteristique": "force",
+      "bonusDegats": 0,
+      "typeDegats": [],
+      "proprietes": []
+    }
+  ],
+  "equipment": {
+    "armes": [
+      "Épée longue",
+      "Griffes"
+    ],
+    "armure": {
+      "nom": "",
+      "valeur": null,
+      "deflexion": 1
+    },
+    "autres": []
+  },
+  "directive": {
+    "description": "Charge la cible la plus proche.",
+    "prioritesCiblage": [],
+    "conditionsDefaite": ""
+  },
+  "passives": {
+    "pioche": 1,
+    "modesDeplacement": [
+      "marche"
+    ],
+    "sens": [],
+    "effetsRegionaux": [],
+    "traits": []
+  },
+  "totem": null,
+  "capacities": [
+    {
+      "id": "creature-afmlwn-capacities-1",
+      "name": "Attaque de base",
+      "image": "data:image/svg+xml;base64,PHN2ZyBkYXRhLWZvcmdlLXBpY3RvPSJsb3JjLS1ibG9vZHktc3dvcmQiIGRhdGEtZm9yZ2UtY29sb3I9IiM0YjUzNDYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDUxMiA1MTIiPjxwYXRoIGZpbGw9IiM0YjUzNDYiIGQ9Ik0zNS4xNDMgMzUuOGMtNS43OTYtLjE0LTExLjQ4MyAyLjgyLTE0LjU3NSA4LjIxMi00LjQ5NyA3Ljg0LTEuOCAxNy44NSA2LjAyNiAyMi4zNTUgNC44MDQgMi43NjcgMTAuNDIgMi44MDUgMTUuMDg2LjYxNWw2OC41NTggMzkuMzc1LTI5Ljc5NyA1MS45NTcgMjguNTEgMTYuNDljNi4zNzQtNDkuNDcgMjcuOTQ1LTkwLjE4NCA2OC43MjYtMTE5LjgzN2wtMjguNTEtMTYuNDkyLTI5LjYzIDUxLjY3LTY4LjUyMi0zOS4zNTJjLS40NC01LjE2Ni0zLjMxLTEwLjA0LTguMTM1LTEyLjgxOC0yLjQ0Ni0xLjQwOC01LjEwMy0yLjExMy03LjczNy0yLjE3NnptMTUzLjA5MyA3MS42MzJsLTM3Ljg5Mi42NDIgMjUxLjQ4NCAxNDQuNzQtOS4zMjIgMTYuMTk4LTI1My40NS0xNDUuODcgMTkuODkgMzUuMTM1YzMuOTE2IDEuODczIDI5Ljg4OCAxNC4zOTIgNTkuNzc1IDMzLjg1OCAzMC43MTUgMjAuMDA1IDY0LjAyMiA0NC45OTcgNzQuMzk3IDc0LjcwMyA0LjU2NyAyLjI3IDMxLjQ4OCAxNS40OTYgNjkuNTggMjcuNzY0IDM3Ljk2IDEyLjIyNCA4NC4wODggMjEuNjU0IDExOS45MTIgMTUuNTgtMTIuOTkyLTM1LjUwNy00NC42LTcwLjE1LTc0LjQ1Ni05NS45OTUtMjcuNjg2LTIzLjk2NS01Mi4xNC0zOS42NTYtNTkuMTE3LTQzLjk5OC0zMC45MSA1Ljk5LTY5LjE5LTEwLjY2LTEwMS44Ni0yNy41My0zMS42My0xNi4zMzMtNTUuMjk1LTMyLjY5LTU4Ljk0LTM1LjIyOHptLTI2Ljk5MiA3Mi45YzUuNjIzIDE3LjQzMyAxMC4zNTYgMzkuNTc0IDE0LjUxIDY0LjU5djc3LjI4N2gxOC42ODd2LTQyLjEyYzE0LjY3Mi0yOC41NCA0MC45NDgtMy4xMzcgNTAuNyA1My41M3YxNjEuMDAzaDE4LjY4OFYzMzUuODdjMTIuNjItMTMuMTg4IDI3LjkxIDMuNyAzOC45NzUgMzIuMjR2MzUuMTc1aDE4LjY5di0yNS43MDdjMTcuMDU3LTIwLjcyNyA0Ni40NDYtNS42ODggNTkuOTMgNDkuMTAydjY2Ljg4OGgxOC42ODh2LTY3LjA3YzE3LjU3NS01OC4xMjUgNDkuMTUzLTg0LjM4MiA3NC4zOTQtOTYuMy0zOC43IDMuNzY2LTgxLjcyNS02LjI3Ni0xMTcuNTM3LTE3LjgxLTQyLjk3LTEzLjgzOC03NS43LTMwLjQ1LTc1LjctMzAuNDVsLTMuNzItMS44ODctMS4wNzgtNC4wMjdjLTUuNDYtMjAuMzY4LTM2Ljk4OC00OC4wNjMtNjcuOTUtNjguMjI4LTE4LjI3Ni0xMS45MDUtMzUuODI4LTIxLjUxLTQ3LjI3Ni0yNy40NjN6bTIzLjg1NCAxODEuNDhjLTExLjY0MyAwLTIxLjA4IDkuNDM4LTIxLjA4IDIxLjA4IDAgMTEuNjQ0IDkuNDM3IDIxLjA4IDIxLjA4IDIxLjA4IDExLjY0MyAwIDIxLjA4LTkuNDM2IDIxLjA4LTIxLjA4IDAtMTEuNjQyLTkuNDM3LTIxLjA4LTIxLjA4LTIxLjA4em0yODMuNzU0IDcuNTNzLTIxLjA4IDUyLjY2Ny0yMS4wOCA2NC4zMSA5LjQzNyAyMS4wOCAyMS4wOCAyMS4wOGMxMS42NDMgMCAyMS4wOC05LjQzNyAyMS4wOC0yMS4wOCAwLTExLjY0My0yMS4wOC02NC4zMS0yMS4wOC02NC4zMXpNMzEyLjE1IDQyNi4xMWMtMTEuNjQzIDAtMjEuMDgyIDkuNDM2LTIxLjA4MiAyMS4wOCAwIDExLjY0MiA5LjQ0IDIxLjA4IDIxLjA4MiAyMS4wOCAxMS42NDMgMCAyMS4wOC05LjQzOCAyMS4wOC0yMS4wOCAwLTExLjY0NC05LjQzNy0yMS4wOC0yMS4wOC0yMS4wOHoiLz48L3N2Zz4=",
+      "description": "Attaque directe avec l'arme principale, sans effet additionnel. Portée de l'arme. Coup lourd : la créature frappe de tout son poids.",
+      "usage": "Action",
+      "code": "AT",
+      "cost": {
+        "color": null,
+        "total": 0
+      },
+      "resourceCost": {
+        "actions": 1,
+        "bonusActions": 0,
+        "reactions": 0
+      },
+      "damage": [
+        {
+          "mode": "DB",
+          "value": 4,
+          "weaponId": "epee-longue",
+          "damageType": "tranchant"
+        }
+      ],
+      "incantation": "Force",
+      "save": null,
+      "concentration": false,
+      "trigger": null,
+      "nature": "degats",
+      "categorie": "Attaque gratuite"
+    },
+    {
+      "id": "creature-afmlwn-capacities-2",
+      "name": "Attaque secondaire",
+      "image": "data:image/svg+xml;base64,PHN2ZyBkYXRhLWZvcmdlLXBpY3RvPSJsb3JjLS1jbGF3LXNsYXNoZXMiIGRhdGEtZm9yZ2UtY29sb3I9IiM0YjUzNDYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDUxMiA1MTIiPjxwYXRoIGZpbGw9IiM0YjUzNDYiIGQ9Ik0xODIuMzM4IDIyLjU1YzE1Mi40NTUgMjAuMjIgMjU0LjcgMTc2LjI2NCAyMjguOTI4IDI1OC4xNjMtMzQuNzYtODkuMjE1LTE0My41MTYtMTg5LjU4OC0zMDAuMjA3LTE5Ni4xNUMyNTUuODU1IDEwMy43NzIgMzU1LjM2NSAyNDUuNSAzNDIuOTIgMzI5Ljg1NmMtOS44NS45Ny0yMC43OS45MjctMzIuODUyLS4yNC00MS40MzYtODQuMzItMTQ2LjAwNC0xNzIuMzgyLTI5Mi40MzctMTc4LjUxMyAxNDIuNTQ2IDE4LjkwNyAyNDEuMiAxNTYuNTU3IDIzMi4zNiAyNDEuMzE2LTE1LjY2NC0uNjMzLTMzLjQ0Ny0zLjM0LTUzLjQ4LTguNDYgMTguMzcgOC4xODggMzUuNTE0IDE0LjgxNyA1MS41MDIgMjAuMDY3LTEwLjYxNCA0NC4wODUtNTUuMjg1IDY5LjM3NC0xNDQuOTMgNDYuNDdDMjUwIDUxNS45NjggMzE5LjY0NyA0ODMuMzM4IDMyOC43MzYgNDE5Ljc0M2M1Ni4yNCAxLjI1NCA4NS45MTUtMjQuODYgOTIuODU2LTYzLjAwOCAxNjQuMTEyLTE5Ljg4IDM2LjgwNi0zMjIuNjI3LTIzOS4yNTQtMzM0LjE4NXptMTMyLjgwOCAzMTguMDgzYzcuOTcgMi43MDQgMTUuNjY2IDUuMDc3IDIzLjA3IDcuMTEtMy4xMjIgNy44OTMtNy41NDYgMTQuOTkzLTEzLjM1IDIxLjA5NS0yLjM5My05LjIyMi01LjYzNS0xOC42NjMtOS43Mi0yOC4yMDV6Ii8+PC9zdmc+",
+      "description": "Auto-attaque avec une arme de mêlée secondaire (griffes, queue, dague). Deuxième coup brutal.",
+      "usage": "Bonus Action",
+      "code": "AT",
+      "cost": {
+        "color": null,
+        "total": 0
+      },
+      "resourceCost": {
+        "actions": 0,
+        "bonusActions": 1,
+        "reactions": 0
+      },
+      "damage": [
+        {
+          "mode": "DB",
+          "value": 3,
+          "weaponId": "arme-2",
+          "damageType": ""
+        }
+      ],
+      "incantation": "Force",
+      "save": null,
+      "concentration": false,
+      "trigger": null,
+      "nature": "degats",
+      "categorie": "Attaque gratuite"
+    },
+    {
+      "id": "creature-afmlwn-capacities-3",
+      "name": "Frappe renforcée",
+      "image": "data:image/svg+xml;base64,PHN2ZyBkYXRhLWZvcmdlLXBpY3RvPSJsb3JjLS1jaGFyZ2VkLWFycm93IiBkYXRhLWZvcmdlLWNvbG9yPSIjYjQyMzMyIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBmaWxsPSIjYjQyMzMyIiBkPSJNMTkuODMgMTkuNnYxNC44TDI3OS42IDMxMC44bDIwLjUtMTEuNCA5LjQtMTYuOUw0Mi44NyAxOS42em0xNDAuODcgMGwyNS4yIDUzLjMtMTYuMiA0LTUxLTM3IDQzLjQgNjIgMzQtNy4zIDI2LjIgNTUuNSA3NS4zLTQzLjRjMTcuNiAyNi43IDMyIDQ4LjEgNDYuMiA3Mi43bC0yMS45IDE0LTY5LjYtMjYuMSA3MS42IDU3YzMyLTI1LjUtLjEtLjEgMzItMjUuN2w4My41IDI0MC4xQzM2MiA0MTUuMSAyNzcuMSAzODkuOCAyMDcuNiAzNjVjLTIwLjktMTMuNy00My4yLTMxLjctNjAuNi01MC40bDQzLjctMTguMUwxMDkuNSAxNjhsLTI0LjA4IDQ5LjMtNjUuNTktOTIuNXYzMi4zbDY4LjU0IDk2LjYgMjMuMjMtNDcuNCA1MS40IDgxLjQtNDYuOSAxOS40YzM4LjYgNDYuMiA5MCA4NS43IDEzNy43IDExMi4ybC0xMzcuOS0yIDE1LjYtMzkuNi02Ni40NC0zMyA3LjE5LTMwLjEgNDYuNTUtNDEuOUw2OS4wNCAyOTJsLTQ5LjIxLTU4LjZ2MjkuMWwzNS41NCA0Mi4zLTExLjkzIDUwIDY0LjM2IDMyYy01LjggMTkuNS0xNSAzNi42LTI1LjQ5IDUzLjdsLTQ0LjU0LTIwLjkgNDMuMTMgNTYuNyAzMC4yLTQwLjQgMTMwLjQgMS45LTQ4LjcgMTcuOCAxNDQuNyAxLjdjNTYuNSAyMS4xIDExMi41IDMzLjQgMTU0LjcgMzUuMS0xLjItMzAuNC03LjktNjgtMTkuNC0xMDcuN2wxMS40LTE1My41LTIyLjUgMzEuMy02LjctMTYxLjYgMzIuMS0xOC4xTDQ3MC41IDI3bC03LjIgNDMuNmMtMjIuOSAxMi45LTQ0LjcgMjUuMjctNjcuNyAzOGwtNDkuMy04OWgtMjEuNEwzODguMyAxMzRsNDguMy0yNi43IDMuMiA3OC4xLTE2LjktLjQtNC4yLTQ5LTE4LjIgNTkuNSA0MC40IDE2LjQgMy45IDk0LjhjLTM3LjItNzguOS04Ny45LTE0NC40LTEzMS4xLTIwOS41bDIuMi00Ny4yLTczLjYtMTEgNTMuMyAyOC00LjkgMjIuMS02MC4xIDM0LjctNDkuMi0xMDQuMnpNMzUyIDI0NC4ybC0zOC4xIDY5LTY4LjkgMzguMSAxNjQuMSA1Ny4xeiIvPjwvc3ZnPg0K",
+      "description": "X d6 (valeur brute) à une cible, plus un effet mineur (saignement, recul, marque). Impact : la cible est repoussée.",
+      "usage": "Action",
+      "code": "R1",
+      "cost": {
+        "color": "red",
+        "total": 2
+      },
+      "resourceCost": {
+        "actions": 1,
+        "bonusActions": 0,
+        "reactions": 0
+      },
+      "damage": [
+        {
+          "mode": "VB",
+          "value": 13,
+          "weaponId": null,
+          "damageType": "physique"
+        }
+      ],
+      "incantation": "Force",
+      "save": null,
+      "concentration": false,
+      "trigger": null,
+      "nature": "degats",
+      "categorie": "Assaut"
+    },
+    {
+      "id": "creature-afmlwn-capacities-4",
+      "name": "Parade",
+      "image": "data:image/svg+xml;base64,PHN2ZyBkYXRhLWZvcmdlLXBpY3RvPSJkZWxhcG91aXRlLS1yb21hbi1zaGllbGQiIGRhdGEtZm9yZ2UtY29sb3I9IiMyMjI1MjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDUxMiA1MTIiPjxwYXRoIGZpbGw9IiMyMjI1MjEiIGQ9Ik0yNTYgMjBjLTUyIDAtMTA0IDQtMTYwIDEyLTE2LjQzMiAyMjQtMTYgMjI0IDAgNDQ4IDExMiAxNiAyMDggMTYgMzIwIDAgMTYtMjI0IDE2LTIyNCAwLTQ0OC01Ni04LTEwOC0xMi0xNjAtMTJ6bTAgMTJsMTYgMTZoLTd2MTUxaDE4LjE4NGwyNS4yMzQtMzcuODU0TDI3NS4yNyAxMjhsMzIuMDAzLTMyLTMyLjAwMi0zMkwyOTcuNiA0MS42NzZsLTUuMTQzLTUuMTQzaDIyLjYyN1Y1OS4xNmwtNC43NTgtNC43NThMMzAwLjcyNyA2NGwzMi4wMDIgMzItMzIuMDAzIDMyIDMwLjg1NSAzMC44NTQtMjUuODczIDM4LjgwOGM0NC4zNzMtMTguOTQ3IDY4LjEyOC03My4yMDUgNTMuNTYtMTMxLjQ3OGwtNi42MS0yNi40MzIgMjEuMDUzIDE3LjI5M2MyMS40MyAxNy42MDYgMzYuMTk0IDQ0LjUyMiA0Mi43NDggNzIuODgzIDYuNTU1IDI4LjM2IDQuOTYyIDU4LjUwMy04LjYyOCA4Mi41MDYtOS40NSAxNi42ODgtMjQuMTc1IDI2LjQ5LTQxLjcgMzEuMjU3LTUuNCAxLjQ3LTExLjA4IDIuNTM2LTE3LjA1OCAzLjMxSDQxNnYxOGgtNjYuOTI2YzUuOTc4Ljc3NCAxMS42NTcgMS44NCAxNy4wNTcgMy4zMSAxNy41MjcgNC43NjYgMzIuMjUzIDE0LjU2OCA0MS43MDIgMzEuMjU2IDEzLjU5IDI0LjAwMyAxNS4xODMgNTQuMTQ1IDguNjMgODIuNTA2LTYuNTU1IDI4LjM2LTIxLjMxOCA1NS4yNzctNDIuNzUgNzIuODgzbC0yMS4wNTIgMTcuMjkzIDYuNjEtMjYuNDMyYzE0LjU2OC01OC4yNzMtOS4xODctMTEyLjUzLTUzLjU2LTEzMS40NzhsMjUuODcyIDM4LjgwOEwzMDAuNzI3IDM4NGwzMi4wMDIgMzItMzIuMDAzIDMyIDkuNTk3IDkuNTk4IDQuNzU4LTQuNzU4djIyLjYyN2gtMjIuNjI3bDUuMTQzLTUuMTQzTDI3NS4yNyA0NDhsMzIuMDAzLTMyLTMyLjAwMi0zMiAzMy4xNDgtMzMuMTQ2TDI4My4xODQgMzEzSDI2NXYxNTFoN2wtMTYgMTYtMTYtMTZoN1YzMTNoLTE4LjE4NGwtMjUuMjM0IDM3Ljg1NEwyMzYuNzMgMzg0bC0zMi4wMDMgMzIgMzIuMDAyIDMyLTIyLjMyOCAyMi4zMjQgNS4xNDMgNS4xNDNoLTIyLjYyN1Y0NTIuODRsNC43NTggNC43NTggOS41OTctOS41OTgtMzIuMDAyLTMyIDMyLjAwMy0zMi0zMC44NTUtMzAuODU0IDI1Ljg3My0zOC44MDhjLTQ0LjM3MyAxOC45NDctNjguMTI4IDczLjIwNS01My41NiAxMzEuNDc4bDYuNjEgMjYuNDMyLTIxLjA1My0xNy4yOTNjLTIxLjQzLTE3LjYwNi0zNi4xOTQtNDQuNTIyLTQyLjc0OC03Mi44ODMtNi41NTUtMjguMzYtNC45NjItNTguNTAzIDguNjI4LTgyLjUwNiA5LjQ1LTE2LjY4OCAyNC4xNzUtMjYuNDkgNDEuNy0zMS4yNTcgNS40LTEuNDcgMTEuMDgtMi41MzYgMTcuMDU4LTMuMzFIOTZ2LTE4aDY2LjkyNmMtNS45NzgtLjc3NC0xMS42NTctMS44NC0xNy4wNTctMy4zMS0xNy41MjctNC43NjYtMzIuMjUzLTE0LjU2OC00MS43MDItMzEuMjU2LTEzLjU5LTI0LjAwMy0xNS4xODMtNTQuMTQ1LTguNjMtODIuNTA2IDYuNTU1LTI4LjM2IDIxLjMxOC01NS4yNzcgNDIuNzUtNzIuODgzbDIxLjA1Mi0xNy4yOTMtNi42MSAyNi40MzJjLTE0LjU2OCA1OC4yNzMgOS4xODcgMTEyLjUzIDUzLjU2IDEzMS40NzhsLTI1Ljg3Mi0zOC44MDhMMjExLjI3MyAxMjggMTc5LjI3IDk2bDMyLjAwMy0zMi05LjU5Ny05LjU5OC00Ljc1OCA0Ljc1OFYzNi41MzNoMjIuNjI3bC01LjE0MyA1LjE0M0wyMzYuNzMgNjRsLTMyLjAwMyAzMiAzMi4wMDIgMzItMzMuMTQ4IDMzLjE0NkwyMjguODE2IDE5OUgyNDdWNDhoLTdsMTYtMTZ6TTEzMC44MjIgOTIuNDJjLTguMTE4IDEyLjI4NC0xNC4zMDYgMjYuNjc1LTE3Ljc0NiA0MS41Ni01Ljc2NCAyNC45NDMtMy44OCA1MC44IDYuNzU2IDY5LjU4NiA3LjE3IDEyLjY2NCAxNi40NDMgMTguODYgMzAuNzYyIDIyLjc1NiAxMi40MjUgMy4zOCAyOC43OCA0LjM2NSA0OC40MDYgNC41OHYtMTYuOTRjLTQ0LjgzNS0xOS4yOTQtNzAuODMtNjcuNzItNjguMTc4LTEyMS41NDJ6bTI1MC4zNTYgMGMyLjY1MiA1My44MjMtMjMuMzQzIDEwMi4yNDgtNjguMTc4IDEyMS41NDN2MTYuOTRjMTkuNjI1LS4yMTYgMzUuOTgtMS4yIDQ4LjQwNi00LjU4IDE0LjMyLTMuODk2IDIzLjU5Mi0xMC4wOTMgMzAuNzYyLTIyLjc1NyAxMC42MzYtMTguNzg1IDEyLjUyLTQ0LjY0MyA2Ljc1Ni02OS41ODYtMy40NC0xNC44ODUtOS42MjgtMjkuMjc2LTE3Ljc0Ni00MS41NnpNMjE3IDIxN3YyNi40MTJjNC4wNTctMTIuNDYyIDEzLjk1LTIyLjM1NSAyNi40MTItMjYuNDEySDIxN3ptNTEuNTg4IDBjMTIuNDYyIDQuMDU3IDIyLjM1NSAxMy45NSAyNi40MTIgMjYuNDEyVjIxN2gtMjYuNDEyek0yNTYgMjMzYy0xMi44MSAwLTIzIDEwLjE5LTIzIDIzczEwLjE5IDIzIDIzIDIzIDIzLTEwLjE5IDIzLTIzLTEwLjE5LTIzLTIzLTIzem0tMzkgMzUuNTg4VjI5NWgyNi40MTJjLTEyLjQ2Mi00LjA1Ny0yMi4zNTUtMTMuOTUtMjYuNDEyLTI2LjQxMnptNzggMGMtNC4wNTcgMTIuNDYyLTEzLjk1IDIyLjM1NS0yNi40MTIgMjYuNDEySDI5NXYtMjYuNDEyem0tOTYgMTIuNTFjLTE5LjYyNS4yMTUtMzUuOTggMS4yLTQ4LjQwNiA0LjU4LTE0LjMyIDMuODk1LTIzLjU5MiAxMC4wOTItMzAuNzYyIDIyLjc1Ni0xMC42MzYgMTguNzg1LTEyLjUyIDQ0LjY0My02Ljc1NiA2OS41ODYgMy40NCAxNC44ODUgOS42MjggMjkuMjc2IDE3Ljc0NiA0MS41Ni0yLjY1Mi01My44MjMgMjMuMzQzLTEwMi4yNDggNjguMTc4LTEyMS41NDN2LTE2Ljk0em0xMTQgMHYxNi45NGM0NC44MzUgMTkuMjk0IDcwLjgzIDY3LjcyIDY4LjE3OCAxMjEuNTQyIDguMTE4LTEyLjI4NCAxNC4zMDYtMjYuNjc1IDE3Ljc0Ni00MS41NiA1Ljc2NC0yNC45NDMgMy44OC01MC44LTYuNzU2LTY5LjU4Ni03LjE3LTEyLjY2NC0xNi40NDMtMTguODYtMzAuNzYyLTIyLjc1Ni0xMi40MjUtMy4zOC0yOC43OC00LjM2NS00OC40MDYtNC41OHoiLz48L3N2Zz4=",
+      "description": "Réduit les dégâts de l'attaque subie de la moitié de la parade de l'arme. Encaisse le coup.",
+      "usage": "Réaction",
+      "code": "N1",
+      "cost": {
+        "color": "black",
+        "total": 2
+      },
+      "resourceCost": {
+        "actions": 0,
+        "bonusActions": 0,
+        "reactions": 1
+      },
+      "damage": [],
+      "incantation": "Force",
+      "save": null,
+      "concentration": false,
+      "trigger": "Une attaque cible la créature.",
+      "nature": "protection",
+      "categorie": "Manœuvre"
+    },
+    {
+      "id": "creature-afmlwn-capacities-5",
+      "name": "Frappe de zone",
+      "image": "data:image/svg+xml;base64,PHN2ZyBkYXRhLWZvcmdlLXBpY3RvPSJsb3JjLS1taW5lLWV4cGxvc2lvbiIgZGF0YS1mb3JnZS1jb2xvcj0iI2I0MjMzMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PHBhdGggZmlsbD0iI2I0MjMzMiIgZD0iTTI4Ny41ODYgMTUuMjk3bDMuNTA0IDExMC45NjMgMzEuNTM3LTExMC45NjNoLTM1LjA0em0tOTUuNzguMjM4bC0xLjc1IDIzNi4wNDctMTcwLjUzMy00My4zM0wxMzAuNDg2IDM3Ny42OWwtODguNzctNS4xNzQgMTE0LjQzMiAxMTIuMzU3LTQ0LjQ2Ni03NS44NjdMMTg2Ljg5NiA0MTdsLTUxLjc0OC0xMDkuOTQgMTEwLjExNCA3OS45NTYtMTIuNjM1LTE4NS4yMy4wMDIuMDAzIDc1LjIxMiAxNzAuNTcgNzUuODE2LTg5Ljk1LTYuNjIgMTU0LjU4MiA2MC4xNzMtMzkuOTc4LTIwLjM4OCA3OS40ODYgNzUuNzU2LTE0Mi43ODctNzUuOTI0IDEuOTRMNDg3LjMyIDE1NS44N2wtMTMxLjQwMiA3My4wOC0xMi4yNjQtMTM5LjY5LTY1LjQxIDE0MC4zMzYtODYuNDM1LTIxNC4wNmgtLjAwM3pNNDUuNTAzIDQ0LjA5NUwzOS4zNTUgNzUuOTQgMTU0LjI4NSAyMThoLjAwMmwtNzcuNi0xNjYuODM2LTMxLjE4NS03LjA3em00MjIuMjcgMjQuNzc2bC0zMS4xODQgNy4wNy00My43MzggMTA3LjM3IDgxLjA2OC04Mi41OS02LjE0Ny0zMS44NXpNMjc5LjIwOCA0MDMuNjFjLTQwLjE3NiAwLTcyLjcwOCAzMi41MzctNzIuNzA4IDcyLjcxIDAgNS43MjUuNjM2IDEwLjcwNiAxLjg4NyAxNi4wNSA3LjI1LTMyLjU0NSAzNi4wOTctNTYuNjU1IDcwLjgyLTU2LjY1NSAzNC44MiAwIDYzLjY3MyAyMy45NyA3MC44MiA1Ni42NTYgMS4yMTgtNS4yNzcgMS44ODgtMTAuNDA0IDEuODg4LTE2LjA1IDAtNDAuMTc1LTMyLjUzNi03Mi43MS03Mi43MS03Mi43MXoiLz48L3N2Zz4=",
+      "description": "X d6 à chaque créature dans une zone. Sauvegarde : moitié des dégâts. Aucun MISS ni CRIT. Onde de choc autour de la créature.",
+      "usage": "Action",
+      "code": "R2",
+      "cost": {
+        "color": "red",
+        "total": 5
+      },
+      "resourceCost": {
+        "actions": 1,
+        "bonusActions": 0,
+        "reactions": 0
+      },
+      "damage": [
+        {
+          "mode": "VB",
+          "value": 17,
+          "weaponId": null,
+          "damageType": "physique"
+        }
+      ],
+      "incantation": "Force",
+      "save": {
+        "skill": "athletisme",
+        "dc": 18,
+        "effectOnSuccess": "Moitié des dégâts."
+      },
+      "concentration": false,
+      "trigger": null,
+      "nature": "degats",
+      "categorie": "Assaut"
+    },
+    {
+      "id": "creature-afmlwn-capacities-6",
+      "name": "Contrôle",
+      "image": "data:image/svg+xml;base64,PHN2ZyBkYXRhLWZvcmdlLXBpY3RvPSJsb3JjLS1jcm9zc2VkLWNoYWlucyIgZGF0YS1mb3JnZS1jb2xvcj0iIzIyMjUyMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PHBhdGggZmlsbD0iIzIyMjUyMSIgZD0iTTE5LjAyMyAxOS42NzZ2MjcuMkw3NS40OCAxMDQuMzJsMjQuODQyLTI0Ljg0My01OC44MDQtNTkuOEgxOS4wMjN6bTY1LjQxIDMuNDk4Yy00LjQ2OC4wOS04LjM5Mi45LTExLjgzIDIuMjQ0TDE4OS4xNSAxNDEuOTYzYzIuODkzLTcuMzk1IDMuMDg1LTE3LjI0NS0uMTQ2LTI5LjA5NC00LjYxLTE2LjkwOC0xNi4xMDgtMzYuNTk3LTMzLjQwOC01My44OTUtMTcuMy0xNy4zLTM2Ljk5LTI4LjgtNTMuODk3LTMzLjQxLTYuMzQtMS43My0xMi4xMjUtMi40OTUtMTcuMjY1LTIuMzl6bS02My4wOSA1My41MWMtMi44OTQgNy4zOTQtMy4wODggMTcuMjQzLjE0MyAyOS4wOSA0LjYxIDE2LjkwOCAxNi4xMSAzNi41OTggMzMuNDEgNTMuODk4IDE3LjMgMTcuMyAzNi45ODggMjguNzk3IDUzLjg5NSAzMy40MDggMTEuODUgMy4yMzIgMjEuNyAzLjA0IDI5LjA5NS4xNDdMMjEuMzQyIDc2LjY4NHptMTA3LjA3IDMwLjk2bC0yNC43MTYgMjQuNzE3IDExOS41NDUgMTE5LjU0NiAyNC43MTctMjQuNzE3LTExOS41NDYtMTE5LjU0NXptMzY2IDU2LjU3Yy03Ljc2NiAyLjcyNC0xNS42NyA2LjE4Ni0yMy4zNiAxMC42MjYtMjAuMzMyIDExLjczOC0zNS43NTYgMjcuMTM4LTQ0LjEwNiA0MS42MzctNS43MzQgOS45NTYtNy45NDIgMTguOTI4LTcuMjEzIDI2LjM2NWw3NC42OC00Mi45NTN2LTM1LjY3NXptLTI1Ny4wNyAxMS44N2MtNC40NjYuMDktOC4zOS45LTExLjgyNyAyLjI0Nmw3My42MiA3My42MmMxMC42NDgtNS4xNjggMjEuMzY2LTguOTcyIDMxLjc4LTExLjM1OC01Ljc0NC05LjcyNy0xMy4yNTUtMTkuNTUtMjIuNDEtMjguNzA1LTE3LjMtMTcuMy0zNi45OS0yOC44LTUzLjg5Ny0zMy40MS02LjM0LTEuNzMtMTIuMTI2LTIuNDk3LTE3LjI2Ni0yLjM5M3ptLTYyLjY3NyA1My4wOTZjLTIuODk0IDcuMzk0LTMuMDg1IDE3LjI0NC4xNDcgMjkuMDkzIDQuNjEgMTYuOTA3IDE2LjExIDM2LjU5NyAzMy40MSA1My44OTcgNi40MDggNi40MDggMTMuMTQ0IDEyLjAxNCAxOS45NDUgMTYuNzc1IDEuNTUtNy42ODUgNC42ODctMTUuNDQgOS4wMTYtMjIuODYgMS43MDUtMi45MjUgMy42Mi01LjgyMiA1LjctOC42OWwtNjguMjE4LTY4LjIxNXptMzA0LjA2My42NjhMMzM4LjM2IDMxMS4wM2wxNi40MjUgMjguNzUgMTM3Ljg4LTc5LjYyOHYtNi4xMmwtMTMuOTM2LTI0LjE4NHptLTEyMi43ODMgMjYuNDA2Yy0xNi43OS4wNzUtMzcuOTEgNS44NC01OC4yNTggMTcuNTg4LTIwLjM0OCAxMS43NDctMzUuOTAyIDI3LjE1NS00NC4zNjIgNDEuNjU4LTUuNzkgOS45My04LjA2MyAxOC44Ni03LjM5IDI2LjI2bDEzNi40NDUtNzguNzc2Yy02LjA3NC00LjI4Mi0xNC45NDItNi43OC0yNi40MzYtNi43M3ptMTM4LjQ2NyAyMy42MzdsLTM5LjY4NCAyMi45MzZjMy4yMjggMi4zMSA3LjIzIDQuMTMgMTIuMjIgNS4zMiA3LjUzIDEuNzkzIDE3LjAyMiAxLjkyNSAyNy40NjQuMzA3VjI3OS44OXptLTc1LjMyIDQzLjY0M2wtMTM2LjQ0OCA3OC43OGM2LjA3MyA0LjI4MyAxNC45NDMgNi43OCAyNi40MzggNi43MjggMTYuNzktLjA3NCAzNy45MTItNS44NCA1OC4yNi0xNy41ODcgMjAuMzQ3LTExLjc0NyAzNS45LTI3LjE1NCA0NC4zNi00MS42NTggNS43OTMtOS45MyA4LjA2My0xOC44NiA3LjM5LTI2LjI2MnpNMjk2LjUzIDMzNC4xOWwtMTAuNjg2IDYuMTY3LS4wMzctLjAzNy0xMi43MyA3LjM1LjA5LjAwOC0xMTYuOTU2IDY3LjUyNSAxNi40NzIgMjguNTMgMTQwLjMyLTgxLjAxMi0xNi40NzMtMjguNTN6bTEzOC45OTMgNy41NThjLTEuNzQgNS44OTYtNC4zNiAxMS43NzgtNy42NzUgMTcuNDYzLTIuNTA4IDQuMy01LjQ0IDguNTUtOC43NDMgMTIuNzFsNjguNzU0IDY4Ljc1NGMyLjg5Mi03LjM5NCAzLjA4NC0xNy4yNDQtLjE0Ny0yOS4wOTItNC42MS0xNi45MDYtMTYuMTA4LTM2LjU5NS0zMy40MDgtNTMuODk0LTYuMDQyLTYuMDQyLTEyLjM3Ny0xMS4zNi0xOC43ODItMTUuOTR6TTE3Ny40NCAzNjAuMzI2Yy0xNi43OS4wNzUtMzcuOTEgNS44NC01OC4yNTggMTcuNTg4Qzk4LjgzNCAzODkuNjYgODMuMjggNDA1LjA3IDc0LjgyIDQxOS41NzJjLTUuNzkgOS45MjgtOC4wNjIgMTguODYtNy4zOSAyNi4yNmwxMzYuNDQ1LTc4Ljc3NWMtNi4wNzMtNC4yODMtMTQuOTQyLTYuNzgyLTI2LjQzNi02Ljczek00MjcuMiA0MDYuNjFsLTI0LjY3IDI0LjI5IDYyLjQ5IDYyLjk5NmgyNy42NDRWNDcyLjA3TDQyNy4yIDQwNi42MXptLTY2LjEyNCA4Ljk4MmMtMTAuNjE0IDQuNzMtMjEuMjQ0IDguMTEtMzEuNTE0IDEwLjA3NiA1Ljk1NiAxMC44ODggMTQuMTczIDIyLjAxNSAyNC40NTggMzIuMyAxNy4yOTggMTcuMyAzNi45ODcgMjguOCA1My44OTQgMzMuNDEgMTEuODUgMy4yMzMgMjEuNyAzLjA0IDI5LjA5Ni4xNDdsLTc1LjkzNC03NS45MzN6TTIzOS4wOSA0MjcuNjc0bC0xMTQuNTI4IDY2LjEyM2g2NS44MTVjMTguOTYyLTExLjU4NiAzMy41MDUtMjYuMzEgNDEuNTAyLTQwLjE5MyA1LjY0OC05LjgxIDcuODYzLTE4LjYyMiA3LjIxLTI1Ljkzem0tMTE0Ljg1NCA3LjE0NEwyMS43MyA0OTMuODk2aDY1LjQ1Mmw1My4zOTItMzAuODYtMTYuMzM4LTI4LjIxOHoiLz48L3N2Zz4=",
+      "description": "Une cible est immobilisée, à terre ou étourdie jusqu'à la fin de son prochain tour. Sauvegarde : aucun effet. Sauvegarde de Force (Athlétisme).",
+      "usage": "Action",
+      "code": "N2",
+      "cost": {
+        "color": "black",
+        "total": 5
+      },
+      "resourceCost": {
+        "actions": 1,
+        "bonusActions": 0,
+        "reactions": 0
+      },
+      "damage": [],
+      "incantation": "Force",
+      "save": {
+        "skill": "athletisme",
+        "dc": 18,
+        "effectOnSuccess": "Aucun effet."
+      },
+      "concentration": false,
+      "trigger": null,
+      "nature": "hard-cc",
+      "categorie": "Manœuvre"
+    },
+    {
+      "id": "creature-afmlwn-capacities-7",
+      "name": "Repositionnement",
+      "image": "data:image/svg+xml;base64,PHN2ZyBkYXRhLWZvcmdlLXBpY3RvPSJsb3JjLS10ZWxlcG9ydCIgZGF0YS1mb3JnZS1jb2xvcj0iIzIyMjUyMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PHBhdGggZmlsbD0iIzIyMjUyMSIgZD0iTTI0OS4zMzQgMjIuNzE3Yy0xOC42NCAyLjQyNC0zNS42NzcgMjMuNTc0LTM3LjA0MyA1MS40OXYuMDJjLS4wNTcgMS4xODYtLjA5NyAyLjM4LS4wOTcgMy41OSAwIDE2LjM2MiA1LjY1OCAzMC44MjcgMTMuOTQyIDQwLjgxOGwxMC4xMjcgMTIuMjEzLTE1LjU5MiAyLjkzM2MtMTAuNzUgMi4wMjUtMTguNjIyIDcuNzAyLTI1LjM3MyAxNi45NzgtMi4yODUgMy4xNC00LjM4NCA2LjcwNy02LjMxIDEwLjYyLTU3LjU0LTYuNDQtOTcuOTEtMjEuMDYtOTcuOTEtMzcuOTUyIDAtMTcuMzYzIDQyLjY0Ny0zMS45ODMgMTAyLjc1LTM3Ljk3LS4yMTMtMi41MS0uMzIzLTUuMDU3LS4zMjMtNy42MzZ2LS4wMDJjMC0uODQuMDI0LTEuNjc0LjA0Ny0yLjUxLTk2LjQzIDYuNzctMTY3LjI5OCAyOS4xNS0xNjcuMyA1NS43MS0uMDAyIDI1LjMzIDY0LjQ2MiA0Ni44NiAxNTQuMDc0IDU0LjY3LS4xOS43NDItLjM5NCAxLjQ2NS0uNTc2IDIuMjE2LTIuMzYgOS43Mi00LjA1IDIwLjIyLTUuMjY4IDMxLjAzLS4wMSAwLS4wMiAwLS4wMy4wMDItLjQxOCAzLjY1My0uNzggNy4zNC0xLjA5NSAxMS4wNDZsLjA1LS4wMDVjLTEuMzE2IDE1Ljc3Ny0xLjc3MiAzMS44OC0xLjg5MyA0Ni45NWgzNS44OTRsMi4xMTUgMjguNGMtNjguMjQtNC45OTQtMTE4LjQ0NC0yMS4wMDQtMTE4LjQ0NC0zOS44NDMgMC0xMy4yNDMgMjQuODMtMjQuODkgNjMuMjctMzIuMzMuMy00LjA1Ni42Ni04LjExNSAxLjA3Ni0xMi4xNjItNzYuNDIgOS4zNTMtMTI5LjE3IDI5LjE2OC0xMjkuMTcyIDUyLjA4Ni0uMDAyIDI4LjE3IDc5LjcxIDUxLjY0MyAxODUuMDk4IDU2Ljc2OGw1Ljk0IDc5Ljc3YzEwLjUgMi42NDggMjQuODQgNC4xNjIgMzkuMDE3IDQuMDY4IDEzLjc5LS4wOTIgMjcuMjM1LTEuNzEgMzYuNDUtNGw1LjI2My03OS44NDZjMTA1LjMwOC01LjE0IDE4NC45MzUtMjguNjA1IDE4NC45MzUtNTYuNzYgMC0yMy4wMTMtNTMuMTk2LTQyLjg5NS0xMzAuMTMtNTIuMi4zMDQgNC4wMi41NTcgOC4wNDcuNzU1IDEyLjA3IDM4Ljg4MyA3LjQzIDYzLjk2NSAxOS4xNyA2My45NjUgMzIuNTM2IDAgMTguODQtNDkuODA0IDM0Ljg1LTExNy45MDggMzkuODQ0bDEuODctMjguNDAyaDM0LjE4Yy0uMDEyLTE1LjExMy0uMTI3LTMxLjI3LTEuMDMzLTQ3LjA5NC4wMSAwIC4wMi4wMDIuMDMyLjAwNC0uMjE0LTMuNjg3LS40NzItNy4zNTItLjc4Mi0xMC45ODZsLS4wMi0uMDAyYy0uOTQtMTEuMTU3LTIuMzY3LTIxLjk4NC00LjU0Ni0zMS45NjctLjA5LS40MDUtLjE4NC0uODAzLS4yNzUtMS4yMDYgODkuNTE4LTcuODI2IDE1My44OTMtMjkuMzQ0IDE1My44OTMtNTQuNjU2IDAtMjYuNzg3LTcyLjA3Ni00OS4zMzItMTY5Ljc3LTU1Ljg4Ny4wMjUuODk1LjA1MyAxLjc4OC4wNTMgMi42ODggMCAyLjUtLjEwNCA0Ljk3LS4zMDQgNy40MDcgNjEuMTkgNS44MzYgMTA0LjYxIDIwLjYxIDEwNC42MSAzOC4yIDAgMTYuODA1LTM5LjYzMyAzMS4zNTUtOTYuNTI0IDM3Ljg0OC0yLjAxLTQuMjgzLTQuMjYtOC4xNS02Ljc2Mi0xMS41MDUtNi44My05LjE2Ny0xNS4wNjMtMTQuODEtMjcuMTQtMTYuNjgybC0xNS45MTMtMi40NyAxMC4wMzctMTIuNTljNi45MjgtOC42OSAxMS45MTItMjAuNzE1IDEzLjA1Ny0zNC4yNjhoLjAwMmMuMTYzLTEuOTUuMjUtMy45My4yNS01LjkzOCAwLS43Ny0uMDIyLTEuNTMyLS4wNDgtMi4yOS0uMDE1LS40OC0uMDMzLS45NTgtLjA1Ny0xLjQzNGgtLjAwMmMtMS40OC0yOS43NDUtMjAuNTA3LTUxLjMtNDEuMDc2LTUxLjMtMi41MjggMC0zLjk2Ni0uMDg3LTQuMDMtLjA4aC0uMDAzek0xOTQuNTQgMzU1LjgyMmMtOTcuMTEgNi42NTUtMTY4LjU3MyAyOS4xMS0xNjguNTczIDU1LjggMCAzMS45MzIgMTAyLjI0MyA1Ny44MTUgMjI4LjM2NyA1Ny44MTVTNDgyLjcgNDQzLjU1NSA0ODIuNyA0MTEuNjIzYzAtMjYuNjA4LTcxLjAyLTQ5LjAwNC0xNjcuNjctNTUuNzM2bC0uNjU1IDkuOTNjNjAuMzYzIDYuMDU1IDEwMy4wNzQgMjAuOTU2IDEwMy4wNzQgMzguMzk0IDAgMjIuODEtNzMuMDMyIDQxLjI5OC0xNjMuMTIgNDEuMjk4LTkwLjA4OCAwLTE2My4xMi0xOC40OS0xNjMuMTItNDEuMjk3IDAtMTcuNTMzIDQzLjE4LTMyLjUwMiAxMDQuMDctMzguNDkzbC0uNzQtOS44OTV6Ii8+PC9zdmc+",
+      "description": "Déplacement de la moitié du mouvement sans provoquer d'attaque d'opportunité. Charge vers une cible.",
+      "usage": "Bonus Action",
+      "code": "N1",
+      "cost": {
+        "color": "black",
+        "total": 2
+      },
+      "resourceCost": {
+        "actions": 0,
+        "bonusActions": 1,
+        "reactions": 0
+      },
+      "damage": [],
+      "incantation": "Force",
+      "save": null,
+      "concentration": false,
+      "trigger": null,
+      "nature": "utilitaire",
+      "categorie": "Manœuvre"
+    }
+  ],
+  "phases": [],
+  "loot": {
+    "feats": []
+  },
+  "abstract": {
+    "equivalentPj": 1,
+    "budgetCaracteristiques": 46,
+    "budgetVitalite": 200,
+    "budgetOffensif": {
+      "global": null,
+      "action": 13,
+      "bonusAction": 8,
+      "reaction": 12
+    },
+    "regenerationParRound": 10
+  },
+  "narrative": {},
+  "notes": "",
+  "updatedAt": "2026-12-18T13:27:11.780Z"
+}

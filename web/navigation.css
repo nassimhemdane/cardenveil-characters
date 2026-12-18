@@ -1,0 +1,74 @@
+/* Shared by the static pages, Atelier, Combat and Initiative. */
+@media screen {
+  :root body #cv-navigation,
+  :root body #cv-navigation :is(nav, a, svg) {
+    all: revert;
+    box-sizing: border-box;
+    font: 400 13px/1.2 system-ui, sans-serif;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+    color: #646961;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  :root body #cv-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 42px;
+    gap: 16px;
+    padding: 0 16px !important;
+    background: #fff;
+    border-bottom: 1px solid #e3e5e1;
+    position: sticky;
+    top: 0;
+    z-index: 110;
+  }
+  :root body #cv-navigation .brand {
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: .07em;
+    color: #222521;
+  }
+  :root body #cv-navigation nav {
+    display: flex;
+    height: 100%;
+    gap: 18px;
+    align-items: center;
+  }
+  :root body #cv-navigation nav:first-of-type {
+    min-width: 0;
+    flex-shrink: 1;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    padding: 0 !important;
+  }
+  :root body #cv-navigation nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 100%;
+    padding: 0 !important;
+  }
+  :root body #cv-navigation nav.language-switch { gap: 10px; }
+  :root body #cv-navigation svg { width: 17px; height: 12px; }
+  :root body #cv-navigation a:is(:hover, [aria-current]) {
+    color: #222521;
+    box-shadow: inset 0 -2px #30382f;
+  }
+  :root body #cv-navigation a:focus-visible { outline: 2px solid #187647; outline-offset: -2px; }
+  :root body #cv-navigation.cardenveil-site-header { position: fixed; left: 0; }
+  :root:not(.embedded-player-view) body#playerview:has(#cv-navigation) { padding-top: 42px; }
+  html.embedded-player-view body #cv-navigation { display: none; }
+  @media (max-width: 960px) {
+    :root body #cv-navigation {
+      padding: 0 10px !important;
+      gap: 14px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    :root body #cv-navigation nav:first-of-type { flex-shrink: 0; gap: 14px; }
+  }
+}

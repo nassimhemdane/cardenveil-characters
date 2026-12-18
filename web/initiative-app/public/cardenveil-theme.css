@@ -1,0 +1,102 @@
+/* Use the same light-theme tokens as the catalogue and rules pages. */
+:root {
+  --red: #30382f;
+  --dark-red: #222521;
+  --white: #fff;
+  --white-2: #f6f6f4;
+  --white-3: #e3e5e1;
+  --text-face: var(--text);
+  --text-header: var(--text);
+  --text-link: #46583c;
+  --text-faded: var(--muted);
+  --page-background-white: var(--bg);
+  --card-background-white: var(--surface);
+  --input-bg: var(--surface);
+  --zebra-white: var(--surface2);
+  --accent-white: var(--line);
+  --tab-face-white: var(--surface2);
+  --dark-border: var(--line);
+  --selection-border: #46583c;
+  --button-text-hover: #46583c;
+}
+body#tracker, body#playerview { background-image: none; }
+body, button, input, select, textarea, h1, h2, h3, h4, .stat-label {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+body :where(div, span, p, label, strong, small, summary, section, article, header, nav, a, li, output, td, th) { font-family: inherit; }
+.c-statblock > .c-cardenveil-statblock { display: block; }
+.c-cardenveil-statblock .c-cardenveil-statblock__summary { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .35rem; }
+.c-cardenveil-statblock .c-cardenveil-statblock__stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35rem; }
+.c-cardenveil-statblock .c-cardenveil-statblock__summary > div,
+.c-cardenveil-statblock .c-cardenveil-statblock__stats > div { text-align: center; padding: .4rem .15rem; background: var(--surface2); border-radius: 6px; }
+.c-cardenveil-statblock__summary .stat-label,
+.c-cardenveil-statblock__stats .stat-label { display: block; margin: 0; font-size: .8rem; }
+.c-cardenveil-statblock__summary .stat-label { font-size: .72rem; }
+.c-cardenveil-statblock__summary .stat-value,
+.c-cardenveil-statblock__stats .stat-value { display: block; margin-top: .25rem; }
+.c-cardenveil-statblock__philosophy { margin-top: .5rem; }
+.c-cardenveil-statblock .c-cardenveil-statblock__thresholds { display: flex; flex-direction: row; flex-wrap: wrap; gap: .25rem .8rem; }
+.c-cardenveil-statblock hr { background: var(--line); height: 1px; border: 0; }
+button.rollable { font: inherit; padding: .1rem .2rem; color: var(--text-link); border: 0; background: transparent; text-decoration: underline dotted; cursor: pointer; }
+.c-action-economy > h4 { display: flex; flex-direction: row; justify-content: space-between; margin-bottom: .35rem; font-size: .9rem; }
+.c-action-economy h4 small { color: var(--muted); font-weight: 400; }
+.c-action-economy > .c-action-economy__buttons { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35rem; }
+.c-action-economy__buttons button { display: flex; align-items: center; justify-content: center; min-height: 34px; margin: 0; padding: .25rem .1rem; font-size: .72rem; text-align: center; }
+.c-action-economy > .c-action-economy__legendary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem; }
+.c-action-economy__legendary button { font-size: .75rem; }
+.combatant__color { border: 0; background: transparent; cursor: pointer; padding: .15rem; }
+html.embedded-player-view .cardenveil-site-header { display: none; }
+html.embedded-player-view body#playerview { padding-top: 0; }
+.c-dice-display-choice { display: flex; flex-flow: row wrap; align-items: center; gap: .4rem; margin: .5rem 0; font-size: .8rem; color: var(--muted); }
+.c-dice-display-choice select { flex: 1; min-width: 0; padding: .35rem; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 6px; }
+.c-dice-display { position: fixed; right: 20px; bottom: 20px; z-index: 200; width: min(540px, calc(100vw - 40px)); max-height: calc(100dvh - 100px); overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 40px #0003; }
+.c-dice-display header { display: flex; align-items: center; justify-content: space-between; padding: .7rem 1rem; }
+.c-dice-display iframe { border: 0; width: 100%; height: min(400px, 55dvh); flex-shrink: 0; }
+.c-dice-display > p { padding: .5rem 1rem; }
+.c-dice-display button { border: 1px solid var(--line); background: var(--surface2); color: var(--text); padding: .25rem .5rem; border-radius: 6px; cursor: pointer; }
+.prompt--dice-roll-result .p-roll-dice-result { flex-wrap: wrap; }
+.p-roll-dice-result > .c-dice-display-choice { flex-basis: 100%; }
+h1, h2, h3, h4 { font-weight: 600; }
+.cardenveil-site-header {
+  background: #fffffff5;
+  border-color: var(--line);
+  box-shadow: none;
+  backdrop-filter: blur(12px);
+  padding-inline: max(24px, calc((100vw - 1320px)/2));
+}
+.cardenveil-site-header .brand { color: var(--text); font-size: 15px; font-weight: 700; letter-spacing: .07em; }
+.cardenveil-site-header nav a { color: var(--muted); }
+.cardenveil-site-header nav a:hover, .cardenveil-site-header nav a[aria-current] { color: var(--text); border-color: #30382f; }
+.c-toolbar, .combat-footer { background: #30382f; color: #fff; }
+.c-toolbar .c-button { color: #fff; }
+.combat-footer .footer-bar { flex-wrap: wrap; gap: .35rem .6rem; }
+.combat-footer .latest-event { flex: 1 1 12rem; min-width: 0; overflow-wrap: anywhere; }
+.combat-footer .c-cardenveil-balance { flex-shrink: 1; min-width: 0; }
+.combat-footer .c-cardenveil-balance summary { overflow-wrap: anywhere; }
+.c-cardenveil-editor__ability, .c-cardenveil-editor__resources > div,
+.c-cardenveil-editor__portrait, .c-action-economy__resources span,
+.combatant__cardenveil-details, .c-cardenveil-player-panel__cards > article,
+.c-encounter-role { background: var(--surface2); border-color: var(--line); border-radius: 8px; }
+.c-cardenveil-phasebar, .c-player-view__cardenveil-phase,
+.c-action-economy button, .c-cardenveil-player-panel,
+.c-cardenveil-player-panel button, .c-cardenveil-ability-roll button,
+.c-cardenveil-balance > div, .combatant__cardenveil-stats span,
+.combatant__cardenveil-effects span {
+  background: var(--surface); color: var(--text); border-color: var(--line);
+}
+.c-cardenveil-phasebar .phase { background: var(--surface2); border-radius: 6px; }
+.c-cardenveil-phasebar button { background: var(--surface); border-color: var(--line); color: var(--text); border-radius: 6px; }
+.c-cardenveil-player-panel__cards > article, .combatant__cardenveil-details article { border-left-color: #46583c; }
+.c-action-economy button, .c-cardenveil-ability-roll button { border-radius: 6px; padding: .45rem .65rem; cursor: pointer; }
+.c-action-economy button:hover:enabled, .c-cardenveil-ability-roll button:hover:enabled { background: var(--surface2); border-color: #b9bfb5; }
+.c-cardenveil-ability-roll { flex-wrap: wrap; }
+.c-cardenveil-ability-roll small, .c-cardenveil-ability-roll output { flex-basis: 100%; }
+.c-cardenveil-statblock article { border-bottom: 1px solid var(--line); padding-block: .65rem; }
+.c-cardenveil-editor input, .c-cardenveil-editor textarea, .c-cardenveil-editor select { border-radius: 6px; }
+:focus-visible { outline: 2px solid #46583c; outline-offset: 3px; }
+.c-native-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;margin:.5rem 0}.c-native-grid>div{display:block;background:var(--surface2);padding:.35rem;border-radius:6px}.c-native-grid .stat-label{display:block;font-size:.75rem}
+.c-native-npc pre,.c-native-editor pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem}.c-native-npc details{margin:.5rem 0}.c-native-capacity output{display:block;white-space:pre-wrap;padding:.4rem;font-size:.8rem;background:var(--surface2)}
+.c-native-roll-controls,.c-native-roster{display:flex;flex-flow:row wrap;gap:.35rem;margin:.4rem 0}.c-native-roll-controls label{display:block;flex:1}.c-native-roll-controls input{width:5rem}.c-native-capacity fieldset label{display:inline-flex;gap:.25rem;padding:.25rem}
+.c-native-encounter{display:block;margin:.5rem 0;padding:.5rem;border:1px solid var(--line);border-radius:8px;overflow:auto;flex-shrink:1}.c-native-encounter details{display:block;margin:.4rem 0}.c-native-encounter textarea,.c-native-editor textarea{width:100%;font-family:monospace;font-size:.8rem;min-height:8rem;background:var(--surface);color:var(--text);border:1px solid var(--line)}
+.c-native-encounter label{display:block;margin:.35rem 0}.c-native-encounter input{max-width:100%}.c-native-encounter button,.c-native-capacity button,.c-native-editor button{padding:.35rem .5rem;background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:5px;margin:.2rem;cursor:pointer}.c-native-encounter output{display:block;font-size:.8rem}.c-native-warnings{color:#8b4e17}
+@media(max-width:760px) { .cardenveil-site-header { padding-inline: 12px; } }

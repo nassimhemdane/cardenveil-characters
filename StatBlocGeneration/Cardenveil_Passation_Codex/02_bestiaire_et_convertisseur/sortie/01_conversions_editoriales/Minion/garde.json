@@ -1,0 +1,99 @@
+{
+  "Source": "Cardenveil / SRD 5.1 (2014)",
+  "Type": "M Humanoïde",
+  "HP": {
+    "Value": 28,
+    "Notes": ""
+  },
+  "AC": {
+    "Value": 4,
+    "Notes": "Armure passive Cardenveil"
+  },
+  "InitiativeModifier": 2,
+  "InitiativeAdvantage": false,
+  "Speed": [
+    "walk 10 m"
+  ],
+  "Abilities": {
+    "Str": 13,
+    "Dex": 12,
+    "Int": 11,
+    "Cha": 10,
+    "Con": 0,
+    "Wis": 0
+  },
+  "DamageVulnerabilities": [],
+  "DamageResistances": [],
+  "DamageImmunities": [],
+  "ConditionImmunities": [],
+  "Saves": [],
+  "Skills": [
+    {
+      "Name": "Perception",
+      "Modifier": 0
+    }
+  ],
+  "Senses": [],
+  "Languages": [
+    "any one language (usually Common)"
+  ],
+  "Challenge": "Minion",
+  "Traits": [
+    {
+      "Name": "Seuil de Miss",
+      "Content": "1"
+    },
+    {
+      "Name": "Seuil de Critique",
+      "Content": "Maximum du dé DB; aucun critique sur VB."
+    },
+    {
+      "Name": "Ruptures legendaires (0/Day)",
+      "Content": ""
+    },
+    {
+      "Name": "Ressources",
+      "Content": "1 Actions, 0 Bonus Actions, 0 Reactions."
+    },
+    {
+      "Name": "Profil",
+      "Content": "Niveau 1; rang Minion; équivalent 0.15 PJ; Pioche (0)."
+    },
+    {
+      "Name": "Perception et zone de contrôle",
+      "Content": "Seuil de perception 10; zone de contrôle 3 m."
+    },
+    {
+      "Name": "Budget (notes MJ)",
+      "Content": "Vitalité 30 → 28 PV; offensif 3d6; unités A 3d6 / BA 0d6 / R 0d6 (pondération R 50%)."
+    },
+    {
+      "Name": "Arme / attaque naturelle — Lance / Lancer de lance",
+      "Content": "d8+3 Perçant; F (13); Allonge."
+    },
+    {
+      "Name": "Équipement source",
+      "Content": "Chain Shirt;Shield. Armure passive 4; Déflexion 1. Les armes matérielles de la fiche sont récupérables; les attaques naturelles ne le sont pas."
+    }
+  ],
+  "Actions": [
+    {
+      "Name": "AT (0) — Lance",
+      "Content": "1 DB Perçant (d8+3; critique 8; Allonge). Portée 3 m."
+    },
+    {
+      "Name": "AT (0) — Lancer de lance",
+      "Content": "1 DB Perçant (d8+3; critique 8; Allonge). Portée 10 m."
+    }
+  ],
+  "BonusActions": [],
+  "Reactions": [],
+  "LegendaryActions": [],
+  "MythicActions": [],
+  "Description": "Garde (Guard). Niveau 1, Minion. Source SRD 5.1, CR 0.125. CONVERSION ÉDITORIALE V0.1.",
+  "Player": "",
+  "Version": "3.16.2",
+  "ImageURL": "",
+  "LastUpdateMs": 1797420387774,
+  "CustomFields": []
+}
