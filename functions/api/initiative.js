@@ -1,9 +1,20 @@
 // The public reader key is SHA-256 of a private, randomly generated writer key.
-export async function onRequest({request, env}) {
+const reply = (value, status = 200) => Response.json(value, {
+  status, headers: {"Cache-Control":"no-store", "X-Content-Type-Options":"nosniff"}
+});
+
+export async function onRequest(context) {
+  try {
+    return await handle(context);
+  } catch (error) {
+    // D1 creates the table on the first share: before it, a read has nothing to find.
+    if (/no such table/i.test(String(error?.message))) return reply({},404);
+    return reply({error:"Erreur du service Initiative"},500);
+  }
+}
+
+async function handle({request, env}) {
   const store = env.INITIATIVE;
-  const reply = (value, status = 200) => Response.json(value, {
-    status, headers: {"Cache-Control":"no-store", "X-Content-Type-Options":"nosniff"}
-  });
   if (!store) return reply({error:"Base D1 INITIATIVE non configurée"},503);
   const id = new URL(request.url).searchParams.get("id");
   if (request.method === "GET") {
