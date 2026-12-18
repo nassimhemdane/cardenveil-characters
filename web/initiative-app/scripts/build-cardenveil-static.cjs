@@ -47,7 +47,7 @@ const navigation = `<header id="cv-navigation" class="cardenveil-site-header">${
 const splash = `<div class="loading-splash"><img src="/initiative/img/boot-white-on-darkred-192.png" alt=""><p>Chargement d’Initiative</p></div>`;
 fs.writeFileSync(path.join(target, "index.html"), `${head("Improved Initiative — Cardenveil")}<body id="tracker">${navigation}${splash}<div id="app__container"></div></body></html>`);
 fs.writeFileSync(path.join(target, "player.html"), `${head("Vue joueurs — Cardenveil")}<body id="playerview">${navigation}${splash}<div id="playerview__container"></div></body></html>`);
-fs.copyFileSync(path.join(root, "LICENSE"), path.join(target, "LICENSE.txt"));
+fs.copyFileSync(path.join(root, "license"), path.join(target, "LICENSE.txt"));
 fs.writeFileSync(path.join(target, "credits.html"), `${head("Crédits — Cardenveil Encounters")}<body><main style="max-width:800px;margin:3rem auto;padding:1rem;background:#fff"><h1>Crédits et licences</h1><p>Cardenveil Encounters est une adaptation d’<a href="https://github.com/cynicaloptimist/improved-initiative">Improved Initiative</a> 3.17.4.</p><p>Copyright © 2015 Evan Bailey. Code d’origine distribué sous licence MIT.</p><p><a href="/initiative/LICENSE.txt">Lire la licence MIT complète</a></p><p><a href="/initiative/">Retour aux Encounters</a></p></main></body></html>`);
 
 const dataRoot = path.join(target, "data");
