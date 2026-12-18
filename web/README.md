@@ -143,6 +143,14 @@ Dossier de sortie : web/public
 Répertoire racine : laisser vide
 ```
 
+Les pages pas encore publiées sont masquées en ligne seulement : `cloudflare-build.sh`
+définit `CARDENVEIL_HIDDEN_PAGES` (actuellement `combat,aventures,gm`). `web/publication.py`
+retire leurs liens de la barre de navigation et des pages, supprime leurs dossiers du
+déploiement et écrit `_redirects` pour renvoyer leurs URL vers l'accueil. Le masquage de
+`gm` retire aussi le guide des règles de l'accueil, qui dépend de l'API locale de l'Agent MJ.
+Pour publier une page, retirer son identifiant de cette liste puis pousser. Le site local
+(`site.cmd build` ou `preview`) reste complet.
+
 Les archives et les images sont intégrées au déploiement. Pour activer le partage
 d’Initiative entre ordinateurs, lier une base Cloudflare D1 au projet Pages
 sous le nom `INITIATIVE` puis redéployer. Voir le [guide de partage](../plans/GUIDE_CARDENVEIL_INITIATIVE.md#partager-avec-un-autre-ordinateur).

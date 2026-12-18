@@ -1,12 +1,7 @@
-# Rulebook Cardenveil pour recherche/RAG
+Les règles françaises de référence se trouvent dans **fragmented** ; leur traduction anglaise se trouve dans **en**.
 
-Chaque fichier regroupe un domaine limité. Chaque règle possède un identifiant stable, un statut,
-une source, un texte autonome et des concepts liés. Une règle `unresolved` est indexable mais ne
-doit pas être présentée comme canonique sans mentionner son conflit.
-
-- [character.md](character.md): statistiques, PV et ressources structurelles.
-- [abilities.md](abilities.md): capacités, cartes, coûts et sauvegardes.
-- [combat.md](combat.md): attaques, position et zone de contrôle.
-- [conditions.md](conditions.md): effets atomiques des conditions.
-- [weapons.md](weapons.md): familles, propriétés et table complète des armes.
-
+- **Jeu standard :** Aventure simple. L’ordre actuel des chapitres est conservé.
+- **Variante Campagne, en cours de conception :** [[fragmented/campagne/progression|FR]] et [[en/campaign/progression|EN]]. Ces règles sont séparées du socle et ne s’appliquent pas par défaut.
+- **Organisation :** Système de base regroupe dés, cartes, tokens et repos ; Capacités et Totems conserve les règles de capacités et de Totems avec les rappels utiles ; Combat reste en un seul fichier et reprend les tokens de combat.
+- **Sauvegarde avant réorganisation :** dossier **backup**, avec les 14 fichiers FR et EN, y compris la Campagne. Cette sauvegarde ne fait pas autorité sur les règles actives.
+- **Archives obsolètes :** dossier **obsolette**. Ces documents sont conservés pour historique et ne font plus autorité sur les règles actuelles.

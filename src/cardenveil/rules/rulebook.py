@@ -66,15 +66,21 @@ rules = Catalog.from_items(
             formula="floor((score - 10) / 2)",
         ),
         Rule(
+            ContentId("rules.rounding.floor"),
+            "Arrondi",
+            "general",
+            "Toute division ou fraction des règles est arrondie à l'entier inférieur. "
+            "Aucune valeur n'est jamais arrondie à l'entier supérieur.",
+            RuleSource("Arbitrage utilisateur", "Arrondis", version="2026-12-18"),
+        ),
+        Rule(
             ContentId("character.health.max"),
             "Points de vie maximum",
             "character",
-            "Une source donne 35 + deux fois la Force; cette formule n'est pas canonisée "
-            "car la fiche de Mimyr contient une valeur incompatible.",
-            RuleSource("Compain rules (layer 5)", "Caractéristiques et leur rôle", 4),
-            RuleStatus.UNRESOLVED,
-            formula="35 + 2 * force",
-            notes=("Mimyr: Force 16 et PV max 70; la formule produit 67.",),
+            "Les points de vie maximum valent 60 plus cinq fois la Force.",
+            RuleSource("Créer son personnage", "Statistiques dérivées", version="2026-12-18"),
+            formula="60 + 5 * force",
+            notes=("Remplace l'ancienne source 35 + 2 × Force, arbitrage du 18 décembre 2026.",),
         ),
         Rule(
             ContentId("combat.ranged.control_zone"),

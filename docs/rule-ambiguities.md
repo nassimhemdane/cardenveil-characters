@@ -1,11 +1,13 @@
 # Ambiguïtés de règles
 
+> Règle générale (18 décembre 2026) : tout arrondi se fait à l'entier inférieur, jamais au supérieur.
+
 ## Points de vie maximum
 
 - Source A: `Compain rules (layer 5)` — `35 + 2 × Force`.
 - Source B: fiche Mimyr — Force 16, PV max 70 (la formule A produit 67).
 - Impact: calcul dérivé et validation.
-- Decision: **UNRESOLVED**. Aucune fonction `max_hp` canonique.
+- Decision: **RÉSOLU (18 décembre 2026)** : `60 + 5 × Force`, conforme aux règles de création actuelles.
 
 ## Initiative
 
@@ -17,9 +19,9 @@
 ## Nombre maximum de capacités
 
 - Source A: corpus consolidé — Esprit ÷ 2, arrondi au supérieur.
-- Source B: variantes signalées avec des arrondis différents.
+- Source B: règles de création actuelles — `floor(Esprit ÷ 2) + 1`.
 - Impact: validation de l'apprentissage.
-- Decision: **UNRESOLVED**. Aucune limite exécutable.
+- Decision: **RÉSOLU (18 décembre 2026)** : `floor(Esprit ÷ 2) + 1`. Tout arrondi se fait à l'inférieur.
 
 ## Nombre de tokens
 

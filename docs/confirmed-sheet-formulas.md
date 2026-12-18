@@ -1,18 +1,21 @@
 # Formules de migration des fiches — arbitrages du 30 octobre 2026
 
+> Arbitrage du 18 décembre 2026 : **tout arrondi se fait à l'entier inférieur**, sans exception.
+> Le mouvement et le seuil de miss ci-dessous ont été corrigés en conséquence ; toutes les fiches
+> existantes ayant une Agilité paire, aucune valeur publiée ne change.
+
 Ces formules ont été confirmées par l'utilisateur pour corriger les archives
 existantes, sans modifier leur format JSON ni les coûts des capacités.
 
 - Modificateur : `floor((caractéristique − 10) / 2)`.
 - PV max : `60 + 5 × Force`.
-- Mouvement : `5 + ceil(Agilité / 2)`.
+- Mouvement : `5 + floor(Agilité / 2)`.
 - Initiative : `Agilité − 10`.
 - Perception passive : `10 + bonus de Perception`.
 - Volonté : bonus de Résilience.
 - Une compétence maîtrisée utilise deux fois le modificateur de sa caractéristique.
 - Canalisation : modificateur d'Esprit.
-- Seuil de miss : `max(1, 1 − (Agilité − 10) / 2)` ; les 67 fiches actuelles ont
-  une Agilité paire. L'arrondi pour une future valeur impaire reste à confirmer.
+- Seuil de miss : `max(1, 1 − floor((Agilité − 10) / 2))`.
 - Jetons : `max(0, 1 + modificateur)` pour chaque caractéristique.
 - Bonus d'attaque : champ vide.
 

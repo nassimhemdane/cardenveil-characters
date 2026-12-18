@@ -1,8 +1,13 @@
 #!/bin/sh
 set -eu
 export PYTHONPATH="${PYTHONPATH:-}:src"
+# Pages pas encore publiées : leurs liens disparaissent et leurs URL renvoient à l'accueil.
+# Retirer un identifiant de cette liste pour publier la page. Le site local reste complet.
+export CARDENVEIL_HIDDEN_PAGES="${CARDENVEIL_HIDDEN_PAGES-combat,aventures,gm}"
+python web/publication.py prepare
 python web/metadata.py init
 python web/metadata.py validate
 python web/build.py
 (cd web/atelier-app && npm ci && npm run build)
 (cd web/initiative-app && npm ci && npm test && npm run build:cardenveil)
+python web/publication.py finalize

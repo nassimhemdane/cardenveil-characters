@@ -18,13 +18,12 @@ def apply_values(sheet):
     if sheet['skills']['resilience']['trained']:
         resilience *= 2
     sheet['derived']['volonte'] = resilience
-    # All current sheets have even Agility: this needs no additional rounding rule.
-    assert stats['agilite'] % 2 == 0, 'Confirm the miss-threshold rounding for odd Agility.'
+    # Every division rounds down (arbitrage du 18 décembre 2026).
     sheet['derived']['seuilMiss'] = max(1, 1 - (stats['agilite'] - 10) // 2)
     sheet['derived']['canalisation'] = (stats['esprit'] - 10) // 2
     sheet['derived']['bonusAttaque'] = ''
     sheet['derived']['initiative'] = stats['agilite'] - 10
-    sheet['derived']['mouvement'] = 5 + (stats['agilite'] + 1) // 2
+    sheet['derived']['mouvement'] = 5 + stats['agilite'] // 2
     perception = (stats['esprit'] - 10) // 2
     if sheet['skills']['perception']['trained']:
         perception *= 2
