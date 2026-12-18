@@ -30,6 +30,8 @@ def test_strip_links_removes_the_guide_widget_with_the_gm_page() -> None:
         '<a href="/gm/">Question</a></section><main>Fiches</main>'
     )
     assert publication.strip_links(page, ("gm",)) == "<head></head><main>Fiches</main>"
+    english = '<script src="/en/gm.js" defer></script><script src="/en/rules-chat.js?v=1" defer></script><p>Rules</p>'
+    assert publication.strip_links(english, ("gm",)) == "<p>Rules</p>"
 
 
 def test_finalize_removes_pages_and_redirects_their_urls(tmp_path: Path) -> None:

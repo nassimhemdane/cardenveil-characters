@@ -21,9 +21,8 @@ PUBLIC = WEB / "public"
 # Le guide des règles de l'accueil dépend de l'API locale de l'Agent MJ.
 GM_WIDGET = (
     r'<section class="rules-chat"[^>]*>.*?</section>',
-    r'<link rel="stylesheet" href="/rules-chat\.css">',
-    r'<script src="/rules-chat\.js" defer></script>',
-    r'<script src="/gm\.js" defer></script>',
+    r'<link[^>]*href="(?:/en)?/rules-chat\.css[^"]*"[^>]*>',
+    r'<script[^>]*src="(?:/en)?/(?:rules-chat|gm)\.js[^"]*"[^>]*></script>',
 )
 
 
