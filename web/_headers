@@ -11,3 +11,13 @@
 /*
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
+
+# Vue joueur de l'Initiative : intégrable dans l'extension Owlbear (Netlify, dans Owlbear Rodeo).
+# Le navigateur vérifie chaque niveau de cadre, d'où les deux origines. Le reste du site reste en SAMEORIGIN.
+/initiative/player
+  ! X-Frame-Options
+  Content-Security-Policy: frame-ancestors 'self' https://cardenveil.netlify.app https://www.owlbear.rodeo https://owlbear.rodeo https://*.owlbear.rodeo http://localhost:5173
+
+/initiative/player.html
+  ! X-Frame-Options
+  Content-Security-Policy: frame-ancestors 'self' https://cardenveil.netlify.app https://www.owlbear.rodeo https://owlbear.rodeo https://*.owlbear.rodeo http://localhost:5173
