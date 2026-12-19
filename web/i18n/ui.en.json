@@ -961,5 +961,13 @@
   "Bestiaire": "Bestiary",
   "Navigation principale": "Main navigation",
   "Aventures": "Adventures",
-  "Forge": "Forge"
+  "Forge": "Forge",
+  "80 capacités mentionnent la concentration.": "80 abilities mention concentration.",
+  "Coûts finaux : 569 valeurs exploitables, dont 0 à zéro ; 0 absentes ou invalides. Les zéros sont inclus ; coûts négatifs, expressions non numériques et valeurs infinies sont exclus.": "Final costs: 569 usable values, including 0 zero values; 0 missing or invalid. Zeros are included; negative costs, non-numeric expressions and infinite values are excluded.",
+  "Dān Xiāo (丹霄) — Cardenveil": "Dān Xiāo (丹霄) — Cardenveil",
+  "Moyenne 11,23 · σ 4,33": "Mean 11,23 · σ 4,33",
+  "Moyenne 11,51 · σ 4,49": "Mean 11,51 · σ 4,49",
+  "Moyenne 13,14 · σ 3,67": "Mean 13,14 · σ 3,67",
+  "Moyenne 15,94 · σ 2,46": "Mean 15,94 · σ 2,46",
+  "Portrait de Dān Xiāo (丹霄)": "Portrait of Dān Xiāo (丹霄)"
 }

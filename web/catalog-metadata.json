@@ -647,6 +647,15 @@
       "difficulty": 4.5,
       "creator": "",
       "class": []
+    },
+    "dan-xiao": {
+      "loreSummary": "Dān Xiāo est un demi-elfe colérique et dangereux, ancien combattant et gladiateur cherchant avant tout à survivre.",
+      "gameplaySummary": "Ce combattant agile utilise son totem Bloodflame pour infliger des dégâts de zone croissants en fonction de ses propres blessures tout en manipulant le champ de bataille par des réactions et des capacités de contrôle.",
+      "difficulty": 4.5,
+      "creator": "",
+      "class": [
+        "Guerrier"
+      ]
     }
   }
 }

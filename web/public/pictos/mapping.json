@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17",
+ "generated": "2026-12-19",
  "model": "picto_model/1.4",
  "note": "Essai : pictogrammes choisis par picto_model (CLIP, sans LLM) à partir de l’annotation ontologique V0.4.",
  "license": "Pictogrammes game-icons.net, CC BY 3.0, par aussiesim, caro-asercion, cathelineau, darkzaitzev, delapouite, felbrigg, lorc, lucasms, sbed, seregacthtuf, skoll, willdabeast ; badges Lucide (ISC).",
@@ -1182,6 +1182,62 @@
     "icon": "/pictos/gi/lorc--monster-grasp.svg",
     "badge": "/pictos/badges/brain.svg",
     "credit": "monster grasp — lorc, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "dan-xiao": {
+   "1": {
+    "name": "Immortalité",
+    "icon": "/pictos/gi/lorc--life-in-the-balance.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "life in the balance — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Contre",
+    "icon": "/pictos/gi/delapouite--direction-signs.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "direction signs — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Lame sanguine",
+    "icon": "/pictos/gi/caro-asercion--blender.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "blender — caro-asercion, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Explosion sanguine",
+    "icon": "/pictos/gi/lorc--mine-explosion.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "mine explosion — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Ascension",
+    "icon": "/pictos/gi/sbed--falling.svg",
+    "badge": "/pictos/badges/arrow-big-down.svg",
+    "credit": "falling — sbed, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Embrasement aveuglant",
+    "icon": "/pictos/gi/delapouite--blindfold.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "blindfold — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Survol",
+    "icon": "/pictos/gi/lorc--feathered-wing.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "feathered wing — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Terreur sanguine",
+    "icon": "/pictos/gi/lorc--worried-eyes.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "worried eyes — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Bloodflame",
+    "icon": "/pictos/gi/skoll--blood.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "blood — skoll, game-icons.net (CC BY 3.0)"
    }
   },
   "darion-blaris": {
