@@ -30,7 +30,7 @@ export function NativeNpcEditor({ api, instance=false }: { api: FormikProps<any>
   return (
     <section className="c-native-editor">
       <h3>{instance?"Modifier cette instance":"Modifier le modèle"}</h3>
-      <DefinitionEditor
+      <DefinitionEditor compact={instance}
         json={json}
         onChange={value => api.setFieldValue("StatBlockJSON", value)}
       />

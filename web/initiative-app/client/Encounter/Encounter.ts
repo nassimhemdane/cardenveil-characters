@@ -616,7 +616,7 @@ export class Encounter {
     combatantsInLabelOrder.forEach(async savedCombatant => {
       const combatant = this.AddCombatantFromState(savedCombatant);
 
-      if (combatant.PersistentCharacterId !== null) {
+      if (combatant.PersistentCharacterId !== null && !combatant.StatBlock().Cardenveil?.instanceEdits) {
         // GetWithTemplate merges into its argument; snapshot before it can
         // overwrite the encounter object shared by the fallback sheet.
         const savedCreature=cloneNative(combatant.StatBlock().Cardenveil);

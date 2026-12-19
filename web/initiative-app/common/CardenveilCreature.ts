@@ -181,6 +181,8 @@ export interface CardenveilCreature {
   };
   effectiveTurn: number;
   tierAvailability?: { effectiveTurn: number; available: boolean; roll?: number; manual: boolean };
+  // Encounter-only edits must survive a refresh from the character library.
+  instanceEdits?: { armor?: number };
   playerCharacter?: boolean;
   playerState?: CardenveilPlayerState;
   playerViewVisibility?: CardenveilPlayerViewVisibility;

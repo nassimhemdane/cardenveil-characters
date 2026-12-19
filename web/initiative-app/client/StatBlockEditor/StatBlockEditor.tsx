@@ -143,7 +143,9 @@ export class StatBlockEditor extends React.Component<
                     <h2 className="c-statblock-editor__title">{header}</h2>
                     {buttons}
                   </div>
-                  <div className="c-statblock-editor__identity">
+                  {this.props.editorTarget === "combatant" && api.values.Cardenveil
+                    ? (!api.values.Cardenveil.npcDefinition && <TextField label="Nom" fieldName="Name" />)
+                    : <div className="c-statblock-editor__identity">
                     <IdentityFields
                       formApi={api}
                       allowFolder={
@@ -159,7 +161,7 @@ export class StatBlockEditor extends React.Component<
                         this.setEditorMode(editorMode, api)
                       }
                     />
-                  </div>
+                  </div>}
                   {this.state.editorMode == "standard"
                     ? this.fieldEditor(api, settings)
                     : this.jsonEditor(api)}

@@ -46,7 +46,7 @@ export const ApplyDamagePrompt = (
         if(creature && damageAmount>0 && window.CardenveilAtelier && !model.automaticMitigation){
           const api=window.CardenveilAtelier;
           const source:any=creature.sourceCharacter;
-          const armor=source?api.combatStats({...source,derived:{...source.derived,pvActuels:c.Combatant.CurrentHP()}}).armure:creature.combat.passiveArmor;
+          const armor=creature.instanceEdits?.armor ?? (source?api.combatStats({...source,derived:{...source.derived,pvActuels:c.Combatant.CurrentHP()}}).armure:creature.combat.passiveArmor);
           applied=api.impact(damageAmount,initiativeUi().armor?armor:0,0,model.damageType).damage;
         }else if (creature && model.automaticMitigation && damageAmount > 0) {
           const result = mitigateDamage({ amount: damageAmount,

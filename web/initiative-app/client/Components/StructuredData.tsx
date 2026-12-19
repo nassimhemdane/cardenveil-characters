@@ -390,9 +390,11 @@ export function PasteSheet({onImport}:{onImport:(value:string)=>void}){
  {error&&<small role="alert">{error}</small>}</div>
 }
 export function DefinitionEditor({
+  compact = false,
   json,
   onChange
 }: {
+  compact?: boolean;
   json: string;
   onChange: (json: string) => void;
 }) {
@@ -417,6 +419,23 @@ export function DefinitionEditor({
       setError(`Fiche illisible : ${reason.message}`);
     }
   };
+  const importFields = (
+      <div className="c-definition-import">
+        <label>
+          Importer une fiche
+          <input
+            aria-label="Importer une fiche JSON"
+            type="file"
+            accept=".json,.txt,application/json"
+            onChange={async event => {
+              const file = event.target.files?.[0];
+              if (file) importText(await file.text());
+            }}
+          />
+        </label>
+        <PasteSheet onImport={importText}/>
+      </div>
+  );
   return (
     <section
       className="c-definition-editor"
@@ -434,21 +453,7 @@ export function DefinitionEditor({
         }
       }}
     >
-      <div className="c-definition-import">
-        <label>
-          Importer une fiche
-          <input
-            aria-label="Importer une fiche JSON"
-            type="file"
-            accept=".json,.txt,application/json"
-            onChange={async event => {
-              const file = event.target.files?.[0];
-              if (file) importText(await file.text());
-            }}
-          />
-        </label>
-        <PasteSheet onImport={importText}/>
-      </div>
+      {compact ? <details className="cv-import"><summary>Importer une fiche</summary>{importFields}</details> : importFields}
       {error && <p role="alert">{error}</p>}
       {source ? (
         <StructuredEditor

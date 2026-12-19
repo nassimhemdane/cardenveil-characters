@@ -53,6 +53,7 @@ export class Combatant {
   public Id = probablyUniqueString();
   public PersistentCharacterId: string | null = null;
   public Alias = ko.observable("");
+  public EditingInstance = ko.observable(false);
   public TemporaryHP = ko.observable(0);
   public Tags = ko.observableArray<Tag>();
   public InitiativeEntered = false;
@@ -117,6 +118,7 @@ export class Combatant {
     }
 
     this.CurrentHP.subscribe(async c => {
+      if (this.StatBlock().Cardenveil?.instanceEdits) return;
       return await updatePersistentCharacter(persistentCharacterId, {
         CurrentHP: c
       });

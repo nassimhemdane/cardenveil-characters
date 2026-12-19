@@ -184,3 +184,33 @@ body#tracker .db-row b { flex:1; font-size:12px }
 body#tracker .db-row button { padding:3px 8px; border:1px solid var(--line); background:var(--surface2); color:var(--text); border-radius:4px; cursor:pointer }
 body#tracker .db-row .db-formula { font-weight:750; font-size:14px; background:var(--text); color:var(--surface) }
 body#tracker .c-basic-attack .c-weapon-picker { grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 62px }
+
+/* Edition locale du combattant sélectionné */
+body#tracker .cv-instance,body#tracker .cv-instance-full{padding:8px;min-width:0;color:var(--text);font:13px/1.35 Inter,system-ui,sans-serif}
+body#tracker .cv-instance-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:7px}
+body#tracker .cv-instance-grid label{display:flex;flex-direction:column;min-width:0;gap:3px;color:var(--muted);font-size:11px;font-weight:600}
+body#tracker .cv-instance-grid input{box-sizing:border-box;width:100%;min-width:0;height:32px;padding:3px 5px;background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:5px;font-family:inherit;font-weight:600;font-size:16px;font-variant-numeric:tabular-nums}
+body#tracker .cv-instance-grid input:focus{outline:2px solid var(--agilite);outline-offset:0;background:var(--surface)}
+body#tracker .cv-instance-grid input:invalid{border-color:var(--force)}
+body#tracker .cv-vitals input{height:38px;font-size:19px;background:var(--surface)}
+body#tracker .cv-vitals label:first-child input{color:var(--agilite);border-color:var(--agilite)}
+body#tracker .cv-attributes label:nth-child(1){color:var(--force)}
+body#tracker .cv-attributes label:nth-child(2){color:var(--agilite)}
+body#tracker .cv-attributes label:nth-child(3){color:var(--esprit)}
+body#tracker .cv-attributes label:nth-child(4){color:var(--social)}
+body#tracker .cv-attributes input{color:inherit}
+body#tracker .cv-instance-actions{display:grid!important;grid-template-columns:1fr 1fr;justify-content:space-between;margin-top:10px;gap:6px}
+body#tracker .cv-instance-actions button{background:var(--surface2);color:var(--text);font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:5px;padding:6px 9px}
+body#tracker .cv-instance-actions button:last-child,body#tracker .cv-edit[aria-pressed=true]{background:var(--agilite);color:var(--surface)}
+body#tracker .cv-instance-full .c-statblock-editor{display:block;position:static;width:100%;min-width:0;height:auto;padding:0;overflow:visible}
+body#tracker .cv-instance-full :is(div,section,fieldset,label,input,select,textarea){min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+body#tracker .cv-instance-full .c-statblock-editor__title-row{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+body#tracker .cv-instance-full .c-statblock-editor__title{font-size:14px;flex:1}
+body#tracker .cv-instance-full .c-structured-editor-field{grid-template-columns:minmax(0,1fr)}
+body#tracker .cv-instance-full .c-native-editor>h3{display:none}
+
+body#tracker .cv-instance-full .cv-import{padding:5px 7px;background:var(--surface2);border-radius:4px;margin:6px 0}
+body#tracker .cv-instance-full summary{cursor:pointer}
+body#tracker .cv-instance-full .c-statblock-editor__title-row button{padding:4px;min-height:28px;height:30px;width:30px}
+body#tracker .cv-instance-full :is(input:not([type=checkbox]),select,textarea){font:inherit;height:auto;padding:5px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--text)}
+body#tracker .cv-instance-full .c-cardenveil-editor__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}

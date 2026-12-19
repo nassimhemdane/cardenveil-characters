@@ -25,7 +25,7 @@ export function PlayerSecondary({
       {[
         ["Parade", derived?.parade ?? creature.combat.parade],
         ["Init.", derived?.initiative ?? creature.combat.initiative],
-        ["Armure", derived?.armure ?? creature.combat.passiveArmor],
+        ["Armure", creature.instanceEdits?.armor ?? derived?.armure ?? creature.combat.passiveArmor],
         ["Vitesse", `${derived?.mouvement ?? creature.combat.speed} m`]
       ].map(([label, value]) => (
         <div key={label}>

@@ -485,6 +485,10 @@ export class CombatantCommander {
     }
 
     const selectedCombatant = this.SelectedCombatants()[0].Combatant;
+    if (selectedCombatant.StatBlock().Cardenveil) {
+      selectedCombatant.EditingInstance(true);
+      return;
+    }
     if (selectedCombatant.PersistentCharacterId) {
       this.tracker.EditPersistentCharacterStatBlock(
         selectedCombatant.PersistentCharacterId
@@ -507,6 +511,10 @@ export class CombatantCommander {
     }
 
     const selectedCombatant = this.SelectedCombatants()[0].Combatant;
+    if (selectedCombatant.StatBlock().Cardenveil) {
+      selectedCombatant.EditingInstance(true);
+      return;
+    }
 
     const prompt = QuickEditStatBlockPrompt(
       selectedCombatant,

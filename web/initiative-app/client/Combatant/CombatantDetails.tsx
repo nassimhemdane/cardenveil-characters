@@ -1,4 +1,5 @@
-import { restoreEncounterCreature } from "../CardenveilRules/RestoreEncounterCreature";
+import { InstanceEditor, saveFullInstance } from "./InstanceEditor";
+import { StatBlockEditor } from "../StatBlockEditor/StatBlockEditor";
 import { InitiativeTrackerContext } from "../Components/InitiativeTrackerContext";
 import { FreeResources } from "../Components/FreeResources";
 import { CompactHealth } from "../Components/CompactHealth";
@@ -24,6 +25,11 @@ interface CombatantDetailsProps {
 
 export function CombatantDetails(props: CombatantDetailsProps): JSX.Element {
   const tracker = useContext(InitiativeTrackerContext);
+  const target=props.combatantViewModel.Combatant;
+  const editing=useSubscription(target.EditingInstance);
+  const [advanced,setAdvanced]=React.useState<typeof statBlock>();
+  React.useEffect(()=>()=>{if(props.displayMode==="default") target.EditingInstance(false);},[target]);
+  React.useEffect(()=>{if(!editing)setAdvanced(undefined);},[editing]);
   const TextEnricher = useContext(TextEnricherContext);
   const currentHp = useSubscription(props.combatantViewModel.HP);
   const currentHPPercentage = useSubscription(
@@ -99,43 +105,21 @@ export function CombatantDetails(props: CombatantDetailsProps): JSX.Element {
               </span>
             )}
             <CompactHealth combatant={props.combatantViewModel.Combatant} />
-            <button type="button" className="cv-edit" aria-label="Modifier cette instance" title="Modifier cette instance" onClick={()=>{
-              const target=props.combatantViewModel.Combatant;
-              tracker.EditStatBlock({
-                editorTarget:"combatant",
-                statBlock:JSON.parse(JSON.stringify(target.StatBlock())),
-                onSave: block=>{
-                  const restore=target.Encounter.checkpoint();
-                  const previous=target.StatBlock().Cardenveil;
-                  if (block.Cardenveil && previous) {
-                    const definition=block.Cardenveil;
-                    block.Cardenveil=restoreEncounterCreature(definition,previous);
-                    block.Cardenveil.actionEconomy={...definition.actionEconomy,
-                      movementRemaining:previous.actionEconomy.movementRemaining,
-                      movementUses:previous.actionEconomy.movementUses};
-                    const current=block.Cardenveil.actionEconomy;
-                    for(const k of ["action","bonusAction","reaction"]){
-                      const spent=(previous.actionEconomy.maximum?.[k]??0)-previous.actionEconomy[k];
-                      if (current.maximum?.[k]!=null && spent>=0)current[k]=Math.max(0,current.maximum[k]-spent);
-                    }
-                  }
-                  target.StatBlock(block);
-                  tracker.EventLog.AddEvent(`Modification · ${target.DisplayName()}`,restore);
-                },
-                onDelete:()=>tracker.Encounter.RemoveCombatant(target)
-              });
-            }}><i className="fas fa-pen"/></button>
+            <button type="button" className="cv-edit" aria-label="Modifier cette instance" title="Modifier cette instance"
+              aria-pressed={editing} onClick={()=>target.EditingInstance(!editing)}>
+              <i className={editing?"fas fa-check":"fas fa-pen"}/>
+            </button>
             <button
               type="button"
               className="c-notes-toggle"
               aria-expanded={notesOpen}
-              onClick={() => setNotesOpen(!notesOpen)}
+              onClick={() => {target.EditingInstance(false); setNotesOpen(editing || !notesOpen);}}
             >
               Notes
             </button>
             {closeButton}
           </div>
-          <FreeResources combatant={props.combatantViewModel.Combatant}/>
+          {!editing && <FreeResources combatant={target}/>}
           </div>
         ) : (
           <>
@@ -163,7 +147,19 @@ export function CombatantDetails(props: CombatantDetailsProps): JSX.Element {
             </div>
           </>
         )}
-        {notesOpen && (
+        {editing && statBlock.Cardenveil && (advanced ?
+          <div className="cv-instance-full">
+            <StatBlockEditor editorTarget="combatant" statBlock={advanced}
+              onClose={()=>setAdvanced(undefined)}
+              onDelete={()=>target.Encounter.RemoveCombatant(target)}
+              onSave={block=>{
+                  const restore=target.Encounter.checkpoint();
+                  saveFullInstance(target,block,advanced);
+                  tracker.EventLog.AddEvent(`Modification · ${target.DisplayName()}`,restore);
+              }}/>
+          </div> :
+          <InstanceEditor actor={target} advanced={()=>setAdvanced(JSON.parse(JSON.stringify(target.StatBlock())))}/> )}
+        {notesOpen && !editing && (
           <label className="c-sheet-notes">
             <textarea
               aria-label="Notes du combattant" placeholder="Notes privées…"
@@ -188,7 +184,7 @@ export function CombatantDetails(props: CombatantDetailsProps): JSX.Element {
 
           </label>
         )}
-        {tags.length > 0 && (
+        {!editing && tags.length > 0 && (
           <div className="c-combatant-details__tags">
             <span className="stat-label">Tags</span>{" "}
             <span className="stat-value">
@@ -200,7 +196,7 @@ export function CombatantDetails(props: CombatantDetailsProps): JSX.Element {
             </span>
           </div>
         )}
-        {props.displayMode !== "status-only" && (
+        {!editing && props.displayMode !== "status-only" && (
           <StatBlockComponent
             statBlock={statBlock}
             displayMode={props.displayMode}
