@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "templateId": "cardenveil-npc",
+  "id": "pelican-infecte",
+  "portrait": "/bestiaire-assets/pelican-infecte.svg",
+  "identity": {
+    "nom": "Pélican infecté",
+    "niveau": 1,
+    "tier": 1,
+    "typeCreature": "Relais parasitaire des Dya Myasas"
+  },
+  "stats": {
+    "force": 10,
+    "agilite": 10,
+    "esprit": 10,
+    "social": 10
+  },
+  "derived": {
+    "pvMax": 40,
+    "mouvement": 20,
+    "initiative": 0,
+    "zoneControle": 1.5,
+    "seuilMiss": 1,
+    "seuilPerception": 10
+  },
+  "defense": {
+    "armure": 0,
+    "parade": 0,
+    "resistancesMineures": [],
+    "resistancesMajeures": [],
+    "immunites": [],
+    "vulnerabilitesMineures": [],
+    "vulnerabilitesMajeures": []
+  },
+  "legendaryBreaks": {
+    "nombre": 0,
+    "sacrificeSupplementaire": null
+  },
+  "resources": {
+    "actions": 0,
+    "bonusActions": 0,
+    "reactions": 0
+  },
+  "weapons": [],
+  "directive": {
+    "description": "Relais des Dya Myasas. Surveille et protège les sources, ou sert de portail mobile. Agit uniquement sur commandement de la créature.",
+    "prioritesCiblage": [
+      "Intrus menaçant les sources",
+      "Cibles désignées par les Dya Myasas"
+    ]
+  },
+  "passives": {
+    "pioche": 0,
+    "modesDeplacement": [
+      "Vol : 20 m"
+    ],
+    "traits": [
+      {
+        "nom": "Activation liée",
+        "description": "Aucune Action, Bonus Action, Réaction ou pioche indépendante. Maximum une activation par pélican et par round. Les Dya Myasas dépensent leurs propres ressources pour commander l'oiseau. Les coûts de cartes affichés sur cette fiche sont ceux du commandement, et ne sont jamais payés deux fois. Le pélican peut se déplacer de 20 m en vol lors de son activation, sauf pour le regard paralysant qui exige l'immobilité."
+      },
+      {
+        "nom": "Surveillance surnaturelle",
+        "description": "Les Dya Myasas peuvent observer le monde à travers ce pélican. Détruire l'oiseau supprime ce relais de perception."
+      },
+      {
+        "nom": "Portail vivant",
+        "description": "Les Dya Myasas peuvent entrer par le bec d'un relais vivant accessible en utilisant leur Bonus Action R3 (9 points rouges), avec Concentration pendant un round entier. Si la Concentration est interrompue, l'entrée échoue. Une fois à l'intérieur, elles peuvent ressortir à tout moment par un autre pélican vivant sans coût de sortie. Un pélican distant peut servir de sortie. Le pélican ne dépense aucune ressource propre pour le passage."
+      },
+      {
+        "nom": "Réseau de quatre relais",
+        "description": "Utiliser quatre exemplaires de cette fiche au départ : hospice, Grande poissonnerie, mobile dans le village et château du Jarl. Chaque exemplaire dispose de 40 PV et de sa propre activation. Les relais stationnaires ne sont pas automatiquement présents au combat final. Seuls les pélicans présents peuvent attaquer, paralyser ou transporter le boss depuis la scène en cours. Leur destruction ne réduit pas les Actions, ruptures, PV ou pioche attachés aux Myasés."
+      },
+      {
+        "nom": "Infection narrative",
+        "description": "La création de nouveaux pélicans infectés est narrative et n'est pas une capacité de combat."
+      }
+    ]
+  },
+  "capacities": [
+    {
+      "id": "attaque-physique-du-pelican",
+      "name": "Attaque physique du pélican",
+      "description": "- Au lieu d'attaquer lui-même, le boss commande un pélican disponible.\n- Dégâts : 8d6 VB perçants.\n- Attaque au contact du pélican (distance de contact 1,5 m proposée faute de portée particulière).\n- Consomme l'unique activation du pélican pour ce round.\n\nCommandement des Dya Myasas : le coût de ressource et les éventuelles cartes sont payés une seule fois par le boss, pas par le pélican. Ne pas rejouer cette capacité sur les deux fiches.",
+      "usage": "Action",
+      "code": "AT",
+      "cost": {
+        "color": null,
+        "total": 0
+      },
+      "resourceCost": {
+        "actions": 0,
+        "bonusActions": 0,
+        "reactions": 0
+      },
+      "damage": [
+        {
+          "mode": "VB",
+          "value": 8,
+          "damageType": "percant"
+        }
+      ]
+    },
+    {
+      "id": "regard-paralysant",
+      "name": "Regard paralysant",
+      "description": "- Commande un pélican disponible. Portée du regard : 7 m depuis le pélican.\n- Immobilise une cible qui connaît ou craint les Dya Myasas, pendant 1 round tant que l'oiseau reste immobile et maintient son regard.\n- 0 dégât (hard CC).\n- Consomme l'unique activation du pélican pour ce round. Détruire l'oiseau, rompre le regard ou le déplacer met fin à l'effet.\n\nCommandement des Dya Myasas : le coût de ressource et les éventuelles cartes sont payés une seule fois par le boss, pas par le pélican. Ne pas rejouer cette capacité sur les deux fiches.",
+      "usage": "Action",
+      "code": "R1",
+      "cost": {
+        "color": "red",
+        "total": 2
+      },
+      "resourceCost": {
+        "actions": 0,
+        "bonusActions": 0,
+        "reactions": 0
+      },
+      "damage": []
+    },
+    {
+      "id": "transport-par-pelicans",
+      "name": "Transport par pélicans",
+      "description": "- Nécessite trois pélicans vivants et disponibles, qui soulèvent et transportent le boss dans les airs.\n- Tous trois dépensent leur activation pour ce round ; une seule Bonus Action et un seul paiement de cartes pour l'ensemble.\n- Distance de transport proposée : jusqu'à 20 m (mouvement en vol d'un pélican).\n- Aucun dégât.\n\nCommandement des Dya Myasas : le coût de ressource et les éventuelles cartes sont payés une seule fois par le boss, pas par le pélican. Ne pas rejouer cette capacité sur les deux fiches.",
+      "usage": "Bonus Action",
+      "code": "R1",
+      "cost": {
+        "color": "red",
+        "total": 2
+      },
+      "resourceCost": {
+        "actions": 0,
+        "bonusActions": 0,
+        "reactions": 0
+      },
+      "damage": []
+    }
+  ],
+  "abstract": {
+    "budgetOffensif": {
+      "global": 0,
+      "action": 0,
+      "bonusAction": 0,
+      "reaction": 0
+    }
+  },
+  "notes": "Fiche auxiliaire pour un pélican infecté, à dupliquer quatre fois. Aucun budget offensif indépendant : les attaques et contrôles sont déjà inclus dans le budget des Dya Myasas. Les statistiques non définies sont des valeurs techniques provisoires et non des choix validés : niveau 1, tier 1 (Minion), caractéristiques neutres à 10, initiative 0, perception 10, zone de contrôle 1,5 m, seuil de Miss 1, parade 0. Aucun seuil de critique propre n'est nécessaire pour les dégâts VB. Les listes de défense restent vides faute de résistance ou vulnérabilité renseignée. Les portées de contact 1,5 m et de transport 20 m reprennent les conventions provisoires de la fiche du boss. Gérer les activations et le paiement unique des ressources du boss manuellement."
+}

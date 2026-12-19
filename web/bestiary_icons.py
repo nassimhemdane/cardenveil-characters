@@ -102,9 +102,33 @@ def library():
     return files, samples
 
 
+# Exact names take priority when a generic word (e.g. « projection ») is ambiguous.
+NAMED_ICONS = {
+    "Totems assimilés (conditionnels)": "drama-masks",
+    "Épée sacrée": "sword-altar",
+    "Pluie d'épées sacrées": "sword-array",
+    "Lévitation": "floating-ghost",
+    "Projection télékinétique": "push",
+    "Projection d'objets": "trebuchet",
+    "Charme": "heart-necklace",
+    "Vol de membre": "skeletal-hand",
+    "Attaque physique du pélican": "shoebill-stork",
+    "Regard paralysant": "warlock-eye",
+    "Morsure du dragon": "spiked-dragon-head",
+    "Soin alchimique": "bubbling-flask",
+    "Agrippement": "grab",
+    "Entrée dans un pélican": "portal",
+    "Transport par pélicans": "feathered-wing",
+    "Projection draconique": "dragon-breath",
+    "Téléportation vers une lance": "teleport",
+}
+
+
 @lru_cache(maxsize=8192)
 def match_icon(name, description):
     files, samples = library()
+    if NAMED_ICONS.get(name) in files:
+        return files[NAMED_ICONS[name]]
     title, body = features(name), features(description)
     direct = [
         files[icon]

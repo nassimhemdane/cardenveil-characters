@@ -153,8 +153,10 @@ def leading(size):
     return size * (1.15 if size < 7.5 else 1.24)
 
 
-def fit(cards):
+def fit(cards, count=2):
     """Measure whole cards, then choose a column break preserving reading order."""
+    scale = WIDTH / (count * COLUMN + (count - 1) * pj.GAP)
+    available = (BOTTOM - TOP) / scale
     for quarter in range(44, 18, -1):
         size = quarter / 4
         dense = size < 7.5
@@ -171,12 +173,32 @@ def fit(cards):
             lines = lines_for(body, COLUMN - 14, size, dense, indent, inset_lines)
             height = max(side + 8, header + len(lines) * leading(size) + (5 if dense else 9))
             blocks.append((height, header, headings, lines, icon, badge, side, inset_lines))
+        if count > 2:
+            # Pack whole cards in reading order. Render only this grid at reduced
+            # scale so the header, HP and footer stay at their usual size.
+            columns = [[]]
+            used = 0
+            gap = 3 if dense else 5
+            for block in blocks:
+                if block[0] > available:
+                    break
+                if used + block[0] > available:
+                    columns.append([])
+                    used = 0
+                columns[-1].append(block)
+                used += block[0] + gap
+            else:
+                if len(columns) <= count:
+                    return size, columns
+            continue
         offsets = [0]
         for block in blocks:
             offsets.append(offsets[-1] + block[0] + (3 if dense else 5))
         split = min(range(len(offsets)), key=lambda i: abs(offsets[-1] - 2 * offsets[i]))
         if max(offsets[split], offsets[-1] - offsets[split]) - (3 if dense else 5) <= BOTTOM - TOP:
             return size, (blocks[:split], blocks[split:])
+    if count < 4:
+        return fit(cards, count + 1)
     raise ValueError("Le contenu dépasse une page A4")
 
 
@@ -251,7 +273,12 @@ def header(page, npc):
     portrait = (PUBLIC / (npc.get("portrait") or "").lstrip("/")).resolve()
     box = pj._rect(24, 22, 78, 78)
     if portrait.is_relative_to(PUBLIC.resolve()) and portrait.is_file():
-        page.insert_image(box, stream=pj._print_image(portrait.read_bytes(), box))
+        if portrait.suffix == ".svg":
+            with pj._load_pymupdf().open(portrait) as svg:
+                image = svg[0].get_pixmap().tobytes()
+        else:
+            image = portrait.read_bytes()
+        page.insert_image(box, stream=pj._print_image(image, box))
     else:
         pj._text(page, 46, 36, name[0], 36, bold=True, color=pj.ACCENT)
     pj._stroke_rect(page, box)
@@ -322,6 +349,13 @@ def header(page, npc):
         pj._text(page, x, 159, text, 9, bold=True)
 
 
+def draw_columns(page, columns, size, left, top):
+    for i, blocks in enumerate(columns):
+        y = top
+        for block in blocks:
+            y = draw_card(page, left + i * (COLUMN + pj.GAP), y, size, block)
+
+
 def export(npc, destination):
     pdf = pj._load_pymupdf()
     content = list(cards(npc))
@@ -330,10 +364,15 @@ def export(npc, destination):
         page = document.new_page(width=pj.PAGE_WIDTH, height=pj.PAGE_HEIGHT)
         pj._register_fonts(page)
         header(page, npc)
-        for i, blocks in enumerate(columns):
-            y = TOP
-            for block in blocks:
-                y = draw_card(page, 24 + i * (COLUMN + pj.GAP), y, size, block)
+        if len(columns) == 2:
+            draw_columns(page, columns, size, 24, TOP)
+        else:
+            width = len(columns) * (COLUMN + pj.GAP) - pj.GAP
+            with pdf.open() as grid:
+                canvas = grid.new_page(width=width, height=(BOTTOM - TOP) * width / WIDTH)
+                pj._register_fonts(canvas)
+                draw_columns(canvas, columns, size, 0, 0)
+                page.show_pdf_page(pj._rect(24, TOP, WIDTH, BOTTOM - TOP), grid, 0)
         credit = npc.get("credit") or {}
         authors = sorted({icon.stem.split("--")[0] for _, _, icon, _ in content if icon})
         footer = []
@@ -372,7 +411,10 @@ def export(npc, destination):
             if (
                 right > pj.PAGE_WIDTH - 19
                 or bottom > pj.PAGE_HEIGHT - 10
-                or (TOP < y < BOTTOM and x < pj.PAGE_WIDTH / 2 and right > pj.MARGIN + COLUMN)
+                or (TOP < y < BOTTOM and any(
+                    x < edge < right
+                    for edge in (pj.MARGIN + WIDTH * i / len(columns) for i in range(1, len(columns)))
+                ))
             ):
                 raise ValueError(f"{npc['id']} : débordement PDF ({word})")
     destination.parent.mkdir(exist_ok=True, parents=True)

@@ -1,0 +1,692 @@
+{
+  "schemaVersion": 1,
+  "templateId": "cardenveil-npc",
+  "id": "dya-myasas",
+  "portrait": "/bestiaire-assets/dya-myasas.jpg",
+  "identity": {
+    "nom": "Les Dya Myasas",
+    "niveau": 19,
+    "tier": 6,
+    "taille": "M",
+    "typeCreature": "Créature composite parasitaire"
+  },
+  "stats": {
+    "force": 18,
+    "agilite": 12,
+    "esprit": 20,
+    "social": 14
+  },
+  "derived": {
+    "pvMax": 550,
+    "mouvement": 10,
+    "initiative": 2,
+    "zoneControle": 3,
+    "seuilMiss": 1,
+    "seuilCritique": 12,
+    "seuilPerception": 15
+  },
+  "skills": {
+    "maitrisees": []
+  },
+  "defense": {
+    "armure": 1,
+    "parade": 10,
+    "resistancesMineures": [],
+    "resistancesMajeures": [],
+    "immunites": [],
+    "vulnerabilitesMineures": [],
+    "vulnerabilitesMajeures": []
+  },
+  "legendaryBreaks": {
+    "nombre": 5,
+    "sacrificeSupplementaire": null
+  },
+  "resources": {
+    "actions": 5,
+    "bonusActions": 2,
+    "reactions": 2
+  },
+  "weapons": [
+    {
+      "id": "hache",
+      "nom": "Hache",
+      "de": 12,
+      "caracteristique": "force",
+      "bonusDegats": 0,
+      "typeDegats": [
+        "tranchant"
+      ],
+      "proprietes": []
+    }
+  ],
+  "equipment": {
+    "armes": [
+      "Hache"
+    ],
+    "autres": []
+  },
+  "directive": {
+    "description": "La créature cherche à maintenir ses Myasés en vie. Elle surveille les intrus, privilégie les victimes endormies et peut intervenir si ses sources sont menacées. Elle protège particulièrement le Jarl. Ce comportement est narratif, pas un bonus mécanique.",
+    "prioritesCiblage": [
+      "Menaces directes contre les sources vivantes",
+      "Protection du Jarl",
+      "Victimes endormies"
+    ],
+    "conditionsDefaite": ""
+  },
+  "passives": {
+    "pioche": 4,
+    "modesDeplacement": [
+      "Marche : 10 m",
+      "Portails entre pélicans",
+      "Transport par trois pélicans"
+    ],
+    "sens": [
+      "Surveillance via les pélicans",
+      "Détection des pensées"
+    ],
+    "effetsRegionaux": [],
+    "traits": [
+      {
+        "nom": "Assimilation parasitaire",
+        "description": "Les membres, souvenirs, connaissances et pouvoirs volés restent liés à leurs propriétaires. À la mort d'un hôte, son membre et les pouvoirs associés disparaissent ; pour un hôte ordinaire, retirer sa contribution N. L'assimilation progressive des âmes après prélèvement est narrative. Un nouvel hôte potentiel n'ajoute ses capacités qu'une fois effectivement assimilé."
+      },
+      {
+        "nom": "Existence fragmentée",
+        "description": "Chaque contribution N possède un membre ciblable de 50 PV, inclus dans les PV globaux. Sans Engagement, les attaques affectent les PV globaux sans choisir de membre précis. Avec Engagement, les dégâts diminuent simultanément les PV du membre ciblé et les PV globaux, une seule fois. À 0 PV pour un membre complètement assimilé, son hôte meurt et sa contribution disparaît. Pour une absorption non achevée, le document de lore prévoit que l'âme peut être libérée ou disparaître ; ne pas généraliser automatiquement la mort aux prélèvements incomplets. Le statut de la tête du Jarl comme membre ciblable distinct n'a pas été tranché."
+      },
+      {
+        "nom": "Tête pensante",
+        "description": "Tant que Patate est vivant, les Dya Myasas agissent stratégiquement. S'il meurt, elles perdent leur raison et choisissent leurs Actions aléatoirement parmi les capacités disponibles et légalement activables. Aucune Action ni rupture ne disparaît du seul fait de cette mort. Dans cette version, la règle générale de perte des pouvoirs d'un hôte s'applique également à son arsenal sacré ; voir arbitrage en annexe. Le boss garde ses mains, ses autres sources et ses pélicans."
+      },
+      {
+        "nom": "Vulnérabilité aux effets psychiques — Instabilité",
+        "description": "Tout état psychique imposé au boss est annulé ; à la place, il dépense l'une de ses Actions normales pour effectuer une capacité aléatoire. Il ne gagne aucune Action supplémentaire. Si aucune Action n'est disponible, la prochaine Action disponible est aléatoire (convention de résolution proposée). Il ne s'agit pas d'une immunité aux dégâts psychiques."
+      },
+      {
+        "nom": "Conflits de personnalités",
+        "description": "Un PJ peut dépenser une Action pour évoquer un souvenir pertinent d'un Myasé. Jet de Persuasion opposé à la Perspicacité du boss. En cas de réussite, les Dya Myasas perdent une Action ; en cas d'échec, leur prochaine capacité est aléatoire. La capacité aléatoire consomme une ressource normale et ses cartes, le cas échéant. Ce passif ne nécessite pas d'activation par le boss."
+      },
+      {
+        "nom": "Détection des pensées",
+        "description": "La créature détecte automatiquement ceux qui pensent à elle, la craignent ou cherchent ses secrets. Pour se dissimuler, même en étant invisible, réussir Discrétion et Perspicacité pour éviter d'être repéré physiquement et de penser à elle. Aucune portée maximale supplémentaire n'est fixée."
+      },
+      {
+        "nom": "Réseau des pélicans",
+        "description": "Les quatre pélicans initiaux prolongent la perception de la créature. Ils servent de relais, d'attaquants, de portails et de moyens de transport. Les capacités des pélicans consomment les ressources du boss, jamais celles d'une économie d'actions indépendante. Chaque pélican agit au maximum une fois par round."
+      },
+      {
+        "nom": "Malédiction des pélicans (narratif)",
+        "description": "La créature peut infecter de nouveaux oiseaux en leur faisant avaler un fragment de son corps puis en traversant leur bec. La transformation est dangereuse pour l'oiseau. Elle ne constitue plus une action de combat : pas de coût, de jet à 50 % ni de délai obligatoire dans ce stat block."
+      },
+      {
+        "nom": "Économie des Myasés",
+        "description": "N = nombre de contributions actives des Myasés, hors Jarl. L'hospice représente deux contributions, indépendamment du nombre réel de patients. Chaque nouvel hôte ordinaire assimilé ajoute une contribution.\n\n| Ressource | Formule | Référence N = 5 |\n|---|---|---:|\n| Actions | N | 5 |\n| Bonus Actions | 2 | 2 |\n| Réactions | 2 (non offensives) | 2 |\n| Ruptures légendaires | N | 5 |\n| Pioche par round | max(0, N − 1) | 4 |\n| PV maximaux | 50 + 100N | 550 |\n| Budget offensif de référence | 10N + 10 d6 | 60d6 |\n\nLe Jarl fournit la raison et ses capacités propres, mais aucune Action, rupture, carte de pioche ni contribution au calcul de PV de référence. Sa mort ne réduit pas l'économie d'Actions.\n\nTableau de suivi du MJ\n\n| N | PV max. | Actions | Ruptures | Pioche | Budget offensif (équiv. d6) |\n|---:|---:|---:|---:|---:|---:|\n| 0 | 50 | 0 | 0 | 0 | 10 |\n| 1 | 150 | 1 | 1 | 0 | 20 |\n| 2 | 250 | 2 | 2 | 1 | 30 |\n| 3 | 350 | 3 | 3 | 2 | 40 |\n| 4 | 450 | 4 | 4 | 3 | 50 |\n| 5 | 550 | 5 | 5 | 4 | 60 |\n| 6 | 650 | 6 | 6 | 5 | 70 |\n| 7 | 750 | 7 | 7 | 6 | 80 |\n| 8 | 850 | 8 | 8 | 7 | 90 |\n| 9 | 950 | 9 | 9 | 8 | 100 |\n| 10 | 1 050 | 10 | 10 | 9 | 110 |\n| 11 | 1 150 | 11 | 11 | 10 | 120 |\n\nN = 8 correspond à la configuration initiale avec Orange assimilée. N = 11 correspond à cette configuration si Épinards, Artichaut et Choufleur sont tous assimilés en plus. La référence à 5 n'impose pas quels trois Myasés doivent mourir.\n\nConventions de mise à jour proposées pour cette version : lorsqu'une source disparaît, réduire immédiatement le maximum de PV, limiter les PV actuels à ce nouveau maximum, retirer sa capacité et une rupture encore disponible si possible ; ne pas retirer une seconde fois les dégâts déjà infligés au membre. Les ressources d'Actions restantes ne peuvent dépasser le nouveau nombre d'Actions diminué des Actions déjà dépensées ce round. Une source assimilée augmente de 100 les PV maximaux et actuels ; ses nouvelles Actions et cartes de pioche deviennent disponibles au round suivant. Ces conventions évitent les doubles déductions et les gains de ressources rétroactifs ; elles restent à valider."
+      },
+      {
+        "nom": "Sources actives et capacités héritées",
+        "description": "Chaque ligne ordinaire peut être cochée ou décochée selon l'enquête.\n\n| Source | N | Pouvoir disponible tant que la source vit |\n|---|---:|---|\n| Oignon, boucher | 1 | Maîtrise de la hache : attaque AT |\n| Citrouille, femme de Tomate | 1 | Aucun pouvoir spécifique |\n| Navet, enfant de Bekhcisse | 1 | Soin alchimique |\n| Courgette, frère siamois de Cerise | 1 | Lévitation, projection de personnes, projection d'objets |\n| Orange, voisine de Pamplemousse | 1 | Invisibilité, charme ; uniquement si son prélèvement réussit |\n| Échalote, Myasé du port | 1 | Aucun pouvoir spécifique |\n| Hospice — contribution 1 | 1 | Ressources |\n| Hospice — contribution 2 | 1 | Ressources |\n| Patate, le Jarl | 0 | Raison, arsenal sacré, parade bondissante |\n| Épinards (conditionnel) | +1 | Totem Dragon de Scarlet Rot, morsure, nuage de Scarlet Rot ; projection séparée conservée provisoirement |\n| Artichaut (conditionnel) | +1 | Totem Arsenal doré |\n| Choufleur (conditionnel) | +1 | Totem Infestation, Ruée d'épines |\n\nCitrouille, Échalote et les sources de l'hospice n'octroient pas de nouvelles attaques. La répartition des deux contributions de l'hospice entre ses victimes n'est pas fixée : le MJ doit déterminer à quels hôtes elles correspondent avant une confrontation ciblée."
+      },
+      {
+        "nom": "Pélicans infectés — fiche auxiliaire",
+        "description": "| Paramètre | Valeur |\n|---|---|\n| PV | 40 chacun |\n| Armure | 0 |\n| Déplacement | 20 m en vol |\n| Nombre initial | 4 |\n| Actions indépendantes | 0 |\n| Activations | Maximum 1/pélican/round, dépensée par un commandement du boss |\n| Attaque physique | 8d6 VB perçants (Action AT du boss) |\n| Regard | Immobilisation à 7 m (Action R1 du boss) |\n| Transport | 3 pélicans pour une Bonus Action R1 du boss |\n\n| Relais | Situation initiale |\n|---|---|\n| Hospice | Protège et surveille les sources rassemblées |\n| Grande poissonnerie | Surveille le secteur associé au repaire |\n| Mobile | Se déplace dans le village et sert de relais offensif |\n| Château | Protège Patate, le Jarl |\n\nLes pélicans stationnaires ne sont pas automatiquement au combat final. Seuls les relais effectivement présents peuvent attaquer, paralyser ou transporter le boss depuis la scène en cours. Un relais distant peut servir de sortie de portail.\n\nDéplacement proposé en initiative : un pélican peut employer ses 20 m de mouvement lors de son activation, sans action supplémentaire ; le regard exige qu'il reste immobile. Le transport consomme l'activation des trois oiseaux. Ne pas traiter la destruction d'un relais comme la mort d'un Myasé : elle ne modifie pas N."
+      },
+      {
+        "nom": "Faiblesses et capacités hors combat",
+        "description": "- Surveillance surnaturelle à travers les pélicans.\n- Traque de ceux qui pensent à la créature.\n- Absorption progressive de la chair, de l'âme et des compétences ; la victime peut devenir une coquille vide.\n- Infection de nouveaux pélicans uniquement narrative.\n- Les relais peuvent être détruits pour réduire la surveillance, la mobilité, la capacité offensive déléguée et la fuite. Sans relais, la créature ne peut plus utiliser de portail ni de transport ; son mouvement terrestre normal demeure 10 m, sans pénalité chiffrée supplémentaire.\n- La mort des hôtes et l'Engagement sur les membres permettent une réduction progressive de la puissance du boss, avec un dilemme moral.\n- La mort du Jarl et les perturbations psychiques déstabilisent ses choix.\n- Aucune phase P1/P2 à seuil de PV n'est imposée. L'évolution du combat est déterminée par les sources et relais effectivement présents."
+      }
+    ]
+  },
+  "totem": {
+    "nom": "Totems assimilés (conditionnels)",
+    "description": "Ces Totems sont obtenus seulement si leur hôte respectif est assimilé et toujours vivant. Ils reprennent les mécaniques des JSON sources, avec adaptations chiffrées explicites pour les Dya Myasas. Aucun Totem n'est présent de base. La Concentration suit les règles normales de Cardenveil ; aucune exception autorisant plusieurs concentrations simultanées n'est créée.\n\nDragon de Scarlet Rot — Épinards\n\nDéfausse une carte pour renforcer une attaque. Les créatures touchées par cette attaque subissent un désavantage à leurs attaques de mêlée pendant 1 round. Aucun dégât supplémentaire. Le coût de la carte est celui du Totem, distinct du coût R/N de l'attaque.\n\nArsenal doré — Artichaut\n\n- Bloque une carte par épée dorée invoquée.\n- Concentration ; maximum de 5 épées dorées (Mod. Esprit du boss = +5).\n- Les épées flottent autour du boss et accompagnent ses attaques personnelles.\n- Proposition de calibrage : +1d6 VB tranchant par épée active à chaque attaque personnelle infligeant déjà des dégâts, sur les cibles de cette attaque.\n- Ne s'applique ni aux hard CC à 0 dégât, ni aux activations de pélicans, ni au soin, ni aux dégâts persistants d'un nuage après son activation.\n- Toutes les épées disparaissent si la Concentration est rompue. Les cartes suivent alors la règle normale de déblocage de Cardenveil.\n\nLe bonus en d6 est une adaptation proposée : copier le +1 DB par épée d'Artichaut sur toutes les attaques du boss multiplierait indûment son budget. Voir analyse quantitative.\n\nInfestation — Choufleur\n\n- Bloque une carte de n'importe quelle couleur pour renforcer sa prochaine attaque de ronces (ici Ruée d'épines).\n- Chaque créature touchée effectue un jet d'Arcanes (DC 20, Esprit). En cas d'échec, elle devient Infestée.\n- Si l'attaque ne touche personne, la carte est défaussée.\n- Une créature infestée subit 5 dégâts perçants fixes par mètre parcouru (Mod. Esprit des Dya Myasas).\n- Elle peut dépenser sa Bonus Action pour effectuer un jet de Survie (DC 20). Une réussite retire l'infestation.\n- Toute capacité nécessitant une cible infestée exigerait de débloquer une carte ; aucune capacité de détonation ou de plaquage n'est héritée dans cette version.\n\nLa ruée inflige toujours 0 dégât direct. Les éventuels dégâts d'infestation proviennent du déplacement ultérieur de la victime, et sont comptabilisés séparément."
+  },
+  "capacities": [
+    {
+      "id": "hache",
+      "name": "Hache",
+      "description": "Source : Oignon. Disponible uniquement tant que cette source est assimilée et vivante.\n\n- Portée : 3 m. Une cible.\n- Dégâts : 2,5 DB tranchants (hache d12 +4).",
+      "usage": "Action",
+      "code": "AT",
+      "cost": {
+        "color": null,
+        "total": 0
+      },
+      "resourceCost": {
+        "actions": 1,
+        "bonusActions": 0,
+        "reactions": 0
+      },
+      "damage": [
+        {
+          "mode": "DB",
+          "value": 2.5,
+          "weaponId": "hache",
+          "damageType": "tranchant"
+        }
+      ]
+    },
+    {
+      "id": "frappe-a-mains-nues",
+      "name": "Frappe à mains nues",
+      "description": "Source : intrinsèque.\n\n- Portée : 3 m. Une cible.\n- Dégâts : 8d6 VB contondants.\n- Attaque de secours : reste disponible sans Oignon ni Jarl. Formalisation de la capacité à se battre avec ses mains, sans nouvel effet.",
+      "usage": "Action",
+      "code": "AT",
+      "cost": {
+        "color": null,
+        "total": 0
+      },
+      "resourceCost": {
+        "actions": 1,
+        "bonusActions": 0,
+        "reactions": 0
+      },
+      "damage": [
+        {
+          "mode": "VB",
+          "value": 8,
+          "damageType": "contondant"
+        }
+      ]
+    },
+    {
+      "id": "epee-sacree",
+      "name": "Épée sacrée",
+      "description": "Source : Jarl. Disponible uniquement tant que cette source est assimilée et vivante.\n\n- Portée : 3 m. Une cible.\n- Dégâts : 8d6 VB tranchants.\n- Une épée apparaît, frappe puis disparaît.",
+      "usage": "Action",
+      "code": "AT",
+      "cost": {
+        "color": null,
+        "total": 0
+      },
+      "resourceCost": {
+        "actions": 1,
+        "bonusActions": 0,
+        "reactions": 0
+      },
+      "damage": [
+        {
+          "mode": "VB",
+          "value": 8,
+          "damageType": "tranchant"
+        }
+      ]
+    },
+    {
+      "id": "marteau-sacre",
+      "name": "Marteau sacré",
+      "description": "Source : Jarl. Disponible uniquement tant que cette source est assimilée et vivante.\n\n- Zone : rayon 3 m autour du boss.\n- Dégâts : 5d6 VB contondants.\n- Mise à terre (Prone) ; jet d'Athlétisme pour résister, DC 18 (Force).",
+      "usage": "Action",
+      "code": "R1",
+      "cost": {
+        "color": "red",
+        "total": 2
+      },
+      "resourceCost": {
+        "actions": 1,
+        "bonusActions": 0,
+        "reactions": 0
+      },
+      "damage": [
+        {
+          "mode": "VB",
+          "value": 5,
+          "damageType": "contondant"
+        }
+      ],
+      "save": {
+        "skill": "athletisme",
+        "dc": 18,
+        "effectOnSuccess": "La cible résiste à la mise à terre ; les dégâts restent appliqués."
+      }
+    },
+    {
+      "id": "pluie-d-epees-sacrees",
+      "name": "Pluie d'épées sacrées",
+      "description": "Source : Jarl. Disponible uniquement tant que cette source est assimilée et vivante.\n\n- Zone : rayon 10 m.\n- Dégâts : 13d6 VB perçants.\n- Les épées apparaissent au-dessus de la zone à l'activation et tombent au tour suivant, après un round de délai. Quitter la zone avant leur chute permet d'éviter les dégâts. Aucun lancement supplémentaire n'est requis au moment de la chute.",
+      "usage": "Action",
+      "code": "R2",
+      "cost": {
+        "color": "red",
+        "total": 5
+      },
+      "resourceCost": {
+        "actions": 1,
+        "bonusActions": 0,
+        "reactions": 0
+      },
+      "damage": [
+        {
+          "mode": "VB",
+          "value": 13,
+          "damageType": "percant"
+        }
+      ]
+    },
+    {
+      "id": "lance-sacree",
+      "name": "Lance sacrée",
+      "description": "Source : Jarl. Disponible uniquement tant que cette source est assimilée et vivante.\n\n- Prérequis : une lance invoquée en Bonus Action ; Concentration maintenue.\n- Zone : ligne de 10 m.\n- Dégâts : 13d6 VB perçants.\n- Lance une seule lance par Action. Elle reste plantée à son point d'arrivée jusqu'à la fin de la Concentration et peut servir de point d'ancrage en Réaction.",
+      "usage": "Action",
+      "code": "R2",
+      "cost": {
+        "color": "red",
+        "total": 5
+      },
+      "resourceCost": {
+        "actions": 1,
+        "bonusActions": 0,
+        "reactions": 0
+      },
+      "damage": [
+        {
+          "mode": "VB",
+          "value": 13,
+          "damageType": "percant"
+        }
+      ]
+    },
+    {
+      "id": "levitation",
+      "name": "Lévitation",
+      "description": "Source : Courgette. Disponible uniquement tant que cette source est assimilée et vivante.\n\n- Portée : 20 m. Une cible.\n- Effet : soulève et immobilise la cible pendant 1 round. Jet d'Athlétisme contre DC 20 (Esprit).\n- 0 dégât (hard CC).",
+      "usage": "Action",
+      "code": "R3",
+      "cost": {
+        "color": "red",
+        "total": 9
+      },
+      "resourceCost": {
+        "actions": 1,
+        "bonusActions": 0,
+        "reactions": 0
+      },
+      "damage": [],
+      "save": {
+        "skill": "athletisme",
+        "dc": 20,
+        "effectOnSuccess": "La cible résiste à la lévitation et n’est pas immobilisée."
+      }
+    },
+    {
+      "id": "projection-telekinetique",
+      "name": "Projection télékinétique",
+      "description": "Source : Courgette. Disponible uniquement tant que cette source est assimilée et vivante.\n\n- Déplace ou projette une créature sur 5 m.\n- Dégâts : 5d6 VB contondants si utilisée offensivement pour projeter ; déplacement utilitaire sans dégâts possible.\n- Le texte fixe la distance de déplacement, pas une deuxième portée d'acquisition distincte.",
+      "usage": "Action",
+      "code": "R1",
+      "cost": {
+        "color": "red",
+        "total": 2
+      },
+      "resourceCost": {
+        "actions": 1,
+        "bonusActions": 0,
+        "reactions": 0
+      },
+      "damage": [
+        {
+          "mode": "VB",
+          "value": 5,
+          "damageType": "contondant"
+        }
+      ]
+    },
+    {
+      "id": "projection-d-objets",
+      "name": "Projection d'objets",
+      "description": "Source : Courgette. Disponible uniquement tant que cette source est assimilée et vivante.\n\n- Portée : 20 m.\n- Dégâts : 10d6 VB contondants.\n- Manipule et lance des objets pour provoquer une attaque de zone. L'étendue concrète de la zone dépend de l'objet projeté ; aucun rayon indépendant n'a été fixé.",
+      "usage": "Action",
+      "code": "N1",
+      "cost": {
+        "color": "black",
+        "total": 2
+      },
+      "resourceCost": {
+        "actions": 1,
+        "bonusActions": 0,
+        "reactions": 0
+      },
+      "damage": [
+        {
+          "mode": "VB",
+          "value": 10,
+          "damageType": "contondant"
+        }
+      ]
+    },
+    {
+      "id": "charme",
+      "name": "Charme",
+      "description": "Source : Orange. Disponible uniquement tant que cette source est assimilée et vivante.\n\n- Portée : 20 m ; une cible.\n- Applique l'état Charmé pendant 1 round selon les règles de Cardenveil.\n- 0 dégât. Aucun contrôle mental supplémentaire inventé.",
+      "usage": "Action",
+      "code": "R2",
+      "cost": {
+        "color": "red",
+        "total": 5
+      },
+      "resourceCost": {
+        "actions": 1,
+        "bonusActions": 0,
+        "reactions": 0
+      },
+      "damage": []
+    },
+    {
+      "id": "vol-de-membre",
+      "name": "Vol de membre",
+      "description": "Source : intrinsèque.\n\n- Portée : 3 m.\n- Cible consciente : nécessite qu'elle soit immobilisée et agrippée. La saisie est obtenue séparément par la Bonus Action Agrippement. Maintenir à la fois l'immobilisation et la saisie pendant un round entier pour effectuer le prélèvement.\n- Cible inconsciente : initier le prélèvement avec cette Action ; le processus prend deux tours au total, sans nécessité de paralysie préalable.\n- Interruption avant la fin : échec du prélèvement.\n- 0 dégât chiffré ; le vol de membre est son effet propre. La progression de l'âme volée est narrative. Le coût R3 ne doit pas être payé une seconde fois pour le simple écoulement du délai.\n- Le coût d'une nouvelle tentative après interruption suit celui de la capacité.",
+      "usage": "Action",
+      "code": "R3",
+      "cost": {
+        "color": "red",
+        "total": 9
+      },
+      "resourceCost": {
+        "actions": 1,
+        "bonusActions": 0,
+        "reactions": 0
+      },
+      "damage": []
+    },
+    {
+      "id": "attaque-physique-du-pelican",
+      "name": "Attaque physique du pélican",
+      "description": "Source : intrinsèque.\n\n- Au lieu d'attaquer lui-même, le boss commande un pélican disponible.\n- Dégâts : 8d6 VB perçants.\n- Attaque au contact du pélican (distance de contact 1,5 m proposée faute de portée particulière).\n- Consomme l'unique activation du pélican pour ce round.",
+      "usage": "Action",
+      "code": "AT",
+      "cost": {
+        "color": null,
+        "total": 0
+      },
+      "resourceCost": {
+        "actions": 1,
+        "bonusActions": 0,
+        "reactions": 0
+      },
+      "damage": [
+        {
+          "mode": "VB",
+          "value": 8,
+          "damageType": "percant"
+        }
+      ]
+    },
+    {
+      "id": "regard-paralysant",
+      "name": "Regard paralysant",
+      "description": "Source : intrinsèque.\n\n- Commande un pélican disponible. Portée du regard : 7 m depuis le pélican.\n- Immobilise une cible qui connaît ou craint les Dya Myasas, pendant 1 round tant que l'oiseau reste immobile et maintient son regard.\n- 0 dégât (hard CC).\n- Consomme l'unique activation du pélican pour ce round. Détruire l'oiseau, rompre le regard ou le déplacer met fin à l'effet.",
+      "usage": "Action",
+      "code": "R1",
+      "cost": {
+        "color": "red",
+        "total": 2
+      },
+      "resourceCost": {
+        "actions": 1,
+        "bonusActions": 0,
+        "reactions": 0
+      },
+      "damage": []
+    },
+    {
+      "id": "morsure-du-dragon",
+      "name": "Morsure du dragon",
+      "description": "Source : Épinards. Disponible uniquement tant que cette source est assimilée et vivante.\n\n- Portée : 3 m. Une cible.\n- Dégâts : 13d6 VB perçants.\n- Morsure simple. La projection est la Bonus Action distincte ci-dessous ; elle n'est pas ajoutée gratuitement à la morsure.",
+      "usage": "Action",
+      "code": "N2",
+      "cost": {
+        "color": "black",
+        "total": 5
+      },
+      "resourceCost": {
+        "actions": 1,
+        "bonusActions": 0,
+        "reactions": 0
+      },
+      "damage": [
+        {
+          "mode": "VB",
+          "value": 13,
+          "damageType": "percant"
+        }
+      ]
+    },
+    {
+      "id": "nuage-de-scarlet-rot",
+      "name": "Nuage de Scarlet Rot",
+      "description": "Source : Épinards. Disponible uniquement tant que cette source est assimilée et vivante.\n\n- Zone : cône de 5 m.\n- Dégâts initiaux : 7d6 VB toxiques.\n- Les créatures qui restent dans le nuage subissent 4d6 VB toxiques au round suivant.\n- Le nuage persiste jusqu'au round suivant et les créatures présentes dans le nuage sont dissimulées.\n- Remplace le précédent cône de feu de 9 m. La géométrie et les effets proviennent du JSON d'Épinards ; les dégâts sont recalculés pour le boss.",
+      "usage": "Action",
+      "code": "N3",
+      "cost": {
+        "color": "black",
+        "total": 9
+      },
+      "resourceCost": {
+        "actions": 1,
+        "bonusActions": 0,
+        "reactions": 0
+      },
+      "damage": [
+        {
+          "mode": "VB",
+          "value": 7,
+          "damageType": "toxique"
+        }
+      ]
+    },
+    {
+      "id": "ruee-d-epines",
+      "name": "Ruée d'épines",
+      "description": "Source : Choufleur. Disponible uniquement tant que cette source est assimilée et vivante.\n\n- Se rue sur 15 m, faisant surgir des ronces sur sa trajectoire.\n- Immobilise les créatures touchées pendant 1 round.\n- 0 dégât direct (hard CC). La ruée peut porter le Totem Infestation si celui-ci est actif.\n- L'ancien montant de 10d6 du PNJ Choufleur n'est pas repris ici : la règle des Dya Myasas interdit de cumuler dégâts directs et hard CC.",
+      "usage": "Action",
+      "code": "R3",
+      "cost": {
+        "color": "red",
+        "total": 9
+      },
+      "resourceCost": {
+        "actions": 1,
+        "bonusActions": 0,
+        "reactions": 0
+      },
+      "damage": []
+    },
+    {
+      "id": "saut-aux-dagues",
+      "name": "Saut aux dagues",
+      "description": "Source : Jarl. Disponible uniquement tant que cette source est assimilée et vivante.\n\n- Bond de 7 m puis attaque avec deux dagues.\n- Dégâts : 3d6 VB perçants.",
+      "usage": "Bonus Action",
+      "code": "R1",
+      "cost": {
+        "color": "red",
+        "total": 2
+      },
+      "resourceCost": {
+        "actions": 0,
+        "bonusActions": 1,
+        "reactions": 0
+      },
+      "damage": [
+        {
+          "mode": "VB",
+          "value": 3,
+          "damageType": "percant"
+        }
+      ]
+    },
+    {
+      "id": "invocation-d-une-lance",
+      "name": "Invocation d'une lance",
+      "description": "Source : Jarl. Disponible uniquement tant que cette source est assimilée et vivante.\n\n- Coût : 1 Bonus Action ; pas de dégâts.\n- Matérialise une lance en Concentration. Elle doit être lancée séparément avec l'Action Lance sacrée R2.\n- Pas de code AT/R/N supplémentaire validé pour cette invocation ; le coût en carte nul est une convention de travail, à confirmer. Ce n'est pas une attaque AT supplémentaire.",
+      "usage": "Bonus Action",
+      "cost": {
+        "color": null,
+        "total": 0
+      },
+      "resourceCost": {
+        "actions": 0,
+        "bonusActions": 1,
+        "reactions": 0
+      },
+      "damage": [],
+      "concentration": true
+    },
+    {
+      "id": "soin-alchimique",
+      "name": "Soin alchimique",
+      "description": "Source : Navet. Disponible uniquement tant que cette source est assimilée et vivante.\n\n- Restaure 9 PV au boss (valeur fixe, recalculée).\n- Ne reconstitue pas les membres détruits.\n- Ancienne valeur de 30 PV conservée en historique, mais remplacée dans cette proposition d'équilibrage pour tenir compte du passage en Bonus Action. Voir calcul.",
+      "usage": "Bonus Action",
+      "code": "R1",
+      "cost": {
+        "color": "red",
+        "total": 2
+      },
+      "resourceCost": {
+        "actions": 0,
+        "bonusActions": 1,
+        "reactions": 0
+      },
+      "damage": []
+    },
+    {
+      "id": "invisibilite",
+      "name": "Invisibilité",
+      "description": "Source : Orange. Disponible uniquement tant que cette source est assimilée et vivante.\n\n- Devient invisible pendant 1 round.\n- Aucun dégât.",
+      "usage": "Bonus Action",
+      "code": "R3",
+      "cost": {
+        "color": "red",
+        "total": 9
+      },
+      "resourceCost": {
+        "actions": 0,
+        "bonusActions": 1,
+        "reactions": 0
+      },
+      "damage": []
+    },
+    {
+      "id": "agrippement",
+      "name": "Agrippement",
+      "description": "Source : intrinsèque.\n\n- Portée : 3 m. Applique Agrippé pendant 1 round.\n- Aucun dégât ; prépare éventuellement un Vol de membre. L'agrippement simple ne requiert pas que la cible soit déjà immobilisée, contrairement au prélèvement.",
+      "usage": "Bonus Action",
+      "code": "R1",
+      "cost": {
+        "color": "red",
+        "total": 2
+      },
+      "resourceCost": {
+        "actions": 0,
+        "bonusActions": 1,
+        "reactions": 0
+      },
+      "damage": []
+    },
+    {
+      "id": "entree-dans-un-pelican",
+      "name": "Entrée dans un pélican",
+      "description": "Source : intrinsèque.\n\n- Commence à traverser le bec d'un relais vivant accessible.\n- Concentration pendant 1 round entier ; si elle est interrompue, l'entrée échoue.\n- Une fois à l'intérieur, le boss peut ressortir à tout moment par un autre pélican vivant, sans coût de sortie supplémentaire.\n- Aucun dégât.",
+      "usage": "Bonus Action",
+      "code": "R3",
+      "cost": {
+        "color": "red",
+        "total": 9
+      },
+      "resourceCost": {
+        "actions": 0,
+        "bonusActions": 1,
+        "reactions": 0
+      },
+      "damage": [],
+      "concentration": true
+    },
+    {
+      "id": "transport-par-pelicans",
+      "name": "Transport par pélicans",
+      "description": "Source : intrinsèque.\n\n- Nécessite trois pélicans vivants et disponibles, qui soulèvent et transportent le boss dans les airs.\n- Tous trois dépensent leur activation pour ce round ; une seule Bonus Action et un seul paiement de cartes pour l'ensemble.\n- Distance de transport proposée : jusqu'à 20 m (mouvement en vol d'un pélican).\n- Aucun dégât.",
+      "usage": "Bonus Action",
+      "code": "R1",
+      "cost": {
+        "color": "red",
+        "total": 2
+      },
+      "resourceCost": {
+        "actions": 0,
+        "bonusActions": 1,
+        "reactions": 0
+      },
+      "damage": []
+    },
+    {
+      "id": "projection-draconique",
+      "name": "Projection draconique",
+      "description": "Source : Épinards, conditionnelle. Disponible uniquement tant que cette source est assimilée et vivante.\n\n- Saisit et projette une cible à portée de mêlée (3 m).\n- Dégâts proposés : 3d6 VB contondants ; soft CC.\n- Cette projection séparée a été classifiée avant la dernière sélection « morsure et souffle ». Elle reste dans cette première version car elle n'a pas été explicitement supprimée ; sa présence définitive est à confirmer. La distance parcourue par la victime n'a pas été fixée.",
+      "usage": "Bonus Action",
+      "code": "R1",
+      "cost": {
+        "color": "red",
+        "total": 2
+      },
+      "resourceCost": {
+        "actions": 0,
+        "bonusActions": 1,
+        "reactions": 0
+      },
+      "damage": [
+        {
+          "mode": "VB",
+          "value": 3,
+          "damageType": "contondant"
+        }
+      ]
+    },
+    {
+      "id": "parade-et-bond-arriere",
+      "name": "Parade et bond arrière",
+      "description": "Source : Jarl. Disponible uniquement tant que cette source est assimilée et vivante.\n\n- Déclencheur : le boss reçoit une attaque qu'il peut parer.\n- Réduit les dégâts de 10, puis effectue un bond de 5 m en arrière.\n- Ne pas ajouter de dégâts de riposte.",
+      "usage": "Réaction",
+      "code": "AT",
+      "cost": {
+        "color": null,
+        "total": 0
+      },
+      "resourceCost": {
+        "actions": 0,
+        "bonusActions": 0,
+        "reactions": 1
+      },
+      "damage": [],
+      "trigger": "Le boss reçoit une attaque qu'il peut parer."
+    },
+    {
+      "id": "teleportation-vers-une-lance",
+      "name": "Téléportation vers une lance",
+      "description": "Source : Jarl. Disponible uniquement tant que cette source est assimilée et vivante.\n\n- Prérequis : Concentration maintenue et lance sacrée plantée.\n- À tout moment où une Réaction est disponible, se téléporte derrière l'une des lances plantées.\n- Aucun dégât.",
+      "usage": "Réaction",
+      "code": "R1",
+      "cost": {
+        "color": "red",
+        "total": 2
+      },
+      "resourceCost": {
+        "actions": 0,
+        "bonusActions": 0,
+        "reactions": 1
+      },
+      "damage": [],
+      "trigger": "À tout moment, si une Réaction est disponible, avec Concentration maintenue et une lance sacrée plantée."
+    }
+  ],
+  "abstract": {
+    "equivalentPj": 3.5,
+    "budgetCaracteristiques": 64,
+    "budgetVitalite": 550,
+    "budgetOffensif": {
+      "global": 60,
+      "action": 10,
+      "bonusAction": 5,
+      "reaction": 0
+    }
+  },
+  "notes": "Configuration de référence : 5 contributions actives (3 neutralisées), 3,5 PJ équivalents, 4 PJ réels. Aucun des trois Myasés éliminés n'est présélectionné ; déterminer la liste des sources vivantes avant le combat et désactiver manuellement leurs capacités. Les trois Totems sont inactifs tant que leurs hôtes ne sont pas assimilés. N=8 si toutes les sources initiales sont vivantes et Orange assimilée ; N=11 si Épinards, Artichaut et Choufleur sont assimilés en plus. Le Jarl ne compte pas dans N. Les champs numériques du JSON représentent N=5, ils ne sont pas calculés automatiquement. Ajuster PV max = 50+100N, Actions = N, ruptures légendaires = N, pioche = max(0,N-1), budget global = 10N+10 ; BA et Réactions restent à 2. Plafond de main commune : 8 cartes avant pioche pour 4 PJ. Chaque pélican possède des PV distincts ; gérer ses activations manuellement. Aucun Totem supplémentaire, aucune phase à seuil de PV, aucune résistance ou vulnérabilité aux dégâts chiffrée n'est ajoutée. La vulnérabilité aux états psychiques est encodée par le passif Instabilité, et non par un multiplicateur de dégâts. Pour la pluie d'épées, appliquer les dégâts une seule fois après le délai ; pour le nuage, la valeur structurée correspond uniquement aux dégâts initiaux, le second tick est décrit séparément. Pas de portrait défini.\n\nÉquilibrage : 18+12+20+14=64=45+19. Budget de référence : 5×10+2×5+0,5×2×0=60d6. AT ×0,75 ; R1/N1 ×1 ; R2/N2 ×1,3 ; R3/N3 ×1,6. Dégâts purs ×1 ; soft CC ×1/2 ; mobilité ou effet utile supplémentaire ×2/3 ; les deux facteurs se cumulent ; hard CC sans dégâts. Hache : d12 +4, E(DB)=10,6742, soit 3,0498d6 ; 2,5 DB = 7,6245d6. Soin R1 : 5×3,5/2=8,75 PV, arrondi à 9. Nuage N3 : 16×2/3≈10,667d6, répartis en 7+4d6. Les budgets ne sont ni un plafond par round ni un DPS réel garanti ; les coûts de cartes, contrôles et cibles multiples changent la puissance réalisée. Les Totems peuvent augmenter ce budget (notamment Artichaut : +1d6 par épée par attaque personnelle offensive ; Choufleur : 5 dégâts fixes par mètre parcouru par une cible infestée).\n\nArbitrages de la v1 conservés pour l'export : taille M provisoire, seuil critique égal au maximum du dé (12 avec la hache), parade et arsenal sacrés retirés à la mort du Jarl, invocation de lance gratuite en cartes sans code validé, soin recalculé à 9 PV, projection draconique distincte conservée provisoirement, contact pélican à 1,5 m, transport 20 m, ajustement des PV et ressources selon les conventions de la fiche. La répartition des deux contributions de l'hospice entre ses hôtes, le statut ciblable de la tête du Jarl, la portée de sélection de la projection télékinétique, la distance de projection draconique, la géométrie des objets projetés et le degré de vulnérabilité aux dégâts psychiques restent non définis. Aucun nouveau jet de sauvegarde n'est imposé en dehors de ceux indiqués. Le détail des calculs et les décisions de conception restent dans Dya_Myasas_Stat_Block_Cardenveil_v1.md."
+}

@@ -19,6 +19,11 @@ def test_bestiary_print_bundle(tmp_path, monkeypatch):
 
     items = apply_illustrations(load_custom())
     assert {"choufleur", "tiamat"} <= {npc["id"] for npc, _, _ in items}
+    new = {entry["id"]: entry for _, entry, _ in items if entry["id"] in {"dya-myasas", "pelican-infecte"}}
+    assert len(new) == 2
+    for entry in new.values():
+        assert entry["verified"]
+        assert (Path(__file__).resolve().parents[1] / "web/public" / entry["portrait"].lstrip("/")).is_file()
     export_collection(items, tmp_path)
     with ZipFile(tmp_path / "pdfs/bestiaire.zip") as bundle:
         assert bundle.testzip() is None
