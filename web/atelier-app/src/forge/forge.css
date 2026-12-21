@@ -555,3 +555,8 @@ dialog.forge-chatgpt { max-width: min(620px, calc(100vw - 32px)); }
 .forge-chatgpt-note { font-size: 13px; }
 .forge-received { border-left: 3px solid #30382f; padding-left: 12px; }
 a.forge-action { text-decoration: none; display: inline-flex; align-items: center; }
+
+/* Synchronisation sur le profil abstrait. */
+.forge-abstract-sync { display: grid; gap: 6px; margin: 4px 0 14px; padding: 10px 12px; border: 1px solid #d9d4c7; border-radius: 6px; background: #faf8f3; }
+.forge-abstract-sync .forge-sync { justify-self: start; }
+.forge-nature-line { margin-bottom: 2px; }

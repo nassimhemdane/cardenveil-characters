@@ -71,3 +71,57 @@ test('équilibrer : dégâts et DC de toutes les capacités, diagnostics informa
   const item = blankNpcItem('capacities');
   assert.equal(item.code, 'AT');
 });
+
+// Profil abstrait : nature déduite (catégorisation cachée) et synchronisation PV + dégâts + DC.
+import { abstractChanges, applyAbstract, effectiveNature, inferNature } from '../src/forge/rules/balance.js';
+
+const abstractNpc = () => ({
+  templateId: 'cardenveil-npc', id: 'test', identity: { nom: 'Chasseur', tier: 4, niveau: 12 },
+  stats: { force: 16, agilite: 14, esprit: 12, social: 15 },
+  derived: { pvMax: 100 }, resources: { actions: 2, bonusActions: 1, reactions: 1 },
+  weapons: [{ id: 'lance', nom: 'Lance', de: 10, caracteristique: 'force', bonusDegats: 2, typeDegats: ['Perçant'], proprietes: [] }],
+  abstract: { equivalentPj: 3, budgetVitalite: 400, regenerationParRound: 10, budgetOffensif: { action: 10, bonusAction: 6, reaction: 8 } },
+  capacities: [
+    { name: 'Coup de lance', code: 'AT', usage: 'Action', damage: [{ mode: 'DB', value: 1, weaponId: 'lance' }] },
+    { name: 'Souffle brûlant', code: 'R2', usage: 'Action', description: 'Un cône de feu de 6 m.', damage: [] },
+    { name: 'Regard pétrifiant', code: 'N3', usage: 'Action', description: 'La cible est pétrifiée 1 round.', save: { skill: 'athletisme', dc: 10 }, incantation: 'Force', damage: [] },
+    { name: 'Croc-en-jambe', code: 'N1', usage: 'Bonus Action', description: 'Inflige des dégâts et met la cible à terre.', damage: [] },
+  ],
+});
+
+test('nature déduite du texte quand le concepteur ne la fixe pas', () => {
+  const [attack, breath, gaze, trip] = abstractNpc().capacities;
+  assert.equal(inferNature(attack), 'degats');
+  assert.equal(inferNature(breath), 'degats');
+  assert.equal(inferNature(gaze), 'hard-cc');
+  assert.equal(inferNature(trip), 'soft-cc');
+  assert.equal(inferNature({ name: 'Soin du chef', description: 'Soigne un allié.' }), 'soin');
+  assert.deepEqual(effectiveNature({ ...gaze, nature: 'degats' }).inferred, false);
+});
+
+test('synchronisation sur le profil abstrait : PV, valeur des dégâts et DC', () => {
+  const npc = abstractNpc();
+  const changes = applyAbstract(npc, { createDamage: true });
+  assert.equal(npc.derived.pvMax, 385); // 400 − ½ × 3 × 10
+  assert.equal(npc.capacities[1].damage[0].mode, 'VB');
+  assert.equal(npc.capacities[1].damage[0].value, 13); // 10 × 1,3 × 100 %
+  assert.equal(npc.capacities[2].damage.length, 0); // contrôle lourd : pas de dégâts
+  assert.equal(npc.capacities[2].save.dc, 16); // DC = Force
+  assert.equal(npc.capacities[3].damage[0].value, 3); // 6 × 1 × 50 %
+  assert.ok(npc.capacities[0].damage[0].value >= 0.5 && npc.capacities[0].damage[0].value % 0.5 === 0);
+  assert.ok(changes.length >= 4);
+  assert.deepEqual(abstractChanges(npc), []);
+});
+
+test('option automatique : la Forge resynchronise à chaque modification', () => {
+  const npc = abstractNpc();
+  npc.abstract.equilibrageAuto = true;
+  npc.capacities[1].damage = [{ mode: 'VB', value: 40 }];
+  normalizeNpc(npc);
+  assert.equal(npc.capacities[1].damage[0].value, 13);
+  assert.equal(npc.derived.pvMax, 385);
+  const manual = abstractNpc();
+  manual.capacities[1].damage = [{ mode: 'VB', value: 40 }];
+  normalizeNpc(manual);
+  assert.equal(manual.capacities[1].damage[0].value, 40);
+});

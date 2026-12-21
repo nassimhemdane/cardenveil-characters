@@ -4,7 +4,7 @@
   import { CREATURE_BANK, NPC_SKILLS, applyCapacityCode, defaultDamage, defaultDc, dominantStat, tierBank, tierOf } from '../../rules/npc.js';
   import { CREATURE_KINDS, STAT_PROFILES, creatureExamples, generateCreatureTemplates, kindsForTier } from '../../reference/creatureTemplates.js';
   import { pictoDataUrl, pictoFromImage } from '../../reference/pictos.js';
-  import { NATURES, balanceChanges, capacityBalance, expectedCategory, expectedDc, offensiveBudget } from '../../rules/balance.js';
+  import { NATURES, balanceChanges, capacityBalance, effectiveNature, expectedCategory, expectedDc, offensiveBudget } from '../../rules/balance.js';
   import { readPortrait } from '../../model/portrait.js';
   import { prefs } from '../../store/prefs.svelte.js';
   import Field from '../Field.svelte';
@@ -28,6 +28,7 @@
   const medians = $derived(tierBank(npc));
   const vocab = CREATURE_BANK.vocabulary;
   let open = $state({});
+  let natureOpen = $state({});
   let picker = $state();
   let pictoTarget = $state(null);
   let generatorOpen = $state(false);
@@ -171,11 +172,6 @@
                     {#if capacity.usage && !NPC_USAGES.includes(capacity.usage)}<option value={capacity.usage}>{capacity.usage}</option>{/if}
                   </select>
                 </label>
-                <label class="forge-field"><span class="forge-field-label">Nature</span>
-                  <select value={capacity.nature ?? ''} disabled={readonly} onchange={event => write(index, item => { item.nature = event.currentTarget.value || null; })}>
-                    <option value="">—</option>{#each NATURES as nature}<option value={nature.id} selected={capacity.nature === nature.id}>{nature.label}</option>{/each}
-                  </select>
-                </label>
                 <label class="forge-field forge-check">
                   <input type="checkbox" checked={capacity.concentration === true} disabled={readonly} onchange={event => update(`capacities.${index}.concentration`, event.currentTarget.checked)} /><span>Concentration</span>
                 </label>
@@ -184,7 +180,17 @@
 
               {#if offensive.defined}
                 {@const balance = capacityBalance(npc, capacity)}
-                {@const category = expectedCategory(capacity.nature, capacity.usage)}
+                {@const retained = effectiveNature(capacity)}
+                {@const category = expectedCategory(retained.nature.id, capacity.usage)}
+                <p class="forge-balance forge-nature-line">
+                  <span class="forge-optional">Nature : {retained.nature.label}{retained.inferred ? ' (déduite)' : ''}</span>
+                  {#if !readonly}<button type="button" class="forge-action" onclick={() => { natureOpen = { ...natureOpen, [index]: !natureOpen[index] }; }}>{natureOpen[index] ? 'fermer' : 'modifier'}</button>{/if}
+                  {#if natureOpen[index]}
+                    <select class="forge-mini-select" aria-label="Nature de la capacité" value={capacity.nature ?? ''} disabled={readonly} onchange={event => write(index, item => { item.nature = event.currentTarget.value || null; })}>
+                      <option value="">Automatique (déduite du texte)</option>{#each NATURES as nature}<option value={nature.id} selected={capacity.nature === nature.id}>{nature.label}</option>{/each}
+                    </select>
+                  {/if}
+                </p>
                 <p class="forge-balance">
                   <span class="forge-calc-mark" aria-hidden="true">ƒ</span>
                   {#if balance}

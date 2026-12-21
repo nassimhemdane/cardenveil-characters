@@ -11,7 +11,8 @@ const SITE_KEYS = ['catalog', 'download', 'printUrl', 'pageUrl'];
 
 const INSTRUCTIONS = `Forge Cardenveil : création de personnages (format rpsheet) et de PNJ (format cardenveil-npc) pour le JDR Cardenveil.
 Démarche : 1) lire les règles avec reference_cardenveil (« personnage » ou « creature », puis races, capacites…) et, si utile, s'inspirer des fiches publiées (chercher_personnages, chercher_creatures) ; 2) écrire la fiche JSON en partant de la fiche vierge ; 3) la passer à verifier_fiche et corriger les erreurs ; 4) l'envoyer avec envoyer_vers_forge et donner à l'utilisateur le lien renvoyé, qui ouvre la fiche dans sa Forge.
-Ne calculez pas les valeurs dérivées : la Forge les recalcule (tout arrondi à l'inférieur). Laissez les champs image vides : les illustrations et pictogrammes ne sont pas choisis ici.
+Ne calculez pas les valeurs dérivées : la Forge les recalcule (tout arrondi à l'inférieur).
+PNJ : renseignez le profil abstrait (reference_cardenveil « equilibrage ») et la nature de chaque capacité (degats, soft-cc, hard-cc, protection, soin, utilitaire). La Forge en déduit les PV et écrit la valeur des dégâts dans capacities[].damage[0].value ; elle déduit la nature du texte si vous ne la donnez pas. Laissez les champs image vides : les illustrations et pictogrammes ne sont pas choisis ici.
 Les fiches que l'utilisateur envoie depuis sa Forge se lisent avec fiches_de_la_forge puis lire_fiche_de_la_forge.`;
 
 const kindLabel = kind => (kind === KIND.CREATURE ? 'PNJ' : 'personnage');
@@ -21,7 +22,7 @@ const read = { readOnlyHint: true, destructiveHint: false, openWorldHint: false 
 export const TOOLS = [
   {
     name: 'reference_cardenveil', title: 'Règles de création',
-    description: 'Règles et listes de référence de la Forge. Sujets : personnage (règles, caractéristiques, couleurs, archétypes, fiche vierge), races, competences, capacites (genres de capacités de personnage, avec exemples publiés), creature (tiers, codes de capacité, fiche vierge cardenveil-npc), capacites-creature.',
+    description: 'Règles et listes de référence de la Forge. Sujets : personnage (règles, caractéristiques, couleurs, archétypes, fiche vierge), races, competences, capacites (genres de capacités de personnage, avec exemples publiés), creature (tiers, codes de capacité, fiche vierge cardenveil-npc), capacites-creature, equilibrage (profil abstrait, budgets, natures des capacités, calcul des PV et des dégâts).',
     inputSchema: { type: 'object', properties: { sujet: { type: 'string', enum: REFERENCE_TOPICS } }, required: ['sujet'], additionalProperties: false },
     annotations: read,
   },
@@ -51,14 +52,14 @@ export const TOOLS = [
   },
   {
     name: 'verifier_fiche', title: 'Vérifier une fiche',
-    description: 'Vérifie une fiche (personnage rpsheet ou PNJ cardenveil-npc) avec les règles de la Forge, sans l\'enregistrer : erreurs de structure, valeurs que la Forge calculerait, écarts aux règles et liste de contrôle.',
-    inputSchema: { type: 'object', properties: { fiche: { type: 'object', description: 'La fiche JSON complète.' } }, required: ['fiche'] },
+    description: 'Vérifie une fiche (personnage rpsheet ou PNJ cardenveil-npc) avec les règles de la Forge, sans l\'enregistrer : erreurs de structure, valeurs que la Forge calculerait, écarts aux règles, liste de contrôle et, pour un PNJ, l\'équilibrage de chaque capacité sur le profil abstrait (nature retenue, budget en d6, valeur écrite).',
+    inputSchema: { type: 'object', properties: { fiche: { type: 'object', description: 'La fiche JSON complète.' }, equilibrer: { type: 'boolean', description: 'PNJ : équilibrer sur le profil abstrait (PV max, valeur des dégâts dans damage[].value, DC). Par défaut : oui.' } }, required: ['fiche'] },
     annotations: read,
   },
   {
     name: 'envoyer_vers_forge', title: 'Envoyer dans la Forge',
-    description: 'Vérifie la fiche, applique les calculs de la Forge et la dépose dans la boîte d\'envoi de l\'utilisateur. Renvoie un lien qui ouvre la fiche en brouillon dans sa Forge (valable 7 jours). Donnez ce lien à l\'utilisateur.',
-    inputSchema: { type: 'object', properties: { fiche: { type: 'object', description: 'La fiche JSON complète.' } }, required: ['fiche'] },
+    description: 'Vérifie la fiche, applique les calculs de la Forge (pour un PNJ : équilibrage sur le profil abstrait, valeur des dégâts écrite dans damage[].value) et la dépose dans la boîte d\'envoi de l\'utilisateur. Renvoie un lien qui ouvre la fiche en brouillon dans sa Forge (valable 7 jours). Donnez ce lien à l\'utilisateur.',
+    inputSchema: { type: 'object', properties: { fiche: { type: 'object', description: 'La fiche JSON complète.' }, equilibrer: { type: 'boolean', description: 'PNJ : équilibrer sur le profil abstrait (PV max, valeur des dégâts dans damage[].value, DC). Par défaut : oui.' } }, required: ['fiche'] },
     annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
   },
   {
@@ -90,6 +91,7 @@ function verdict(prepared) {
     ecartsAuxRegles: prepared.warnings,
     remarques: prepared.remarks,
     listeDeControle: prepared.checklist,
+    ...(prepared.balance ? { equilibrage: prepared.balance } : {}),
     fiche: prepared.sheet,
   };
 }
@@ -138,9 +140,9 @@ export async function callTool(name, args = {}, { assets, inbox, owner, origin }
       return result(sheet);
     }
     case 'verifier_fiche':
-      return result(verdict(prepare(args.fiche)));
+      return result(verdict(prepare(args.fiche, null, { equilibrer: args.equilibrer !== false })));
     case 'envoyer_vers_forge': {
-      const prepared = prepare(args.fiche);
+      const prepared = prepare(args.fiche, null, { equilibrer: args.equilibrer !== false });
       if (!prepared.ok) throw new ToolError(`Fiche refusée, rien n'a été envoyé.\n${prepared.errors.join('\n')}`);
       const name = prepared.sheet.identity?.nom?.trim() || `${kindLabel(prepared.kind)} sans nom`;
       const stored = await inbox.put({ owner, direction: 'to-forge', kind: prepared.kind, name, sheet: prepared.sheet });
@@ -148,6 +150,7 @@ export async function callTool(name, args = {}, { assets, inbox, owner, origin }
       return result({
         envoye: true, lien, nom: name, type: kindLabel(prepared.kind), expire: new Date(stored.expires).toISOString(),
         calculsAppliques: prepared.applied, ecartsAuxRegles: prepared.warnings, listeDeControle: prepared.checklist,
+        ...(prepared.balance ? { equilibrage: prepared.balance } : {}),
       }, `${name} est dans la boîte d'envoi de la Forge. Lien à donner à l'utilisateur : ${lien} (il apparaît aussi dans la Forge, rubrique « Reçues de ChatGPT »).`);
     }
     case 'fiches_de_la_forge': {

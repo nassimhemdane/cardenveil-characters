@@ -117,3 +117,24 @@ test('Cloudflare confie bien le connecteur et la boîte d\'envoi aux fonctions',
   assert.ok(routes.include.includes('/api/forge-inbox'));
   assert.ok(routes.include.includes('/api/mcp/*'));
 });
+
+test('MCP : PNJ équilibré sur le profil abstrait, valeur des dégâts écrite', async () => {
+  const { call } = await setup();
+  const fiche = {
+    templateId: 'cardenveil-npc', identity: { nom: 'Wyverne', tier: 4, niveau: 12 },
+    stats: { force: 16, agilite: 14, esprit: 12, social: 15 }, resources: { actions: 2, bonusActions: 1, reactions: 1 },
+    abstract: { equivalentPj: 3, budgetVitalite: 400, budgetOffensif: { action: 10, bonusAction: 6, reaction: 8 } },
+    capacities: [
+      { name: 'Souffle', code: 'R2', usage: 'Action', nature: 'degats', description: 'Cône de 6 m.' },
+      { name: 'Cri paralysant', code: 'N3', usage: 'Action', description: 'Les cibles sont paralysées 1 round.' },
+    ],
+  };
+  const sent = (await call('envoyer_vers_forge', { fiche })).structuredContent;
+  assert.equal(sent.equilibrage.pv.pvMax, 400);
+  const [breath, cry] = sent.equilibrage.capacites;
+  assert.deepEqual([breath.nature, breath.natureDeduite, breath.valeur, breath.mode], ['degats', false, 13, 'VB']);
+  assert.deepEqual([cry.nature, cry.natureDeduite, cry.valeur], ['hard-cc', true, null]);
+  const raw = (await call('verifier_fiche', { fiche, equilibrer: false })).structuredContent;
+  assert.equal((raw.fiche.capacities[0].damage ?? []).length, 0);
+  assert.equal((await call('reference_cardenveil', { sujet: 'equilibrage' })).structuredContent.natures.length, 6);
+});

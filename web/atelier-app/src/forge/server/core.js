@@ -6,7 +6,7 @@ import { BLANK_NPC, CAPACITY_CODES, NPC_USAGES, SIZES, TIER_RULES, createNpc, sl
 import { ASPECTS, RACES, RACE_MECHANICS, SKILLS, STATS, SUITS, USAGES } from '../reference/index.js';
 import { ARCHETYPES, KINDS as CAPACITY_KINDS, bankExamples } from '../reference/capacityTemplates.js';
 import { CREATURE_KINDS, creatureExamples } from '../reference/creatureTemplates.js';
-import { NATURES } from '../rules/balance.js';
+import { NATURES, applyAbstract, capacityBalance, effectiveNature, offensiveBudget, vitality } from '../rules/balance.js';
 import { normalizeSheet, synchronization } from '../rules/sync.js';
 import { npcChecklist, npcDiagnostics, npcPending } from '../rules/npc.js';
 import { checklist, deviations } from '../rules/summary.js';
@@ -30,7 +30,27 @@ export function blank(kind) {
  * coûts des capacités) pour un personnage, ou règles du tier pour une créature.
  * Retourne { ok, kind, sheet, errors, applied, warnings, checklist }.
  */
-export function prepare(input, expected = null) {
+/** Budget de chaque capacité sur le profil abstrait (catégorisation cachée comprise). */
+export function balanceReport(npc) {
+  const life = vitality(npc);
+  const offensive = offensiveBudget(npc);
+  return {
+    pv: life ? { budgetVitalite: life.budget, correction: life.correction, pvMax: life.final } : null,
+    budgetOffensif: offensive.defined ? { ...offensive.units, global: offensive.global } : null,
+    capacites: (npc.capacities ?? []).map(capacity => {
+      const { nature, inferred } = effectiveNature(capacity);
+      const balance = capacityBalance(npc, capacity);
+      return {
+        nom: capacity.name, code: capacity.code, usage: capacity.usage,
+        nature: nature.id, natureDeduite: inferred, partOffensive: nature.share,
+        budgetD6: balance ? Math.round(balance.theoretical * 100) / 100 : null,
+        valeur: capacity.damage?.[0]?.value ?? null, mode: capacity.damage?.[0]?.mode ?? null,
+      };
+    }),
+  };
+}
+
+export function prepare(input, expected = null, { equilibrer = true } = {}) {
   const text = typeof input === 'string' ? input : JSON.stringify(input ?? null);
   const { sheets, errors } = parseImport(text, 'fiche');
   if (errors.length || sheets.length !== 1) {
@@ -51,12 +71,18 @@ export function prepare(input, expected = null) {
       applied.push(`${item.label} → ${item.value}`);
     }
     normalizeSheet(sheet, KIND.CREATURE);
+    // Équilibrage sur le profil abstrait : PV, valeur des dégâts (damage[].value) et DC.
+    if (equilibrer || sheet.abstract?.equilibrageAuto === true) {
+      for (const change of applyAbstract(sheet, { createDamage: true })) applied.push(`Profil abstrait : ${change.label}`);
+      normalizeSheet(sheet, KIND.CREATURE);
+    }
     const diagnostics = npcDiagnostics(sheet);
     return {
       ok: true, kind, sheet, errors: [], notices, applied,
       warnings: diagnostics.filter(issue => issue.severity !== 'info').map(issue => issue.message),
       remarks: diagnostics.filter(issue => issue.severity === 'info').map(issue => issue.message),
       checklist: npcChecklist(sheet).map(item => ({ label: item.label, done: item.done, detail: item.detail ?? '' })),
+      balance: balanceReport(sheet),
     };
   }
   // Les éléments de liste incomplets (ex. capacité sans réductions) reçoivent leurs champs par défaut.
@@ -81,7 +107,7 @@ export function prepare(input, expected = null) {
 }
 
 /** Référentiel des règles de création, par sujet. */
-export const REFERENCE_TOPICS = ['personnage', 'races', 'competences', 'capacites', 'creature', 'capacites-creature'];
+export const REFERENCE_TOPICS = ['personnage', 'races', 'competences', 'capacites', 'creature', 'capacites-creature', 'equilibrage'];
 
 export function reference(topic) {
   switch (topic) {
@@ -124,6 +150,22 @@ export function reference(topic) {
         tailles: SIZES,
         natures: NATURES,
         ficheVierge: structuredClone(BLANK_NPC),
+      };
+    case 'equilibrage':
+      return {
+        regles: [
+          'Profil abstrait (abstract) : equivalentPj, budgetVitalite, regenerationParRound, reductionDegats (0 à 1), reductionRounds, budgetOffensif.action / bonusAction / reaction (d6 par utilisation). Budget global = A × bA + BA × bBA + 0,5 × R × bR.',
+          'Budget de caractéristiques = 45 + niveau ; chaque caractéristique entre 6 et 24.',
+          'PV max = budget de vitalité − ½ × (3 × régénération par round) − ½ × (50 × équivalent joueurs × réduction × rounds), arrondi à l\'inférieur.',
+          'Budget d\'une capacité = budget unitaire de sa ressource × multiplicateur du code (AT 0,75 ; rang 1 ×1 ; rang 2 ×1,3 ; rang 3 ×1,6) × part offensive de sa nature.',
+          'Nature (capacities[].nature) : degats 100 %, soft-cc 50 %, hard-cc 0 %, protection 0 %, soin (coût double : moitié du budget en soin), utilitaire 0 %. Sans nature, elle est déduite du texte (catégorisation cachée).',
+          'Catégorie attendue : dégâts purs → R ; dégâts et contrôle léger en Action → R ; contrôle léger en Bonus Action, contrôle lourd, protection, utilitaire → N. Coûts 2 / 5 / 9.',
+          'La valeur des dégâts est écrite dans capacities[].damage[0].value : en DB (multiples de 0,5, d\'après l\'espérance réelle de l\'arme : Miss, explosions, Finesse) pour une attaque d\'arme, en VB (nombre entier de d6) sinon.',
+          'DC d\'une sauvegarde = valeur de la caractéristique associée (incantation), pas son modificateur.',
+          'Avec abstract.equilibrageAuto = true, la Forge garde PV, dégâts et DC synchronisés à chaque modification.',
+        ],
+        natures: NATURES.map(({ id, label, share, heal }) => ({ id, label, partOffensive: share, soin: Boolean(heal) })),
+        exemple: { abstract: { equivalentPj: 3, budgetVitalite: 800, regenerationParRound: 0, budgetOffensif: { action: 13, bonusAction: 8, reaction: 12 }, equilibrageAuto: true } },
       };
     case 'capacites-creature':
       return CREATURE_KINDS.map(kind => ({ id: kind.id, nom: kind.name, code: kind.code, usage: kind.usage, tierMin: kind.minTier, degats: kind.damage ?? null, description: kind.text, nuances: kind.angle, conseil: kind.tip, exemples: creatureExamples(kind) }));

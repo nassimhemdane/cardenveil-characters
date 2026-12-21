@@ -4,7 +4,7 @@
 import bank from '../reference/creature-bank.generated.json' with { type: 'json' };
 import { CAPACITY_CODES, TIER_RULES } from '../model/npc.js';
 import { integer, modifier } from './numbers.js';
-import { balanceDiagnostics, missThreshold, offensiveBudget, vitality } from './balance.js';
+import { applyAbstract, balanceDiagnostics, missThreshold, offensiveBudget, vitality } from './balance.js';
 
 export const CREATURE_BANK = bank;
 const SKILLS_16 = ['athletisme', 'resilience', 'acrobaties', 'discretion', 'escamotage', 'arcanes', 'investigation', 'perception', 'culture', 'survie', 'persuasion', 'tromperie', 'intimidation', 'representation', 'perspicacite', 'dressage'];
@@ -106,6 +106,8 @@ export function normalizeNpc(npc) {
   if (npc.abstract && typeof npc.abstract === 'object') {
     const stats = ['force', 'agilite', 'esprit', 'social'].map(key => integer(npc.stats?.[key]));
     if (stats.every(value => value !== null)) npc.abstract.budgetCaracteristiques = stats.reduce((a, b) => a + b, 0);
+    // Option « synchroniser sur le profil abstrait » : PV, dégâts (valeur) et DC suivent le profil à chaque modification.
+    if (npc.abstract.equilibrageAuto === true) applyAbstract(npc);
   }
   return npc;
 }

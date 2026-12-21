@@ -28,6 +28,34 @@ export const NATURES = [
   { id: 'utilitaire', label: 'Utilitaire', share: 0, category: 'N' },
 ];
 export const natureOf = id => NATURES.find(nature => nature.id === id) ?? null;
+
+// Mots qui trahissent la nature d'une capacité, quand le concepteur ne l'a pas fixée (catégorisation cachée).
+const HARD_CC = /(etourdi|paralys|petrifi|immobilis|entrave|endormi|sommeil|charme|domine|controle mental|incapacit|neutralis|banni|empris|saisi|agripp|etreint|ligot|figé|fige|gel(e|é) sur place|ne peut (plus )?(agir|bouger)|perd (son|ses) action)/;
+const SOFT_CC = /(ralenti|a terre|renvers|repouss|projet|desavantage|aveugl|assourdi|effray|peur|panique|terreur|affaibli|empoisonn|recul|deplace la cible|attire|vulnerab|reduit (le|la|les) (mouvement|vitesse|armure|parade))/;
+const HEAL = /(soigne|soin|regagne|recupere .*pv|rend .*pv|restaure)/;
+const PROTECTION = /(bouclier|protege|protection|reduit (les|des) degats|resistance|parade|absorbe|intercept|bloque (une|l')attaque|annule (une|l')attaque)/;
+
+/**
+ * Nature déduite d'une capacité (dégâts, contrôle léger, contrôle lourd, protection, soin, utilitaire) :
+ * texte (nom, description, effets de sauvegarde, déclencheur) et présence de dégâts.
+ */
+export function inferNature(capacity) {
+  const text = plain([capacity?.name, capacity?.description, capacity?.save?.effectOnSuccess, capacity?.save?.effectOnFailure, capacity?.trigger].filter(Boolean).join(' '));
+  const damaging = (capacity?.damage ?? []).some(component => Number(component?.value) > 0) || /(degats|dégâts|\bdb\b|\bvb\b|\d+d\d+)/.test(text);
+  if (HEAL.test(text) && !damaging) return 'soin';
+  if (HARD_CC.test(text)) return 'hard-cc';
+  if (SOFT_CC.test(text)) return damaging ? 'soft-cc' : 'hard-cc';
+  if (PROTECTION.test(text) && !damaging) return 'protection';
+  if (damaging || capacity?.code === 'AT' || /^R/.test(capacity?.code ?? '')) return 'degats';
+  return 'utilitaire';
+}
+
+/** Nature retenue : celle fixée dans la fiche, sinon la nature déduite. { nature, inferred } */
+export function effectiveNature(capacity) {
+  const explicit = natureOf(capacity?.nature);
+  return explicit ? { nature: explicit, inferred: false } : { nature: natureOf(inferNature(capacity)), inferred: true };
+}
+
 export const expectedCategory = (nature, usage) => {
   const entry = natureOf(nature);
   if (!entry) return null;
@@ -99,12 +127,12 @@ export function capacityBalance(npc, capacity) {
   const resource = resourceOf(capacity?.usage);
   const unit = units[resource];
   if (!code || unit === null) return null;
-  const nature = natureOf(capacity?.nature) ?? NATURES[0];
+  const { nature, inferred } = effectiveNature(capacity);
   const budget = unit * code.multiplier;
   const theoretical = budget * nature.share;
   const first = (capacity?.damage ?? [])[0];
   const mode = first?.mode === 'DB' || first?.mode === 'VB' ? first.mode : nature.share > 0 ? 'VB' : null;
-  const result = { unit, multiplier: code.multiplier, share: nature.share, budget, theoretical, nature, mode, resource, heal: Boolean(nature.heal) };
+  const result = { unit, multiplier: code.multiplier, share: nature.share, budget, theoretical, nature, inferred, mode, resource, heal: Boolean(nature.heal) };
   if (nature.heal) { result.value = Math.round(theoretical); result.approx = result.value; return result; }   // soin : coût 2× → moitié du budget
   if (!mode || theoretical <= 0) { result.value = 0; result.approx = 0; return result; }
   if (mode === 'DB') {
@@ -148,6 +176,45 @@ export function balanceChanges(npc) {
   return changes;
 }
 
+/** PV max calculé sur le profil abstrait, s'il diffère de la fiche : [{ path, value, from, label }]. */
+export function vitalityChanges(npc) {
+  const life = vitality(npc);
+  if (!life || integer(npc?.derived?.pvMax) === life.final) return [];
+  return [{ path: 'derived.pvMax', value: life.final, from: npc?.derived?.pvMax ?? null, label: `PV max ${life.final}` }];
+}
+
+/** Tout ce que la synchronisation sur le profil abstrait écrit : PV, dégâts (valeur) et DC. */
+export function abstractChanges(npc) {
+  return [...vitalityChanges(npc), ...balanceChanges(npc)];
+}
+
+/**
+ * Applique en place la synchronisation sur le profil abstrait. Avec `createDamage`, une capacité
+ * offensive sans composante de dégâts en reçoit une (DB avec l'arme pour une attaque d'arme, VB sinon),
+ * pour que la valeur calculée soit écrite. Retourne les changements appliqués.
+ */
+export function applyAbstract(npc, { createDamage = false } = {}) {
+  if (createDamage) {
+    (npc?.capacities ?? []).forEach(capacity => {
+      if ((capacity.damage ?? []).length) return;
+      const { nature } = effectiveNature(capacity);
+      if (!(nature.share > 0) || nature.heal || !CAPACITY_CODES[capacity.code] || !capacityBalance(npc, capacity)) return;
+      const weapon = (npc.weapons ?? [])[0];
+      const weaponAttack = weapon && (capacity.code === 'AT' || /(arme|griffe|morsure|frappe|coup|lame|epee|hache|queue|corne|poing)/.test(plain(`${capacity.name} ${capacity.description}`)));
+      capacity.damage = [weaponAttack
+        ? { mode: 'DB', value: 1, weaponId: weapon.id, damageType: weapon.typeDegats?.[0] ?? '' }
+        : { mode: 'VB', value: 1, weaponId: null, damageType: '' }];
+    });
+  }
+  const changes = abstractChanges(npc);
+  for (const { path, value } of changes) {
+    const keys = path.split('.');
+    const last = keys.pop();
+    keys.reduce((node, key) => node[key], npc)[last] = value;
+  }
+  return changes;
+}
+
 /** Vitalité (§9) : budget − ½ régénération sur 3 rounds − ½ PV économisés par une réduction générale. */
 export function vitality(npc) {
   const abstract = npc?.abstract ?? {};
@@ -178,8 +245,9 @@ export function balanceDiagnostics(npc) {
   if (life && integer(npc.derived?.pvMax) !== null && integer(npc.derived.pvMax) !== life.final) push('info', 'vitality', 'derived.pvMax', `PV ${npc.derived.pvMax} ; le budget de vitalité corrigé donne ${life.final}.`, 'profil');
   (npc?.capacities ?? []).forEach((capacity, index) => {
     const name = capacity.name?.trim() || `capacité ${index + 1}`;
-    const category = expectedCategory(capacity.nature, capacity.usage);
-    if (category && capacity.code && capacity.code !== 'AT' && !capacity.code.startsWith(category)) push('info', 'category', `capacities.${index}.code`, `${name} : une capacité « ${natureOf(capacity.nature).label} » relève normalement de ${category === 'R' ? 'R (Assaut, rouge)' : 'N (Manœuvre, noir)'}.`, 'capacites');
+    const { nature: retained } = effectiveNature(capacity);
+    const category = expectedCategory(retained.id, capacity.usage);
+    if (category && capacity.code && capacity.code !== 'AT' && !capacity.code.startsWith(category)) push('info', 'category', `capacities.${index}.code`, `${name} : une capacité « ${retained.label} » relève normalement de ${category === 'R' ? 'R (Assaut, rouge)' : 'N (Manœuvre, noir)'}.`, 'capacites');
     const dc = expectedDc(npc, capacity);
     if (capacity.save && dc !== null && capacity.save.dc !== dc) push('info', 'dc', `capacities.${index}.save.dc`, `${name} : DC ${capacity.save.dc} ; le guide fixe le DC à la caractéristique associée (${dc}).`, 'capacites');
     const balance = capacityBalance(npc, capacity);
