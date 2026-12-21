@@ -84,3 +84,6 @@ PDF traduction/
 web/public/aventures/
 web/bestiaire/aventures/
 web/combat-checks/
+
+# Règles de la Forge empaquetées pour le serveur MCP (généré au build)
+functions/_lib/forge-core.js

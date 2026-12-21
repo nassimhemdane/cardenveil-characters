@@ -155,6 +155,23 @@ Les archives et les images sont intégrées au déploiement. Pour activer le par
 d’Initiative entre ordinateurs, lier une base Cloudflare D1 au projet Pages
 sous le nom `INITIATIVE` puis redéployer. Voir le [guide de partage](../plans/GUIDE_CARDENVEIL_INITIATIVE.md#partager-avec-un-autre-ordinateur).
 
+## Forge et ChatGPT (connecteur MCP)
+
+La Forge expose un serveur MCP pour un connecteur ChatGPT, à l'adresse
+`/api/mcp/<clé Forge>`. La clé est créée dans la Forge (bouton « ChatGPT ») et reste dans le
+navigateur ; la base ne garde que son empreinte SHA-256.
+
+- `functions/_lib/mcp.js` : protocole MCP (HTTP, réponses JSON) et outils : règles de création,
+  PJ et PNJ publiés, `verifier_fiche`, `envoyer_vers_forge`, lecture des fiches envoyées depuis la Forge.
+- `functions/_lib/inbox.js` et `functions/api/forge-inbox.js` : boîte d'envoi dans la base D1
+  `INITIATIVE` (table `forge_inbox`, créée au premier envoi), 7 jours, 50 fiches en attente au plus.
+- `web/atelier-app/src/forge/server/core.js` : les règles de la Forge (validation, « Synchroniser »,
+  règles de tier) ; empaqueté dans `functions/_lib/forge-core.js` par `npm run build:mcp`
+  (lancé au build Cloudflare et avant `npm test`, fichier ignoré par Git).
+
+Une fiche envoyée par ChatGPT s'ouvre par le lien `/forge/#recevoir=<id>` ou depuis la rubrique
+« Reçues de ChatGPT » de la Forge, toujours en brouillon.
+
 ## Fiches HTML A4 imprimables
 
 Le bouton « Fiche A4 / Imprimer » ouvre `print.html?character=<identifiant>`. Cette vue en lecture

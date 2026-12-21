@@ -10,6 +10,10 @@
   let query = $state('');
 
   const creature = $derived(kind === KINDS.CREATURE);
+  const received = $derived(actions.chatgpt().toForge);
+  const inboxError = $derived(actions.chatgpt().error);
+  const sentCount = $derived(actions.chatgpt().toChatgpt.length);
+  const when = time => new Date(time).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' });
   const ofKind = $derived(sortRecords(store.records).filter(record => (record.kind ?? KINDS.CHARACTER) === kind));
   const mine = $derived(ofKind.filter(record => !isExisting(record)));
   const plain = text => String(text ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -61,6 +65,7 @@
       <input bind:this={fileInput} type="file" accept=".json,application/json" multiple hidden onchange={pick} />
       <button type="button" class="button" disabled={loading} onclick={loadExisting}
         title="Charge dans ce navigateur tous les personnages du catalogue et tous les PNJ du bestiaire">{loading ? 'Chargement…' : 'Charger les PJ et PNJ existants'}</button>
+      <button type="button" class="button" onclick={() => actions.openChatGpt()} title="Connecter ChatGPT pour qu'il crée des fiches dans votre Forge">ChatGPT{received.length ? ` (${received.length})` : ''}</button>
       <label class="forge-existing-toggle" title="Décoché : les fiches du site sont en lecture seule (consultation, export, duplication)">
         <input type="checkbox" checked={prefs.editExisting} onchange={event => { prefs.editExisting = event.currentTarget.checked; }} />
         Modifier les PJ et PNJ existants
@@ -72,6 +77,28 @@
     <a href="#/" class="chip" class:active={!creature} aria-current={!creature ? 'page' : undefined}>Personnages <small>{counts[KINDS.CHARACTER]}</small></a>
     <a href="#/creatures" class="chip" class:active={creature} aria-current={creature ? 'page' : undefined}>Créatures <small>{counts[KINDS.CREATURE]}</small></a>
   </nav>
+
+  {#if received.length || inboxError}
+    <section class="forge-register forge-received" aria-labelledby="forge-received">
+      <h2 id="forge-received" class="forge-register-title"><span class="section-label">Reçues de ChatGPT</span><span class="forge-count">{received.length}</span></h2>
+      {#if inboxError}<p class="forge-register-empty" role="alert">Boîte d'envoi indisponible : {inboxError}</p>{/if}
+      <ul class="forge-rows">
+        {#each received as item (item.id)}
+          <li class="forge-row">
+            <div class="forge-row-main">
+              <span class="forge-row-name">{item.name || 'Sans nom'}</span>
+              <p class="forge-row-meta">{item.kind === KINDS.CREATURE ? 'PNJ' : 'Personnage'} · reçu {when(item.created)} · expire {when(item.expires)}</p>
+            </div>
+            <div class="forge-row-actions">
+              <button type="button" class="button primary" onclick={() => actions.receive(item.id)}>Importer en brouillon</button>
+              <button type="button" class="forge-action forge-action-danger" onclick={() => actions.discardReceived(item.id)}>Ignorer</button>
+            </div>
+          </li>
+        {/each}
+      </ul>
+    </section>
+  {/if}
+  {#if sentCount}<p class="forge-register-empty">{sentCount} fiche{sentCount > 1 ? 's' : ''} envoyée{sentCount > 1 ? 's' : ''} à ChatGPT (lisible{sentCount > 1 ? 's' : ''} pendant 7 jours).</p>{/if}
 
   {#if !mine.length && !existing.length}
     <div class="empty-state forge-empty">

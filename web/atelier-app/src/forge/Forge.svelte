@@ -12,6 +12,8 @@
   import CharacterEditor from './ui/CharacterEditor.svelte';
   import CreatureEditor from './ui/CreatureEditor.svelte';
   import ConfirmDialog from './ui/ConfirmDialog.svelte';
+  import ChatGptDialog from './ui/ChatGptDialog.svelte';
+  import * as chatgpt from './store/chatgpt.js';
 
   const siteMenu = menuTemplate.replace('__CURRENT__', '/forge/')
     .replace('href="/forge/"', 'href="/forge/" aria-current="page"');
@@ -30,6 +32,15 @@
   let route = $state(parseRoute(location.hash));
   let notices = $state([]);
   let confirmDialog;
+  let chatgptDialog;
+  // Boîte d'envoi ChatGPT : fiches déposées par ChatGPT (toForge) et envoyées depuis la Forge (toChatgpt).
+  let inbox = $state({ toForge: [], toChatgpt: [], error: '' });
+  async function refreshInbox() {
+    const key = chatgpt.getKey();
+    if (!key) { inbox = { toForge: [], toChatgpt: [], error: '' }; return; }
+    try { inbox = { ...(await chatgpt.pending(key)), error: '' }; }
+    catch (error) { inbox = { ...inbox, error: error.message }; }
+  }
 
   function notify(text, kind = 'info', action = null) {
     const notice = { id: crypto.randomUUID?.() ?? String(Math.random()), text, kind, action };
@@ -50,12 +61,45 @@
       location.hash = editHash(record);
     },
     async importFiles(files) {
-      if (!files?.length) return;
+      if (!files?.length) return null;
       const report = await store.importFiles([...files]);
       const count = report.created.length;
       if (count) notify(count === 1 ? `${nameOf(report.created[0])} importé comme brouillon.` : `${count} fiches importées comme brouillons.`, 'success');
       report.notices.forEach(text => notify(text));
       report.errors.forEach(text => notify(text, 'error'));
+      return report;
+    },
+    chatgpt: () => inbox,
+    openChatGpt: () => chatgptDialog.open(),
+    refreshInbox,
+    /** Importe en brouillon une fiche déposée par ChatGPT, la retire de la boîte, puis l'ouvre. */
+    async receive(id, { open = true } = {}) {
+      let data;
+      try { data = await chatgpt.receive(id); }
+      catch (error) { notify(`Fiche de ChatGPT introuvable : ${error.message}`, 'error'); refreshInbox(); return; }
+      const file = new File([JSON.stringify(data.sheet)], `ChatGPT — ${data.name || 'fiche'}.json`, { type: 'application/json' });
+      const report = await actions.importFiles([file]);
+      if (report?.created.length) {
+        await chatgpt.discard(id).catch(() => {});
+        if (open) location.hash = editHash(report.created[0]);
+      }
+      refreshInbox();
+    },
+    async discardReceived(id) {
+      await chatgpt.discard(id).catch(error => notify(error.message, 'error'));
+      refreshInbox();
+    },
+    /** Dépose la fiche dans la boîte, pour que ChatGPT puisse la lire et la retoucher. */
+    async sendToChatgpt(id) {
+      const key = chatgpt.getKey();
+      if (!key) { notify('Connectez d\'abord ChatGPT : créez votre clé Forge.'); chatgptDialog.open(); return; }
+      const record = store.find(id);
+      if (!record) return;
+      try {
+        await chatgpt.send(key, $state.snapshot(record.sheet), record.kind ?? KINDS.CHARACTER);
+        notify(`${nameOf(record)} est envoyé : demandez à ChatGPT de lire les fiches de la Forge.`, 'success');
+        refreshInbox();
+      } catch (error) { notify(`Envoi impossible : ${error.message}`, 'error'); }
     },
     editable: record => isEditable(record, prefs.editExisting),
     /** Charge tous les PJ du catalogue et tous les PNJ du bestiaire publiés sur le site. */
@@ -115,9 +159,25 @@
     },
   };
 
+  // Lien donné par ChatGPT : /forge/#recevoir=<id>.
+  async function receiveFromHash() {
+    const match = chatgpt.RECEIVE_PATTERN.exec(location.hash);
+    if (!match) return false;
+    history.replaceState(null, '', '#/');
+    route = parseRoute('#/');
+    await actions.receive(match[1]);
+    return true;
+  }
+
   onMount(() => {
-    store.load();
-    const onHash = () => { store.flush(); route = parseRoute(location.hash); window.scrollTo(0, 0); };
+    store.load().then(receiveFromHash);
+    refreshInbox();
+    const onHash = () => {
+      if (chatgpt.RECEIVE_PATTERN.test(location.hash)) { receiveFromHash(); return; }
+      store.flush(); route = parseRoute(location.hash); window.scrollTo(0, 0);
+    };
+    const onFocus = () => refreshInbox();
+    addEventListener('focus', onFocus);
     const flush = () => store.flush();
     const beforeUnload = event => { if (store.saveState === 'pending' || store.saveState === 'saving') { store.flush(); event.preventDefault(); } };
     addEventListener('hashchange', onHash);
@@ -125,6 +185,7 @@
     addEventListener('beforeunload', beforeUnload);
     document.addEventListener('visibilitychange', flush);
     return () => {
+      removeEventListener('focus', onFocus);
       removeEventListener('hashchange', onHash);
       removeEventListener('pagehide', flush);
       removeEventListener('beforeunload', beforeUnload);
@@ -160,3 +221,4 @@
 </div>
 
 <ConfirmDialog bind:this={confirmDialog} />
+<ChatGptDialog bind:this={chatgptDialog} confirm={options => confirmDialog.ask(options)} {notify} onkey={refreshInbox} />

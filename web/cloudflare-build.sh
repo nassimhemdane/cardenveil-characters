@@ -10,6 +10,6 @@ python web/publication.py prepare
 python web/metadata.py init
 python web/metadata.py validate
 python web/build.py
-(cd web/atelier-app && npm ci && npm run build)
+(cd web/atelier-app && npm ci && npm run build && npm run build:mcp)
 (cd web/initiative-app && npm ci && npm test && npm run build:cardenveil)
 python web/publication.py finalize

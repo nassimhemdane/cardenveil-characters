@@ -546,3 +546,11 @@ dialog.forge-import { width: min(680px, calc(100vw - 32px)); }
 .forge-existing-toggle input { width: 16px; height: 16px; margin: 0; }
 .forge-existing-search { display: block; margin: 8px 0 12px; }
 .forge-existing-search input { width: min(360px, 100%); padding: 6px 10px; font: inherit; border: 1px solid var(--line, #c9c2b3); border-radius: 4px; background: var(--paper, #fff); color: inherit; }
+
+/* Connexion ChatGPT. */
+dialog.forge-chatgpt { max-width: min(620px, calc(100vw - 32px)); }
+.forge-chatgpt-url { display: grid; gap: 4px; font-size: 13px; color: #50564f; }
+.forge-chatgpt-url input { width: 100%; box-sizing: border-box; padding: 7px 9px; font: 13px/1.3 ui-monospace, monospace; border: 1px solid #c9c2b3; border-radius: 4px; background: #f7f5f0; }
+.forge-chatgpt-steps { margin: 0; padding-left: 20px; display: grid; gap: 6px; line-height: 1.45; color: #30382f; }
+.forge-chatgpt-note { font-size: 13px; }
+.forge-received { border-left: 3px solid #30382f; padding-left: 12px; }
