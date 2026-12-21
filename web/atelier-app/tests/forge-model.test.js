@@ -150,3 +150,22 @@ test('dépôt mémoire : interface complète', async () => {
   await repository.remove(record.id);
   assert.equal(await repository.get(record.id), null);
 });
+
+test('fiches du site : lecture seule tant que la modification n’est pas autorisée', () => {
+  const site = records.newRecord(createSheet(), { origin: { type: 'site', key: 'character:x' } });
+  const mine = records.newRecord(createSheet());
+  assert.equal(records.isExisting(site), true);
+  assert.equal(records.isEditable(site, false), false);
+  assert.equal(records.isEditable(site, true), true);
+  assert.equal(records.isEditable(mine, false), true);
+  assert.equal(records.isEditable(records.validate(site), true), false);
+});
+
+test('tous les PJ publiés du catalogue sont chargeables dans la Forge', () => {
+  const url = new URL('../../public/data/characters.json', import.meta.url);
+  let text;
+  try { text = readFileSync(url, 'utf8'); } catch { return; } // site pas encore construit
+  const { sheets, errors } = parseImport(text, 'characters.json');
+  assert.deepEqual(errors, []);
+  assert.equal(sheets.length, JSON.parse(text).length);
+});

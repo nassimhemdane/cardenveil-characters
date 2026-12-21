@@ -1,7 +1,7 @@
 // État central de la Forge : la liste des enregistrements et les commandes qui les modifient.
 // Les composants lisent cet état et appellent ces commandes ; ils ne touchent jamais au dépôt.
 import * as records from '../model/records.js';
-import { importFile } from '../model/io.js';
+import { importFile, parseImport } from '../model/io.js';
 
 const SAVE_DELAY = 500;
 
@@ -14,10 +14,11 @@ function setPath(target, path, value) {
 
 /**
  * @param repository dépôt (voir repository.js)
+ * @param options.editExisting() vrai si les fiches chargées depuis le site sont modifiables
  * @param options.normalize(sheet) appliqué en place après chaque modification d'un brouillon
  *        (ex. réécrire les bonus de compétence) ; le store ne connaît aucune règle de jeu.
  */
-export function createForgeStore(repository, { normalize = () => {} } = {}) {
+export function createForgeStore(repository, { normalize = () => {}, editExisting = () => false } = {}) {
   const normalizeRecord = record => normalize(record.sheet, record.kind ?? 'character');
   let list = $state([]);
   let ready = $state(false);
@@ -67,7 +68,7 @@ export function createForgeStore(repository, { normalize = () => {} } = {}) {
   /** Plusieurs champs en une seule modification (ex. appliquer tous les calculs). */
   function updateMany(id, changes) {
     const current = find(id);
-    if (!current || current.status !== records.STATUS.DRAFT || current.readOnly || !changes.length) return;
+    if (!records.isEditable(current, editExisting()) || !changes.length) return;
     const next = records.editSheet($state.snapshot(current), sheet => { changes.forEach(({ path, value }) => setPath(sheet, path, value)); normalize(sheet, current.kind ?? 'character'); });
     replace(next);
     schedule(next);
@@ -118,7 +119,7 @@ export function createForgeStore(repository, { normalize = () => {} } = {}) {
     /** Remplace toute la fiche d'un brouillon (import fusionné, annulation d'import). */
     setSheet(id, nextSheet) {
       const current = find(id);
-      if (!current || current.status !== records.STATUS.DRAFT || current.readOnly) return;
+      if (!records.isEditable(current, editExisting())) return;
       const next = records.editSheet($state.snapshot(current), sheet => {
         for (const key of Object.keys(sheet)) delete sheet[key];
         Object.assign(sheet, JSON.parse(JSON.stringify(nextSheet)));
@@ -130,7 +131,7 @@ export function createForgeStore(repository, { normalize = () => {} } = {}) {
 
     async rename(id, name) {
       const current = find(id);
-      if (current) await persistNow(records.rename($state.snapshot(current), name));
+      if (records.isEditable(current, editExisting())) await persistNow(records.rename($state.snapshot(current), name));
     },
     async validate(id) {
       const current = find(id);
@@ -148,6 +149,32 @@ export function createForgeStore(repository, { normalize = () => {} } = {}) {
       pending.delete(id);
       await repository.remove(id);
       list = list.filter(record => record.id !== id);
+    },
+
+    /**
+     * Charge les PJ du catalogue et les PNJ du bestiaire publiés sur le site.
+     * Une fiche déjà chargée n'est jamais écrasée : les modifications locales sont conservées.
+     * @param sources [{ url, kind }] ; fetchText(url) retourne le texte JSON.
+     */
+    async loadExisting(sources, fetchText) {
+      const report = { created: 0, skipped: 0, errors: [] };
+      const known = new Set(list.filter(records.isExisting).map(record => record.origin.key));
+      const batch = [];
+      for (const { url, kind } of sources) {
+        let parsed;
+        try { parsed = parseImport(await fetchText(url), url); } catch (error) { report.errors.push(`${url} : ${error.message}`); continue; }
+        report.errors.push(...parsed.errors);
+        for (const { sheet } of parsed.sheets) {
+          const key = `${kind}:${sheet.id}`;
+          if (known.has(key)) { report.skipped += 1; continue; }
+          known.add(key);
+          batch.push(records.newRecord(sheet, { origin: { type: 'site', key, url }, kind }));
+        }
+      }
+      for (const record of batch) { replace(record); pending.set(record.id, record); }
+      await flush();
+      report.created = batch.length;
+      return report;
     },
 
     /** Importe des fichiers ; chaque fiche valide devient un nouveau brouillon. */

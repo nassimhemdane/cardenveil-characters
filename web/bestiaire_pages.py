@@ -825,8 +825,10 @@ def write_bestiary(public: Path, source: Path, images: Path, notes: Path | None 
     shutil.rmtree(data_dir, ignore_errors=True)
     original_dir.mkdir(parents=True)
     entries = []
+    natives = []
     for npc, entry, original in items:
         native = original if original.get("templateId") == "cardenveil-npc" else npc
+        natives.append(native)
         (data_dir / f"{npc['id']}.json").write_text(json.dumps(native, ensure_ascii=False, indent=1), encoding="utf-8")
         if native is npc:
             (original_dir / f"{npc['id']}.json").write_text(json.dumps(original, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -836,6 +838,8 @@ def write_bestiary(public: Path, source: Path, images: Path, notes: Path | None 
         page.write_text(shell(npc["identity"]["nom"], description, detail_body(npc, entry), entry, body_class="bestiaire-detail"), encoding="utf-8")
         entries.append(entry)
     (data_dir / "index.json").write_text(json.dumps(entries, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # Toutes les fiches natives en un seul fichier : la Forge les charge en une requête.
+    (data_dir / "all.json").write_text(json.dumps(natives, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (data_dir / "ATTRIBUTION.txt").write_text(ATTRIBUTION + "\n", encoding="utf-8")
     (public / "bestiaire" / "index.html").write_text(
         shell("Bestiaire", f"{len(entries)} créatures et composants de rencontre Cardenveil, à ajouter dans Initiative.",

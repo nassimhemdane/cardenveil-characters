@@ -27,6 +27,21 @@ const origin = process.argv[2] || "http://127.0.0.1:8765";
     await edit.click();
     await expect(field("PV actuels")).toBeVisible();
     await sheet.screenshot({ path: "../../.codex-runtime/instance.png" });
+    // Identité de l'instance : nom, initiative, rôle et visibilité.
+    await field("Nom").fill("Choufleur l'Ancien");
+    await field("Nom").press("Enter");
+    await expect(rows.first()).toContainText("Choufleur l'Ancien");
+    await field("Initiative").fill("23");
+    await field("Initiative").press("Enter");
+    await expect(rows.first()).toContainText("23");
+    await field("Rôle").selectOption("allie");
+    await expect(field("Rôle")).toHaveValue("allie");
+    await sheet.locator(".cv-instance").getByText("Masqué aux joueurs").click();
+    await expect(
+      sheet.locator(".cv-instance .cv-instance-check input")
+    ).toBeChecked();
+    await sheet.locator(".cv-instance").getByText("Masqué aux joueurs").click();
+    await field("Rôle").selectOption("ennemi");
     await field("PV actuels").fill("117");
     await expect(rows.first()).toContainText("117/");
     await field("PV max").fill("222");

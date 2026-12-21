@@ -1,13 +1,14 @@
 <script>
   import { tick } from 'svelte';
-  import { KINDS, STATUS, summarize } from '../model/records.js';
+  import { KINDS, STATUS, isExisting, summarize } from '../model/records.js';
   import { TIER_RULES } from '../model/npc.js';
   import { STATUS_LABELS, formatDate } from './format.js';
   import Portrait from './Portrait.svelte';
 
-  let { record, actions } = $props();
+  let { record, actions, editable = record.status === STATUS.DRAFT } = $props();
   const summary = $derived(summarize(record));
   const isDraft = $derived(record.status === STATUS.DRAFT);
+  const locked = $derived(isExisting(record) && isDraft && !editable);
   const creature = $derived(record.kind === KINDS.CREATURE);
   const href = $derived(`#/${creature ? 'c' : 'p'}/${encodeURIComponent(record.id)}`);
   const facts = $derived(creature ? [
@@ -57,20 +58,23 @@
     {/if}
     {#if facts.length}<p class="forge-row-facts">{facts.join(' · ')}</p>{/if}
     <p class="forge-row-meta">
+      {#if isExisting(record)}<span class="forge-status" data-status="site">Site</span>{/if}
       <span class="forge-status" data-status={record.status}>{STATUS_LABELS[record.status]}</span>
       {#if isDraft}Modifié {formatDate(record.updatedAt)}{:else}Validé {formatDate(record.validatedAt)}{/if}
     </p>
   </div>
   <div class="forge-row-actions">
-    <a class="button" {href}>{isDraft ? 'Modifier' : 'Consulter'}</a>
-    {#if isDraft}
+    <a class="button" {href}>{editable ? 'Modifier' : 'Consulter'}</a>
+    {#if editable}
       <button type="button" class="forge-action" onclick={startRename}>Renommer</button>
     {/if}
     <button type="button" class="forge-action" onclick={() => actions.duplicate(record.id)}>Dupliquer</button>
     <button type="button" class="forge-action" onclick={() => actions.exportSheet(record.id)}>Exporter</button>
-    {#if isDraft}
+    {#if editable}
       <button type="button" class="forge-action" onclick={() => actions.validate(record.id)}>Valider</button>
       <button type="button" class="forge-action forge-action-danger" onclick={() => actions.remove(record.id)}>Supprimer</button>
+    {:else if locked}
+      <button type="button" class="forge-action forge-action-danger" onclick={() => actions.remove(record.id)} title="Retire la copie locale ; la fiche du site n'est pas touchée">Retirer</button>
     {:else}
       <button type="button" class="forge-action" onclick={() => actions.reopen(record.id)}>Repasser en brouillon</button>
     {/if}

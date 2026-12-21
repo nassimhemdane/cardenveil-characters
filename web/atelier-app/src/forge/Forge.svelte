@@ -5,7 +5,8 @@
   import { createForgeStore } from './store/forgeStore.svelte.js';
   import { createIndexedDbRepository, createMemoryRepository } from './store/repository.js';
   import { downloadSheet } from './model/io.js';
-  import { KINDS } from './model/records.js';
+  import { KINDS, isEditable } from './model/records.js';
+  import { prefs } from './store/prefs.svelte.js';
   import { normalizeSheet } from './rules/sync.js';
   import CharacterList from './ui/CharacterList.svelte';
   import CharacterEditor from './ui/CharacterEditor.svelte';
@@ -17,7 +18,8 @@
 
   const repository = 'indexedDB' in globalThis ? createIndexedDbRepository() : createMemoryRepository();
   // Après chaque modification : bonus de compétence et emplacements (personnage), cohérence (créature).
-  const store = createForgeStore(repository, { normalize: normalizeSheet });
+  // Les fiches chargées depuis le site restent en lecture seule tant que l'option n'est pas cochée.
+  const store = createForgeStore(repository, { normalize: normalizeSheet, editExisting: () => prefs.editExisting });
 
   // Routes : #/ personnages · #/creatures créatures · #/p/<id> éditeur de personnage · #/c/<id> éditeur de créature.
   const parseRoute = hash => {
@@ -54,6 +56,24 @@
       if (count) notify(count === 1 ? `${nameOf(report.created[0])} importé comme brouillon.` : `${count} fiches importées comme brouillons.`, 'success');
       report.notices.forEach(text => notify(text));
       report.errors.forEach(text => notify(text, 'error'));
+    },
+    editable: record => isEditable(record, prefs.editExisting),
+    /** Charge tous les PJ du catalogue et tous les PNJ du bestiaire publiés sur le site. */
+    async loadExisting() {
+      const fetchText = async url => {
+        const response = await fetch(url, { cache: 'no-cache' });
+        if (!response.ok) throw new Error(`réponse ${response.status}`);
+        return response.text();
+      };
+      const report = await store.loadExisting([
+        { url: '/data/characters.json', kind: KINDS.CHARACTER },
+        { url: '/data/bestiaire/all.json', kind: KINDS.CREATURE },
+      ], fetchText);
+      const parts = [];
+      if (report.created) parts.push(`${report.created} fiche${report.created > 1 ? 's' : ''} chargée${report.created > 1 ? 's' : ''}`);
+      if (report.skipped) parts.push(`${report.skipped} déjà présente${report.skipped > 1 ? 's' : ''}, conservée${report.skipped > 1 ? 's' : ''} telle${report.skipped > 1 ? 's' : ''} quelle${report.skipped > 1 ? 's' : ''}`);
+      notify(parts.length ? `Fiches du site : ${parts.join(' ; ')}.` : 'Aucune fiche trouvée sur le site.', report.created ? 'success' : 'info');
+      if (report.errors.length) notify(`${report.errors.length} fiche${report.errors.length > 1 ? 's' : ''} non chargée${report.errors.length > 1 ? 's' : ''} : ${report.errors.slice(0, 3).map(text => text.split('\n')[0]).join(' · ')}${report.errors.length > 3 ? '…' : ''}`, 'error');
     },
     exportSheet(id) {
       const record = store.find(id);

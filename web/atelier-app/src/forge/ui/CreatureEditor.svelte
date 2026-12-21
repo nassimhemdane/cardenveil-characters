@@ -1,6 +1,6 @@
 <script>
   import { onMount } from 'svelte';
-  import { STATUS } from '../model/records.js';
+  import { STATUS, isExisting } from '../model/records.js';
   import { NPC_SCHEMA, TIER_RULES } from '../model/npc.js';
   import { npcChecklist, npcDiagnostics, npcPending } from '../rules/npc.js';
   import { importFile } from '../model/io.js';
@@ -23,7 +23,8 @@
 
   const record = $derived(store.find(id));
   const npc = $derived(record?.sheet);
-  const isDraft = $derived(record?.status === STATUS.DRAFT && !record?.readOnly);
+  const isDraft = $derived(actions.editable(record));
+  const locked = $derived(isExisting(record) && record?.status === STATUS.DRAFT && !isDraft);
   const name = $derived(npc?.identity?.nom?.trim() ?? '');
   const tier = $derived(TIER_RULES[npc?.identity?.tier]);
   const facts = $derived([tier ? `T${npc.identity.tier} ${tier.name}` : '', npc?.identity?.typeCreature ?? ''].filter(Boolean));
@@ -145,7 +146,7 @@
         {#if isDraft}
           <button type="button" class="forge-action forge-action-danger" onclick={() => actions.remove(id)}>Supprimer</button>
           <button type="button" class="button primary" onclick={() => actions.validate(id)}>Valider</button>
-        {:else if !record.readOnly}
+        {:else if !record.readOnly && !locked}
           <button type="button" class="button" onclick={() => actions.reopen(id)}>Repasser en brouillon</button>
         {/if}
       </div>
@@ -153,6 +154,8 @@
 
     {#if record.readOnly}
       <p class="forge-banner" role="note">Cette créature a été enregistrée par une version plus récente de la Forge : affichage en lecture seule.</p>
+    {:else if locked}
+      <p class="forge-banner" role="note">Cette créature vient du site : lecture seule. Cochez « Modifier les PJ et PNJ existants » dans la liste pour la modifier, ou dupliquez-la.</p>
     {:else if !isDraft}
       <p class="forge-banner" role="note">Créature validée {formatDate(record.validatedAt)}. Repassez-la en brouillon pour la modifier, ou dupliquez-la.</p>
     {/if}

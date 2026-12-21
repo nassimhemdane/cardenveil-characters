@@ -192,6 +192,11 @@ body#tracker .cv-instance-grid label{display:flex;flex-direction:column;min-widt
 body#tracker .cv-instance-grid input{box-sizing:border-box;width:100%;min-width:0;height:32px;padding:3px 5px;background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:5px;font-family:inherit;font-weight:600;font-size:16px;font-variant-numeric:tabular-nums}
 body#tracker .cv-instance-grid input:focus{outline:2px solid var(--agilite);outline-offset:0;background:var(--surface)}
 body#tracker .cv-instance-grid input:invalid{border-color:var(--force)}
+body#tracker .cv-instance-grid.cv-identity{grid-template-columns:2fr 1fr 1fr}
+body#tracker .cv-instance-grid .cv-instance-name{grid-column:1/-1}
+body#tracker .cv-instance-grid select{box-sizing:border-box;width:100%;height:32px;padding:3px 5px;background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:5px;font:inherit;font-weight:600}
+body#tracker .cv-instance-grid .cv-instance-check{flex-direction:row;align-items:center;align-self:end;height:32px;gap:6px}
+body#tracker .cv-instance-grid .cv-instance-check input{width:16px;height:16px}
 body#tracker .cv-vitals input{height:38px;font-size:19px;background:var(--surface)}
 body#tracker .cv-vitals label:first-child input{color:var(--agilite);border-color:var(--agilite)}
 body#tracker .cv-attributes label:nth-child(1){color:var(--force)}

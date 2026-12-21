@@ -200,6 +200,45 @@ export function InstanceEditor({
   const creature = useSubscription(actor.StatBlock).Cardenveil;
   const hp = useSubscription(actor.CurrentHP);
   const temp = useSubscription(actor.TemporaryHP);
+  const alias = useSubscription(actor.Alias);
+  const baseName = useSubscription(actor.StatBlock).Name;
+  const initiative = useSubscription(actor.Initiative);
+  const role = useSubscription(actor.CardenveilRole);
+  const hidden = useSubscription(actor.Hidden);
+  const [nameDraft, setNameDraft] = React.useState<string>();
+  const [initiativeDraft, setInitiativeDraft] = React.useState<string>();
+  // Identity edits are undoable from the event log, like the numbers below.
+  const logged = (label: string, change: () => void) => {
+    const restore = actor.Encounter.checkpoint();
+    change();
+    tracker.EventLog.AddEvent(actor.DisplayName() + " · " + label, restore);
+  };
+  const commitName = (text: string) => {
+    setNameDraft(undefined);
+    const next = text.trim() === baseName ? "" : text.trim();
+    if (next !== alias) logged("Nom", () => actor.Alias(next));
+  };
+  const commitInitiative = (text: string) => {
+    setInitiativeDraft(undefined);
+    const value = Number(text);
+    if (!text.trim() || !Number.isFinite(value) || value === initiative)
+      return;
+    logged("Initiative", () => {
+      actor.Initiative(value);
+      actor.Encounter.SortByInitiative(true);
+    });
+  };
+  const blurOnEnter = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    event.stopPropagation();
+    if (event.key === "Enter") {
+      event.preventDefault();
+      event.currentTarget.blur();
+    }
+    if (event.key === "Escape") {
+      setNameDraft(undefined);
+      setInitiativeDraft(undefined);
+    }
+  };
   const [api, setApi] = React.useState(window.CardenveilAtelier);
   React.useEffect(() => {
     if (!api && creature.sourceCharacter)
@@ -299,6 +338,60 @@ export function InstanceEditor({
   }
   return (
     <section className="cv-instance" aria-label="Édition en combat">
+      <div className="cv-instance-grid cv-identity">
+        <label className="cv-instance-name">
+          Nom
+          <input
+            type="text"
+            aria-label="Nom"
+            placeholder={baseName}
+            value={nameDraft ?? (alias || baseName)}
+            onFocus={e => e.target.select()}
+            onChange={e => setNameDraft(e.currentTarget.value)}
+            onBlur={e => commitName(e.currentTarget.value)}
+            onKeyDown={blurOnEnter}
+          />
+        </label>
+        <label>
+          Initiative
+          <input
+            type="number"
+            aria-label="Initiative"
+            value={initiativeDraft ?? initiative}
+            onFocus={e => e.target.select()}
+            onChange={e => setInitiativeDraft(e.currentTarget.value)}
+            onBlur={e => commitInitiative(e.currentTarget.value)}
+            onKeyDown={blurOnEnter}
+          />
+        </label>
+        <label>
+          Rôle
+          <select
+            aria-label="Rôle"
+            value={role}
+            onChange={e => {
+              const value = e.currentTarget.value as typeof role;
+              logged("Rôle", () => actor.CardenveilRole(value));
+            }}
+          >
+            <option value="pj">PJ</option>
+            <option value="allie">Allié</option>
+            <option value="ennemi">Ennemi</option>
+            <option value="renfort">Renfort</option>
+          </select>
+        </label>
+        <label className="cv-instance-check">
+          <input
+            type="checkbox"
+            checked={hidden}
+            onChange={e => {
+              const value = e.currentTarget.checked;
+              logged(value ? "Masqué" : "Visible", () => actor.Hidden(value));
+            }}
+          />
+          Masqué aux joueurs
+        </label>
+      </div>
       <div className="cv-instance-grid cv-vitals">
         {input("current", "PV actuels")}
         {input("maximum", "PV max", 1)}

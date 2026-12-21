@@ -68,6 +68,13 @@ export function duplicate(record, { now = new Date().toISOString(), random = Mat
   return newRecord(sheet, { now, random, origin: { type: 'duplicate', from: record.id }, kind: record.kind ?? KINDS.CHARACTER });
 }
 
+/** Fiche chargée depuis le site (personnage du catalogue ou PNJ du bestiaire). */
+export const isExisting = record => record?.origin?.type === 'site';
+
+/** Modifiable : brouillon, pas en lecture seule, et fiche du site seulement si l'option est cochée. */
+export const isEditable = (record, editExisting = false) =>
+  record?.status === STATUS.DRAFT && !record?.readOnly && (!isExisting(record) || editExisting);
+
 const filled = value => value !== undefined && value !== null && String(value).trim() !== '';
 
 /** Résumé pour la liste : seules les informations réellement renseignées sont retournées. */

@@ -539,3 +539,10 @@ dialog.forge-import { width: min(680px, calc(100vw - 32px)); }
   .forge-summary-values { grid-template-columns: repeat(2, 1fr); }
   .forge-notices { right: 10px; left: 10px; bottom: 10px; width: auto; }
 }
+
+/* Fiches chargées depuis le site (PJ du catalogue, PNJ du bestiaire). */
+.forge-status[data-status="site"] { border: 1px solid currentColor; background: transparent; margin-right: 4px; }
+.forge-existing-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; cursor: pointer; }
+.forge-existing-toggle input { width: 16px; height: 16px; margin: 0; }
+.forge-existing-search { display: block; margin: 8px 0 12px; }
+.forge-existing-search input { width: min(360px, 100%); padding: 6px 10px; font: inherit; border: 1px solid var(--line, #c9c2b3); border-radius: 4px; background: var(--paper, #fff); color: inherit; }

@@ -1,6 +1,6 @@
 <script>
   import { onMount } from 'svelte';
-  import { MODES, STATUS } from '../model/records.js';
+  import { MODES, STATUS, isExisting } from '../model/records.js';
   import { SECTIONS } from '../reference/index.js';
   import { checklist } from '../rules/summary.js';
   import { synchronization } from '../rules/sync.js';
@@ -26,7 +26,8 @@
   const record = $derived(store.find(id));
   const sheet = $derived(record?.sheet);
   const mode = $derived(record?.mode ?? 'aventure');
-  const isDraft = $derived(record?.status === STATUS.DRAFT && !record?.readOnly);
+  const isDraft = $derived(actions.editable(record));
+  const locked = $derived(isExisting(record) && record?.status === STATUS.DRAFT && !isDraft);
   const name = $derived(sheet?.identity?.nom?.trim() ?? '');
   const facts = $derived([sheet?.identity?.race, String(sheet?.identity?.niveau ?? '').trim() ? `Niveau ${sheet.identity.niveau}` : ''].filter(value => String(value ?? '').trim()));
 
@@ -148,7 +149,7 @@
         {#if isDraft}
           <button type="button" class="forge-action forge-action-danger" onclick={() => actions.remove(id)}>Supprimer</button>
           <button type="button" class="button primary" onclick={() => actions.validate(id)}>Valider</button>
-        {:else if !record.readOnly}
+        {:else if !record.readOnly && !locked}
           <button type="button" class="button" onclick={() => actions.reopen(id)}>Repasser en brouillon</button>
         {/if}
       </div>
@@ -156,6 +157,8 @@
 
     {#if record.readOnly}
       <p class="forge-banner" role="note">Ce personnage a été enregistré par une version plus récente de la Forge : il est affiché en lecture seule.</p>
+    {:else if locked}
+      <p class="forge-banner" role="note">Ce personnage vient du site : lecture seule. Cochez « Modifier les PJ et PNJ existants » dans la liste pour la modifier, ou dupliquez-la.</p>
     {:else if !isDraft}
       <p class="forge-banner" role="note">Personnage validé {formatDate(record.validatedAt)}. La fiche est en lecture seule : repassez-la en brouillon pour la modifier, ou dupliquez-la pour en faire une variante.</p>
     {/if}

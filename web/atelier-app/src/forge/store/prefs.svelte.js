@@ -1,4 +1,4 @@
-// Préférences d'affichage de la Forge (ce navigateur) : mode tutoriel.
+// Préférences de la Forge (ce navigateur) : mode tutoriel, modification des fiches du site.
 const KEY = 'forge:prefs';
 
 function load() {
@@ -14,4 +14,7 @@ function save() {
 export const prefs = {
   get tutorial() { return state.tutorial; },
   set tutorial(value) { state.tutorial = Boolean(value); save(); },
+  /** Autorise la modification des PJ et PNJ chargés depuis le site (décoché : lecture seule). */
+  get editExisting() { return Boolean(state.editExisting); },
+  set editExisting(value) { state.editExisting = Boolean(value); save(); },
 };

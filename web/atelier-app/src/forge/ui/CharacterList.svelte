@@ -1,13 +1,25 @@
 <script>
-  import { KINDS, STATUS, sortRecords } from '../model/records.js';
+  import { KINDS, STATUS, isExisting, sortRecords } from '../model/records.js';
+  import { prefs } from '../store/prefs.svelte.js';
   import CharacterRow from './CharacterRow.svelte';
 
   let { store, actions, kind = KINDS.CHARACTER } = $props();
   let fileInput = $state();
   let dragging = $state(false);
+  let loading = $state(false);
+  let query = $state('');
 
   const creature = $derived(kind === KINDS.CREATURE);
-  const mine = $derived(sortRecords(store.records).filter(record => (record.kind ?? KINDS.CHARACTER) === kind));
+  const ofKind = $derived(sortRecords(store.records).filter(record => (record.kind ?? KINDS.CHARACTER) === kind));
+  const mine = $derived(ofKind.filter(record => !isExisting(record)));
+  const plain = text => String(text ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const existing = $derived(ofKind.filter(isExisting)
+    .sort((a, b) => plain(a.sheet.identity?.nom).localeCompare(plain(b.sheet.identity?.nom))));
+  const shown = $derived(query.trim() ? existing.filter(record => plain(record.sheet.identity?.nom).includes(plain(query.trim()))) : existing);
+  async function loadExisting() {
+    loading = true;
+    try { await actions.loadExisting(); } finally { loading = false; }
+  }
   const drafts = $derived(mine.filter(record => record.status === STATUS.DRAFT));
   const validated = $derived(mine.filter(record => record.status === STATUS.VALIDATED));
   const counts = $derived({
@@ -47,6 +59,12 @@
       <button type="button" class="button primary" onclick={() => actions.create(kind)}>{creature ? 'Nouvelle créature' : 'Nouveau personnage'}</button>
       <button type="button" class="button" onclick={() => fileInput.click()}>Importer un JSON</button>
       <input bind:this={fileInput} type="file" accept=".json,application/json" multiple hidden onchange={pick} />
+      <button type="button" class="button" disabled={loading} onclick={loadExisting}
+        title="Charge dans ce navigateur tous les personnages du catalogue et tous les PNJ du bestiaire">{loading ? 'Chargement…' : 'Charger les PJ et PNJ existants'}</button>
+      <label class="forge-existing-toggle" title="Décoché : les fiches du site sont en lecture seule (consultation, export, duplication)">
+        <input type="checkbox" checked={prefs.editExisting} onchange={event => { prefs.editExisting = event.currentTarget.checked; }} />
+        Modifier les PJ et PNJ existants
+      </label>
     </div>
   </header>
 
@@ -55,7 +73,7 @@
     <a href="#/creatures" class="chip" class:active={creature} aria-current={creature ? 'page' : undefined}>Créatures <small>{counts[KINDS.CREATURE]}</small></a>
   </nav>
 
-  {#if !mine.length}
+  {#if !mine.length && !existing.length}
     <div class="empty-state forge-empty">
       <p class="forge-empty-title">{creature ? 'Aucune créature pour l\'instant.' : 'Aucun personnage pour l\'instant.'}</p>
       <p>{creature ? 'Commencez une fiche vierge ou importez une créature du bestiaire (JSON cardenveil-npc).' : 'Commencez une fiche vierge ou importez une fiche existante (.rpsheet.json).'} Vous pouvez aussi déposer le fichier sur cette page.</p>
@@ -68,14 +86,25 @@
     <section class="forge-register" aria-labelledby="forge-drafts">
       <h2 id="forge-drafts" class="forge-register-title"><span class="section-label">Brouillons</span><span class="forge-count">{drafts.length}</span></h2>
       {#if drafts.length}
-        <ul class="forge-rows">{#each drafts as record (record.id)}<CharacterRow {record} {actions} />{/each}</ul>
+        <ul class="forge-rows">{#each drafts as record (record.id)}<CharacterRow {record} {actions} editable={actions.editable(record)} />{/each}</ul>
       {:else}<p class="forge-register-empty">Aucun brouillon en cours.</p>{/if}
     </section>
     <section class="forge-register" aria-labelledby="forge-validated">
       <h2 id="forge-validated" class="forge-register-title"><span class="section-label">Validés</span><span class="forge-count">{validated.length}</span></h2>
       {#if validated.length}
-        <ul class="forge-rows">{#each validated as record (record.id)}<CharacterRow {record} {actions} />{/each}</ul>
+        <ul class="forge-rows">{#each validated as record (record.id)}<CharacterRow {record} {actions} editable={actions.editable(record)} />{/each}</ul>
       {:else}<p class="forge-register-empty">Aucune fiche validée. Un brouillon devient validé lorsque vous le décidez.</p>{/if}
+    </section>
+  {/if}
+
+  {#if existing.length}
+    <section class="forge-register" aria-labelledby="forge-existing">
+      <h2 id="forge-existing" class="forge-register-title"><span class="section-label">{creature ? 'PNJ du bestiaire' : 'PJ du catalogue'}</span><span class="forge-count">{existing.length}</span></h2>
+      <p class="forge-register-empty">{prefs.editExisting ? 'Modification autorisée : vos changements restent dans ce navigateur, la version du site n\'est pas touchée.' : 'Lecture seule. Cochez « Modifier les PJ et PNJ existants » pour les modifier, ou dupliquez une fiche.'}</p>
+      <label class="forge-existing-search"><span class="visually-hidden">Rechercher</span><input type="search" bind:value={query} placeholder="Rechercher par nom" /></label>
+      {#if shown.length}
+        <ul class="forge-rows">{#each shown as record (record.id)}<CharacterRow {record} {actions} editable={actions.editable(record)} />{/each}</ul>
+      {:else}<p class="forge-register-empty">Aucune fiche ne correspond.</p>{/if}
     </section>
   {/if}
 

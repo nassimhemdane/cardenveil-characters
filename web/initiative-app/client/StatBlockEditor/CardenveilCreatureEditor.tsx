@@ -23,15 +23,34 @@ const defaultAbility = (index: number): CardenveilAbility => ({
   roll: { missThreshold: 1, criticalThreshold: 20, exploding: false }
 });
 
+// Compression automatique : réduit à 512 px de côté, puis baisse la qualité jusqu'à ~250 Ko.
+async function compressPortrait(file: File): Promise<string> {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, 512 / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+  canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+  canvas.getContext("2d")?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close?.();
+  const encode = (quality: number) => {
+    const webp = canvas.toDataURL("image/webp", quality);
+    return webp.startsWith("data:image/webp") ? webp : canvas.toDataURL("image/jpeg", quality);
+  };
+  let best = encode(0.86);
+  for (const quality of [0.78, 0.7, 0.6, 0.5]) {
+    if (best.length * 0.75 <= 250 * 1024) break;
+    best = encode(quality);
+  }
+  return best;
+}
+
 function PortraitDropField({ api }: { api: FormikProps<any> }) {
-  const setFile = (file?: File) => {
+  const setFile = async (file?: File) => {
     if (!file || !file.type.startsWith("image/")) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      api.setFieldValue("ImageURL", String(reader.result || ""));
-      api.setFieldValue("Cardenveil.identity.portrait", String(reader.result || ""));
-    };
-    reader.readAsDataURL(file);
+    const image = await compressPortrait(file).catch(() => "");
+    if (!image) return;
+    api.setFieldValue("ImageURL", image);
+    api.setFieldValue("Cardenveil.identity.portrait", image);
   };
   return <div className="c-cardenveil-editor__portrait" tabIndex={0}
     onDragOver={event => event.preventDefault()}
