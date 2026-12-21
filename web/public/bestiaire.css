@@ -110,3 +110,6 @@ body.bestiaire-catalogue,body.bestiaire-detail{padding-bottom:120px}
 .npc-mark.code-r b{background:#b42332}
 
 .bestiaire-main img[data-portrait][src^="/bestiaire-assets/ng/"]{object-fit:contain;object-position:center;background:white;padding:12px;box-sizing:border-box}
+
+/* Créatures de la Forge (ce navigateur). */
+.chip-forge { background: #30382f; color: #fff; border-color: #30382f; }

@@ -43,6 +43,8 @@ import {
   importBestiaryRequests,
   parseBestiaryQuery
 } from "./Importers/BestiaryQueryImport";
+import { listForgeRecords } from "./Importers/ForgeRecords";
+import { CardenveilCharacterToStatBlock } from "./Importers/CardenveilCharacterImporter";
 
 export class TrackerViewModel {
   private rules = new DefaultRules();
@@ -223,8 +225,10 @@ export class TrackerViewModel {
     if (!URLSearchParams) return;
     const urlParams = new URLSearchParams(window.location.search);
     const requests = parseBestiaryQuery(urlParams.get("pnj"));
-    if (!requests.length) return;
+    const forgeRequests = parseBestiaryQuery(urlParams.get("forge"));
+    if (!requests.length && !forgeRequests.length) return;
     urlParams.delete("pnj");
+    urlParams.delete("forge");
     const query = urlParams.toString();
     window.history.replaceState(
       {},
@@ -235,6 +239,24 @@ export class TrackerViewModel {
     const result = await importBestiaryRequests(requests, block =>
       this.Encounter.AddCombatantFromStatBlock(block)
     );
+    // `?forge=<id>` : fiches de la Forge de ce navigateur (PJ ou PNJ).
+    if (forgeRequests.length) {
+      const records = new Map(
+        (await listForgeRecords()).map(record => [record.id, record])
+      );
+      const forge = await importBestiaryRequests(
+        forgeRequests,
+        block => this.Encounter.AddCombatantFromStatBlock(block),
+        async id => {
+          const record = records.get(id);
+          if (!record) throw new Error("absent");
+          return record.sheet;
+        },
+        CardenveilCharacterToStatBlock
+      );
+      result.added.push(...forge.added);
+      result.missing.push(...forge.missing.map(id => `Forge ${id}`));
+    }
     if (result.added.length)
       this.EventLog.AddEvent(
         `Bestiaire : ${result.added.join(", ")} ajouté(s) au combat.`

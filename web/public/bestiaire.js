@@ -1,5 +1,6 @@
 /* Bestiaire : catalogue filtrable, portraits de secours et panier de rencontre vers Initiative.
-   Aucune requête réseau : les données sont embarquées dans la page au build. */
+   Aucune requête réseau : les données sont embarquées dans la page au build. Les créatures de la
+   Forge de ce navigateur (IndexedDB) s'y ajoutent, avec l'identifiant « forge:<enregistrement> ». */
 (() => {
   const STORAGE = 'cardenveil.bestiaire.rencontre';
   const norm = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/œ/g, 'oe');
@@ -37,8 +38,12 @@
     if (delta > 0) toast(`${entry.nom} ajouté à la rencontre (${entry.count}).`);
   }
   function initiativeUrl(cart) {
-    const parts = Object.entries(cart).map(([id, e]) => e.count > 1 ? `${id}:${e.count}` : id);
-    return parts.length ? `/initiative/?pnj=${encodeURIComponent(parts.join(','))}` : '/initiative/';
+    const part = (id, e) => e.count > 1 ? `${id}:${e.count}` : id;
+    const entries = Object.entries(cart);
+    const pnj = entries.filter(([id]) => !id.startsWith(FORGE)).map(([id, e]) => part(id, e));
+    const forge = entries.filter(([id]) => id.startsWith(FORGE)).map(([id, e]) => part(id.slice(FORGE.length), e));
+    const q = [pnj.length && `pnj=${encodeURIComponent(pnj.join(','))}`, forge.length && `forge=${encodeURIComponent(forge.join(','))}`].filter(Boolean);
+    return q.length ? `/initiative/?${q.join('&')}` : '/initiative/';
   }
   let bar;
   function render(cart) {
@@ -55,7 +60,7 @@
     const pj = entries.reduce((n, [id, e]) => n + (byId.get(id)?.equivalentPj || 0) * e.count, 0);
     bar.classList.toggle('is-empty', !entries.length);
     bar.innerHTML = `<h2>Rencontre<strong>${total} créature${total > 1 ? 's' : ''}</strong>${pv ? `<span class="encounter-summary">${pv} PV cumulés${pj ? ` · ≈ ${Math.round(pj * 10) / 10} PJ équivalents` : ''}</span>` : ''}</h2>
-      <ul class="encounter-list">${entries.map(([id, e]) => `<li><a href="/bestiaire/${esc(id)}/">${esc(e.nom)}</a><button type="button" data-less="${esc(id)}" aria-label="Retirer un ${esc(e.nom)}">−</button><output>${e.count}</output><button type="button" data-more="${esc(id)}" aria-label="Ajouter un ${esc(e.nom)}">+</button></li>`).join('')}</ul>
+      <ul class="encounter-list">${entries.map(([id, e]) => `<li><a href="${esc(byId.get(id)?.pageUrl || `/bestiaire/${id}/`)}">${esc(e.nom)}</a><button type="button" data-less="${esc(id)}" aria-label="Retirer un ${esc(e.nom)}">−</button><output>${e.count}</output><button type="button" data-more="${esc(id)}" aria-label="Ajouter un ${esc(e.nom)}">+</button></li>`).join('')}</ul>
       <div class="encounter-actions"><button type="button" class="button" data-clear>Vider</button><a class="button primary" href="${initiativeUrl(cart)}">Ouvrir dans Initiative</a></div>`;
     bar.querySelectorAll('[data-less]').forEach(b => b.onclick = () => change(b.dataset.less, null, -1));
     bar.querySelectorAll('[data-more]').forEach(b => b.onclick = () => change(b.dataset.more, null, 1));
@@ -92,7 +97,7 @@
     const fallback = `<div class="portrait empty bestiaire-fallback"><span>${esc(c.nom[0].toUpperCase())}</span><small>${esc(c.typeCreature)}</small></div>`;
 
     const fixed = !!c.verified, on = isVerified(c.id);
-    const verify = `<label class="verified-toggle card-verify${on ? ' is-on' : ''}" title="${fixed ? 'Vérifiée (liste MJ)' : 'Cocher quand la fiche est vérifiée'}"><input type="checkbox" data-verify="${esc(c.id)}"${on ? ' checked' : ''}${fixed ? ' disabled' : ''}> Vérifiée</label>`;
+    const verify = c.forge ? '<span class="chip chip-forge card-verify" title="Créature de votre Forge (ce navigateur)">Ma Forge</span>' : `<label class="verified-toggle card-verify${on ? ' is-on' : ''}" title="${fixed ? 'Vérifiée (liste MJ)' : 'Cocher quand la fiche est vérifiée'}"><input type="checkbox" data-verify="${esc(c.id)}"${on ? ' checked' : ''}${fixed ? ' disabled' : ''}> Vérifiée</label>`;
     return `<div class="bestiaire-item">${verify}<button type="button" class="bestiaire-add" data-add="${esc(c.id)}" data-name="${esc(c.nom)}" data-count="0" aria-label="Ajouter ${esc(c.nom)} à la rencontre" title="Ajouter à la rencontre">+</button>
       <a class="character-link" href="${esc(c.pageUrl)}"><article class="card">${portrait}${fallback}<div class="card-body">
       <div class="card-title"><div><h3>${esc(c.nom)}</h3><div class="identity">${esc(c.taille || '')} · ${esc(c.typeCreature)}</div></div></div>
@@ -117,14 +122,14 @@
     const rankButtons = [...document.querySelectorAll('[data-rank]')];
     const sourceFilter = document.createElement('select');
     sourceFilter.setAttribute('aria-label','Collection');
-    sourceFilter.innerHTML='<option value="">Toutes les collections</option><option value="ng">Cardenveil NG</option><option value="solo">NG · Créatures autonomes</option><option value="parts">NG · Composants de rencontre</option>';
+    sourceFilter.innerHTML='<option value="">Toutes les collections</option><option value="forge">Ma Forge</option><option value="ng">Cardenveil NG</option><option value="solo">NG · Créatures autonomes</option><option value="parts">NG · Composants de rencontre</option>';
     sourceFilter.value=params.get('collection')||'';
     document.querySelector('.rank-filters').prepend(sourceFilter);
     sourceFilter.onchange=draw;
     function selectedSource(c){
       const ng=c.nomSource?.startsWith('Cardenveil NG');
       const part=ng&&c.nomSource.includes('Composant');
-      return {ng,solo:ng&&!part,parts:part}[sourceFilter.value]??true;
+      return {ng:ng,solo:ng&&!part,parts:part,forge:!!c.forge}[sourceFilter.value]??true;
     }
     let onlyVerified = params.get('verifiees') === '1';
     const verifiedChip = document.createElement('button');
@@ -158,10 +163,58 @@
     $('sort').addEventListener('change', draw);
     rankButtons.forEach(b => b.onclick = () => { activeRanks.has(b.dataset.rank) ? activeRanks.delete(b.dataset.rank) : activeRanks.add(b.dataset.rank); draw(); });
     $('reset-search').onclick = () => { sourceFilter.value=''; onlyVerified=false; $('search').value = ''; $('type-filter').value = ''; $('sort').value = 'rank'; activeRanks.clear(); draw(); $('search').focus(); };
+    redraw = draw;
     draw();
   }
 
+  /* --- Créatures de la Forge (même navigateur) ----------------------------------------- */
+  const FORGE = 'forge:';
+  let redraw = () => {};
+  const TIERS = {1: 'Sbire', 2: 'Mineur', 3: 'Standard', 4: 'Majeur', 5: 'Boss', 6: 'Calamité'};
+  const SIZES = {TP: 'Très petite', P: 'Petite', M: 'Moyenne', G: 'Grande', TG: 'Très grande', Gig: 'Gigantesque'};
+  const CODE_ICON = code => code?.[0] === 'R' ? '/pictos/gi/lorc--charged-arrow.svg' : code?.[0] === 'N' ? '/pictos/gi/lorc--claw-slashes.svg' : '/pictos/gi/lorc--bloody-sword.svg';
+  const num = v => Number.isFinite(Number(v)) && v !== '' && v !== null ? Number(v) : 0;
+  function forgeRecords() {
+    return new Promise(resolve => {
+      if (!window.indexedDB) return resolve([]);
+      const request = indexedDB.open('cardenveil-forge-v1', 1);
+      request.onupgradeneeded = () => request.result.createObjectStore('characters', {keyPath: 'id'});
+      request.onerror = () => resolve([]);
+      request.onsuccess = () => {
+        const db = request.result;
+        try {
+          const all = db.transaction('characters', 'readonly').objectStore('characters').getAll();
+          all.onsuccess = () => { db.close(); resolve(all.result || []); };
+          all.onerror = () => { db.close(); resolve([]); };
+        } catch { db.close(); resolve([]); }
+      };
+    });
+  }
+  // Les copies des PNJ du site n'apparaissent que si elles ont été modifiées dans la Forge.
+  const own = r => r?.kind === 'creature' && r.sheet && (r.origin?.type !== 'site' || (r.updatedAt && r.createdAt && r.updatedAt > r.createdAt));
+  function forgeEntry(r) {
+    const n = r.sheet, id = n.identity || {}, tier = num(id.tier);
+    return {
+      id: FORGE + r.id, forge: true, nom: String(id.nom || '').trim() || 'Créature sans nom', tier, rangLabel: TIERS[tier] || 'Sans tier',
+      niveau: num(id.niveau), typeCreature: id.typeCreature || 'Créature', taille: SIZES[id.taille] || id.taille || '', nomSource: 'Ma Forge',
+      stats: {force: num(n.stats?.force), agilite: num(n.stats?.agilite), esprit: num(n.stats?.esprit), social: num(n.stats?.social)},
+      pvMax: num(n.derived?.pvMax), armure: num(n.defense?.armure), initiative: num(n.derived?.initiative), equivalentPj: num(n.abstract?.equivalentPj),
+      ressources: {actions: num(n.resources?.actions), bonusActions: num(n.resources?.bonusActions), reactions: num(n.resources?.reactions)},
+      ruptures: num(n.legendaryBreaks?.nombre), portrait: typeof n.portrait === 'string' ? n.portrait : '',
+      capacites: (n.capacities || []).map(a => ({code: a.code || '—', name: a.name || '', icon: a.image || CODE_ICON(a.code), category: a.categorie || '', price: num(a.cost?.total)})),
+      pageUrl: `/forge/#/c/${encodeURIComponent(r.id)}`, aventure: r.status === 'validated' ? '' : 'Brouillon',
+    };
+  }
+  async function mountForge() {
+    const entries = (await forgeRecords()).filter(own).map(forgeEntry);
+    if (!entries.length) return;
+    for (const entry of entries) { catalogue.push(entry); byId.set(entry.id, entry); }
+    redraw();
+    render(load());
+  }
+
   mountCatalogue();
+  mountForge();
   watchPortraits();
   render(load());
   window.CardenveilBestiaire = {catalogue, load, change, initiativeUrl};

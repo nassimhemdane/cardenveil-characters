@@ -31,14 +31,15 @@ export async function importBestiaryRequests(
   requests: BestiaryRequest[],
   addStatBlock: (statBlock: Record<string, unknown>) => void,
   fetchNpc: (id: string) => Promise<Record<string, unknown>> = async id =>
-    (await axios.get(`${env.BaseUrl}/data/bestiaire/${encodeURIComponent(id)}.json`)).data
+    (await axios.get(`${env.BaseUrl}/data/bestiaire/${encodeURIComponent(id)}.json`)).data,
+  toStatBlock: (source: Record<string, unknown>) => any = NpcToStatBlock
 ): Promise<{ added: string[]; missing: string[] }> {
   const added: string[] = [];
   const missing: string[] = [];
   for (const request of requests) {
     try {
       const source = await fetchNpc(request.id);
-      const statBlock = NpcToStatBlock(source);
+      const statBlock = toStatBlock(source);
       for (let index = 0; index < request.count; index++) addStatBlock(statBlock);
       added.push(`${statBlock.Name}${request.count > 1 ? ` ×${request.count}` : ""}`);
     } catch {

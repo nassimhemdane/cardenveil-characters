@@ -70,6 +70,7 @@
     {/if}
     <button type="button" class="forge-action" onclick={() => actions.duplicate(record.id)}>Dupliquer</button>
     <button type="button" class="forge-action" onclick={() => actions.exportSheet(record.id)}>Exporter</button>
+    <a class="forge-action" href={`/initiative/?forge=${encodeURIComponent(record.id)}`}>Initiative</a>
     {#if editable}
       <button type="button" class="forge-action" onclick={() => actions.validate(record.id)}>Valider</button>
       <button type="button" class="forge-action forge-action-danger" onclick={() => actions.remove(record.id)}>Supprimer</button>

@@ -19,6 +19,7 @@ import {
 import { Settings } from "../../common/Settings";
 import { env } from "../Environment";
 import { CardenveilCharacterToStatBlock } from "../Importers/CardenveilCharacterImporter";
+import { forgeListings, listForgeRecords } from "../Importers/ForgeRecords";
 import { NpcToStatBlock } from "../Importers/CardenveilNpcImporter";
 
 export type UpdatePersistentCharacter = (
@@ -153,6 +154,7 @@ export function useLibraries(
     preloadCardenveilCharacters(PersistentCharacters);
     preloadCardenveilTemplates(StatBlocks);
     preloadCardenveilBestiary(StatBlocks);
+    preloadForge(StatBlocks, PersistentCharacters);
 
     getAccountOrSampleCharacters(
       accountClient,
@@ -194,6 +196,31 @@ async function preloadCardenveilBestiary(statBlocks: Library<StatBlock>) {
     statBlocks.AddListings(response.data, "server", source => NpcToStatBlock(source));
   } catch (error) {
     console.warn(`Problem loading Cardenveil bestiary: ${error}`);
+  }
+}
+
+/** Sheets created in the site's Forge (or received from ChatGPT), from this browser's IndexedDB. */
+async function preloadForge(
+  statBlocks: Library<StatBlock>,
+  persistentCharacters: Library<PersistentCharacter>
+) {
+  try {
+    const records = await listForgeRecords();
+    const creatures = records.filter(record => record.kind === "creature");
+    const characters = records.filter(record => record.kind !== "creature");
+    if (creatures.length)
+      statBlocks.AddListings(forgeListings(creatures), "server", source =>
+        NpcToStatBlock(source)
+      );
+    if (characters.length)
+      persistentCharacters.AddListings(
+        forgeListings(characters),
+        "server",
+        source =>
+          PersistentCharacter.Initialize(CardenveilCharacterToStatBlock(source))
+      );
+  } catch (error) {
+    console.warn(`Problem loading Forge sheets: ${error}`);
   }
 }
 

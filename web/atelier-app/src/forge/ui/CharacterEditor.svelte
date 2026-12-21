@@ -145,6 +145,7 @@
           <input bind:this={importInput} type="file" accept=".json,application/json" hidden onchange={pickImport} />
         {/if}
         <button type="button" class="forge-action" onclick={() => actions.exportSheet(id)}>Exporter</button>
+        <a class="forge-action" href={`/initiative/?forge=${encodeURIComponent(id)}`} title="Ajoute cette fiche au combat en cours de l'Initiative">Ouvrir dans l'Initiative</a>
         <button type="button" class="forge-action" onclick={() => actions.sendToChatgpt(id)} title="Rend la fiche lisible par ChatGPT (connecteur Forge), pour qu'il la retouche">Envoyer à ChatGPT</button>
         <button type="button" class="forge-action" onclick={async () => { const copy = await actions.duplicate(id); if (copy) actions.open(copy.id); }}>Dupliquer</button>
         {#if isDraft}

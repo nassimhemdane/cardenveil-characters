@@ -184,7 +184,9 @@ export function UnifiedCombatants({ tracker }: { tracker: TrackerViewModel }) {
                   <span>
                     <b>{entry.listing.Meta().Name}</b>
                     <small>
-                      {entry.kind === "pj"
+                      {entry.listing.Meta().Path === "Forge"
+                        ? `Ma Forge · ${entry.kind === "pj" ? "PJ" : "PNJ"}`
+                        : entry.kind === "pj"
                         ? "Atelier · PJ"
                         : entry.listing.Meta().Path === "Bestiaire Cardenveil"
                         ? `Bestiaire · ${entry.listing.Meta().SearchHint || "PNJ"}`
