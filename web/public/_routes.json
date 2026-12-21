@@ -1,5 +1,12 @@
 {
   "version": 1,
-  "include": ["/api/recommendation-config", "/api/recommendations", "/api/locale", "/api/initiative"],
+  "include": [
+    "/api/recommendation-config",
+    "/api/recommendations",
+    "/api/locale",
+    "/api/initiative",
+    "/api/forge-inbox",
+    "/api/mcp/*"
+  ],
   "exclude": []
 }

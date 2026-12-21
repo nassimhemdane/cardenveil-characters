@@ -111,3 +111,9 @@ test('Boîte d\'envoi : la Forge envoie une fiche à ChatGPT, visible seulement 
   assert.equal((await api('/api/forge-inbox')).status, 401);
   assert.equal((await api('/api/forge-inbox', { method: 'POST', headers: { ...auth, Origin: 'https://ailleurs.test' }, body: '{}' })).status, 403);
 });
+
+test('Cloudflare confie bien le connecteur et la boîte d\'envoi aux fonctions', () => {
+  const routes = JSON.parse(readFileSync(new URL('_routes.json', publicRoot), 'utf8'));
+  assert.ok(routes.include.includes('/api/forge-inbox'));
+  assert.ok(routes.include.includes('/api/mcp/*'));
+});
