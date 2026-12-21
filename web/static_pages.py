@@ -196,7 +196,7 @@ def write_character(public: Path, character: dict) -> None:
     # Escape script delimiters even though this is non-executable JSON.
     payload = json.dumps(character, ensure_ascii=False).replace("<", "\\u003c")
     extra = f'<script id="character-data" type="application/json">{payload}</script>'
-    extra += '<script src="/app.js" defer></script>'
+    extra += '<script src="/picto-export.js?v=1" defer></script><script src="/app.js" defer></script>'
     head, description = character_preview(character)
     target.write_text(document(metadata_text(name), body, extra, head=head, description=description), encoding="utf-8")
 

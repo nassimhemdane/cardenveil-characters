@@ -25,7 +25,7 @@ function rich(value){
 /** Extract a plain title without exposing HTML in headings or attributes. */
 function plain(v){const t=document.createElement('template');t.innerHTML=rich(v);return t.content.textContent.trim();}
 /** Only generated local assets are allowed as image sources. */
-function picture(ref,cls=''){return typeof ref==='string'&&(ref.startsWith('/assets/')||ref.startsWith('/pictos/gi/'))?`<img class="${cls}" src="${escapeText(ref)}" alt="Illustration">`:'';}
+function picture(ref,cls=''){return typeof ref==='string'&&(ref.startsWith('/assets/')||ref.startsWith('/pictos/gi/')||ref.startsWith('data:image/png;base64,'))?`<img class="${cls}" src="${escapeText(ref)}" alt="Illustration">`:'';}
 /** Construct a measured sheet block from generated safe markup. */
 function element(html){const t=document.createElement('template');t.innerHTML=html;return t.content.firstElementChild;}
 /** Render all supplied nested game values, including zero, with explicit labels. */
@@ -208,6 +208,6 @@ if(creatureId!==null){
     document.querySelector('#print-status').textContent=error.message;
     document.body.dataset.error=error.message;
   });
-}else if(!new URLSearchParams(location.search).has('audit'))fetch('/data/characters.json').then(r=>{if(!r.ok)throw Error('Catalogue indisponible');return r.json();}).then(data=>{
-  const id=new URLSearchParams(location.search).get('character');const c=data.find(c=>c.id===id);if(!c&&id)return loadCreature(id);if(!c)throw Error('Sélectionnez un personnage ou une créature depuis le catalogue.');return renderSheet(c);
+}else if(!new URLSearchParams(location.search).has('audit'))fetch('/data/characters.json').then(r=>{if(!r.ok)throw Error('Catalogue indisponible');return r.json();}).then(async data=>{
+  const id=new URLSearchParams(location.search).get('character');const c=data.find(c=>c.id===id);if(!c&&id)return loadCreature(id);if(!c)throw Error('Sélectionnez un personnage ou une créature depuis le catalogue.');return renderSheet(window.CardenveilPictoExport?await CardenveilPictoExport.forPrint(c):c);
 }).catch(error=>{document.querySelector('#print-status').textContent=error.message;document.body.dataset.error=error.message;});
