@@ -666,6 +666,17 @@
         "Mage",
         "Guerrier"
       ]
+    },
+    "scarthroat": {
+      "loreSummary": "Scarthroat est une pirate gobelin, seconde du capitaine, qui parcourt le monde en quête du poisson ultime au goût inqualifiable.",
+      "gameplaySummary": "Ce personnage utilise des explosifs, des filets et des invocations aquatiques pour contrôler le champ de bataille tout en se soignant avec ses propres ressources.",
+      "difficulty": 3.5,
+      "creator": "",
+      "class": [
+        "Invocateur",
+        "Roublard",
+        "Rôdeur"
+      ]
     }
   }
 }

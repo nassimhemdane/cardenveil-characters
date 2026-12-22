@@ -4039,6 +4039,68 @@
     "badge": null,
     "credit": "lit candelabra — lorc, game-icons.net (CC BY 3.0)"
    }
+  },
+  "scarthroat": {
+   "1": {
+    "name": "Oursin explosif",
+    "icon": "/pictos/bank/delapouite--fish-smoking.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "fish smoking — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Charges adhésives",
+    "icon": "/pictos/bank/lorc--molotov.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "molotov — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Filet",
+    "icon": "/pictos/bank/lorc--web-spit.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "web spit — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Encre de pieuvre",
+    "icon": "/pictos/bank/lorc--quill-ink.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "quill ink — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Triple attaque",
+    "icon": "/pictos/bank/lorc--snowing.svg",
+    "badge": null,
+    "credit": "snowing — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Poisson curatif",
+    "icon": "/pictos/bank/delapouite--circling-fish.svg",
+    "badge": null,
+    "credit": "circling fish — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Bond",
+    "icon": "/pictos/bank/delapouite--jump-across.svg",
+    "badge": null,
+    "credit": "jump across — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Roulade",
+    "icon": "/pictos/bank/felbrigg--dodge.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "dodge — felbrigg, game-icons.net (CC BY 3.0)"
+   },
+   "9": {
+    "name": "Invocation de poisson",
+    "icon": "/pictos/bank/delapouite--helicoprion.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "helicoprion — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Poisson explosif",
+    "icon": "/pictos/bank/lorc--angler-fish.svg",
+    "badge": null,
+    "credit": "angler fish — lorc, game-icons.net (CC BY 3.0)"
+   }
   }
  }
 }
