@@ -73,7 +73,7 @@ body { padding: 0; background: var(--bg); color: var(--text); }
 }
 .forge-portrait[data-size="sm"] { --size: 34px; }
 .forge-portrait[data-size="lg"] { --size: 128px; border-radius: 10px; }
-.forge-portrait img { width: 100%; height: 100%; object-fit: cover; }
+.forge-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
 
 /* ── Liste ─────────────────────────────────────────────── */
 .forge-list { position: relative; display: grid; gap: 22px; }
@@ -605,3 +605,16 @@ dialog.forge-publish { max-width: min(680px, calc(100vw - 32px)); }
 .forge-prep-picto-text { display: grid; min-width: 0; font-size: 13px; }
 .forge-prep-picto-text small { color: #6b6f66; font-size: 11px; overflow-wrap: anywhere; }
 .forge-publish-alerts { margin: 2px 0 0 26px; padding-left: 16px; font-size: 12.5px; color: #8a4310; display: grid; gap: 2px; }
+
+/* Capacité depuis un texte */
+dialog.forge-ability-text { width: min(760px, calc(100vw - 32px)); max-width: none; }
+.forge-ability-text textarea, .forge-ability-fields input, .forge-ability-fields select { font: inherit; font-size: 13px; padding: 6px 8px; border: 1px solid #c9c2b3; border-radius: 4px; box-sizing: border-box; width: 100%; }
+.forge-ability-formal, .forge-ability-fields { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid #ddd6c8; border-radius: 6px; background: #fffdf8; }
+.forge-ability-formal h3, .forge-ability-fields h3 { margin: 0; font-size: 14px; }
+.forge-ability-activation { font-weight: 600; color: #30382f; }
+.forge-ability-formal > ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; font-size: 13px; }
+.forge-ability-formal > ul > li { padding-left: calc(var(--depth) * 18px); }
+.forge-ability-formal > ul > li::before { content: '› '; color: #a8801f; }
+.forge-ability-formal pre { max-height: 220px; overflow: auto; font-size: 11px; background: #f7f5f0; padding: 8px; border-radius: 4px; }
+.forge-ability-fields > label, .forge-ability-grid > label { display: grid; gap: 3px; font-size: 13px; color: #50564f; }
+.forge-ability-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }

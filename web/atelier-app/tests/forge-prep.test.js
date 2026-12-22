@@ -146,3 +146,61 @@ test('/api/publish : résumé et pictogrammes écrits dans le même commit', asy
   assert.throws(() => cleanPictos({ 1: { icon: 'https://ailleurs/x.svg' } }), /invalide/);
   await assert.rejects(publishApi(post('/api/publish', { items: [{ ...items[0], metadata: { class: ['Pirate'] } }] }), ENV, fetchImpl), /Classe inconnue/);
 });
+
+// Capacité depuis un texte : formalisme de l'ontologie V0.4 vérifié sans modèle, puis capacité de fiche.
+import ABILITY from '../../../functions/_lib/forge-ability-data.js';
+import { abilityErrors, completeAbility, schemaErrors } from '../../../functions/_lib/ability-validate.js';
+import { capacityFromRender, usageFromFormal } from '../../../functions/api/forge-ai.js';
+import { activationLine, programLines } from '../src/forge/model/formalReading.js';
+
+test('ontologie : exemples valides, termes et formes inconnus rejetés avec un chemin précis', () => {
+  for (const example of ABILITY.examples) assert.deepEqual(abilityErrors(completeAbility(example.formal), ABILITY), []);
+  const formal = structuredClone(ABILITY.examples[0].formal);
+  formal.program.body.failure.steps[1].mode = 'yeet';
+  delete formal.program.body.success.damage_type;
+  assert.deepEqual(abilityErrors(completeAbility(formal), ABILITY), [
+    '$.program.body.success : champ obligatoire manquant : damage_type',
+    '$.program.body.failure.steps[1].mode : valeur "yeet" hors vocabulaire',
+  ]);
+  const unknown = structuredClone(ABILITY.examples[0].formal);
+  unknown.program.body.failure.steps[2].state.term.id = 'radiation';
+  assert.deepEqual(abilityErrors(completeAbility(unknown), ABILITY), ['terme inconnu du profil cardenveil : state.radiation']);
+  assert.equal(completeAbility({ ...formal, unresolved: ['clause'] }).status, 'partial');
+  assert.ok(schemaErrors(ABILITY.schema, { version: '0.3.0' }).some(error => /manquant/.test(error.message)));
+});
+
+test('capacité de fiche : utilisation lue dans le formel, champs bornés, lecture formelle', () => {
+  const [wave, thorns] = ABILITY.examples.map(example => completeAbility(example.formal));
+  assert.equal(usageFromFormal(wave), 'Action');
+  assert.equal(usageFromFormal({ activation: { ...wave.activation, concentration: true } }), 'Action / Concentration');
+  assert.equal(usageFromFormal(thorns), 'Réaction');
+  assert.deepEqual(capacityFromRender({ name: ' Vague ', usage: 'Danse', color: 'violet', incantation: 'Charisme', value: {}, save: '' }), {
+    name: 'Vague', description: '', value: { main: 'X', bonus: '' }, usage: 'Action', incantation: 'Esprit', save: 'X', color: 'spade',
+  });
+  assert.match(activationLine(thorns), /Réaction · déclencheur/);
+  const lines = programLines(wave.program).map(line => line.text);
+  assert.ok(lines[0].startsWith('Pour chaque : créatures ennemies dans cône longueur 6 m'));
+  assert.ok(lines.includes('Jet de sauvegarde d’Athlétisme'));
+});
+
+test('/api/forge-ai ability : traduction, une réparation, puis rédaction à partir du formel', async () => {
+  const valid = ABILITY.examples[0].formal;
+  const invalid = { ...valid, program: { ...valid.program, body: { ...valid.program.body, success: { kind: 'effect', id: 'n3', operation: 'damage', target: { kind: 'current' } } } } };
+  const answers = [invalid, valid, { name: 'Vague de sang', description: 'Projetez une vague…', usage: 'Bonus action', color: 'club', incantation: 'Esprit', value: { main: 'Dégâts de base', bonus: '' }, save: 'Athlétisme Moitié dégâts' }];
+  const prompts = [];
+  const gemini = async (url, init) => {
+    prompts.push(JSON.parse(init.body));
+    const text = JSON.stringify(answers.shift());
+    return new Response(JSON.stringify({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text }] } }] }));
+  };
+  const result = await (await aiApi(post('/api/forge-ai', { task: 'ability', text: 'Une vague de sang…' }), ENV, gemini)).json();
+  assert.equal(result.repaired, true);
+  assert.deepEqual(result.errors, []);
+  assert.equal(result.ability.profile, 'cardenveil');
+  assert.equal(result.capacity.usage, 'Action', 'utilisation imposée par le formel');
+  assert.equal(result.capacity.color, 'club');
+  assert.match(prompts[1].contents[0].parts[0].text, /damage_type/, 'les erreurs sont renvoyées pour la réparation');
+  assert.match(prompts[2].contents[0].parts[0].text, /Forme formelle/);
+  assert.ok(!prompts[0].generationConfig.responseJsonSchema, 'traduction en JSON libre, contrôlée ensuite');
+  await assert.rejects(aiApi(post('/api/forge-ai', { task: 'ability', text: '' }), ENV, gemini), /Décrivez/);
+});

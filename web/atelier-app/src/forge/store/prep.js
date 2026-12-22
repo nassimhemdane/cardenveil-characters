@@ -107,3 +107,5 @@ async function call(body, password) {
 export const generateMetadata = (sheet, password) => call({ task: 'metadata', sheet }, password);
 /** Étape 1 : annotation ontologique des capacités par Gemini (aucun pictogramme). */
 export const annotate = (sheet, id, password) => call({ task: 'annotate', sheet, id }, password);
+/** Capacité écrite en langage naturel → formel (ontologie V0.4) vérifié → capacité Cardenveil rédigée. */
+export const translateAbility = (text, sheet, password) => call({ task: 'ability', text, sheet: sheet ? { identity: sheet.identity } : undefined }, password);

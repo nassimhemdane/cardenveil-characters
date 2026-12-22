@@ -210,6 +210,25 @@ Les données de la consigne et du vocabulaire sont générées par
 `py -3.11 scripts/export_forge_ai.py` (`functions/_lib/forge-ai-data.js`). Après un changement de
 l'ontologie ou du modèle, relancer ce script et `export_site_table.py`.
 
+## Capacité depuis un texte (Forge, section Totem et capacités)
+
+Le bouton « Depuis un texte » traduit une capacité décrite en langage naturel :
+
+1. Gemini (`functions/api/forge-ai.js`, tâche `ability`) l'écrit dans le formalisme de l'ontologie V0.4 :
+   schéma universel `ability.universal.schema.json`, profil `cardenveil` (activation, cibles, zones,
+   jets, effets construits avec les 28 opérations, événements, durées). Ce qui n'est pas exprimable va dans
+   `unresolved`, recopié mot pour mot.
+2. `functions/_lib/ability-validate.js` vérifie ce formel sans modèle : schéma et invariants de
+   `validate_v03.py`. En cas d'écart, Gemini a droit à une seule correction ; les écarts restants sont affichés.
+3. Gemini rédige la capacité de fiche à partir du formel seulement ; l'utilisation (Action, Réaction,
+   Concentration…) est lue dans le formel. Le coût de base est fixé à 10 ; la réduction d'incantation et le
+   coût total sont calculés par la Forge.
+
+La fenêtre montre « ce que la machine a compris » (lecture du formel), les clauses non exprimées, la forme
+JSON, et les champs de la capacité, modifiables avant l'ajout. Les données (grammaire générée depuis le
+schéma, vocabulaire Cardenveil, exemples vérifiés par `validate_v03.py`) sont produites par
+`D:\Cardenveil\spell_benchmark\env\Scripts\python.exe -X utf8 scripts/export_forge_ability.py`.
+
 ## Forge et ChatGPT (connecteur MCP)
 
 La Forge expose un serveur MCP pour un connecteur ChatGPT, à l'adresse

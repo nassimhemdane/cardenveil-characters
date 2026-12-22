@@ -9,6 +9,7 @@
   import { prefs } from '../../store/prefs.svelte.js';
   import Field from '../Field.svelte';
   import PictoPicker from '../PictoPicker.svelte';
+  import AbilityFromTextDialog from '../AbilityFromTextDialog.svelte';
   import Tip from '../Tip.svelte';
 
   let { sheet, update, setSheet, confirm, notify, mode = 'aventure', readonly = false } = $props();
@@ -41,6 +42,21 @@
     pictoTarget = path;
     const current = pictoFromImage(capacity?.image ?? sheet.totem?.image);
     pictoPicker.open({ picto: current?.picto ?? null, color: current?.color ?? null, suit: capacity?.cost?.color ?? '' });
+  }
+  // Capacité décrite en langage naturel, traduite via l'ontologie : coût de base 10, réductions calculées ici.
+  let abilityDialog = $state();
+  function addFromText(fields) {
+    const { color, ...rest } = fields;
+    const blank = blankItem('capacities');
+    const item = { ...blank, ...rest, value: { ...blank.value, ...rest.value }, cost: { ...blank.cost, color, base: 10 } };
+    const incantation = capacityCost(sheet, item).incantation;
+    if (incantation) item.cost.incantationReduction = incantation.value;
+    const total = capacityCost(sheet, item).total;
+    if (total) item.cost.total = total.value;
+    const index = capacities.length;
+    update('capacities', [...snapshot(capacities), item]);
+    open = { ...open, [index]: true };
+    notify?.(`${item.name} ajoutée (coût de base 10).`, 'success');
   }
   function addCapacity() {
     const index = capacities.length;
@@ -120,6 +136,7 @@
     <div class="forge-capacities-tools">
       {#if !readonly}
         <button type="button" class="forge-action" onclick={openGenerator} title="8 capacités types de votre archétype, à adapter">Générer 8 modèles</button>
+        <button type="button" class="forge-action" onclick={() => abilityDialog.open($state.snapshot(sheet))} title="Décrire une capacité en langage naturel : Gemini la traduit via l'ontologie Cardenveil">Depuis un texte</button>
         <button type="button" class="button" onclick={addCapacity}>+ Capacité</button>
       {/if}
     </div>
@@ -267,4 +284,5 @@
 </div>
 
 <PictoPicker bind:this={pictoPicker} onpick={({ image }) => { if (pictoTarget) update(pictoTarget, image); }} />
+<AbilityFromTextDialog bind:this={abilityDialog} onadd={addFromText} />
 <datalist id="forge-usages">{#each USAGES as usage}<option value={usage}></option>{/each}</datalist>
