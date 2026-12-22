@@ -576,3 +576,32 @@ dialog.forge-publish { max-width: min(680px, calc(100vw - 32px)); }
 .forge-publish-id { margin-left: 26px; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; font-size: 13px; color: #50564f; }
 .forge-publish-id input { flex: 1 1 180px; padding: 4px 7px; font: 13px/1.3 ui-monospace, monospace; border: 1px solid #c9c2b3; border-radius: 4px; }
 .forge-confirm p.forge-publish-problem { margin-left: 26px; font-size: 13px; color: #a3261f; }
+
+/* Préparation pour le site */
+.forge-prep { display: grid; gap: 14px; }
+.forge-prep-password { display: grid; gap: 4px; font-size: 13px; color: #50564f; max-width: 360px; }
+.forge-prep-password input { padding: 6px 8px; border: 1px solid #c9c2b3; border-radius: 4px; }
+.forge-prep-step { display: grid; gap: 8px; padding: 12px 14px; border: 1px solid #ddd6c8; border-radius: 6px; background: #fffdf8; }
+.forge-prep-step > header { display: flex; align-items: center; gap: 10px; }
+.forge-prep-step h3 { margin: 0; font-size: 15px; }
+.forge-prep-step p { margin: 0; color: #50564f; font-size: 13px; line-height: 1.45; }
+.forge-prep-step > .button { justify-self: start; }
+.forge-prep-state { font-size: 11px; padding: 1px 8px; border-radius: 10px; background: #eceae4; color: #50564f; }
+.forge-prep-state[data-state="done"] { background: #e7f0e8; color: #1f5a33; }
+.forge-prep-state[data-state="stale"] { background: #f6e6d6; color: #8a4310; }
+.forge-prep-state[data-state="todo"] { background: #f3e3e3; color: #8c2a2a; }
+.forge-prep-note { font-style: italic; }
+.forge-prep-fields { display: grid; gap: 8px; }
+.forge-prep-fields > label { display: grid; gap: 3px; font-size: 13px; color: #50564f; }
+.forge-prep-fields textarea, .forge-prep-fields select { font: inherit; font-size: 13px; padding: 5px 7px; border: 1px solid #c9c2b3; border-radius: 4px; }
+.forge-prep-fields fieldset { margin: 0; padding: 6px 10px; border: 1px solid #e3ddd0; border-radius: 4px; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; }
+.forge-prep-check { display: inline-flex; align-items: center; gap: 4px; }
+.forge-prep-pictos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.forge-prep-pictos li { display: flex; align-items: center; gap: 8px; }
+.forge-prep-picto { position: relative; flex: 0 0 44px; height: 44px; border-radius: 8px; border: 2px solid var(--suit); background: color-mix(in srgb, var(--suit) 16%, white); }
+.forge-prep-picto::before { content: ''; position: absolute; inset: 5px; background: var(--suit); -webkit-mask: var(--picto) center / contain no-repeat; mask: var(--picto) center / contain no-repeat; }
+.forge-prep-picto.is-empty { border-style: dashed; border-color: #c9c2b3; background: #f7f5f0; }
+.forge-prep-badge { position: absolute; top: -6px; right: -6px; width: 16px; height: 16px; padding: 2px; border-radius: 50%; background: #fff; border: 1px solid #c9c2b3; }
+.forge-prep-picto-text { display: grid; min-width: 0; font-size: 13px; }
+.forge-prep-picto-text small { color: #6b6f66; font-size: 11px; overflow-wrap: anywhere; }
+.forge-publish-alerts { margin: 2px 0 0 26px; padding-left: 16px; font-size: 12.5px; color: #8a4310; display: grid; gap: 2px; }

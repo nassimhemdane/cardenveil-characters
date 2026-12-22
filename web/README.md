@@ -182,6 +182,34 @@ Les pictogrammes dont la capacité a été renommée sont retirés au build ; la
 son illustration jusqu'au prochain passage du modèle de pictogrammes. La classe, la
 difficulté et les résumés d’un nouveau personnage sont à compléter dans `web/catalog-metadata.json`.
 
+## Préparation pour le site (éditeur de personnage de la Forge)
+
+La dernière section de l'éditeur, « Préparation pour le site », propose trois outils facultatifs ;
+la fenêtre « Publier sur le site » signale par une alerte ce qui n'est pas fait ou est à refaire
+(fiche modifiée depuis), sans bloquer la publication.
+
+- **Archiveur d'images** (dans le navigateur) : mêmes réglages que le core
+  (`ImageCompressionConfig`) : 512 px pour le portrait, 384 px pour les autres images, palette de
+  128 couleurs par coupe médiane avec tramage Floyd–Steinberg, PNG indexé.
+- **Résumé et difficulté** : `functions/api/forge-ai.js` (tâche `metadata`) appelle Gemini
+  (`gemini-3.1-flash-lite`) avec la consigne de `scripts/fill_catalog_metadata.py`. Le résultat,
+  modifiable, est écrit dans `web/catalog-metadata.json` au moment de la publication.
+- **Pictogrammes** :
+  - étape 1, Gemini (tâche `annotate`) : annotation ontologique V0.4 des capacités et du totem,
+    contrat `cardenveil-picto/1.0`, contrôlée côté serveur (concepts, rôles, familles) ;
+  - étape 2, `picto_model` sans modèle de langage : la Forge combine la table concept × icône
+    exportée par `D:\Cardenveil\picto_model\export_site_table.py` (`web/public/pictos/model/`,
+    CLIP ViT-L/14, alpha 0,4, filtre fantasy) et fait l'affectation hongroise. Le portage donne les
+    mêmes 639 pictogrammes que le modèle Python sur les 70 personnages publiés. Les glyphes de toute la
+    banque sont dans `web/public/pictos/bank/`. Le résultat est écrit dans
+    `web/public/pictos/mapping.json` à la publication.
+
+Gemini utilise les secrets déjà configurés pour le guide (`GEMINI_API_KEY`,
+`GEMINI_FREE_TIER_CONFIRMED=1`) et le mot de passe de publication (`FORGE_PUBLISH_PASSWORD`).
+Les données de la consigne et du vocabulaire sont générées par
+`py -3.11 scripts/export_forge_ai.py` (`functions/_lib/forge-ai-data.js`). Après un changement de
+l'ontologie ou du modèle, relancer ce script et `export_site_table.py`.
+
 ## Forge et ChatGPT (connecteur MCP)
 
 La Forge expose un serveur MCP pour un connecteur ChatGPT, à l'adresse

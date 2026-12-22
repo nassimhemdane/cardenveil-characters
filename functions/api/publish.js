@@ -13,6 +13,41 @@ export const ID_PATTERN = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const SHA_PATTERN = /^[a-f0-9]{40}$/;
 const MAX_ARCHIVE = 24 * 1024 * 1024; // base64 d'une archive, environ 18 Mo d'images
 const MAX_ITEMS = 40;
+const METADATA_FILE = 'web/catalog-metadata.json';
+const PICTOS_FILE = 'web/public/pictos/mapping.json';
+const ICON_PATTERN = /^\/pictos\/bank\/[a-z0-9-]+--[a-z0-9-]+\.svg$/;
+const BADGE_PATTERN = /^\/pictos\/badges\/[a-z0-9-]+\.svg$/;
+const line = (value, size = 600) => String(value ?? '').replace(/\s+/g, ' ').trim().slice(0, size);
+
+/** Fiche du catalogue (résumés, difficulté, classes) préparée dans la Forge. */
+export function cleanMetadata(value, vocabulary) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new PublishError('Résumé du catalogue invalide.');
+  const difficulty = value.difficulty == null ? null : Number(value.difficulty);
+  if (difficulty !== null && !(difficulty >= 0.5 && difficulty <= 5 && Number.isInteger(difficulty * 2))) throw new PublishError('Difficulté invalide.');
+  const classes = Array.isArray(value.class) ? value.class : [];
+  if (classes.some(item => !vocabulary.includes(item))) throw new PublishError('Classe inconnue.');
+  return { loreSummary: line(value.loreSummary), gameplaySummary: line(value.gameplaySummary), difficulty, creator: line(value.creator, 120), class: [...new Set(classes)] };
+}
+
+/** Pictogrammes choisis par picto_model dans la Forge (clé : numéro de capacité ou « totem »). */
+export function cleanPictos(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new PublishError('Pictogrammes invalides.');
+  const entries = Object.entries(value);
+  if (entries.length > 60) throw new PublishError('Trop de pictogrammes.');
+  return Object.fromEntries(entries.map(([key, entry]) => {
+    if (!/^(\d{1,2}|totem)$/.test(key) || !ICON_PATTERN.test(entry?.icon ?? '') || (entry.badge != null && !BADGE_PATTERN.test(entry.badge))) {
+      throw new PublishError('Pictogramme invalide.');
+    }
+    return [key, { name: line(entry.name, 200), icon: entry.icon, badge: entry.badge ?? null, credit: line(entry.credit, 200) }];
+  }));
+}
+
+function decodeBase64Text(content) {
+  const binary = atob(String(content).replace(/\s+/g, ''));
+  const bytes = new Uint8Array(binary.length);
+  for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
+  return new TextDecoder().decode(bytes);
+}
 
 const reply = (value, status = 200) =>
   Response.json(value, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
@@ -110,6 +145,7 @@ export async function handle(request, env, fetchImpl = fetch) {
     seen.add(item.id);
     if (item.mode !== 'add' && item.mode !== 'overwrite') throw new PublishError('Mode de publication invalide.');
     if (!SHA_PATTERN.test(item.blob ?? '')) throw new PublishError('Archive non envoyée.');
+    if (item.pictos != null) item.pictos = cleanPictos(item.pictos);
   }
 
   const ref = await api.call(`/git/ref/heads/${api.branch}`);
@@ -120,13 +156,25 @@ export async function handle(request, env, fetchImpl = fetch) {
     if (item.mode === 'add' && existing) throw new PublishError(`« ${item.id} » existe déjà sur le site : choisissez « écraser » ou un autre identifiant.`, 409);
     if (item.mode === 'overwrite' && !existing) throw new PublishError(`« ${item.id} » n’existe pas sur le site.`, 409);
   }
-  const tree = await api.call('/git/trees', {
-    method: 'POST',
-    body: {
-      base_tree: parent.tree.sha,
-      tree: items.map(item => ({ path: `Final/${item.id}.zip`, mode: '100644', type: 'blob', sha: item.blob })),
-    },
-  });
+  const entries = items.map(item => ({ path: `Final/${item.id}.zip`, mode: '100644', type: 'blob', sha: item.blob }));
+  // Résumés du catalogue et pictogrammes préparés dans la Forge : mêmes fichiers que les scripts locaux.
+  const readJson = async path => {
+    const file = await api.call(`/contents/${path}?ref=${ref.object.sha}`);
+    if (!file?.content) throw new PublishError(`${path} introuvable.`, 502);
+    return JSON.parse(decodeBase64Text(file.content));
+  };
+  if (items.some(item => item.metadata != null)) {
+    const document = await readJson(METADATA_FILE);
+    for (const item of items) if (item.metadata != null) document.characters[item.id] = cleanMetadata(item.metadata, document.classVocabulary ?? []);
+    entries.push({ path: METADATA_FILE, mode: '100644', type: 'blob', content: JSON.stringify(document, null, 2) + '\n' });
+  }
+  if (items.some(item => item.pictos != null)) {
+    const document = await readJson(PICTOS_FILE);
+    document.characters ??= {};
+    for (const item of items) if (item.pictos != null) document.characters[item.id] = item.pictos;
+    entries.push({ path: PICTOS_FILE, mode: '100644', type: 'blob', content: JSON.stringify(document, null, 1) + '\n' });
+  }
+  const tree = await api.call('/git/trees', { method: 'POST', body: { base_tree: parent.tree.sha, tree: entries } });
   const names = items.map(item => String(item.name || item.id).replace(/[\r\n]+/g, ' ').slice(0, 80));
   const added = items.filter(item => item.mode === 'add').length;
   const message = [

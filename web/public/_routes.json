@@ -7,7 +7,8 @@
     "/api/initiative",
     "/api/forge-inbox",
     "/api/mcp/*",
-    "/api/publish"
+    "/api/publish",
+    "/api/forge-ai"
   ],
   "exclude": []
 }

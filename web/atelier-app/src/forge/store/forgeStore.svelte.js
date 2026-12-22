@@ -186,7 +186,20 @@ export function createForgeStore(repository, { normalize = () => {}, editExistin
       if (!current) return null;
       const snapshot = $state.snapshot(current);
       const sheet = { ...snapshot.sheet, id: siteId };
-      return persistNow({ ...snapshot, sheet, origin: { type: 'site', key: `character:${siteId}`, url: '/data/characters.json' }, createdAt: now, updatedAt: now });
+      const prep = Object.fromEntries(Object.entries(snapshot.prep ?? {}).map(([step, value]) => [step, { ...value, published: true }]));
+      return persistNow({ ...snapshot, sheet, prep, origin: { type: 'site', key: `character:${siteId}`, url: '/data/characters.json' }, createdAt: now, updatedAt: now });
+    },
+
+    /**
+     * Résultat d'une étape de préparation pour le site (archiveur, résumé, pictogrammes).
+     * Rangé hors de la fiche, sans changer la date de modification de la fiche.
+     */
+    async setPrep(id, step, value) {
+      const current = find(id);
+      if (!current) return null;
+      await flush();
+      const snapshot = $state.snapshot(find(id));
+      return persistNow({ ...snapshot, prep: { ...(snapshot.prep ?? {}), [step]: value } });
     },
 
     /** Importe des fichiers ; chaque fiche valide devient un nouveau brouillon. */

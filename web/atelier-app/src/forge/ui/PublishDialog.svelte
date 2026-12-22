@@ -2,6 +2,7 @@
   // Publication sur le site : choix des personnages à écraser (copies modifiées) et à ajouter (créés dans la Forge).
   import { STATUS } from '../model/records.js';
   import { ID_PATTERN, candidates, publish, publishedSheets, rememberPassword, savedPassword, status } from '../store/publish.js';
+  import { publishExtras } from '../store/prep.js';
 
   let { store, confirm, notify } = $props();
   let dialog;
@@ -64,10 +65,13 @@
     try {
       await status(password);
       rememberPassword(password);
-      const items = selected.map(row => ({
-        sheet: $state.snapshot(row.record.sheet), id: row.id, mode: row.mode, name: row.name,
-        catalog: published.get(row.id)?.catalog ?? null,
-      }));
+      const items = selected.map(row => {
+        const extras = publishExtras($state.snapshot(row.record));
+        return {
+          sheet: $state.snapshot(row.record.sheet), id: row.id, mode: row.mode, name: row.name,
+          catalog: extras.metadata ?? published.get(row.id)?.catalog ?? null, ...extras,
+        };
+      });
       result = await publish(items, password, { onProgress: text => { message = text; } });
       for (const row of selected) await store.markPublished(row.record.id, row.id);
       phase = 'done';
@@ -110,6 +114,11 @@
                     <span class="forge-publish-badge" data-mode={row.mode}>{row.mode === 'overwrite' ? 'Écrase' : 'Nouveau'}</span>
                     {#if row.record.status === STATUS.DRAFT}<span class="forge-publish-draft">brouillon</span>{/if}
                   </label>
+                  {#if row.alerts?.length}
+                    <ul class="forge-publish-alerts" role="note" aria-label={`À faire pour ${row.name}`}>
+                      {#each row.alerts as alert}<li>{alert}</li>{/each}
+                    </ul>
+                  {/if}
                   {#if row.mode === 'overwrite'}
                     <p class="forge-publish-changes">Modifié : {row.changes.join(', ')}</p>
                   {:else}

@@ -1,0 +1,148 @@
+// Préparation pour le site : archiveur d'images, assistant Gemini (résumé, annotation), étape 2 des pictogrammes.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { unzlibSync } from 'fflate';
+import { archivePixels, encodeIndexedPng, medianCut, thumbnailSize } from '../src/forge/model/imageArchive.js';
+import { createModel, hungarian, mapCharacter, mappingEntry } from '../src/forge/pictos/model.js';
+import { STEPS, publishAlerts, publishExtras, signatures, stepState, unpublishedExtras } from '../src/forge/store/prep.js';
+import { annotationInput, handle as aiApi, normalizeAnnotation, normalizeMetadata } from '../../../functions/api/forge-ai.js';
+import { cleanPictos, handle as publishApi } from '../../../functions/api/publish.js';
+import DATA from '../../../functions/_lib/forge-ai-data.js';
+
+test('archiveur : réduction comme PIL thumbnail, palette de 128 couleurs, PNG indexé valide', () => {
+  assert.deepEqual(thumbnailSize(1024, 512, 512), { width: 512, height: 256 });
+  assert.deepEqual(thumbnailSize(300, 200, 384), { width: 300, height: 200 });
+  const width = 64, height = 48, rgba = new Uint8Array(width * height * 4);
+  for (let pixel = 0; pixel < width * height; pixel += 1) rgba.set([pixel % 256, (pixel * 7) % 256, (pixel * 13) % 256, 255], pixel * 4);
+  const rgb = new Uint8Array(width * height * 3);
+  for (let pixel = 0; pixel < width * height; pixel += 1) rgb.set(rgba.subarray(pixel * 4, pixel * 4 + 3), pixel * 3);
+  assert.equal(medianCut(rgb, 128).length, 128);
+  const png = archivePixels(rgba, width, height);
+  assert.deepEqual([...png.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10]);
+  const view = new DataView(png.buffer, png.byteOffset);
+  assert.equal(view.getUint32(16), width);
+  assert.equal(view.getUint32(20), height);
+  assert.equal(png[25], 3, 'PNG à palette');
+  const small = encodeIndexedPng(new Uint8Array([0, 1, 1, 0]), 2, 2, [[0, 0, 0], [255, 255, 255]]);
+  const idat = small.indexOf(0x49, 33); // « I » de IDAT après IHDR et PLTE
+  const length = new DataView(small.buffer).getUint32(idat - 4);
+  assert.deepEqual([...unzlibSync(small.subarray(idat + 4, idat + 4 + length))], [0, 0, 1, 0, 1, 0]);
+});
+
+// Modèle réduit : 2 concepts × 4 icônes (score × 1000), même format que /pictos/model/.
+const tinyModel = () => createModel({
+  model: 'picto_model/test', scale: 1000, topk: 3, roleWeights: { primary: 1, secondary: 0.35, contextual: 0.1 },
+  concepts: ['element.fire', 'element.ice'], icons: ['a/fire', 'a/flame', 'a/ice', 'a/snow'], penalty: [0, 0, 0, 0],
+  badgeConvention: { 'marker.target.self': 'user' },
+}, new Int16Array([5000, 4000, 0, 0, 0, 0, 5000, 4500]));
+
+test('étape 2 : combinaison des concepts et affectation sans doublon, comme picto_model', () => {
+  assert.deepEqual(hungarian([[1, 2], [1, 3]]), [1, 0]);
+  const annotation = { items: [
+    { ability_id: 'x:capacity:1', card_suit: 'heart', themes: [{ concept: 'element.fire', role: 'primary' }] },
+    { ability_id: 'x:capacity:2', themes: [{ concept: 'element.fire', role: 'primary' }, { concept: 'marker.target.self', role: 'secondary' }] },
+    { ability_id: 'x:capacity:3', themes: [{ concept: 'element.ice', role: 'primary' }] },
+    { ability_id: 'x:totem:1', themes: [{ concept: 'marker.target.self', role: 'secondary' }] },
+  ] };
+  const result = mapCharacter(tinyModel(), annotation);
+  assert.deepEqual(result.items.map(item => item.icon), ['a/fire', 'a/flame', 'a/ice', null]);
+  assert.equal(result.items[1].badge, 'user');
+  assert.deepEqual(mappingEntry('Boule de feu', result.items[0]), {
+    name: 'Boule de feu', icon: '/pictos/bank/a--fire.svg', badge: null, credit: 'fire — a, game-icons.net (CC BY 3.0)',
+  });
+});
+
+const sheet = () => ({
+  identity: { nom: 'Test' }, portrait: '/assets/test/portrait.png',
+  capacities: [{ name: 'Flamme', description: 'Brûle.', value: { main: '2d6', bonus: '' }, cost: { color: 'heart' }, image: '' }],
+  totem: { nom: 'Totem', description: 'Protège.', image: '' },
+});
+
+test('préparation : état fait, à refaire et alertes de publication', () => {
+  const record = { sheet: sheet(), prep: {} };
+  assert.equal(stepState(record, STEPS.PICTOS), 'todo');
+  assert.equal(publishAlerts(record, 'add').length, 3);
+  record.prep.pictos = { signature: signatures.pictos(record.sheet), mapping: { 1: { icon: '/pictos/bank/a--b.svg' } } };
+  record.prep.metadata = { signature: signatures.metadata(record.sheet), value: { difficulty: 2 } };
+  assert.equal(stepState(record, STEPS.PICTOS), 'done');
+  assert.deepEqual(Object.keys(publishExtras(record)).sort(), ['metadata', 'pictos']);
+  assert.deepEqual(unpublishedExtras(record), ['metadata', 'pictos']);
+  record.sheet.capacities[0].description = 'Brûle fort.';
+  assert.equal(stepState(record, STEPS.PICTOS), 'stale');
+  assert.equal(stepState(record, STEPS.METADATA), 'stale');
+  assert.match(publishAlerts(record, 'overwrite').join(' '), /à refaire/);
+  assert.deepEqual(publishExtras(record), {});
+  assert.equal(stepState({ sheet: { identity: {}, capacities: [] } }, STEPS.IMAGES), 'none');
+});
+
+test('assistant : entrées, annotation contrôlée et résumé borné', () => {
+  const input = annotationInput(sheet(), 'test');
+  assert.deepEqual(input.items.map(item => [item.ability_id, item.card_suit, item.value]), [['test:capacity:1', 'heart', '2d6'], ['test:totem:1', null, undefined]]);
+  const concept = DATA.concepts.find(id => !id.startsWith('marker.') && !id.endsWith('.physical'));
+  const marker = DATA.markers.find(id => id.split('.').length === 3);
+  const { annotation, warnings } = normalizeAnnotation({ items: [
+    { ability_id: 'test:capacity:1', families: ['offense', 'inconnue'], damage_type: 'fire', themes: [
+      { concept: marker, role: 'primary', confidence: 'explicit' }, { concept: 'icone.inventee', role: 'primary' }, { concept, role: 'secondary', confidence: 'x' },
+    ] },
+  ] }, input);
+  assert.equal(annotation.contract, 'cardenveil-picto/1.0');
+  assert.deepEqual(annotation.items[0].themes, [{ concept: marker, role: 'secondary', confidence: 'explicit' }, { concept, role: 'primary', confidence: 'inferred' }]);
+  assert.deepEqual(annotation.items[0].families, ['offense']);
+  assert.equal(annotation.items[1].themes.length, 0);
+  assert.equal(warnings.length, 1);
+  assert.deepEqual(normalizeMetadata({ loreSummary: ' Un\nhéros. ', difficulty: 2.3, class: ['Mage', 'Pirate'] }), {
+    loreSummary: 'Un héros.', gameplaySummary: '', difficulty: null, creator: '', class: ['Mage'],
+  });
+});
+
+const ENV = { FORGE_PUBLISH_PASSWORD: 'secret', GITHUB_TOKEN: 'token', GITHUB_REPO: 'owner/repo', GEMINI_API_KEY: 'k', GEMINI_FREE_TIER_CONFIRMED: '1' };
+const post = (path, body, password = 'secret') => new Request('https://site.test' + path, {
+  method: 'POST', headers: { Authorization: `Bearer ${password}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+});
+
+test('/api/forge-ai : mot de passe, appel Gemini et résumé normalisé', async () => {
+  let sent;
+  const gemini = async (url, init) => {
+    sent = { url, body: JSON.parse(init.body) };
+    const text = JSON.stringify({ loreSummary: 'Un test.', gameplaySummary: 'Il brûle.', difficulty: 1.5, creator: '', class: ['Mage'] });
+    return new Response(JSON.stringify({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text }] } }] }));
+  };
+  await assert.rejects(aiApi(post('/api/forge-ai', { task: 'metadata', sheet: sheet() }, 'faux'), ENV, gemini), /incorrect/);
+  const result = await (await aiApi(post('/api/forge-ai', { task: 'metadata', sheet: sheet() }), ENV, gemini)).json();
+  assert.equal(result.metadata.difficulty, 1.5);
+  assert.ok(result.vocabulary.includes('Mage'));
+  assert.match(sent.url, /gemini-3\.1-flash-lite:generateContent$/);
+  assert.ok(!sent.body.contents[0].parts[0].text.includes('portrait.png'), 'images retirées');
+  assert.deepEqual(await (await aiApi(new Request('https://site.test/api/forge-ai'), {}, gemini)).json(), { configured: false });
+});
+
+test('/api/publish : résumé et pictogrammes écrits dans le même commit', async () => {
+  const files = {
+    'web/catalog-metadata.json': { classVocabulary: ['Mage'], characters: { old: { difficulty: 1 } } },
+    'web/public/pictos/mapping.json': { model: 'm', characters: { old: { 1: {} } } },
+  };
+  const calls = [];
+  const fetchImpl = async (url, init = {}) => {
+    const path = url.replace('https://api.github.com/repos/owner/repo', '');
+    calls.push({ path, body: init.body });
+    const json = value => new Response(JSON.stringify(value));
+    if (path === '/git/ref/heads/main') return json({ object: { sha: 'c'.repeat(40) } });
+    if (path.startsWith('/git/commits/')) return json({ sha: 'c'.repeat(40), tree: { sha: 't' } });
+    if (path.startsWith('/contents/Final/')) return new Response('{}', { status: 404 });
+    const file = Object.keys(files).find(name => path.startsWith(`/contents/${name}`));
+    if (file) return json({ content: Buffer.from(JSON.stringify(files[file])).toString('base64') });
+    return json({ sha: 'e'.repeat(40) });
+  };
+  const pictos = { 1: { name: 'Flamme', icon: '/pictos/bank/lorc--flame-spin.svg', badge: '/pictos/badges/user.svg', credit: 'flame spin — lorc' } };
+  const items = [{ id: 'test', mode: 'add', name: 'Test', blob: 'b'.repeat(40), pictos,
+    metadata: { loreSummary: 'Un test.', gameplaySummary: '', difficulty: 1.5, creator: '', class: ['Mage'] } }];
+  await publishApi(post('/api/publish', { items }), ENV, fetchImpl);
+  const tree = JSON.parse(calls.find(call => call.path === '/git/trees').body).tree;
+  assert.deepEqual(tree.map(entry => entry.path), ['Final/test.zip', 'web/catalog-metadata.json', 'web/public/pictos/mapping.json']);
+  const metadata = JSON.parse(tree[1].content);
+  assert.equal(metadata.characters.test.difficulty, 1.5);
+  assert.equal(metadata.characters.old.difficulty, 1);
+  assert.deepEqual(JSON.parse(tree[2].content).characters.test, pictos);
+  assert.throws(() => cleanPictos({ 1: { icon: 'https://ailleurs/x.svg' } }), /invalide/);
+  await assert.rejects(publishApi(post('/api/publish', { items: [{ ...items[0], metadata: { class: ['Pirate'] } }] }), ENV, fetchImpl), /Classe inconnue/);
+});

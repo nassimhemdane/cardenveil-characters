@@ -20,6 +20,8 @@
   import EquipmentSection from './sections/EquipmentSection.svelte';
   import NarrativeSection from './sections/NarrativeSection.svelte';
   import SummarySection from './sections/SummarySection.svelte';
+  import PrepSection from './sections/PrepSection.svelte';
+  const PREP_SECTION = { id: 'site', label: 'Préparation pour le site', ready: true };
 
   let { store, actions, id } = $props();
 
@@ -175,6 +177,11 @@
               </a>
             </li>
           {/each}
+          <li>
+            <a href="#section-site" aria-current={active === 'site' ? 'true' : undefined} onclick={event => jump(event, 'site')}>
+              <span class="forge-toc-number">{SECTIONS.length + 1}</span>{PREP_SECTION.label}
+            </a>
+          </li>
         </ol>
       </nav>
 
@@ -213,6 +220,9 @@
             {/if}
           </SectionShell>
         {/each}
+        <SectionShell section={PREP_SECTION} index={SECTIONS.length}>
+          <PrepSection {store} {record} {actions} editable={isDraft} />
+        </SectionShell>
       </div>
     </div>
   </div>

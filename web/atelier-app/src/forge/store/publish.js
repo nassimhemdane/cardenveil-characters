@@ -6,6 +6,7 @@ import { zipSync, strToU8 } from 'fflate';
 import { KINDS, isExisting } from '../model/records.js';
 import { SITE_CATALOG_KEYS, slugify } from '../model/sheet.js';
 import { parseImport } from '../model/io.js';
+import { STEP_LABELS, publishAlerts, unpublishedExtras } from './prep.js';
 
 export const ID_PATTERN = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const PASSWORD_KEY = 'forge:publish-password';
@@ -60,12 +61,14 @@ export function candidates(records, published) {
     const name = record.sheet?.identity?.nom || 'Sans nom';
     if (isExisting(record)) {
       const id = siteId(record);
-      if (!isModified(record) || !published.has(id)) continue;
-      const changes = changedSections(record.sheet, published.get(id).sheet);
-      if (changes.length) list.push({ record, mode: 'overwrite', id, name, changes, conflict: false });
+      if (!published.has(id)) continue;
+      const changes = isModified(record) ? changedSections(record.sheet, published.get(id).sheet) : [];
+      // Une copie du site peut être republiée pour son seul résumé ou ses seuls pictogrammes.
+      const extras = unpublishedExtras(record).map(step => STEP_LABELS[step]);
+      if (changes.length || extras.length) list.push({ record, mode: 'overwrite', id, name, changes: [...changes, ...extras], conflict: false, alerts: publishAlerts(record, 'overwrite') });
     } else {
       const id = slugify(record.sheet?.identity?.nom) || slugify(record.sheet?.id) || '';
-      list.push({ record, mode: 'add', id, name, changes: [], conflict: published.has(id) });
+      list.push({ record, mode: 'add', id, name, changes: [], conflict: published.has(id), alerts: publishAlerts(record, 'add') });
     }
   }
   return list.sort((a, b) => (a.mode === b.mode ? a.name.localeCompare(b.name, 'fr') : a.mode === 'overwrite' ? -1 : 1));
@@ -145,7 +148,7 @@ export const status = password => call('/api/publish', password ? { headers: aut
 
 /**
  * Publie les personnages choisis : une archive envoyée par personnage, puis un seul commit.
- * @param items [{ sheet, id, mode, name, catalog }]
+ * @param items [{ sheet, id, mode, name, catalog, metadata?, pictos? }]
  */
 export async function publish(items, password, { onProgress = () => {}, fetchBytes } = {}) {
   const sent = [];
@@ -157,7 +160,11 @@ export async function publish(items, password, { onProgress = () => {}, fetchByt
       headers: { ...auth(password), 'Content-Type': 'application/json' },
       body: `{"encoding":"base64","content":"${toBase64(archive)}"}`,
     });
-    sent.push({ id: item.id, mode: item.mode, name: item.name, blob: sha });
+    sent.push({
+      id: item.id, mode: item.mode, name: item.name, blob: sha,
+      ...(item.metadata ? { metadata: item.metadata } : {}),
+      ...(item.pictos ? { pictos: item.pictos } : {}),
+    });
   }
   onProgress('Enregistrement sur le site…');
   return call('/api/publish', {
