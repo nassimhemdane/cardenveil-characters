@@ -3977,6 +3977,68 @@
     "badge": "/pictos/badges/zap.svg",
     "credit": "wizard face — delapouite, game-icons.net (CC BY 3.0)"
    }
+  },
+  "aran": {
+   "1": {
+    "name": "Frappe différée",
+    "icon": "/pictos/bank/lorc--charged-arrow.svg",
+    "badge": "/pictos/badges/crosshair.svg",
+    "credit": "charged arrow — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Parade élémentaire",
+    "icon": "/pictos/bank/delapouite--closed-barbute.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "closed barbute — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Ruée spectrale",
+    "icon": "/pictos/bank/lorc--fire-dash.svg",
+    "badge": null,
+    "credit": "fire dash — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Mirage hypnotique",
+    "icon": "/pictos/bank/delapouite--triquetra.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "triquetra — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Double illusoire",
+    "icon": "/pictos/bank/delapouite--double-fish.svg",
+    "badge": null,
+    "credit": "double fish — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Manteau de mirage",
+    "icon": "/pictos/bank/skoll--balaclava.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "balaclava — skoll, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Extension martiale",
+    "icon": "/pictos/bank/delapouite--hand-truck.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "hand truck — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Distorsion élémentaire",
+    "icon": "/pictos/bank/sbed--pulse.svg",
+    "badge": null,
+    "credit": "pulse — sbed, game-icons.net (CC BY 3.0)"
+   },
+   "9": {
+    "name": "Exaltation du Totem",
+    "icon": "/pictos/bank/lorc--aura.svg",
+    "badge": "/pictos/badges/hourglass.svg",
+    "credit": "aura — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Imprégnation duale",
+    "icon": "/pictos/bank/lorc--lit-candelabra.svg",
+    "badge": null,
+    "credit": "lit candelabra — lorc, game-icons.net (CC BY 3.0)"
+   }
   }
  }
 }

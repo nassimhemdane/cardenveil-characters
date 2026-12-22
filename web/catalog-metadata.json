@@ -110,7 +110,7 @@
     "brah-him": {
       "loreSummary": "Brah'him est un mort-vivant maudit par l'immortalité qui erre sans but dans l'espoir de mettre fin à son existence.",
       "gameplaySummary": "Ce personnage utilise des capacités basées sur l'esprit pour manipuler, tromper et contrôler ses ennemis tout en gérant des mécaniques de mort-vivant.",
-      "difficulty": 4.0,
+      "difficulty": 4,
       "creator": "",
       "class": [
         "Autre"
@@ -119,7 +119,7 @@
     "caspian": {
       "loreSummary": "Caspian est un pirate humain chaotique neutre de 29 ans, hanté par la vision de sa femme et cherchant à assouvir son avidité insatiable.",
       "gameplaySummary": "Ce personnage utilise un totem pour invoquer des mirages tactiques permettant de manipuler le champ de bataille, d'infliger des dégâts et de contrôler ses adversaires.",
-      "difficulty": 4.0,
+      "difficulty": 4,
       "creator": "",
       "class": [
         "Autre"
@@ -146,7 +146,7 @@
     "claclown": {
       "loreSummary": "Claclown est un barde halflin troubadour qui cherche à éveiller l'âme d'enfant de ceux qu'il rencontre.",
       "gameplaySummary": "Ce personnage utilise des capacités basées sur l'Esprit pour jongler, invoquer des objets et altérer la taille des cibles tout en gérant des effets de zone.",
-      "difficulty": 4.0,
+      "difficulty": 4,
       "creator": "",
       "class": [
         "Barde"
@@ -193,7 +193,7 @@
     "entrope": {
       "loreSummary": "Entrope est un demi-elfe mort de 360 ans qui, après avoir été invoqué trop tard, occupe son éternité à compléter un bingo personnel tout en manipulant le métal.",
       "gameplaySummary": "Ce personnage utilise la manipulation magnétique de métal pour contrôler des armes, renforcer ses alliés et entraver ses ennemis via des capacités basées sur l'Esprit.",
-      "difficulty": 3.0,
+      "difficulty": 3,
       "creator": "",
       "class": [
         "Mage"
@@ -421,7 +421,7 @@
     "quota": {
       "loreSummary": "Quota est un demi-elfe gigolo et adepte d'une religion ambiguë qui se prend pour une divinité après une illumination mystique.",
       "gameplaySummary": "Ce personnage utilise des mécaniques de persuasion et de gestion de partisans pour diriger ses alliés et ennemis sur le champ de bataille.",
-      "difficulty": 4.0,
+      "difficulty": 4,
       "creator": "",
       "class": [
         "Autre"
@@ -530,7 +530,7 @@
     "arios-von-nosferatus": {
       "loreSummary": "Arios Von Nosferatus est un dhampire mercenaire et chasseur de primes d'origine noble, en quête de sa place dans le monde tout en luttant contre ses pulsions vampiriques.",
       "gameplaySummary": "Ce combattant agile utilise des armes de sang invoquées et des capacités de manipulation sanguine pour infliger des dégâts, se régénérer et contrôler le champ de bataille.",
-      "difficulty": 3.0,
+      "difficulty": 3,
       "creator": "",
       "class": [
         "Autre"
@@ -589,7 +589,7 @@
     "nerys-vaylith": {
       "loreSummary": "Nerys Vaylith est une alchimiste firbolg perfectionniste ayant fui sa communauté malveillante pour compléter une formule héritée et restaurer l'ordre.",
       "gameplaySummary": "Ce personnage utilise des potions polyvalentes pour infliger des dégâts, soigner, contrôler le terrain ou altérer les caractéristiques de ses alliés et ennemis.",
-      "difficulty": 4.0,
+      "difficulty": 4,
       "creator": "",
       "class": [
         "Artificier"
@@ -654,6 +654,16 @@
       "difficulty": 4.5,
       "creator": "",
       "class": [
+        "Guerrier"
+      ]
+    },
+    "aran": {
+      "loreSummary": "Aran est un mercenaire d'ascendance royale cherchant à reconquérir les terres de son clan dévastées par le démon Nightvol.",
+      "gameplaySummary": "Ce combattant agile utilise des illusions, des déplacements tactiques et des imprégnations élémentaires de feu ou de ténèbres pour contrôler le champ de bataille.",
+      "difficulty": 3,
+      "creator": "",
+      "class": [
+        "Mage",
         "Guerrier"
       ]
     }
