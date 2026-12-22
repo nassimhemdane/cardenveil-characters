@@ -3273,51 +3273,51 @@
   "rousse": {
    "1": {
     "name": "Saut d’esquive",
-    "icon": "/pictos/gi/delapouite--jump-across.svg",
+    "icon": "/pictos/bank/delapouite--jump-across.svg",
     "badge": "/pictos/badges/zap.svg",
     "credit": "jump across — delapouite, game-icons.net (CC BY 3.0)"
    },
    "2": {
     "name": "Sifflement d’arrêt",
-    "icon": "/pictos/gi/cathelineau--chariot.svg",
-    "badge": "/pictos/badges/circle-dashed.svg",
-    "credit": "chariot — cathelineau, game-icons.net (CC BY 3.0)"
+    "icon": "/pictos/bank/delapouite--lungs.svg",
+    "badge": null,
+    "credit": "lungs — delapouite, game-icons.net (CC BY 3.0)"
    },
    "3": {
     "name": "Musicothérapie",
-    "icon": "/pictos/gi/delapouite--musical-notes.svg",
-    "badge": "/pictos/badges/users.svg",
+    "icon": "/pictos/bank/delapouite--musical-notes.svg",
+    "badge": null,
     "credit": "musical notes — delapouite, game-icons.net (CC BY 3.0)"
    },
    "4": {
     "name": "Encouragement sifflé",
-    "icon": "/pictos/gi/delapouite--whistle.svg",
+    "icon": "/pictos/bank/delapouite--chat-bubble.svg",
     "badge": "/pictos/badges/arrow-big-up.svg",
-    "credit": "whistle — delapouite, game-icons.net (CC BY 3.0)"
+    "credit": "chat bubble — delapouite, game-icons.net (CC BY 3.0)"
    },
    "5": {
     "name": "Suggestion",
-    "icon": "/pictos/gi/lorc--fluffy-trefoil.svg",
+    "icon": "/pictos/bank/seregacthtuf--thought-bubble.svg",
     "badge": null,
-    "credit": "fluffy trefoil — lorc, game-icons.net (CC BY 3.0)"
+    "credit": "thought bubble — seregacthtuf, game-icons.net (CC BY 3.0)"
    },
    "6": {
     "name": "Télékinesie sifflée",
-    "icon": "/pictos/gi/caro-asercion--blender.svg",
-    "badge": "/pictos/badges/users.svg",
-    "credit": "blender — caro-asercion, game-icons.net (CC BY 3.0)"
+    "icon": "/pictos/bank/lorc--juggler.svg",
+    "badge": null,
+    "credit": "juggler — lorc, game-icons.net (CC BY 3.0)"
    },
    "7": {
     "name": "Onde psychique",
-    "icon": "/pictos/gi/lorc--wave-crest.svg",
-    "badge": "/pictos/badges/circle-dashed.svg",
+    "icon": "/pictos/bank/lorc--wave-crest.svg",
+    "badge": null,
     "credit": "wave crest — lorc, game-icons.net (CC BY 3.0)"
    },
    "totem": {
     "name": "Totem du sifflement",
-    "icon": "/pictos/gi/delapouite--flute.svg",
+    "icon": "/pictos/bank/delapouite--totem.svg",
     "badge": null,
-    "credit": "flute — delapouite, game-icons.net (CC BY 3.0)"
+    "credit": "totem — delapouite, game-icons.net (CC BY 3.0)"
    }
   },
   "sanjkul-the-black-tentacle": {
