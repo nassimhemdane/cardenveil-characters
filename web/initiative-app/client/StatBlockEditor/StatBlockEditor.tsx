@@ -29,6 +29,12 @@ import { NativeNpcEditor } from "./NativeNpcEditor";
 import { parseStatBlockJSON } from "./ParseStatBlockJSON";
 import { Settings } from "../../common/Settings";
 import { DefinitionEditor, PasteSheet } from "../Components/StructuredData";
+import {
+  isPlayerSheet,
+  parsePlayerSheet,
+  playerSheetJSON,
+  PlayerSheetEditor
+} from "./PlayerSheetEditor";
 
 export type StatBlockEditorTarget =
   | "library"
@@ -123,7 +129,10 @@ export class StatBlockEditor extends React.Component<
                   null,
                   2
                 )
-              : getAnonymizedStatBlockJSON(this.props.statBlock)
+              : getAnonymizedStatBlockJSON(this.props.statBlock),
+            CharacterJSON: isPlayerSheet(this.props.statBlock)
+              ? playerSheetJSON(this.props.statBlock)
+              : undefined
           };
 
           return (
@@ -144,7 +153,7 @@ export class StatBlockEditor extends React.Component<
                     {buttons}
                   </div>
                   {this.props.editorTarget === "combatant" && api.values.Cardenveil
-                    ? (!api.values.Cardenveil.npcDefinition && <TextField label="Nom" fieldName="Name" />)
+                    ? (!api.values.Cardenveil.npcDefinition && api.values.CharacterJSON == null && <TextField label="Nom" fieldName="Name" />)
                     : <div className="c-statblock-editor__identity">
                     <IdentityFields
                       formApi={api}
@@ -178,6 +187,8 @@ export class StatBlockEditor extends React.Component<
   private fieldEditor = (api: FormikProps<any>, settings: Settings) => {
     if (api.values.Cardenveil?.npcDefinition)
       return <NativeNpcEditor api={api} instance={this.props.editorTarget==="combatant"} />;
+    if (api.values.CharacterJSON != null)
+      return <PlayerSheetEditor api={api} instance={this.props.editorTarget==="combatant"} />;
     if (api.values.Cardenveil) {
       return <><PasteSheet onImport={value=>{
  const parsed=parseStatBlockJSON(value,false);
@@ -324,11 +335,21 @@ export class StatBlockEditor extends React.Component<
       SaveAsCharacter,
       StatBlockJSON,
       NativeNpcJSON,
+      CharacterJSON,
       ...submittedStatBlock
     } = submittedValues;
 
     let statBlockFromActiveEditor: StatBlock;
-    if (this.state.editorMode == "standard") {
+    // The rpsheet of a PJ is the source: its name comes from identity.nom in combat.
+    const fromPlayerSheet =
+      this.state.editorMode == "standard" &&
+      CharacterJSON != null &&
+      !submittedStatBlock.Cardenveil?.npcDefinition;
+    if (fromPlayerSheet) {
+      statBlockFromActiveEditor = parsePlayerSheet(CharacterJSON);
+      statBlockFromActiveEditor.Cardenveil.library =
+        submittedStatBlock.Cardenveil?.library;
+    } else if (this.state.editorMode == "standard") {
       statBlockFromActiveEditor = submittedStatBlock.Cardenveil?.npcDefinition
         ? parseStatBlockJSON(StatBlockJSON, true)
         : submittedStatBlock;
@@ -343,7 +364,9 @@ export class StatBlockEditor extends React.Component<
       ...StatBlock.Default(),
       ...statBlockFromActiveEditor,
       Id: submittedStatBlock.Id,
-      Name: statBlockFromActiveEditor.Cardenveil?.npcDefinition
+      Name:
+        statBlockFromActiveEditor.Cardenveil?.npcDefinition ||
+        (fromPlayerSheet && this.props.editorTarget === "combatant")
         ? statBlockFromActiveEditor.Name
         : submittedStatBlock.Name,
       Path: submittedStatBlock.Path,
@@ -448,14 +471,28 @@ export class StatBlockEditor extends React.Component<
       }
     }
 
+    if (
+      this.state.editorMode === "standard" &&
+      values.CharacterJSON != null &&
+      !values.Cardenveil?.npcDefinition
+    ) {
+      try {
+        const sheet = parsePlayerSheet(values.CharacterJSON);
+        if (this.props.editorTarget === "combatant") nativeBlock = sheet;
+      } catch (error) {
+        errors.JSONParseError = error.message;
+        return errors;
+      }
+    }
+
     const effectiveName = nativeBlock ? nativeBlock.Name : values.Name;
     if (_.isEmpty(effectiveName)) {
       errors.NameMissing = "Error: Name is required.";
     }
 
-    if (!nativeBlock && !_.isEmpty(values.ImageURL)) {
+    if (!nativeBlock && !_.isEmpty(values.ImageURL) && values.CharacterJSON == null) {
       try {
-        const url = new URL(values.ImageURL);
+        const url = new URL(values.ImageURL, window.location.href);
         // attempt to create img element and load it to see if it's valid
         await new Promise((resolve, reject) => {
           const img = new Image();

@@ -177,6 +177,18 @@ export function createForgeStore(repository, { normalize = () => {}, editExistin
       return report;
     },
 
+    /**
+     * Après publication sur le site : la fiche devient la copie à jour du personnage publié
+     * (identifiant du site, plus de modification en attente de publication).
+     */
+    async markPublished(id, siteId, now = new Date().toISOString()) {
+      const current = find(id);
+      if (!current) return null;
+      const snapshot = $state.snapshot(current);
+      const sheet = { ...snapshot.sheet, id: siteId };
+      return persistNow({ ...snapshot, sheet, origin: { type: 'site', key: `character:${siteId}`, url: '/data/characters.json' }, createdAt: now, updatedAt: now });
+    },
+
     /** Importe des fichiers ; chaque fiche valide devient un nouveau brouillon. */
     async importFiles(files) {
       const report = { created: [], errors: [], notices: [] };

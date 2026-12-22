@@ -122,6 +122,24 @@ const origin = process.argv[2] || "http://127.0.0.1:8765";
     await expect(copies).toHaveCount(2);
     await expect(copies.filter({ hasText: "370/370" })).toHaveCount(1);
     await expect(copies.filter({ hasText: "117+7/222" })).toHaveCount(1);
+    // Fiche complète d'un PJ : sa fiche rpsheet, enregistrée sans perdre les PV entamés.
+    await player.locator(".combatant__selection-button").click();
+    await edit.click();
+    await field("PV actuels").fill("40");
+    await field("PV actuels").press("Enter");
+    await sheet.getByText("Fiche complète", { exact: true }).click();
+    const full = sheet.locator(".c-native-editor");
+    await full.getByText("Identité", { exact: true }).first().click();
+    await full.getByLabel("Nom", { exact: true }).first().fill("PJ renommé");
+    await full.getByText("Caractéristiques", { exact: true }).first().click();
+    await full.getByLabel("Esprit", { exact: true }).first().fill("19");
+    await sheet.getByLabel("Enregistrer la fiche").first().click();
+    const renamed = rows.filter({ hasText: "PJ renommé" });
+    await expect(renamed).toHaveCount(1);
+    await expect(renamed).toContainText("40/");
+    await expect(field("Esprit")).toHaveValue("19");
+    await expect(field("Agilité")).toHaveValue("21");
+    await done.click();
     expect(errors).toEqual([]);
     console.log(
       "OK édition en combat PJ / PNJ, PV, armure, stats, raccourci et fiche complète"

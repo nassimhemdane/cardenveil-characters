@@ -89,7 +89,12 @@ const labels: Record<string, string> = {
   incantation: "Incantation",
   totem: "Totem",
   portrait: "Portrait",
-  notes: "Notes"
+  notes: "Notes",
+  description: "Description",
+  image: "Illustration",
+  prepared: "Préparée",
+  inventory: "Inventaire",
+  tokens: "Jetons"
 };
 export const dataLabel = (key: string) =>
   labels[key] || key.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/_/g, " ");

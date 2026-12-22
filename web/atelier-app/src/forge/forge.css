@@ -560,3 +560,19 @@ a.forge-action { text-decoration: none; display: inline-flex; align-items: cente
 .forge-abstract-sync { display: grid; gap: 6px; margin: 4px 0 14px; padding: 10px 12px; border: 1px solid #d9d4c7; border-radius: 6px; background: #faf8f3; }
 .forge-abstract-sync .forge-sync { justify-self: start; }
 .forge-nature-line { margin-bottom: 2px; }
+
+/* Publication sur le site */
+dialog.forge-publish { max-width: min(680px, calc(100vw - 32px)); }
+.forge-publish-group { margin: 0; padding: 8px 12px 10px; border: 1px solid #ddd6c8; border-radius: 6px; display: grid; gap: 8px; }
+.forge-publish-group legend { padding: 0 4px; font-size: 13px; font-weight: 600; color: #30382f; }
+.forge-publish-row { display: grid; gap: 4px; padding: 6px 0; border-top: 1px solid #eee8dc; }
+.forge-publish-row:first-of-type { border-top: 0; }
+.forge-publish-pick { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.forge-publish-name { font-weight: 600; }
+.forge-publish-badge { font-size: 11px; padding: 1px 7px; border-radius: 10px; background: #e7f0e8; color: #1f5a33; }
+.forge-publish-badge[data-mode="overwrite"] { background: #f6e6d6; color: #8a4310; }
+.forge-publish-draft { font-size: 11px; color: #7a7466; }
+.forge-confirm p.forge-publish-changes, .forge-confirm p.forge-publish-note { margin-left: 26px; font-size: 13px; }
+.forge-publish-id { margin-left: 26px; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; font-size: 13px; color: #50564f; }
+.forge-publish-id input { flex: 1 1 180px; padding: 4px 7px; font: 13px/1.3 ui-monospace, monospace; border: 1px solid #c9c2b3; border-radius: 4px; }
+.forge-confirm p.forge-publish-problem { margin-left: 26px; font-size: 13px; color: #a3261f; }

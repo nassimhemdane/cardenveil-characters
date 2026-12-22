@@ -1,0 +1,140 @@
+// Publication sur le site depuis la Forge.
+// Les archives Final/<id>.zip sont écrites dans le dépôt GitHub en un seul commit ;
+// Cloudflare Pages reconstruit alors le site (catalogue, fiches A4, téléchargements, Initiative).
+//
+// GET                         { configured } ; avec Authorization : vérifie le mot de passe
+// POST ?step=blob             corps {"encoding":"base64","content":"…"} transmis tel quel à GitHub → { sha }
+// POST                        { items: [{ id, mode: "add"|"overwrite", blob, name }] } → commit
+//
+// Secrets Cloudflare : FORGE_PUBLISH_PASSWORD, GITHUB_TOKEN (droit « Contents: write » sur le dépôt).
+// Facultatif : GITHUB_REPO (défaut nassimhemdane/cardenveil-characters), GITHUB_BRANCH (défaut main).
+
+export const ID_PATTERN = /^[a-z0-9][a-z0-9-]{0,63}$/;
+const SHA_PATTERN = /^[a-f0-9]{40}$/;
+const MAX_ARCHIVE = 24 * 1024 * 1024; // base64 d'une archive, environ 18 Mo d'images
+const MAX_ITEMS = 40;
+
+const reply = (value, status = 200) =>
+  Response.json(value, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
+
+class PublishError extends Error {
+  constructor(message, status = 400) { super(message); this.status = status; }
+}
+
+export async function onRequest({ request, env }) {
+  try {
+    return await handle(request, env, fetch);
+  } catch (error) {
+    if (error instanceof PublishError) return reply({ error: error.message }, error.status);
+    console.error('Publication Forge', error);
+    return reply({ error: 'Erreur pendant la publication.' }, 500);
+  }
+}
+
+const digest = async text => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)));
+
+/** Comparaison à temps constant (sur les empreintes, de longueur fixe). */
+export async function samePassword(given, expected) {
+  if (typeof given !== 'string' || typeof expected !== 'string' || !expected) return false;
+  const [a, b] = await Promise.all([digest(given), digest(expected)]);
+  let difference = 0;
+  for (let index = 0; index < a.length; index += 1) difference |= a[index] ^ b[index];
+  return difference === 0;
+}
+
+function github(env, fetchImpl) {
+  const repo = env.GITHUB_REPO || 'nassimhemdane/cardenveil-characters';
+  const base = `https://api.github.com/repos/${repo}`;
+  return {
+    repo,
+    branch: env.GITHUB_BRANCH || 'main',
+    async call(path, { method = 'GET', body, raw } = {}) {
+      const response = await fetchImpl(base + path, {
+        method,
+        headers: {
+          Accept: 'application/vnd.github+json',
+          Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+          'User-Agent': 'cardenveil-forge',
+          'X-GitHub-Api-Version': '2022-11-28',
+          ...(body !== undefined || raw ? { 'Content-Type': 'application/json' } : {}),
+        },
+        body: raw ?? (body === undefined ? undefined : JSON.stringify(body)),
+      });
+      if (response.status === 404 && method === 'GET') return null;
+      if (!response.ok) {
+        const detail = await response.text().catch(() => '');
+        console.error('GitHub', method, path, response.status, detail.slice(0, 300));
+        throw new PublishError(`GitHub a refusé la demande (${response.status}).`, 502);
+      }
+      return response.json();
+    },
+  };
+}
+
+export async function handle(request, env, fetchImpl = fetch) {
+  const url = new URL(request.url);
+  const configured = Boolean(env.FORGE_PUBLISH_PASSWORD && env.GITHUB_TOKEN);
+  const origin = request.headers.get('Origin');
+  if (request.method !== 'GET' && origin && origin !== url.origin) return reply({}, 403);
+  const password = request.headers.get('Authorization')?.match(/^Bearer (.+)$/)?.[1];
+
+  if (request.method === 'GET' && !password) return reply({ configured });
+  if (!configured) throw new PublishError('La publication n’est pas configurée sur ce site.', 503);
+  if (!(await samePassword(password, env.FORGE_PUBLISH_PASSWORD))) throw new PublishError('Mot de passe de publication incorrect.', 401);
+  if (request.method === 'GET') return reply({ configured, ok: true });
+  if (request.method !== 'POST') return reply({}, 405);
+
+  const api = github(env, fetchImpl);
+
+  if (url.searchParams.get('step') === 'blob') {
+    // Le corps est déjà au format de l'API GitHub : il est transmis sans être relu.
+    const length = Number(request.headers.get('Content-Length') || 0);
+    if (length > MAX_ARCHIVE) throw new PublishError('Archive trop volumineuse.', 413);
+    const body = await request.arrayBuffer();
+    if (body.byteLength > MAX_ARCHIVE) throw new PublishError('Archive trop volumineuse.', 413);
+    const head = new TextDecoder().decode(body.slice(0, 40));
+    if (!head.startsWith('{"encoding":"base64","content":"')) throw new PublishError('Archive invalide.');
+    const blob = await api.call('/git/blobs', { method: 'POST', raw: body });
+    return reply({ sha: blob.sha });
+  }
+
+  let payload;
+  try { payload = await request.json(); } catch { throw new PublishError('JSON invalide.'); }
+  const items = Array.isArray(payload?.items) ? payload.items : [];
+  if (!items.length) throw new PublishError('Aucun personnage à publier.');
+  if (items.length > MAX_ITEMS) throw new PublishError(`${MAX_ITEMS} personnages au plus par publication.`);
+  const seen = new Set();
+  for (const item of items) {
+    if (!ID_PATTERN.test(item?.id ?? '')) throw new PublishError(`Identifiant invalide : ${String(item?.id).slice(0, 80)}`);
+    if (seen.has(item.id)) throw new PublishError(`Identifiant en double : ${item.id}`);
+    seen.add(item.id);
+    if (item.mode !== 'add' && item.mode !== 'overwrite') throw new PublishError('Mode de publication invalide.');
+    if (!SHA_PATTERN.test(item.blob ?? '')) throw new PublishError('Archive non envoyée.');
+  }
+
+  const ref = await api.call(`/git/ref/heads/${api.branch}`);
+  if (!ref) throw new PublishError('Branche introuvable.', 502);
+  const parent = await api.call(`/git/commits/${ref.object.sha}`);
+  for (const item of items) {
+    const existing = await api.call(`/contents/Final/${item.id}.zip?ref=${ref.object.sha}`);
+    if (item.mode === 'add' && existing) throw new PublishError(`« ${item.id} » existe déjà sur le site : choisissez « écraser » ou un autre identifiant.`, 409);
+    if (item.mode === 'overwrite' && !existing) throw new PublishError(`« ${item.id} » n’existe pas sur le site.`, 409);
+  }
+  const tree = await api.call('/git/trees', {
+    method: 'POST',
+    body: {
+      base_tree: parent.tree.sha,
+      tree: items.map(item => ({ path: `Final/${item.id}.zip`, mode: '100644', type: 'blob', sha: item.blob })),
+    },
+  });
+  const names = items.map(item => String(item.name || item.id).replace(/[\r\n]+/g, ' ').slice(0, 80));
+  const added = items.filter(item => item.mode === 'add').length;
+  const message = [
+    `feat(personnages): publication depuis la Forge (${items.length - added} mis à jour, ${added} ajouté${added > 1 ? 's' : ''})`,
+    '',
+    ...items.map((item, index) => `- ${item.mode === 'add' ? 'Ajout' : 'Mise à jour'} : ${names[index]} (${item.id})`),
+  ].join('\n');
+  const commit = await api.call('/git/commits', { method: 'POST', body: { message, tree: tree.sha, parents: [parent.sha] } });
+  await api.call(`/git/refs/heads/${api.branch}`, { method: 'PATCH', body: { sha: commit.sha, force: false } });
+  return reply({ commit: commit.sha, url: `https://github.com/${api.repo}/commit/${commit.sha}`, published: items.map(item => item.id) });
+}

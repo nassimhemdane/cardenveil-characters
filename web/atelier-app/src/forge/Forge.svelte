@@ -13,6 +13,7 @@
   import CreatureEditor from './ui/CreatureEditor.svelte';
   import ConfirmDialog from './ui/ConfirmDialog.svelte';
   import ChatGptDialog from './ui/ChatGptDialog.svelte';
+  import PublishDialog from './ui/PublishDialog.svelte';
   import * as chatgpt from './store/chatgpt.js';
 
   const siteMenu = menuTemplate.replace('__CURRENT__', '/forge/')
@@ -33,6 +34,7 @@
   let notices = $state([]);
   let confirmDialog;
   let chatgptDialog;
+  let publishDialog;
   // Boîte d'envoi ChatGPT : fiches déposées par ChatGPT (toForge) et envoyées depuis la Forge (toChatgpt).
   let inbox = $state({ toForge: [], toChatgpt: [], error: '' });
   async function refreshInbox() {
@@ -71,6 +73,7 @@
     },
     chatgpt: () => inbox,
     openChatGpt: () => chatgptDialog.open(),
+    openPublish: () => publishDialog.open(),
     refreshInbox,
     /** Importe en brouillon une fiche déposée par ChatGPT, la retire de la boîte, puis l'ouvre. */
     async receive(id, { open = true } = {}) {
@@ -221,4 +224,5 @@
 </div>
 
 <ConfirmDialog bind:this={confirmDialog} />
+<PublishDialog bind:this={publishDialog} {store} confirm={options => confirmDialog.ask(options)} {notify} />
 <ChatGptDialog bind:this={chatgptDialog} confirm={options => confirmDialog.ask(options)} {notify} onkey={refreshInbox} />

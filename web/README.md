@@ -155,6 +155,33 @@ Les archives et les images sont intégrées au déploiement. Pour activer le par
 d’Initiative entre ordinateurs, lier une base Cloudflare D1 au projet Pages
 sous le nom `INITIATIVE` puis redéployer. Voir le [guide de partage](../plans/GUIDE_CARDENVEIL_INITIATIVE.md#partager-avec-un-autre-ordinateur).
 
+## Publier sur le site depuis la Forge
+
+Le bouton « Publier sur le site » (Forge, onglet Personnages) liste :
+
+- les personnages du catalogue modifiés dans la Forge, qui **écrasent** la version publiée ;
+- les personnages créés dans la Forge, qui sont **ajoutés** au catalogue (identifiant modifiable).
+
+Les personnages cochés deviennent des archives `Final/<id>.zip` (fiche, images dans
+`assets/<id>/`, `metadata.json`), écrites dans le dépôt GitHub en un seul commit par
+`functions/api/publish.js`. Cloudflare Pages reconstruit ensuite le site (3 à 5 minutes).
+
+Configuration, une seule fois, dans Cloudflare Pages → Paramètres → Variables et secrets
+(environnement Production), en type « Secret » :
+
+- `FORGE_PUBLISH_PASSWORD` : le mot de passe demandé dans la Forge ;
+- `GITHUB_TOKEN` : un jeton GitHub « fine-grained » limité au dépôt, avec la permission
+  « Contents : Read and write ».
+
+Facultatif : `GITHUB_REPO` (défaut `nassimhemdane/cardenveil-characters`) et `GITHUB_BRANCH`
+(défaut `main`). Après l'ajout des secrets, relancer un déploiement.
+
+Le build Cloudflare exporte `CARDENVEIL_I18N_FALLBACK=1` : un texte sans traduction anglaise
+reste affiché en français au lieu de bloquer la publication (le build local reste strict).
+Les pictogrammes dont la capacité a été renommée sont retirés au build ; la fiche montre alors
+son illustration jusqu'au prochain passage du modèle de pictogrammes. La classe, la
+difficulté et les résumés d’un nouveau personnage sont à compléter dans `web/catalog-metadata.json`.
+
 ## Forge et ChatGPT (connecteur MCP)
 
 La Forge expose un serveur MCP pour un connecteur ChatGPT, à l'adresse

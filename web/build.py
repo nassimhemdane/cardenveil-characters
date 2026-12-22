@@ -69,6 +69,37 @@ def _copy_asset(
     return _write_versioned_asset(member, archive.read(actual))
 
 
+def _prune_stale_pictos(characters: list[dict[str, object]]) -> None:
+    """Drop pictograms whose ability changed (e.g. after a Forge publication).
+
+    The mapping is keyed by ability position; an entry is kept only while the ability at that
+    position still has the name the pictogram was chosen for. The sheet then shows its illustration.
+    """
+    path = PUBLIC / "pictos" / "mapping.json"
+    if not path.is_file():
+        return
+    document = json.loads(path.read_text(encoding="utf-8"))
+    by_id = {character["id"]: character for character in characters}
+    removed = []
+    for character_id, entries in document.get("characters", {}).items():
+        character = by_id.get(character_id)
+        if character is None:
+            continue
+        for key in list(entries):
+            if key == "totem":
+                current = (character.get("totem") or {}).get("nom")
+            else:
+                capacities = character.get("capacities") or []
+                index = int(key) - 1 if key.isdigit() else -1
+                current = capacities[index].get("name") if 0 <= index < len(capacities) else None
+            if str(entries[key].get("name") or "").strip() != str(current or "").strip():
+                removed.append(f"{character_id}:{key}")
+                del entries[key]
+    if removed:
+        path.write_text(json.dumps(document, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"Pictogrammes retirés (capacité modifiée) : {', '.join(removed)}")
+
+
 def build() -> None:
     metadata_path = WEB / "catalog-metadata.json"
     metadata_document = json.loads(metadata_path.read_text(encoding="utf-8"))
@@ -115,6 +146,7 @@ def build() -> None:
         characters.append(payload)
         shutil.copy2(source, DOWNLOADS / source.name)
 
+    _prune_stale_pictos(characters)
     (DATA / "characters.json").write_text(
         json.dumps(characters, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",

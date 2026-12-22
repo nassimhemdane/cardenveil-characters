@@ -5,6 +5,7 @@ No network calls at build time. Canonical French archives and machine keys stay 
 from __future__ import annotations
 import hashlib
 import json
+import os
 from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
@@ -14,6 +15,10 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 I18N = ROOT / 'web/i18n'
 SCRIPTS = ('app.js', 'catalogue.js', 'print.js', 'rules.js', 'gm.js', 'rules-chat.js')
+# Publication depuis la Forge : un personnage modifié ou ajouté ne bloque pas le site anglais.
+# Ses textes sans traduction restent en français jusqu'à la prochaine passe de traduction.
+FALLBACK = os.environ.get('CARDENVEIL_I18N_FALLBACK') == '1'
+UNTRANSLATED: set[str] = set()
 SKIP = {'id', 'image', 'portrait', 'download', 'printUrl', 'pageUrl', 'creator', 'joueur', 'color', 'forceAgi', 'schemaVersion', 'version'}
 
 
@@ -37,6 +42,9 @@ def translate_data(value, translations, key=''):
         if value in translations:
             return translations[value]
         if re.search(r'[A-Za-zÀ-ÿ]{2}', value) and not value.startswith(('/', 'http:', 'https:', 'data:')):
+            if FALLBACK:
+                UNTRANSLATED.add(value)
+                return value
             raise ValueError(f'Missing character translation: {key}: {value[:100]}')
     return value
 
@@ -160,9 +168,13 @@ def build(public, characters, *, collect_only=False):
     from rag_index import build_rag_index
     translations = load('characters.en.json')
     character_hashes = load('characters.sources.json')
+    stale = []
     for character in characters:
         current = hashlib.sha256(json.dumps(character, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
         if character_hashes.get(character['id']) != current:
+            if FALLBACK:
+                stale.append(character['id'])
+                continue
             raise ValueError(f'English character translation is missing or outdated: {character["id"]}')
     source_hashes = json.loads((ROOT / 'docs/rules/en/sources.json').read_text(encoding='utf-8'))
     _, french_rule_files = indexed_rule_files(ROOT)
@@ -229,7 +241,9 @@ def build(public, characters, *, collect_only=False):
     save(I18N / 'ui-pending.json', sorted(pending - ui.keys()))
     if collect_only:
         return
-    if pending - ui.keys():
+    if pending - ui.keys() and FALLBACK:
+        print(f'WARNING English fallback: {len(pending - ui.keys())} HTML strings shown in French')
+    elif pending - ui.keys():
         raise ValueError(f'{len(pending - ui.keys())} untranslated HTML strings; run the editorial translation workflow')
     metadata = load('js-sources.json')
     def all_keys(value):
@@ -273,6 +287,9 @@ def build(public, characters, *, collect_only=False):
                     payload = json.loads(data.decode('utf-8-sig'))
                     data = json.dumps(translate_data(payload, translations), ensure_ascii=False, indent=2).encode()
                 target.writestr(info, data)
+    if stale or UNTRANSLATED:
+        print(f'WARNING English fallback: translation to redo for {", ".join(stale) or "-"}; '
+              f'{len(UNTRANSLATED)} character strings shown in French')
     print(f'English publication: {len(localized)} characters, {sum(len(c["capacities"]) for c in localized)} abilities')
 
 

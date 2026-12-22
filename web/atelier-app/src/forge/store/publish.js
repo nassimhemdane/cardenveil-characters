@@ -1,0 +1,168 @@
+// Publication des personnages de la Forge sur le site (/api/publish).
+// Chaque personnage devient une archive Final/<id>.zip, au même format que celles du catalogue :
+// <id>.rpsheet.json, assets/<id>/… et metadata.json. Le serveur les écrit dans le dépôt en un commit,
+// puis Cloudflare reconstruit le site.
+import { zipSync, strToU8 } from 'fflate';
+import { KINDS, isExisting } from '../model/records.js';
+import { SITE_CATALOG_KEYS, slugify } from '../model/sheet.js';
+import { parseImport } from '../model/io.js';
+
+export const ID_PATTERN = /^[a-z0-9][a-z0-9-]{0,63}$/;
+const PASSWORD_KEY = 'forge:publish-password';
+
+export const savedPassword = () => { try { return sessionStorage.getItem(PASSWORD_KEY) ?? ''; } catch { return ''; } };
+export const rememberPassword = value => { try { sessionStorage.setItem(PASSWORD_KEY, value); } catch { /* navigation privée */ } };
+
+/** Identifiant du personnage du site d'où vient une copie de la Forge (« character:gawain » → « gawain »). */
+export const siteId = record => (isExisting(record) ? String(record.origin.key ?? '').replace(/^character:/, '') : '');
+
+/** Copie du site modifiée dans la Forge. */
+export const isModified = record => Boolean(record.updatedAt && record.createdAt && record.updatedAt > record.createdAt);
+
+const SECTION_LABELS = {
+  identity: 'Identité', portrait: 'Portrait', stats: 'Caractéristiques', statBonuses: 'Bonus de caractéristiques',
+  progression: 'Progression', derived: 'Statistiques secondaires', defense: 'Défenses', resources: 'Ressources',
+  skills: 'Compétences', weapons: 'Armes', inventory: 'Inventaire', totem: 'Totem', narrative: 'Profil narratif',
+  actions: 'Actions', reactions: 'Réactions', tokens: 'Jetons', capacities: 'Capacités', notes: 'Notes',
+  abilityControls: 'Contrôle des capacités', weaponMasteries: 'Maîtrises d’armes', elementalMasteries: 'Maîtrises élémentaires',
+  equipment: 'Équipement', inventoryItems: 'Objets du sac', feats: 'Feats',
+};
+const IGNORED = new Set(['id', 'createdAt', 'updatedAt', 'schemaVersion', 'templateId', ...SITE_CATALOG_KEYS]);
+const stable = value => JSON.stringify(value, (key, item) => (item && typeof item === 'object' && !Array.isArray(item)
+  ? Object.fromEntries(Object.keys(item).sort().map(name => [name, item[name]])) : item));
+
+/** Sections modifiées par rapport à la fiche publiée (libellés lisibles). */
+export function changedSections(sheet, published) {
+  if (!published) return [];
+  const keys = new Set([...Object.keys(sheet ?? {}), ...Object.keys(published)]);
+  return [...keys].filter(key => !IGNORED.has(key) && stable(sheet?.[key] ?? null) !== stable(published[key] ?? null))
+    .map(key => SECTION_LABELS[key] ?? key);
+}
+
+/** Fiches du site, normalisées comme dans la Forge pour que la comparaison ne voie que les vraies modifications. */
+export function publishedSheets(charactersJson) {
+  const result = new Map();
+  for (const raw of Array.isArray(charactersJson) ? charactersJson : []) {
+    const { sheets } = parseImport(JSON.stringify(raw), 'catalogue');
+    if (sheets[0]) result.set(raw.id, { sheet: sheets[0].sheet, catalog: raw.catalog ?? null, name: raw.identity?.nom ?? raw.id });
+  }
+  return result;
+}
+
+/**
+ * Personnages publiables : copies du site modifiées (à écraser) et personnages créés dans la Forge (à ajouter).
+ * @returns [{ record, mode: 'overwrite'|'add', id, name, changes, conflict }]
+ */
+export function candidates(records, published) {
+  const list = [];
+  for (const record of records) {
+    if ((record.kind ?? KINDS.CHARACTER) !== KINDS.CHARACTER) continue;
+    const name = record.sheet?.identity?.nom || 'Sans nom';
+    if (isExisting(record)) {
+      const id = siteId(record);
+      if (!isModified(record) || !published.has(id)) continue;
+      const changes = changedSections(record.sheet, published.get(id).sheet);
+      if (changes.length) list.push({ record, mode: 'overwrite', id, name, changes, conflict: false });
+    } else {
+      const id = slugify(record.sheet?.identity?.nom) || slugify(record.sheet?.id) || '';
+      list.push({ record, mode: 'add', id, name, changes: [], conflict: published.has(id) });
+    }
+  }
+  return list.sort((a, b) => (a.mode === b.mode ? a.name.localeCompare(b.name, 'fr') : a.mode === 'overwrite' ? -1 : 1));
+}
+
+const MIME_EXTENSIONS = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/gif': 'gif', 'image/svg+xml': 'svg' };
+
+function decodeDataUrl(value) {
+  const match = /^data:([^;,]+);base64,(.*)$/s.exec(value);
+  if (!match || !MIME_EXTENSIONS[match[1]]) return null;
+  const binary = atob(match[2]);
+  const bytes = new Uint8Array(binary.length);
+  for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
+  return { bytes, extension: MIME_EXTENSIONS[match[1]] };
+}
+
+async function loadImage(value, fetchBytes) {
+  if (typeof value !== 'string' || !value) return null;
+  if (value.startsWith('data:')) return decodeDataUrl(value);
+  if (!value.startsWith('/') && !value.startsWith(location.origin)) return null;
+  const extension = (value.split(/[?#]/)[0].split('.').pop() || '').toLowerCase();
+  if (!['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg'].includes(extension)) return null;
+  const bytes = await fetchBytes(value).catch(() => null);
+  return bytes ? { bytes, extension: extension === 'jpeg' ? 'jpg' : extension } : null;
+}
+
+const defaultFetchBytes = async url => {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`${url} : ${response.status}`);
+  return new Uint8Array(await response.arrayBuffer());
+};
+
+/**
+ * Archive du personnage, au format des archives du catalogue (Final/<id>.zip).
+ * Les images (URL du site ou données intégrées) deviennent des fichiers assets/<id>/….
+ */
+export async function buildArchive(sheet, id, { catalog = null, fetchBytes = defaultFetchBytes } = {}) {
+  const copy = structuredClone(sheet);
+  SITE_CATALOG_KEYS.forEach(key => delete copy[key]);
+  copy.id = id;
+  const files = {};
+  const store = async (value, name) => {
+    const image = await loadImage(value, fetchBytes);
+    if (!image) return '';
+    const path = `assets/${id}/${name}.${image.extension}`;
+    files[path] = [image.bytes, { level: 0 }];
+    return `/${path}`;
+  };
+  copy.portrait = await store(copy.portrait, 'portrait');
+  if (copy.totem && typeof copy.totem === 'object') copy.totem.image = await store(copy.totem.image, 'totem');
+  for (const [index, capacity] of (copy.capacities ?? []).entries()) {
+    if (capacity && typeof capacity === 'object') capacity.image = await store(capacity.image, `capacity-${index + 1}`);
+  }
+  files[`${id}.rpsheet.json`] = strToU8(JSON.stringify(copy, null, 2) + '\n');
+  const metadata = catalog ?? { loreSummary: '', gameplaySummary: '', difficulty: null, creator: '', class: [] };
+  files['metadata.json'] = strToU8(JSON.stringify(metadata, null, 2) + '\n');
+  return zipSync(files, { level: 6 });
+}
+
+function toBase64(bytes) {
+  let binary = '';
+  for (let index = 0; index < bytes.length; index += 0x8000) binary += String.fromCharCode(...bytes.subarray(index, index + 0x8000));
+  return btoa(binary);
+}
+
+async function call(path, init) {
+  const response = await fetch(path, { cache: 'no-store', ...init });
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(body.error || `Service indisponible (${response.status}).`);
+  return body;
+}
+
+const auth = password => ({ Authorization: `Bearer ${password}` });
+
+/** { configured } ; avec un mot de passe, le vérifie (erreur s'il est faux). */
+export const status = password => call('/api/publish', password ? { headers: auth(password) } : {});
+
+/**
+ * Publie les personnages choisis : une archive envoyée par personnage, puis un seul commit.
+ * @param items [{ sheet, id, mode, name, catalog }]
+ */
+export async function publish(items, password, { onProgress = () => {}, fetchBytes } = {}) {
+  const sent = [];
+  for (const [index, item] of items.entries()) {
+    onProgress(`Préparation de ${item.name} (${index + 1}/${items.length})…`);
+    const archive = await buildArchive(item.sheet, item.id, { catalog: item.catalog, fetchBytes });
+    const { sha } = await call('/api/publish?step=blob', {
+      method: 'POST',
+      headers: { ...auth(password), 'Content-Type': 'application/json' },
+      body: `{"encoding":"base64","content":"${toBase64(archive)}"}`,
+    });
+    sent.push({ id: item.id, mode: item.mode, name: item.name, blob: sha });
+  }
+  onProgress('Enregistrement sur le site…');
+  return call('/api/publish', {
+    method: 'POST',
+    headers: { ...auth(password), 'Content-Type': 'application/json' },
+    body: JSON.stringify({ items: sent }),
+  });
+}

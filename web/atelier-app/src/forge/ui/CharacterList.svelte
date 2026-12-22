@@ -65,6 +65,7 @@
       <input bind:this={fileInput} type="file" accept=".json,application/json" multiple hidden onchange={pick} />
       <button type="button" class="button" disabled={loading} onclick={loadExisting}
         title="Charge dans ce navigateur tous les personnages du catalogue et tous les PNJ du bestiaire">{loading ? 'Chargement…' : 'Charger les PJ et PNJ existants'}</button>
+      {#if !creature}<button type="button" class="button" onclick={() => actions.openPublish()} title="Choisir les personnages modifiés à écraser et les nouveaux à ajouter au catalogue du site">Publier sur le site</button>{/if}
       <button type="button" class="button" onclick={() => actions.openChatGpt()} title="Connecter ChatGPT pour qu'il crée des fiches dans votre Forge">ChatGPT{received.length ? ` (${received.length})` : ''}</button>
       <label class="forge-existing-toggle" title="Décoché : les fiches du site sont en lecture seule (consultation, export, duplication)">
         <input type="checkbox" checked={prefs.editExisting} onchange={event => { prefs.editExisting = event.currentTarget.checked; }} />
