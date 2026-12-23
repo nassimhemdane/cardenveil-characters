@@ -116,7 +116,7 @@
       <h3>{STEP_LABELS.images}</h3>
       <span class="forge-prep-state" data-state={states.images}>{STATE_LABELS[states.images]}</span>
     </header>
-    <p>Réduit le portrait à 512 px et les autres images à 384 px, palette de 128 couleurs, PNG optimisé : les mêmes réglages que les archives du catalogue.</p>
+    <p>Réduit le portrait à 1400 px et les autres images à 512 px s'ils sont plus grands, en PNG sans perte : aucune compression visible.</p>
     <button type="button" class="button" disabled={!editable || busy !== '' || states.images === 'none'} onclick={archive}>
       {busy === 'images' ? 'Archivage…' : 'Archiver les images'}
     </button>

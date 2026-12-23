@@ -2,9 +2,10 @@
 // pour que le JSON exporté reste autonome. Les chemins /assets/... des fiches publiées sont conservés tels quels.
 // Aucune limite de poids à l'entrée : l'image est réduite à `size` pixels de côté, puis la qualité
 // baisse par paliers jusqu'à passer sous PORTRAIT_TARGET_BYTES.
-export const PORTRAIT_SIZE = 512;
-export const PORTRAIT_TARGET_BYTES = 250 * 1024;
-const QUALITIES = [0.86, 0.78, 0.7, 0.6, 0.5];
+export const PORTRAIT_SIZE = 1400;
+export const PORTRAIT_TARGET_BYTES = 1200 * 1024;
+// Qualité haute et plancher élevé : la compression ne doit pas se voir.
+const QUALITIES = [0.94, 0.9, 0.86];
 
 /** Poids approximatif en octets du contenu d'une data URL base64. */
 export const dataUrlBytes = url => Math.floor((url.length - url.indexOf(',') - 1) * 3 / 4);

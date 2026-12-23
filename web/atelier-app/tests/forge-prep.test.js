@@ -22,7 +22,7 @@ test('archiveur : réduction comme PIL thumbnail, palette de 128 couleurs, PNG i
   const view = new DataView(png.buffer, png.byteOffset);
   assert.equal(view.getUint32(16), width);
   assert.equal(view.getUint32(20), height);
-  assert.equal(png[25], 3, 'PNG à palette');
+  assert.equal(png[25], 6, 'PNG couleurs vraies RGBA, sans perte');
   const small = encodeIndexedPng(new Uint8Array([0, 1, 1, 0]), 2, 2, [[0, 0, 0], [255, 255, 255]]);
   const idat = small.indexOf(0x49, 33); // « I » de IDAT après IHDR et PLTE
   const length = new DataView(small.buffer).getUint32(idat - 4);

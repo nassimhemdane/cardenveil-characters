@@ -1,10 +1,10 @@
-// Archiveur d'images : mêmes réglages que le core (cardenveil.importers.pdf.assets, ImageCompressionConfig) :
-// côté le plus long ≤ 512 px pour le portrait et ≤ 384 px pour les autres images, conversion RGB,
-// palette de 128 couleurs (coupe médiane, tramage Floyd–Steinberg), PNG indexé compressé au maximum.
+// Archiveur d'images : réduit les images trop grandes (côté le plus long ≤ 1400 px pour le portrait,
+// ≤ 512 px pour les autres) et les enregistre en PNG couleurs vraies, sans perte : aucune palette ni
+// tramage, la compression ne doit pas se voir. (Les fonctions de palette restent pour les tests et l'outillage.)
 import { zlibSync } from 'fflate';
 
-export const PORTRAIT_MAX = 512;
-export const OTHER_MAX = 384;
+export const PORTRAIT_MAX = 1400;
+export const OTHER_MAX = 512;
 export const PALETTE_COLORS = 128;
 
 /** Dimensions après réduction (comme PIL thumbnail : jamais d'agrandissement, proportions gardées). */
@@ -148,8 +148,56 @@ export function encodeIndexedPng(indices, width, height, palette) {
   return png;
 }
 
-/** Pixels RGBA → PNG archivé (RGB, palette, tramage). */
+/** PNG couleurs vraies RGBA (type 6, 8 bits), filtre choisi ligne par ligne (heuristique de la somme minimale). */
+export function encodeRgbaPng(rgba, width, height) {
+  const header = new Uint8Array(13);
+  const view = new DataView(header.buffer);
+  view.setUint32(0, width); view.setUint32(4, height);
+  header.set([8, 6, 0, 0, 0], 8);
+  const stride = width * 4;
+  const raw = new Uint8Array((stride + 1) * height);
+  const candidate = new Uint8Array(stride);
+  const best = new Uint8Array(stride);
+  const paeth = (a, b, c) => { const p = a + b - c, pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c); return pa <= pb && pa <= pc ? a : pb <= pc ? b : c; };
+  for (let y = 0; y < height; y += 1) {
+    const row = y * stride;
+    let bestType = 0, bestScore = Infinity;
+    for (let type = 0; type < 5; type += 1) {
+      let score = 0;
+      for (let x = 0; x < stride; x += 1) {
+        const value = rgba[row + x];
+        const left = x >= 4 ? rgba[row + x - 4] : 0;
+        const up = y ? rgba[row - stride + x] : 0;
+        const upLeft = y && x >= 4 ? rgba[row - stride + x - 4] : 0;
+        const predicted = type === 0 ? 0 : type === 1 ? left : type === 2 ? up : type === 3 ? (left + up) >> 1 : paeth(left, up, upLeft);
+        const filtered = (value - predicted) & 0xff;
+        candidate[x] = filtered;
+        score += filtered < 128 ? filtered : 256 - filtered;
+      }
+      if (score < bestScore) { bestScore = score; bestType = type; best.set(candidate); }
+    }
+    raw[y * (stride + 1)] = bestType;
+    raw.set(best, y * (stride + 1) + 1);
+  }
+  const parts = [
+    new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]),
+    chunk('IHDR', header),
+    chunk('IDAT', zlibSync(raw, { level: 9 })),
+    chunk('IEND', new Uint8Array()),
+  ];
+  const png = new Uint8Array(parts.reduce((size, part) => size + part.length, 0));
+  let offset = 0;
+  for (const part of parts) { png.set(part, offset); offset += part.length; }
+  return png;
+}
+
+/** Pixels RGBA → PNG archivé, sans perte. */
 export function archivePixels(rgba, width, height) {
+  return encodeRgbaPng(rgba, width, height);
+}
+
+/** Ancien format : RGB, palette de 128 couleurs, tramage (n'est plus utilisé par l'archiveur). */
+export function palettePixels(rgba, width, height) {
   const rgb = new Uint8Array(width * height * 3);
   for (let pixel = 0; pixel < width * height; pixel += 1) {
     rgb[pixel * 3] = rgba[pixel * 4]; rgb[pixel * 3 + 1] = rgba[pixel * 4 + 1]; rgb[pixel * 3 + 2] = rgba[pixel * 4 + 2];
