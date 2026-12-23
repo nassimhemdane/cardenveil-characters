@@ -3987,9 +3987,9 @@
    },
    "2": {
     "name": "Parade élémentaire",
-    "icon": "/pictos/bank/delapouite--closed-barbute.svg",
+    "icon": "/pictos/bank/delapouite--sverd-i-fjell.svg",
     "badge": "/pictos/badges/zap.svg",
-    "credit": "closed barbute — delapouite, game-icons.net (CC BY 3.0)"
+    "credit": "sverd i fjell — delapouite, game-icons.net (CC BY 3.0)"
    },
    "3": {
     "name": "Ruée spectrale",
@@ -4012,7 +4012,7 @@
    "6": {
     "name": "Manteau de mirage",
     "icon": "/pictos/bank/skoll--balaclava.svg",
-    "badge": "/pictos/badges/arrow-big-up.svg",
+    "badge": "/pictos/badges/hourglass.svg",
     "credit": "balaclava — skoll, game-icons.net (CC BY 3.0)"
    },
    "7": {
@@ -4023,21 +4023,21 @@
    },
    "8": {
     "name": "Distorsion élémentaire",
-    "icon": "/pictos/bank/sbed--pulse.svg",
+    "icon": "/pictos/bank/delapouite--pull.svg",
     "badge": null,
-    "credit": "pulse — sbed, game-icons.net (CC BY 3.0)"
+    "credit": "pull — delapouite, game-icons.net (CC BY 3.0)"
    },
    "9": {
     "name": "Exaltation du Totem",
     "icon": "/pictos/bank/lorc--aura.svg",
-    "badge": "/pictos/badges/hourglass.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
     "credit": "aura — lorc, game-icons.net (CC BY 3.0)"
    },
    "totem": {
     "name": "Imprégnation duale",
-    "icon": "/pictos/bank/lorc--lit-candelabra.svg",
+    "icon": "/pictos/bank/delapouite--barracks-tent.svg",
     "badge": null,
-    "credit": "lit candelabra — lorc, game-icons.net (CC BY 3.0)"
+    "credit": "barracks tent — delapouite, game-icons.net (CC BY 3.0)"
    }
   },
   "scarthroat": {
@@ -4106,7 +4106,7 @@
    "1": {
     "name": "Enracinement du Goliath",
     "icon": "/pictos/bank/delapouite--pull.svg",
-    "badge": "/pictos/badges/circle-dashed.svg",
+    "badge": "/pictos/badges/skull.svg",
     "credit": "pull — delapouite, game-icons.net (CC BY 3.0)"
    },
    "2": {
@@ -4123,15 +4123,71 @@
    },
    "4": {
     "name": "Absorption environnementale",
-    "icon": "/pictos/bank/darkzaitzev--smoke-bomb.svg",
+    "icon": "/pictos/bank/lorc--energy-breath.svg",
     "badge": "/pictos/badges/arrow-big-up.svg",
-    "credit": "smoke bomb — darkzaitzev, game-icons.net (CC BY 3.0)"
+    "credit": "energy breath — lorc, game-icons.net (CC BY 3.0)"
    },
    "totem": {
     "name": "Totem de la jungle",
     "icon": "/pictos/bank/lorc--aura.svg",
     "badge": "/pictos/badges/brain.svg",
     "credit": "aura — lorc, game-icons.net (CC BY 3.0)"
+   }
+  },
+  "koz": {
+   "1": {
+    "name": "Invisiblity",
+    "icon": "/pictos/bank/delapouite--invisible.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "invisible — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Pit Trap",
+    "icon": "/pictos/bank/skoll--box-trap.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "box trap — skoll, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Repulsive bomb",
+    "icon": "/pictos/bank/delapouite--inferno-bomb.svg",
+    "badge": null,
+    "credit": "inferno bomb — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Poison bombs",
+    "icon": "/pictos/bank/lorc--mine-explosion.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "mine explosion — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Web Net",
+    "icon": "/pictos/bank/lorc--web-spit.svg",
+    "badge": null,
+    "credit": "web spit — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Shadow Teleporation",
+    "icon": "/pictos/bank/lorc--teleport.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "teleport — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Dodge Smoke",
+    "icon": "/pictos/bank/darkzaitzev--smoke-bomb.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "smoke bomb — darkzaitzev, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Status Capture",
+    "icon": "/pictos/bank/lorc--bottom-right-3d-arrow.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "bottom right 3d arrow — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Improvised Traps",
+    "icon": "/pictos/bank/lorc--gift-trap.svg",
+    "badge": null,
+    "credit": "gift trap — lorc, game-icons.net (CC BY 3.0)"
    }
   }
  }

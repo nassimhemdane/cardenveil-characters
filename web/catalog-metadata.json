@@ -662,11 +662,10 @@
     "aran": {
       "loreSummary": "Aran est un mercenaire d'ascendance royale cherchant à reconquérir les terres de son clan dévastées par le démon Nightvol.",
       "gameplaySummary": "Ce combattant agile utilise des illusions, des déplacements tactiques et des imprégnations élémentaires de feu ou de ténèbres pour contrôler le champ de bataille.",
-      "difficulty": 3,
+      "difficulty": 3.5,
       "creator": "",
       "class": [
-        "Mage",
-        "Guerrier"
+        "Autre"
       ]
     },
     "scarthroat": {
@@ -676,6 +675,16 @@
       "creator": "",
       "class": [
         "Invocateur",
+        "Roublard",
+        "Rôdeur"
+      ]
+    },
+    "koz": {
+      "loreSummary": "Koz est un elfe noir sarcastique et chasseur de primes qui cherche à venger sa mère et retrouver sa sœur disparue.",
+      "gameplaySummary": "Ce personnage utilise des pièges, des bombes et des capacités de mobilité basées sur l'agilité pour contrôler le champ de bataille et infliger des dégâts.",
+      "difficulty": 4,
+      "creator": "",
+      "class": [
         "Roublard",
         "Rôdeur"
       ]
