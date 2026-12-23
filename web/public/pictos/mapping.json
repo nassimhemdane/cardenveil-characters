@@ -4101,6 +4101,38 @@
     "badge": null,
     "credit": "angler fish — lorc, game-icons.net (CC BY 3.0)"
    }
+  },
+  "aasgar": {
+   "1": {
+    "name": "Enracinement du Goliath",
+    "icon": "/pictos/bank/delapouite--pull.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "pull — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Ruée du Goliath",
+    "icon": "/pictos/bank/delapouite--jump-across.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "jump across — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Bastion du Totem",
+    "icon": "/pictos/bank/delapouite--barrier.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "barrier — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Absorption environnementale",
+    "icon": "/pictos/bank/darkzaitzev--smoke-bomb.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "smoke bomb — darkzaitzev, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Totem de la jungle",
+    "icon": "/pictos/bank/lorc--aura.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "aura — lorc, game-icons.net (CC BY 3.0)"
+   }
   }
  }
 }
