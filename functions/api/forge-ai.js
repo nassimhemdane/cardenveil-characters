@@ -4,6 +4,7 @@
 // POST { task: "annotate", sheet }  → étape 1 des pictogrammes : annotation ontologique V0.4 de chaque
 //                                     capacité (contrat cardenveil-picto/1.0). Aucun pictogramme ici :
 //                                     l'étape 2 (picto_model) tourne dans la Forge à partir de cette annotation.
+// POST { task: "ability", target: "totem", text, sheet? } → même chose pour le Totem du personnage (nom + fonctionnement).
 // POST { task: "ability", text, sheet? } → capacité écrite en langage naturel traduite dans le formalisme de
 //                                     l'ontologie V0.4 (schéma universel, profil cardenveil), vérifiée sans modèle,
 //                                     puis rédigée en capacité Cardenveil à partir de ce formel (coût de base 10).
@@ -194,11 +195,38 @@ Style des fiches : deuxième personne ou impératif, phrases courtes, distances 
 (Dégâts de base, Mod Esprit, Désavantage, Concentration…). Les clauses « unresolved » sont des passages du texte que
 le formalisme n'exprime pas : reprends leur sens en langage de fiche. Ne parle jamais du formalisme, de l'ontologie ni
 de ce qui n'a pas pu être exprimé.
+États et types de dégâts : toujours leur nom français (À terre, Apeuré, Nécrotique…), jamais l'identifiant anglais.
 - usage : Action, Bonus action, Réaction, ou Passif (si aucune action n'est consommée).
 - color : l'enseigne de carte la plus cohérente selon sa fonction habituelle.
 - incantation : la caractéristique qui lance la capacité (Force, Agilité, Esprit ou Social).
 - value.main : la valeur principale telle qu'on l'écrit sur une fiche (« Dégâts de base », « 3d6 feu », « X » si aucune).
 - save : la compétence de sauvegarde et son effet en cas de réussite (« Athlétisme Moitié dégâts »), ou « X ».`;
+
+const TOTEM_BRIEF = `Tu rédiges le TOTEM d'un personnage Cardenveil à partir de sa forme FORMELLE (ontologie V0.4).
+Le Totem est le pouvoir signature du personnage : on l'active en bloquant ou en défaussant une carte de sa main
+(« Bloquez une carte pour… », « Défaussez une carte pour… »), sans coût de capacité. Une carte bloquée le reste
+jusqu'à la fin du prochain tour, sauf mention contraire.
+La forme formelle fait foi : la description doit dire exactement ce qu'elle contient — activation, cibles, zone,
+jets, dégâts, états, durées, déclencheurs — sans rien ajouter ni retirer. Le texte d'origine ne sert qu'au ton.
+Style des fiches : deuxième personne ou impératif, phrases courtes, distances en mètres, termes de règles Cardenveil
+(Dégâts de base, Mod Esprit, Avantage, Concentration…). Les clauses « unresolved » sont des passages du texte que le
+formalisme n'exprime pas : reprends leur sens en langage de fiche. Ne parle jamais du formalisme ni de l'ontologie.
+États et types de dégâts : toujours leur nom français (À terre, Apeuré, Nécrotique…), jamais l'identifiant anglais.
+- nom : le nom donné par l'utilisateur, sinon un nom court et évocateur (« Totem du Brasier », « The Watcher »…),
+  jamais « Totem : … ».
+- description : le fonctionnement complet du Totem, en commençant par la carte bloquée ou défaussée si le texte le dit.`;
+
+const TOTEM_SCHEMA = {
+  type: 'object',
+  properties: { nom: { type: 'string' }, description: { type: 'string' } },
+  required: ['nom', 'description'],
+};
+
+/** Totem de fiche (rpsheet) : nom et fonctionnement ; l'image reste celle du personnage. */
+export function totemFromRender(raw) {
+  const text = value => (typeof value === 'string' ? value.trim() : '');
+  return { nom: text(raw?.nom) || 'Totem', description: text(raw?.description) };
+}
 
 const CAPACITY_SCHEMA = {
   type: 'object',
@@ -250,11 +278,62 @@ export function capacityFromRender(raw) {
   };
 }
 
-async function translateAbility(env, fetchImpl, text, context) {
-  const system = formalSystem();
-  const user = `${context ? `Contexte (personnage) : ${context}\n` : ''}Capacité à traduire :\n${text}`;
+const TOTEM_FORMAL = `Ce texte décrit le TOTEM du personnage : son pouvoir signature, activé en bloquant ou en défaussant
+une carte de sa main (pas d'action ni de coût de capacité, sauf si le texte en mentionne). Traduis-le comme une capacité ;
+« bloquer / défausser une carte » qui ne s'exprime pas exactement va dans « unresolved », recopié mot pour mot.`;
+
+const clip = (value, max) => {
+  const plain = String(value ?? '').replace(/<[^>]*>/g, ' ').replace(/[ \t]+/g, ' ').trim();
+  return plain.length > max ? `${plain.slice(0, max)}…` : plain;
+};
+
+/** Contexte complet du personnage pour Gemini : identité, caractéristiques, récit, Totem et capacités (sans images). */
+export function characterContext(sheet, target = 'capacity') {
+  if (!sheet || typeof sheet !== 'object') return '';
+  const lines = [];
+  const identity = sheet.identity ?? {};
+  const who = [identity.nom, identity.race, identity.alignement].map(value => clip(value, 80)).filter(Boolean).join(', ');
+  if (who) lines.push(`Personnage : ${who}`);
+  const stats = sheet.stats ?? {};
+  const statLine = [['Force', 'force'], ['Agilité', 'agilite'], ['Esprit', 'esprit'], ['Social', 'social']]
+    .filter(([, key]) => Number(stats[key]) > 0) // 0 = pas encore saisie
+    .map(([label, key]) => `${label} ${Number(stats[key])} (Mod ${Math.floor((Number(stats[key]) - 10) / 2)})`).join(', ');
+  if (statLine) lines.push(`Caractéristiques : ${statLine}`);
+  const narrative = sheet.narrative ?? {};
+  const story = Object.entries(narrative)
+    .map(([key, value]) => [key, Array.isArray(value) ? value.join(' ; ') : value])
+    .filter(([, value]) => typeof value === 'string' && value.trim())
+    .map(([key, value]) => `${key} : ${clip(value, 400)}`);
+  if (story.length) lines.push(`Récit — ${story.join(' | ')}`);
+  const totem = sheet.totem ?? {};
+  if (totem.nom || totem.description) {
+    lines.push(`${target === 'totem' ? 'Totem actuel (remplacé par le nouveau, à garder comme référence)' : 'TOTEM (mécanique centrale : la capacité doit s\'y relier)'} : `
+      + `${clip(totem.nom, 120) || 'sans nom'} — ${clip(totem.description, 1500)}`);
+  }
+  const capacities = (Array.isArray(sheet.capacities) ? sheet.capacities : []).filter(item => item?.name || item?.description).slice(0, 20);
+  if (capacities.length) {
+    lines.push(`Capacités existantes${target === 'totem' ? ' (le Totem doit les soutenir)' : ''} :`);
+    for (const item of capacities) {
+      const facts = [item.usage, item.value?.main && `valeur ${item.value.main}`, item.save && item.save !== 'X' && `sauvegarde ${item.save}`]
+        .filter(value => typeof value === 'string' && value).map(value => clip(value, 80)).filter(Boolean).join(', ');
+      lines.push(`- ${clip(item.name, 80) || 'sans nom'}${facts ? ` (${facts})` : ''} : ${clip(item.description, 700)}`);
+    }
+  }
+  return lines.join('\n').slice(0, 16000);
+}
+
+const CONTEXT_RULE = `Le contexte du personnage sert à comprendre les renvois du texte (« mon Totem », le nom d'une autre capacité,
+une marque, une ressource propre au personnage) et à rester cohérent avec eux. Ne traduis QUE le texte demandé :
+n'y ajoute aucun effet tiré du contexte. Un renvoi à une autre capacité ou au Totem (« si j'ai lancé ma pluie de plumes
+ce tour », « mes plumes ») que la grammaire n'exprime pas exactement va dans « unresolved », recopié mot pour mot.`;
+
+async function translateAbility(env, fetchImpl, text, context, target = 'capacity') {
+  const totem = target === 'totem';
+  const system = totem ? `${formalSystem()}\n\n# Totem\n${TOTEM_FORMAL}` : formalSystem();
+  const user = `${context ? `# Contexte du personnage\n${CONTEXT_RULE}\n${context}\n\n` : ''}# ${totem ? 'Totem' : 'Capacité'} à traduire\n${text}`;
+  const identifier = totem ? 'totem' : 'capacite';
   let formal = await gemini(env, fetchImpl, { system, user, maxOutputTokens: 8000 });
-  let ability = completeAbility(formal, 'capacite');
+  let ability = completeAbility(formal, identifier);
   let errors = abilityErrors(ability, ABILITY);
   let repaired = false;
   if (errors.length) {
@@ -264,7 +343,7 @@ async function translateAbility(env, fetchImpl, text, context) {
       user: `${user}\n\nTa traduction précédente :\n${JSON.stringify(formal)}\n\nElle ne respecte pas l'ontologie :\n- ${errors.slice(0, 25).join('\n- ')}\n\nCorrige-la et renvoie le JSON complet.`,
       maxOutputTokens: 8000,
     });
-    ability = completeAbility(formal, 'capacite');
+    ability = completeAbility(formal, identifier);
     errors = abilityErrors(ability, ABILITY);
   }
   return { ability, errors, repaired };
@@ -308,14 +387,28 @@ export async function handle(request, env, fetchImpl = fetch) {
   const sheet = payload?.sheet;
   if (payload?.task === 'ability') {
     const text = typeof payload.text === 'string' ? payload.text.trim() : '';
-    if (!text) throw new AiError('Décrivez la capacité.');
+    const target = payload.target === 'totem' ? 'totem' : 'capacity';
+    if (!text) throw new AiError(target === 'totem' ? 'Décrivez le Totem.' : 'Décrivez la capacité.');
     if (text.length > MAX_TEXT) throw new AiError(`Texte trop long (${MAX_TEXT} caractères au plus).`);
-    const context = sheet?.identity ? [sheet.identity.nom, sheet.identity.race].filter(Boolean).join(', ') : '';
-    const { ability, errors, repaired } = await translateAbility(env, fetchImpl, text, context);
+    const context = characterContext(sheet, target);
+    const contextBlock = context ? `\n\nContexte du personnage (cohérence des noms, des termes et des renvois au Totem ou aux autres capacités ; `
+      + `n'ajoute aucune règle absente de la forme formelle, sauf pour reprendre une clause « unresolved »). `
+      + `Un renvoi du texte à une capacité ou au Totem garde sa portée exacte et le nom exact de la capacité : `
+      + `« mes plumes » reste les plumes de Pluie de Plumes, jamais « vos attaques » ; « si j'ai lancé X ce tour » reste tel quel. :\n${context}` : '';
+    const { ability, errors, repaired } = await translateAbility(env, fetchImpl, text, context, target);
+    if (target === 'totem') {
+      const rendered = await gemini(env, fetchImpl, {
+        system: `${TOTEM_BRIEF}\n\nExemples de Totems publiés :\n${ABILITY.totemExamples.map(example => JSON.stringify(example)).join('\n')}`,
+        user: `Forme formelle :\n${JSON.stringify(ability)}\n\nTexte d'origine (ton seulement) :\n${text}${contextBlock}`,
+        schema: TOTEM_SCHEMA,
+        maxOutputTokens: 2000,
+      });
+      return reply({ ability, errors, repaired, totem: totemFromRender(rendered), model: MODEL });
+    }
     const rendered = await gemini(env, fetchImpl, {
       system: `${RENDER_BRIEF}\n\nEnseignes : ${ABILITY.cardSuits.map(suit => `${suit.id} (${suit.fr}) : ${suit.usage}`).join(' ; ')}\n\n`
         + `Exemples de capacités publiées :\n${ABILITY.styleExamples.map(example => JSON.stringify(example)).join('\n')}`,
-      user: `Forme formelle :\n${JSON.stringify(ability)}\n\nTexte d'origine (ton seulement) :\n${text}`,
+      user: `Forme formelle :\n${JSON.stringify(ability)}\n\nTexte d'origine (ton seulement) :\n${text}${contextBlock}`,
       schema: CAPACITY_SCHEMA,
       maxOutputTokens: 2000,
     });

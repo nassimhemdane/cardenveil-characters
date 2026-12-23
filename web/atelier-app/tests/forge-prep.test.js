@@ -150,7 +150,7 @@ test('/api/publish : résumé et pictogrammes écrits dans le même commit', asy
 // Capacité depuis un texte : formalisme de l'ontologie V0.4 vérifié sans modèle, puis capacité de fiche.
 import ABILITY from '../../../functions/_lib/forge-ability-data.js';
 import { abilityErrors, completeAbility, schemaErrors } from '../../../functions/_lib/ability-validate.js';
-import { capacityFromRender, usageFromFormal } from '../../../functions/api/forge-ai.js';
+import { capacityFromRender, characterContext, usageFromFormal } from '../../../functions/api/forge-ai.js';
 import { activationLine, programLines } from '../src/forge/model/formalReading.js';
 
 test('ontologie : exemples valides, termes et formes inconnus rejetés avec un chemin précis', () => {
@@ -203,4 +203,36 @@ test('/api/forge-ai ability : traduction, une réparation, puis rédaction à pa
   assert.match(prompts[2].contents[0].parts[0].text, /Forme formelle/);
   assert.ok(!prompts[0].generationConfig.responseJsonSchema, 'traduction en JSON libre, contrôlée ensuite');
   await assert.rejects(aiApi(post('/api/forge-ai', { task: 'ability', text: '' }), ENV, gemini), /Décrivez/);
+});
+
+test('/api/forge-ai ability (Totem) : même traduction, rédaction en nom + fonctionnement', async () => {
+  const valid = ABILITY.examples[0].formal;
+  const answers = [valid, { nom: ' Totem du Brasier ', description: 'Défaussez une carte de Carreaux…', usage: 'Action' }];
+  const prompts = [];
+  const gemini = async (url, init) => {
+    prompts.push(JSON.parse(init.body));
+    const text = JSON.stringify(answers.shift());
+    return new Response(JSON.stringify({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text }] } }] }));
+  };
+  const sheet = {
+    identity: { nom: 'Nyx', race: 'Elfe des bois' }, stats: { force: 14, agilite: 18, esprit: 14, social: 6 },
+    narrative: { background: 'Assassin à contrats.' }, totem: { nom: 'Ailes noires', description: 'Bloquez une carte…' },
+    capacities: [{ name: 'Pluie de plumes', description: 'Lancez des plumes…', usage: 'Action', value: { main: 'Dégâts de base' }, save: 'X' }],
+  };
+  const context = characterContext(sheet, 'capacity');
+  assert.match(context, /Agilité 18 \(Mod 4\)/);
+  assert.match(context, /TOTEM .*Ailes noires — Bloquez une carte/);
+  assert.match(context, /- Pluie de plumes \(Action, valeur Dégâts de base\) : Lancez des plumes/);
+  assert.match(context, /background : Assassin/);
+  assert.match(characterContext(sheet, 'totem'), /Totem actuel/);
+  const result = await (await aiApi(post('/api/forge-ai', { task: 'ability', target: 'totem', text: 'Je défausse une carte…', sheet }), ENV, gemini)).json();
+  assert.deepEqual(result.totem, { nom: 'Totem du Brasier', description: 'Défaussez une carte de Carreaux…' });
+  assert.equal(result.capacity, undefined);
+  assert.equal(result.ability.id, 'forge:totem');
+  assert.match(prompts[0].systemInstruction.parts[0].text, /# Totem/);
+  assert.match(prompts[1].systemInstruction.parts[0].text, /TOTEM d'un personnage/);
+  assert.match(prompts[0].contents[0].parts[0].text, /# Contexte du personnage[\s\S]*Pluie de plumes[\s\S]*# Totem à traduire/);
+  assert.match(prompts[1].contents[0].parts[0].text, /Contexte du personnage[\s\S]*Ailes noires/);
+  assert.deepEqual(Object.keys(prompts[1].generationConfig.responseJsonSchema.properties), ['nom', 'description']);
+  await assert.rejects(aiApi(post('/api/forge-ai', { task: 'ability', target: 'totem', text: ' ' }), ENV, gemini), /Décrivez le Totem/);
 });

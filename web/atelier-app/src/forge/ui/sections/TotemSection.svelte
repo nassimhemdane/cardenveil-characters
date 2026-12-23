@@ -45,7 +45,12 @@
   }
   // Capacité décrite en langage naturel, traduite via l'ontologie : coût de base 10, réductions calculées ici.
   let abilityDialog = $state();
-  function addFromText(fields) {
+  function addFromText(fields, _ability, target) {
+    if (target === 'totem') {
+      update('totem', { ...snapshot(sheet.totem ?? {}), nom: fields.nom, description: fields.description });
+      notify?.(`Totem « ${fields.nom} » enregistré.`, 'success');
+      return;
+    }
     const { color, ...rest } = fields;
     const blank = blankItem('capacities');
     const item = { ...blank, ...rest, value: { ...blank.value, ...rest.value }, cost: { ...blank.cost, color, base: 10 } };
@@ -126,6 +131,10 @@
       <Field {sheet} {update} path="totem.nom" label="Nom du Totem" {readonly} help="Un nom court qui évoque la mécanique." />
       <Field {sheet} {update} path="totem.description" label="Fonctionnement" multiline rows={4} {readonly}
         placeholder="Activation, mécanique centrale, évolution, application, limites, interaction avec les capacités…" />
+      {#if !readonly}
+        <button type="button" class="forge-action" onclick={() => abilityDialog.open($state.snapshot(sheet), 'totem')}
+          title="Décrire le Totem en langage naturel : Gemini le traduit via l'ontologie Cardenveil">Totem depuis un texte</button>
+      {/if}
     </div>
     {@render imageTools('totem.image', null)}
   </div>

@@ -108,4 +108,11 @@ export const generateMetadata = (sheet, password) => call({ task: 'metadata', sh
 /** Étape 1 : annotation ontologique des capacités par Gemini (aucun pictogramme). */
 export const annotate = (sheet, id, password) => call({ task: 'annotate', sheet, id }, password);
 /** Capacité écrite en langage naturel → formel (ontologie V0.4) vérifié → capacité Cardenveil rédigée. */
-export const translateAbility = (text, sheet, password) => call({ task: 'ability', text, sheet: sheet ? { identity: sheet.identity } : undefined }, password);
+/** Contexte envoyé avec une traduction : toute la fiche utile à Gemini, sans les images. */
+export const abilityContext = sheet => sheet ? {
+  identity: sheet.identity, stats: sheet.stats, narrative: sheet.narrative,
+  totem: { nom: sheet.totem?.nom ?? '', description: sheet.totem?.description ?? '' },
+  capacities: (sheet.capacities ?? []).map(({ name, description, usage, value, save, incantation }) => ({ name, description, usage, value, save, incantation })),
+} : undefined;
+export const translateAbility = (text, sheet, password, target = 'capacity') =>
+  call({ task: 'ability', target, text, sheet: abilityContext(sheet) }, password);

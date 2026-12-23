@@ -25,6 +25,7 @@ OUTPUT = ROOT / "functions" / "_lib" / "forge-ability-data.js"
 LABELS = ROOT / "web" / "atelier-app" / "src" / "forge" / "reference" / "ontology-labels.generated.json"
 CHARACTERS = ROOT / "web" / "public" / "data" / "characters.json"
 STYLE_EXAMPLES = [("agaric", 1), ("aiden-grim", 2), ("amethyste", 1), ("afreaux-shaufeois", 3), ("aldric", 2)]
+TOTEM_EXAMPLES = ["linraj", "foist", "nyx", "aziel", "claclown"]
 COMMON = {"kind", "id", "note", "duration", "stacking", "condition", "scope_ref"}
 
 load = lambda name: json.loads((ONTOLOGY / name).read_text(encoding="utf-8"))
@@ -210,6 +211,12 @@ def style_examples() -> list[dict]:
     return out
 
 
+def totem_examples() -> list[dict]:
+    characters = {character["id"]: character for character in json.loads(CHARACTERS.read_text(encoding="utf-8"))}
+    return [{"nom": characters[identifier]["totem"]["nom"], "description": characters[identifier]["totem"]["description"]}
+            for identifier in TOTEM_EXAMPLES if characters.get(identifier, {}).get("totem", {}).get("description")]
+
+
 def labels(rules: dict, mechanics: dict) -> dict:
     pick = lambda items, key="fr": {item["id"]: item.get(key) or item["id"] for item in items}
     return {
@@ -227,6 +234,7 @@ def main() -> None:
         "vocabulary": vocabulary(rules, profiles, mechanics),
         "examples": validated_examples(),
         "styleExamples": style_examples(),
+        "totemExamples": totem_examples(),
         "cardSuits": [{"id": suit["id"], "fr": suit["fr"], "usage": suit.get("usual_function", "")} for suit in rules["card_suits"]],
         "profileTerms": profiles["cardenveil"]["domains"],
         "propertyTypes": {item["id"]: item["value_type"] for item in mechanics["properties"]},
@@ -239,7 +247,7 @@ def main() -> None:
     )
     LABELS.write_text(json.dumps(labels(rules, mechanics), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{OUTPUT.relative_to(ROOT)}: grammaire {len(data['grammar'])} car., vocabulaire {len(data['vocabulary'])} car., "
-          f"{len(data['examples'])} exemples validés, {len(data['styleExamples'])} exemples de style")
+          f"{len(data['examples'])} exemples validés, {len(data['styleExamples'])} exemples de style, {len(data['totemExamples'])} totems")
 
 
 if __name__ == "__main__":
