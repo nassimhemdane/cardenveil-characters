@@ -1,4 +1,4 @@
-import { forgeListings, isOwnForgeRecord } from "./ForgeRecords";
+import { forgeListings, isOwnForgeRecord, lightenForTracker } from "./ForgeRecords";
 import { importBestiaryRequests, parseBestiaryQuery } from "./BestiaryQueryImport";
 import { CardenveilCharacterToStatBlock } from "./CardenveilCharacterImporter";
 
@@ -27,5 +27,18 @@ describe("Forge records", () => {
     (URL as any).createObjectURL = () => "blob:test";
     const [listing] = forgeListings([{ id: "r-a", kind: "creature", sheet }]);
     expect(listing).toMatchObject({ Id: "forge-r-a", Name: "Loup de test", Path: "Forge", Link: "blob:test", FilterDimensions: { Level: "3", Source: "Forge", Type: "Bête" } });
+  });
+
+  test("site copies count as Forge records once asked for by id", () => {
+    const site = { id: "r-b", sheet, origin: { type: "site" }, createdAt: "2026-12-21T10:00:00Z", updatedAt: "2026-12-21T10:00:00Z" };
+    expect(isOwnForgeRecord(site)).toBe(false);
+  });
+
+  test("small images and site paths go to the tracker untouched", async () => {
+    const record = { id: "r-a", sheet: { ...sheet, portrait: "/assets/a/portrait.webp", totem: { nom: "T", image: "data:image/png;base64,AAAA" } } };
+    const light = await lightenForTracker(record);
+    expect(light.sheet.portrait).toBe("/assets/a/portrait.webp");
+    expect(light.sheet.totem.image).toBe("data:image/png;base64,AAAA");
+    expect(record.sheet.portrait).toBe("/assets/a/portrait.webp");
   });
 });

@@ -22,10 +22,16 @@ export function isOwnForgeRecord(record: ForgeRecord): boolean {
   return Boolean(record.updatedAt && record.createdAt && record.updatedAt > record.createdAt);
 }
 
+/**
+ * Forge records of this browser. The library only lists the user's own sheets (published copies are
+ * already in the catalogue); `?forge=<id>` asks for one precise record, so it passes `{ all: true }`.
+ */
 export function listForgeRecords(
-  indexedDB: IDBFactory | undefined = globalThis.indexedDB
+  indexedDB: IDBFactory | undefined = globalThis.indexedDB,
+  { all = false }: { all?: boolean } = {}
 ): Promise<ForgeRecord[]> {
   if (!indexedDB) return Promise.resolve([]);
+  const everything = all;
   return new Promise(resolve => {
     const request = indexedDB.open(DB_NAME, 1);
     request.onupgradeneeded = () =>
@@ -40,7 +46,8 @@ export function listForgeRecords(
           .getAll();
         all.onsuccess = () => {
           database.close();
-          resolve((all.result as ForgeRecord[]).filter(isOwnForgeRecord));
+          const found = all.result as ForgeRecord[];
+          resolve(everything ? found.filter(record => record?.sheet) : found.filter(isOwnForgeRecord));
         };
         all.onerror = () => {
           database.close();
@@ -85,4 +92,52 @@ export function forgeListings(records: ForgeRecord[]): ListingMeta[] {
       LastUpdateMs: Date.parse(record.updatedAt || "") || 0
     };
   });
+}
+
+/** Above this size, an embedded image (data URL) is shrunk before entering the tracker. */
+export const EMBEDDED_IMAGE_LIMIT = 60 * 1024;
+const PORTRAIT_SIDE = 384;
+const ICON_SIDE = 160;
+
+async function shrinkDataUrl(url: string, side: number): Promise<string> {
+  if (typeof url !== "string" || !url.startsWith("data:image/") || url.length <= EMBEDDED_IMAGE_LIMIT) return url;
+  if (url.startsWith("data:image/svg") || typeof createImageBitmap !== "function" || typeof document === "undefined") return url;
+  try {
+    const bitmap = await createImageBitmap(await (await fetch(url)).blob());
+    const scale = Math.min(1, side / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    const context = canvas.getContext("2d");
+    if (!context) return url;
+    context.imageSmoothingQuality = "high";
+    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close?.();
+    const webp = canvas.toDataURL("image/webp", 0.9);
+    return webp.startsWith("data:image/webp") ? webp : canvas.toDataURL("image/jpeg", 0.9);
+  } catch {
+    return url;
+  }
+}
+
+/**
+ * The tracker keeps encounters and characters in localStorage (about 5 MB in all): Forge sheets keep their
+ * images in full definition, so large embedded images are shrunk for the tracker only (portrait 384 px,
+ * totem and abilities 160 px). The Forge record itself is not modified.
+ */
+export async function lightenForTracker(record: ForgeRecord): Promise<ForgeRecord> {
+  const sheet = record?.sheet;
+  if (!sheet || typeof sheet !== "object") return record;
+  const copy: Record<string, any> = { ...sheet };
+  copy.portrait = await shrinkDataUrl(sheet.portrait, PORTRAIT_SIDE);
+  if (sheet.image) copy.image = await shrinkDataUrl(sheet.image, PORTRAIT_SIDE);
+  if (sheet.totem && typeof sheet.totem === "object")
+    copy.totem = { ...sheet.totem, image: await shrinkDataUrl(sheet.totem.image, ICON_SIDE) };
+  if (Array.isArray(sheet.capacities))
+    copy.capacities = await Promise.all(
+      sheet.capacities.map(async (item: any) =>
+        item && typeof item === "object" ? { ...item, image: await shrinkDataUrl(item.image, ICON_SIDE) } : item
+      )
+    );
+  return { ...record, sheet: copy };
 }

@@ -1,4 +1,5 @@
 // Liaison Forge ⇄ ChatGPT : clé Forge (dans ce navigateur) et boîte d'envoi du site (/api/forge-inbox).
+import { stripEmbeddedImages } from './prep.js';
 // La clé figure dans l'URL du connecteur ChatGPT ; quiconque la connaît peut déposer des fiches
 // dans votre boîte : régénérez-la si elle a circulé.
 const KEY = 'forge:chatgpt-key';
@@ -29,4 +30,26 @@ export const pending = key => (key ? call('/api/forge-inbox', { headers: auth(ke
 export const receive = id => call(`/api/forge-inbox?id=${id}`);
 export const discard = (id, key = getKey()) => call(`/api/forge-inbox?id=${id}`, { method: 'DELETE', headers: key ? auth(key) : {} });
 /** Dépose une fiche de la Forge pour que ChatGPT la lise. */
-export const send = (key, sheet, kind) => call('/api/forge-inbox', { method: 'POST', headers: { ...auth(key), 'Content-Type': 'application/json' }, body: JSON.stringify({ sheet, kind }) });
+// Les images embarquées (data URL) ne partent pas : la boîte est limitée à 1 Mo et ChatGPT ne lit que le texte.
+// Elles sont remises au retour depuis la fiche locale de même identifiant (restoreImages).
+export const send = (key, sheet, kind) => call('/api/forge-inbox', { method: 'POST', headers: { ...auth(key), 'Content-Type': 'application/json' }, body: JSON.stringify({ sheet: stripEmbeddedImages(sheet), kind }) });
+
+/** Remet dans `received` les images embarquées de `original` là où ChatGPT a renvoyé un champ vide (même chemin). */
+export function restoreImages(received, original) {
+  if (typeof original === 'string') return original.startsWith('data:') && (received === '' || received == null) ? original : received;
+  if (Array.isArray(original) && Array.isArray(received)) {
+    // Capacités, objets… : d'abord par nom (ChatGPT peut en ajouter, retirer ou réordonner), sinon par position.
+    const byName = new Map(original.filter(item => item?.name).map(item => [item.name, item]));
+    return received.map((item, index) => {
+      const match = item?.name ? byName.get(item.name) : undefined;
+      return restoreImages(item, match ?? (item?.name && byName.size ? undefined : original[index]));
+    });
+  }
+  if (original && typeof original === 'object' && received && typeof received === 'object' && !Array.isArray(received)) {
+    const out = { ...received };
+    for (const [key, value] of Object.entries(original)) out[key] = restoreImages(received[key], value);
+    for (const key of Object.keys(out)) if (out[key] === undefined && !(key in received)) delete out[key];
+    return out;
+  }
+  return received;
+}

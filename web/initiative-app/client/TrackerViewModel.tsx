@@ -43,7 +43,7 @@ import {
   importBestiaryRequests,
   parseBestiaryQuery
 } from "./Importers/BestiaryQueryImport";
-import { listForgeRecords } from "./Importers/ForgeRecords";
+import { lightenForTracker, listForgeRecords } from "./Importers/ForgeRecords";
 import { CardenveilCharacterToStatBlock } from "./Importers/CardenveilCharacterImporter";
 
 export class TrackerViewModel {
@@ -242,7 +242,7 @@ export class TrackerViewModel {
     // `?forge=<id>` : fiches de la Forge de ce navigateur (PJ ou PNJ).
     if (forgeRequests.length) {
       const records = new Map(
-        (await listForgeRecords()).map(record => [record.id, record])
+        (await listForgeRecords(undefined, { all: true })).map(record => [record.id, record])
       );
       const forge = await importBestiaryRequests(
         forgeRequests,
@@ -250,7 +250,7 @@ export class TrackerViewModel {
         async id => {
           const record = records.get(id);
           if (!record) throw new Error("absent");
-          return record.sheet;
+          return (await lightenForTracker(record)).sheet;
         },
         CardenveilCharacterToStatBlock
       );

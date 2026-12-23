@@ -80,7 +80,10 @@
       let data;
       try { data = await chatgpt.receive(id); }
       catch (error) { notify(`Fiche de ChatGPT introuvable : ${error.message}`, 'error'); refreshInbox(); return; }
-      const file = new File([JSON.stringify(data.sheet)], `ChatGPT — ${data.name || 'fiche'}.json`, { type: 'application/json' });
+      const original = data.sheet?.id ? store.records.filter(record => record.sheet?.id === data.sheet.id)
+        .sort((a, b) => String(b.updatedAt ?? '').localeCompare(String(a.updatedAt ?? '')))[0] : null;
+      const sheet = original ? chatgpt.restoreImages(data.sheet, $state.snapshot(original.sheet)) : data.sheet;
+      const file = new File([JSON.stringify(sheet)], `ChatGPT — ${data.name || 'fiche'}.json`, { type: 'application/json' });
       const report = await actions.importFiles([file]);
       if (report?.created.length) {
         await chatgpt.discard(id).catch(() => {});
@@ -172,11 +175,48 @@
     return true;
   }
 
+  // Lien « Modifier dans la Forge » de la page d'un personnage : /forge/#modifier=<id du site>.
+  // Ouvre la copie de la Forge (créée ou remise à jour depuis le site si elle n'a jamais été modifiée) en édition.
+  const EDIT_PATTERN = /^#modifier=([a-z0-9][a-z0-9-]*)$/;
+  async function editFromHash() {
+    const match = EDIT_PATTERN.exec(location.hash);
+    if (!match) return false;
+    const siteId = match[1];
+    history.replaceState(null, '', '#/');
+    route = parseRoute('#/');
+    const key = `character:${siteId}`;
+    const copies = () => store.records.filter(record => record.origin?.key === key)
+      .sort((a, b) => String(b.updatedAt ?? '').localeCompare(String(a.updatedAt ?? '')));
+    let published;
+    try {
+      const response = await fetch('/data/characters.json', { cache: 'no-cache' });
+      if (!response.ok) throw new Error(`réponse ${response.status}`);
+      published = (await response.json()).find(sheet => sheet?.id === siteId);
+    } catch (error) {
+      if (!copies().length) { notify(`Personnage introuvable sur le site : ${error.message}`, 'error'); return true; }
+    }
+    let record = copies()[0];
+    const modified = record && String(record.updatedAt ?? '') > String(record.createdAt ?? '');
+    if (record && !modified && published) record = await store.refreshFromSite(record.id, published);
+    if (!record && published) {
+      await store.loadExisting([{ url: '/data/characters.json', kind: KINDS.CHARACTER }], async () => JSON.stringify([published]));
+      record = copies()[0];
+    }
+    if (!record) { notify(`Personnage « ${siteId} » introuvable sur le site.`, 'error'); return true; }
+    prefs.editExisting = true;
+    location.hash = editHash(record);
+    notify(modified
+      ? `${nameOf(record)} : votre copie de la Forge, modifiée depuis son chargement, est ouverte.`
+      : `${nameOf(record)} est ouvert dans la Forge. Publiez-le ensuite avec « Publier sur le site ».`, 'success');
+    return true;
+  }
+
   onMount(() => {
-    store.load().then(receiveFromHash);
+    store.load().then(async () => (await editFromHash()) || receiveFromHash());
     refreshInbox();
     const onHash = () => {
       if (chatgpt.RECEIVE_PATTERN.test(location.hash)) { receiveFromHash(); return; }
+      if (EDIT_PATTERN.test(location.hash)) { editFromHash(); return; }
       store.flush(); route = parseRoute(location.hash); window.scrollTo(0, 0);
     };
     const onFocus = () => refreshInbox();

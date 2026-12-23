@@ -70,6 +70,7 @@
     {/if}
     <button type="button" class="forge-action" onclick={() => actions.duplicate(record.id)}>Dupliquer</button>
     <button type="button" class="forge-action" onclick={() => actions.exportSheet(record.id)}>Exporter</button>
+    {#if record.kind !== 'creature' && /^character:[a-z0-9-]+$/.test(record.origin?.key ?? '')}<a class="forge-action" href={`/personnages/${record.origin.key.slice(10)}/`} target="_blank" rel="noopener">Voir sur le site</a>{/if}
     <a class="forge-action" href={`/initiative/?forge=${encodeURIComponent(record.id)}`}>Initiative</a>
     {#if editable}
       <button type="button" class="forge-action" onclick={() => actions.validate(record.id)}>Valider</button>

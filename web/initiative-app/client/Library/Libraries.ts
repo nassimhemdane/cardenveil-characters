@@ -19,7 +19,7 @@ import {
 import { Settings } from "../../common/Settings";
 import { env } from "../Environment";
 import { CardenveilCharacterToStatBlock } from "../Importers/CardenveilCharacterImporter";
-import { forgeListings, listForgeRecords } from "../Importers/ForgeRecords";
+import { forgeListings, lightenForTracker, listForgeRecords } from "../Importers/ForgeRecords";
 import { NpcToStatBlock } from "../Importers/CardenveilNpcImporter";
 
 export type UpdatePersistentCharacter = (
@@ -205,7 +205,7 @@ async function preloadForge(
   persistentCharacters: Library<PersistentCharacter>
 ) {
   try {
-    const records = await listForgeRecords();
+    const records = await Promise.all((await listForgeRecords()).map(lightenForTracker));
     const creatures = records.filter(record => record.kind === "creature");
     const characters = records.filter(record => record.kind !== "creature");
     if (creatures.length)

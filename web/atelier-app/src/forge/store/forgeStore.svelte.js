@@ -178,6 +178,20 @@ export function createForgeStore(repository, { normalize = () => {}, editExistin
     },
 
     /**
+     * Copie du site jamais modifiée dans la Forge : remplacée par la version publiée actuelle (portrait, textes…),
+     * sans changer ses dates ni son étape de préparation.
+     */
+    async refreshFromSite(id, sheet) {
+      const current = find(id);
+      if (!current) return null;
+      const next = { ...$state.snapshot(current), sheet };
+      replace(next);
+      pending.set(next.id, next);
+      await flush();
+      return find(id);
+    },
+
+    /**
      * Après publication sur le site : la fiche devient la copie à jour du personnage publié
      * (identifiant du site, plus de modification en attente de publication).
      */

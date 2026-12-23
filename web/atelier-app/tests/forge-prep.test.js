@@ -246,3 +246,21 @@ test('fiche envoyée à Gemini : images embarquées retirées, chemins et texte 
   assert.ok(JSON.stringify(light).length < 1000);
   assert.equal(sheet.portrait, big, 'la fiche elle-même n\'est pas modifiée');
 });
+
+test('ChatGPT : fiche envoyée sans images embarquées, images remises au retour (par nom, puis par position)', async () => {
+  const { restoreImages } = await import('../src/forge/store/chatgpt.js');
+  const { stripEmbeddedImages } = await import('../src/forge/store/prep.js');
+  const big = `data:image/png;base64,${'A'.repeat(1200 * 1024)}`;
+  const original = { id: 'nyx', portrait: big, totem: { nom: 'T', image: 'data:image/png;base64,TT' },
+    capacities: [{ name: 'A', image: 'data:image/png;base64,AA' }, { name: 'B', image: 'data:image/png;base64,BB' }] };
+  const sent = stripEmbeddedImages(original);
+  assert.ok(JSON.stringify(sent).length < 1000, 'sous la limite de 1 Mo de la boîte');
+  // ChatGPT renomme le Totem, retire A, ajoute C et omet le portrait.
+  const back = { id: 'nyx', totem: { nom: 'T2', image: '' }, capacities: [{ name: 'B', image: '' }, { name: 'C', image: '' }] };
+  assert.deepEqual(restoreImages(back, original), {
+    id: 'nyx', portrait: big, totem: { nom: 'T2', image: 'data:image/png;base64,TT' },
+    capacities: [{ name: 'B', image: 'data:image/png;base64,BB' }, { name: 'C', image: '' }],
+  });
+  const replaced = restoreImages({ portrait: '/assets/x.png' }, { portrait: big });
+  assert.equal(replaced.portrait, '/assets/x.png', 'une image choisie par ChatGPT est gardée');
+});

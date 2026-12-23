@@ -26,6 +26,9 @@
   let { store, actions, id } = $props();
 
   const record = $derived(store.find(id));
+  // Personnage publié : sa page sur le site (/personnages/<id>/).
+  const siteId = $derived(/^character:([a-z0-9-]+)$/.exec(record?.origin?.key ?? '')?.[1] ?? '');
+  const sitePage = $derived(siteId ? `/personnages/${siteId}/` : '');
   const sheet = $derived(record?.sheet);
   const mode = $derived(record?.mode ?? 'aventure');
   const isDraft = $derived(actions.editable(record));
@@ -147,6 +150,7 @@
           <input bind:this={importInput} type="file" accept=".json,application/json" hidden onchange={pickImport} />
         {/if}
         <button type="button" class="forge-action" onclick={() => actions.exportSheet(id)}>Exporter</button>
+        {#if sitePage}<a class="forge-action" href={sitePage} target="_blank" rel="noopener" title="La fiche publiée de ce personnage, sur la page Personnages du site">Voir sur le site</a>{/if}
         <a class="forge-action" href={`/initiative/?forge=${encodeURIComponent(id)}`} title="Ajoute cette fiche au combat en cours de l'Initiative">Ouvrir dans l'Initiative</a>
         <button type="button" class="forge-action" onclick={() => actions.sendToChatgpt(id)} title="Rend la fiche lisible par ChatGPT (connecteur Forge), pour qu'il la retouche">Envoyer à ChatGPT</button>
         <button type="button" class="forge-action" onclick={async () => { const copy = await actions.duplicate(id); if (copy) actions.open(copy.id); }}>Dupliquer</button>
