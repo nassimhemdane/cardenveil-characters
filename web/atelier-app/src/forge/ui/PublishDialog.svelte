@@ -38,11 +38,12 @@
     }
   }
 
+  // Un nouveau personnage dont l'identifiant existe déjà sur le site le remplace.
+  const modeOf = row => (row.mode === 'add' && published.has(row.id) ? 'overwrite' : row.mode);
   const ids = $derived(rows.filter(row => row.selected).map(row => row.id));
   const problem = row => {
     if (row.mode !== 'add') return '';
     if (!ID_PATTERN.test(row.id)) return 'Identifiant : lettres minuscules, chiffres et tirets.';
-    if (published.has(row.id)) return 'Cet identifiant existe déjà sur le site.';
     if (ids.filter(id => id === row.id).length > 1) return 'Identifiant en double dans la sélection.';
     return '';
   };
@@ -53,7 +54,7 @@
 
   async function submit() {
     if (!selected.length || blocked || !password) return;
-    const replaced = selected.filter(row => row.mode === 'overwrite');
+    const replaced = selected.filter(row => modeOf(row) === 'overwrite');
     const ok = await confirm({
       title: 'Publier sur le site',
       message: `${selected.length} personnage${selected.length > 1 ? 's' : ''} seront publiés${replaced.length ? `, dont ${replaced.length} qui ${replaced.length > 1 ? 'remplaceront' : 'remplacera'} la version actuelle du site (${replaced.map(row => row.name).join(', ')})` : ''}. Le site sera à jour dans quelques minutes ; l'ancienne version reste dans l'historique du dépôt.`,
@@ -68,7 +69,7 @@
       const items = selected.map(row => {
         const extras = publishExtras($state.snapshot(row.record));
         return {
-          sheet: $state.snapshot(row.record.sheet), id: row.id, mode: row.mode, name: row.name,
+          sheet: $state.snapshot(row.record.sheet), id: row.id, mode: modeOf(row), name: row.name,
           catalog: extras.metadata ?? published.get(row.id)?.catalog ?? null, ...extras,
         };
       });
@@ -111,7 +112,7 @@
                   <label class="forge-publish-pick">
                     <input type="checkbox" bind:checked={row.selected} disabled={phase === 'publishing'} />
                     <span class="forge-publish-name">{row.name}</span>
-                    <span class="forge-publish-badge" data-mode={row.mode}>{row.mode === 'overwrite' ? 'Écrase' : 'Nouveau'}</span>
+                    <span class="forge-publish-badge" data-mode={modeOf(row)}>{modeOf(row) === 'overwrite' ? 'Écrase' : 'Nouveau'}</span>
                     {#if row.record.status === STATUS.DRAFT}<span class="forge-publish-draft">brouillon</span>{/if}
                   </label>
                   {#if row.alerts?.length}
@@ -126,6 +127,7 @@
                       <span>Adresse sur le site : /personnages/</span>
                       <input bind:value={row.id} spellcheck="false" disabled={phase === 'publishing'} aria-label={`Identifiant de ${row.name}`} />
                     </label>
+                    {#if published.has(row.id)}<p class="forge-publish-changes">Existe déjà sur le site : remplacera « {published.get(row.id).name} ».</p>{/if}
                     {#if row.selected && problem(row)}<p class="forge-publish-problem" role="alert">{problem(row)}</p>{/if}
                   {/if}
                 </div>
