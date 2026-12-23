@@ -47,10 +47,46 @@
       <form id="guide-form"><label for="guide-message">Parlez au guide</label><div class="guide-compose"><input id="guide-message" maxlength="1000" placeholder="Je débute, je voudrais soigner mes alliés…" required><button class="button primary">Me conseiller</button></div></form>
       <p id="guide-mode" class="guide-note">Guide du catalogue · critères et extraits des fiches</p><div id="guide-answer" aria-live="polite"><p>Choisissez une envie ou décrivez votre style pour découvrir jusqu’à trois pistes.</p></div>
     </section></dialog><section aria-labelledby="catalog-title"><div class="catalog-heading"><h2 id="catalog-title">Explorez les personnages</h2><p>Nom, peuple, classe, capacité, totem ou histoire.</p></div>
-      <div class="toolbar catalog-filters"><label>Rechercher<input id="search" type="search" placeholder="Ex. feu, épée, guérison…"></label><label>Classe<select id="class-filter"><option value="">Toutes les classes</option>${classes.map(([key,label])=>`<option value="${escape(key)}">${escape(label)}</option>`).join('')}</select></label><label>Complexité<select id="difficulty-filter"><option value="">Toutes</option><option value="2">Jusqu’à 2 / 5</option><option value="3">Jusqu’à 3 / 5</option><option value="4">Jusqu’à 4 / 5</option><option value="unknown">Non renseignée</option></select></label><label>Trier<select id="sort"><option value="relevance">Pertinence</option><option value="name">Nom A → Z</option><option value="easy">Complexité croissante</option><option value="difficulty">Complexité décroissante</option></select></label><button id="reset-search" type="button">Réinitialiser</button></div><p class="count" id="count" role="status"></p><div class="grid" id="grid"></div></section>`;
+      <div class="toolbar catalog-filters"><label>Rechercher<input id="search" type="search" placeholder="Ex. feu, épée, guérison…"></label><label>Classe<select id="class-filter"><option value="">Toutes les classes</option>${classes.map(([key,label])=>`<option value="${escape(key)}">${escape(label)}</option>`).join('')}</select></label><label>Complexité<select id="difficulty-filter"><option value="">Toutes</option><option value="2">Jusqu’à 2 / 5</option><option value="3">Jusqu’à 3 / 5</option><option value="4">Jusqu’à 4 / 5</option><option value="unknown">Non renseignée</option></select></label><label>Trier<select id="sort"><option value="relevance">Pertinence</option><option value="name">Nom A → Z</option><option value="easy">Complexité croissante</option><option value="difficulty">Complexité décroissante</option></select></label><button id="reset-search" type="button">Réinitialiser</button></div><div class="catalog-meta"><p class="count" id="count" role="status"></p><div class="view-switch" role="group" aria-label="Affichage"><button type="button" data-view="grid" aria-pressed="true">Grille</button><button type="button" data-view="panorama" aria-pressed="false">Panorama</button></div></div><div class="grid" id="grid"></div><section class="panorama" id="panorama" hidden aria-roledescription="carousel" aria-label="Panorama"></section></section>`;
     const $ = id => root.querySelector('#'+id);
     window.CardenveilGuideOverlay.mount(root);
     for (const [id,key] of [['search','q'],['class-filter','class'],['difficulty-filter','difficulty'],['sort','sort']]) if(params.has(key)) $(id).value=params.get(key);
+    let view=params.get('vue')==='panorama'?'panorama':'grid', shown=[], panoId=params.get('perso')||'';
+    const T={"view": "Affichage", "grid": "Grille", "pano": "Panorama", "prev": "Personnage précédent", "next": "Personnage suivant", "open": "Ouvrir la fiche", "edit": "Modifier dans la Forge", "totem": "Totem", "abilities": "Capacités", "by": "créé par", "strip": "Tous les personnages affichés", "keys": "← → pour parcourir", "empty": "Portrait non renseigné", "portrait": "Portrait de ", "stats": [["FOR", "force"], ["AGI", "agilite"], ["ESP", "esprit"], ["SOC", "social"]], "cx": "Complexité"};
+    const statBox=c=>`<div class="pano-stats">${T.stats.map(([k,key])=>{const v=+c.stats?.[key]||0,mod=Math.floor((v-10)/2);return `<div data-stat="${key}"><small>${k}</small><strong>${v||'—'}</strong>${v?`<span>${mod>=0?'+':''}${mod}</span>`:''}</div>`;}).join('')}</div>`;
+    const starLine=n=>n==null?'':`<span class="stars" aria-label="${T.cx} ${n}/5">${[1,2,3,4,5].map(i=>n>=i?'★':n>=i-.5?'½':'☆').join('')}</span>`;
+    function panorama(){
+      const box=$('panorama');
+      if(!shown.length){box.innerHTML='';return;}
+      let i=shown.findIndex(c=>c.id===panoId); if(i<0)i=0; const c=shown[i], m=c.catalog||{}; panoId=c.id;
+      const name=plain(c.identity.nom), href=`/personnages/${encodeURIComponent(c.id)}/`, img=typeof c.portrait==='string'&&c.portrait;
+      box.innerHTML=`<div class="pano-stage">
+        <figure class="pano-figure">${img?`<img src="${escape(img)}" alt="${escape(T.portrait+name)}" decoding="async">`:`<span class="pano-empty">${T.empty}</span>`}
+          <button type="button" class="pano-arrow pano-prev" aria-label="${T.prev}">‹</button><button type="button" class="pano-arrow pano-next" aria-label="${T.next}">›</button>
+          <span class="pano-counter">${i+1} / ${shown.length}</span></figure>
+        <div class="pano-info"><h2>${escape(name)}</h2>
+          <p class="pano-race">${escape(plain(c.identity.race))}${m.creator?` · ${T.by} ${escape(plain(m.creator))}`:''} ${starLine(m.difficulty)}</p>
+          ${[].concat(m.class||[]).length?`<div class="tag-row">${[].concat(m.class).map(x=>`<span class="chip">${escape(x)}</span>`).join('')}</div>`:''}
+          ${statBox(c)}
+          ${m.loreSummary?`<p>${escape(plain(m.loreSummary))}</p>`:''}${m.gameplaySummary?`<p>${escape(plain(m.gameplaySummary))}</p>`:''}
+          ${c.totem?.nom?`<h3>${T.totem}</h3><div class="pano-item">${c.totem.image?`<img src="${escape(c.totem.image)}" alt="" loading="lazy">`:''}<span>${escape(plain(c.totem.nom))}</span></div>`:''}
+          ${(c.capacities||[]).length?`<h3>${T.abilities}</h3><div class="pano-abilities">${c.capacities.map(a=>`<div class="pano-item">${a.image?`<img src="${escape(a.image)}" alt="" loading="lazy">`:''}<span>${escape(plain(a.name))}</span></div>`).join('')}</div>`:''}
+          <div class="pano-actions"><a class="button primary" href="${href}">${T.open}</a><a class="button" href="/forge/#modifier=${encodeURIComponent(c.id)}">${T.edit}</a></div>
+        </div></div>
+        <div class="pano-strip" aria-label="${T.strip}">${shown.map((x,k)=>`<button type="button" data-index="${k}" aria-label="${escape(plain(x.identity.nom))}" aria-current="${k===i}">${typeof x.portrait==='string'&&x.portrait?`<img src="${escape(x.portrait)}" alt="" loading="lazy">`:''}</button>`).join('')}</div>
+        <p class="pano-hint">${T.keys}</p>`;
+      box.querySelector('.pano-prev').onclick=()=>go(-1); box.querySelector('.pano-next').onclick=()=>go(1);
+      box.querySelectorAll('.pano-strip button').forEach(b=>b.onclick=()=>{panoId=shown[+b.dataset.index].id;panorama();remember();});
+      const active=box.querySelector('.pano-strip [aria-current="true"]'), strip=box.querySelector('.pano-strip');
+      if(active&&strip)strip.scrollLeft=active.offsetLeft-strip.clientWidth/2+active.clientWidth/2;
+      for(const k of [i-1,i+1]){const n=shown[(k+shown.length)%shown.length];if(typeof n?.portrait==='string'&&n.portrait)new Image().src=n.portrait;}
+    }
+    function go(step){if(!shown.length)return;const i=Math.max(0,shown.findIndex(c=>c.id===panoId));panoId=shown[(i+step+shown.length)%shown.length].id;panorama();remember();}
+    function remember(){const q=new URLSearchParams(location.search);if(view==='panorama'){q.set('vue','panorama');if(panoId)q.set('perso',panoId);}else{q.delete('vue');q.delete('perso');}history.replaceState({},'',location.pathname+(q.size?'?'+q:''));}
+    function setView(next){view=next;root.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));$('grid').hidden=view==='panorama';$('panorama').hidden=view!=='panorama';draw();}
+    root.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
+    document.addEventListener('keydown',e=>{if(view!=='panorama'||e.altKey||e.ctrlKey||e.metaKey||/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)||e.target.isContentEditable||document.querySelector('dialog[open]'))return;if(e.key==='ArrowLeft'){e.preventDefault();go(-1);}else if(e.key==='ArrowRight'){e.preventDefault();go(1);}});
+    let touchX=null;$('panorama').addEventListener('touchstart',e=>{touchX=e.touches[0].clientX;},{passive:true});$('panorama').addEventListener('touchend',e=>{if(touchX==null)return;const d=e.changedTouches[0].clientX-touchX;touchX=null;if(Math.abs(d)>50&&e.target.closest('.pano-figure'))go(d<0?1:-1);});
     function draw() {
       const words=norm($('search').value).split(/\s+/).filter(Boolean), cl=$('class-filter').value, difficulty=$('difficulty-filter').value, sort=$('sort').value;
       const matches=rows.map(row=>({...row, score:words.reduce((n,w)=>n+row.fields.reduce((v,f)=>v+(includes(f.value,w)?f.weight:0),0),0)})).filter(row=> words.every(w=>row.fields.some(f=>includes(f.value,w))) && (!cl || [].concat(row.c.catalog?.classKeys||row.c.catalog?.class||[]).includes(cl)) && (!difficulty || (difficulty==='unknown'?row.c.catalog?.difficulty==null:row.c.catalog?.difficulty!=null && row.c.catalog.difficulty<=+difficulty)));
@@ -58,6 +94,7 @@
       $('count').textContent=`${matches.length} personnage${matches.length>1?'s':''} sur ${characters.length}`;
       $('grid').innerHTML=matches.map(row=>`<a class="character-link" href="/personnages/${encodeURIComponent(row.c.id)}/">${card(row.c)}${words.length?`<p class="match-reason">Trouvé dans : ${escape([...new Set(row.fields.filter(f=>words.some(w=>includes(f.value,w))).map(f=>f.label))].slice(0,3).join(', '))}</p>`:''}</a>`).join('') || '<div class="empty-state">Aucun personnage ne réunit ces critères. Retirez un filtre ou essayez un mot plus général.</div>';
       const q=new URLSearchParams(); for(const [id,key] of [['search','q'],['class-filter','class'],['difficulty-filter','difficulty'],['sort','sort']]) if($(id).value && $(id).value!=='relevance')q.set(key,$(id).value);
+      shown=matches.map(row=>row.c);$('grid').hidden=view==='panorama';$('panorama').hidden=view!=='panorama';if(view==='panorama'){panorama();q.set('vue','panorama');if(panoId)q.set('perso',panoId);}
       history.replaceState({},'',location.pathname+(q.size?'?'+q:''));
     }
     for(const id of ['search','class-filter','difficulty-filter','sort']) $(id).addEventListener(id==='search'?'input':'change',draw);
@@ -125,6 +162,7 @@
         }
       } catch(err){$('guide-answer').textContent=err.name==='TimeoutError'?'Le modèle met trop de temps à répondre. Réessayez plus tard.':err.message;} finally {button.disabled=false;if(publicAI && widget!==null){humanToken='';window.turnstile.reset(widget);}}
     };
+    root.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
     draw();
   }};
 })();
