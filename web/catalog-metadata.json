@@ -642,11 +642,13 @@
       ]
     },
     "camille": {
-      "loreSummary": "Camille est une demi-elfe de 37 ans capable de se transformer en une nuée de corbeaux grâce à son totem A Murder of Crows.",
-      "gameplaySummary": "Ce personnage agile utilise des capacités de mobilité, de téléportation et de contrôle des foules basées sur l'aveuglement et la lévitation pour dominer le champ de bataille.",
-      "difficulty": 4.5,
+      "loreSummary": "Camille est une demi-elfe capable de se transformer en une nuée de corbeaux pour manipuler le champ de bataille et traquer ses cibles.",
+      "gameplaySummary": "Ce personnage agile utilise des capacités de mobilité, de téléportation et de contrôle de zone pour harceler ses ennemis tout en se protégeant par des esquives et des déviations.",
+      "difficulty": 3.5,
       "creator": "",
-      "class": []
+      "class": [
+        "Roublard"
+      ]
     },
     "dan-xiao": {
       "loreSummary": "Dān Xiāo est un demi-elfe colérique et dangereux, ancien combattant et gladiateur cherchant avant tout à survivre.",

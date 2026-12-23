@@ -833,63 +833,63 @@
   "camille": {
    "1": {
     "name": "Raven's Passage",
-    "icon": "/pictos/gi/delapouite--boulder-dash.svg",
+    "icon": "/pictos/bank/lorc--fire-dash.svg",
     "badge": "/pictos/badges/circle-dashed.svg",
-    "credit": "boulder dash — delapouite, game-icons.net (CC BY 3.0)"
+    "credit": "fire dash — lorc, game-icons.net (CC BY 3.0)"
    },
    "2": {
     "name": "Murderous Waltz",
-    "icon": "/pictos/gi/delapouite--ballerina-shoes.svg",
+    "icon": "/pictos/bank/delapouite--jump-across.svg",
     "badge": "/pictos/badges/zap.svg",
-    "credit": "ballerina shoes — delapouite, game-icons.net (CC BY 3.0)"
+    "credit": "jump across — delapouite, game-icons.net (CC BY 3.0)"
    },
    "3": {
     "name": "Crimson Talons",
-    "icon": "/pictos/gi/lorc--bird-claw.svg",
-    "badge": "/pictos/badges/hourglass.svg",
-    "credit": "bird claw — lorc, game-icons.net (CC BY 3.0)"
+    "icon": "/pictos/bank/delapouite--hand-truck.svg",
+    "badge": null,
+    "credit": "hand truck — delapouite, game-icons.net (CC BY 3.0)"
    },
    "4": {
     "name": "Twisted Fate",
-    "icon": "/pictos/gi/delapouite--arrow-cursor.svg",
+    "icon": "/pictos/bank/delapouite--direction-signs.svg",
     "badge": "/pictos/badges/zap.svg",
-    "credit": "arrow cursor — delapouite, game-icons.net (CC BY 3.0)"
+    "credit": "direction signs — delapouite, game-icons.net (CC BY 3.0)"
    },
    "5": {
     "name": "Blackout",
-    "icon": "/pictos/gi/delapouite--blindfold.svg",
+    "icon": "/pictos/bank/delapouite--blindfold.svg",
     "badge": "/pictos/badges/brain.svg",
     "credit": "blindfold — delapouite, game-icons.net (CC BY 3.0)"
    },
    "6": {
     "name": "Raven's Grasp",
-    "icon": "/pictos/gi/lorc--bird-twitter.svg",
-    "badge": "/pictos/badges/skull.svg",
-    "credit": "bird twitter — lorc, game-icons.net (CC BY 3.0)"
+    "icon": "/pictos/bank/caro-asercion--tarot-12-the-hanged-man.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "tarot 12 the hanged man — caro-asercion, game-icons.net (CC BY 3.0)"
    },
    "7": {
     "name": "Death Omen",
-    "icon": "/pictos/gi/lorc--skull-mask.svg",
+    "icon": "/pictos/bank/lorc--magnifying-glass.svg",
     "badge": "/pictos/badges/crosshair.svg",
-    "credit": "skull mask — lorc, game-icons.net (CC BY 3.0)"
+    "credit": "magnifying glass — lorc, game-icons.net (CC BY 3.0)"
    },
    "8": {
     "name": "Shadow Echoes",
-    "icon": "/pictos/gi/delapouite--double-fish.svg",
-    "badge": "/pictos/badges/hourglass.svg",
+    "icon": "/pictos/bank/delapouite--double-fish.svg",
+    "badge": "/pictos/badges/zap.svg",
     "credit": "double fish — delapouite, game-icons.net (CC BY 3.0)"
    },
    "9": {
     "name": "Featherstep",
-    "icon": "/pictos/gi/lorc--feathered-wing.svg",
-    "badge": "/pictos/badges/user.svg",
-    "credit": "feathered wing — lorc, game-icons.net (CC BY 3.0)"
+    "icon": "/pictos/bank/lorc--teleport.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "teleport — lorc, game-icons.net (CC BY 3.0)"
    },
    "totem": {
     "name": "A Murder of Crows",
-    "icon": "/pictos/gi/delapouite--swallow.svg",
+    "icon": "/pictos/bank/caro-asercion--archaeopteryx-fossil.svg",
     "badge": null,
-    "credit": "swallow — delapouite, game-icons.net (CC BY 3.0)"
+    "credit": "archaeopteryx fossil — caro-asercion, game-icons.net (CC BY 3.0)"
    }
   },
   "caspian": {
