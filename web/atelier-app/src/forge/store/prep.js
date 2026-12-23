@@ -104,9 +104,16 @@ async function call(body, password) {
 }
 
 /** Résumés, difficulté et classes proposés par Gemini. */
-export const generateMetadata = (sheet, password) => call({ task: 'metadata', sheet }, password);
+/** Fiche sans ses images embarquées (data URL) : Gemini ne lit que le texte, et le serveur limite la taille des requêtes. */
+export function stripEmbeddedImages(value) {
+  if (typeof value === 'string') return value.startsWith('data:') ? '' : value;
+  if (Array.isArray(value)) return value.map(stripEmbeddedImages);
+  if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, stripEmbeddedImages(item)]));
+  return value;
+}
+export const generateMetadata = (sheet, password) => call({ task: 'metadata', sheet: stripEmbeddedImages(sheet) }, password);
 /** Étape 1 : annotation ontologique des capacités par Gemini (aucun pictogramme). */
-export const annotate = (sheet, id, password) => call({ task: 'annotate', sheet, id }, password);
+export const annotate = (sheet, id, password) => call({ task: 'annotate', sheet: stripEmbeddedImages(sheet), id }, password);
 /** Capacité écrite en langage naturel → formel (ontologie V0.4) vérifié → capacité Cardenveil rédigée. */
 /** Contexte envoyé avec une traduction : toute la fiche utile à Gemini, sans les images. */
 export const abilityContext = sheet => sheet ? {

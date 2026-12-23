@@ -236,3 +236,13 @@ test('/api/forge-ai ability (Totem) : même traduction, rédaction en nom + fonc
   assert.deepEqual(Object.keys(prompts[1].generationConfig.responseJsonSchema.properties), ['nom', 'description']);
   await assert.rejects(aiApi(post('/api/forge-ai', { task: 'ability', target: 'totem', text: ' ' }), ENV, gemini), /Décrivez le Totem/);
 });
+
+test('fiche envoyée à Gemini : images embarquées retirées, chemins et texte conservés', async () => {
+  const { stripEmbeddedImages: withoutImages } = await import('../src/forge/store/prep.js');
+  const big = `data:image/png;base64,${'A'.repeat(900 * 1024)}`;
+  const sheet = { identity: { nom: 'Nyx' }, portrait: big, totem: { nom: 'T', image: '/assets/nyx/totem.png' }, capacities: [{ name: 'C', image: big, description: 'texte' }] };
+  const light = withoutImages(sheet);
+  assert.deepEqual(light, { identity: { nom: 'Nyx' }, portrait: '', totem: { nom: 'T', image: '/assets/nyx/totem.png' }, capacities: [{ name: 'C', image: '', description: 'texte' }] });
+  assert.ok(JSON.stringify(light).length < 1000);
+  assert.equal(sheet.portrait, big, 'la fiche elle-même n\'est pas modifiée');
+});
