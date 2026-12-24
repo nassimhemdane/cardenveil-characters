@@ -145,3 +145,31 @@ def test_pages_and_data_are_published_with_navigation(tmp_path, module):
     original = json.loads((public / "data/bestiaire/improved-initiative/gobelin.json").read_text(encoding="utf-8"))
     assert original == json.loads((SOURCE / "01_conversions_editoriales/Minion/gobelin.json").read_text(encoding="utf-8"))
     assert "SRD 5.1" in (public / "data/bestiaire/ATTRIBUTION.txt").read_text(encoding="utf-8")
+
+
+def test_forge_publications_join_or_replace_without_blocking_the_site(tmp_path, module):
+    """Sparse Forge sheets are displayable, updates keep the collection, broken files are skipped."""
+    blank = {"templateId": "cardenveil-npc", "schemaVersion": 1, "portrait": None, "totem": None, "narrative": {},
+             "identity": {"nom": "Ogre", "niveau": 3, "tier": 2, "taille": "M", "typeCreature": None},
+             "stats": {"force": 14, "agilite": 10, "esprit": 8, "social": 6}, "notes": "secret du MJ",
+             "derived": {"pvMax": 60, "mouvement": None, "initiative": None, "zoneControle": 1.5, "seuilMiss": 1},
+             "defense": {"armure": 0}, "resources": {"actions": None}, "legendaryBreaks": {"nombre": None},
+             "weapons": [{"id": "", "nom": "Massue", "de": 8, "caracteristique": "force", "bonusDegats": None},
+                         {"id": "", "nom": "", "de": None}],
+             "capacities": [{"name": "Coup", "description": "Frappe.", "usage": "Action", "code": "AT",
+                             "cost": {"color": None, "total": 0}, "save": None,
+                             "damage": [{"mode": "DB", "value": 1, "weaponId": None, "damageType": None}]}],
+             "abstract": {"budgetOffensif": {"global": 4, "action": None}}}
+    site = module.load_ng()
+    target = site[0][0]
+    for name, value in {"ogre": blank, target["id"]: blank, "casse": {"identity": []}}.items():
+        (tmp_path / f"{name}.json").write_text(json.dumps(value), encoding="utf-8")
+    merged = module.apply_illustrations(module.merge_forge(site, tmp_path))
+    result = {npc["id"]: npc for npc, _, _ in merged}
+    assert len(merged) == len(site) + 1 and "casse" not in result
+    assert not result["ogre"].get("sansPdf")
+    page = module.detail_body(result["ogre"], module.catalogue_entry(result["ogre"]))
+    assert "Massue" in page and "None" not in page and "secret du MJ" not in page
+    assert result[target["id"]]["identity"]["nom"] == "Ogre"
+    assert result[target["id"]]["identity"]["nomSource"] == target["identity"]["nomSource"]
+    assert result[target["id"]]["portrait"]

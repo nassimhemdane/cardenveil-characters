@@ -65,7 +65,7 @@
       <input bind:this={fileInput} type="file" accept=".json,application/json" multiple hidden onchange={pick} />
       <button type="button" class="button" disabled={loading} onclick={loadExisting}
         title="Charge dans ce navigateur tous les personnages du catalogue et tous les PNJ du bestiaire">{loading ? 'Chargement…' : 'Charger les PJ et PNJ existants'}</button>
-      {#if !creature}<button type="button" class="button" onclick={() => actions.openPublish()} title="Choisir les personnages modifiés à écraser et les nouveaux à ajouter au catalogue du site">Publier sur le site</button>{/if}
+      <button type="button" class="button" onclick={() => actions.openPublish(kind)} title={creature ? 'Choisir les créatures modifiées à écraser et les nouvelles à ajouter au bestiaire du site' : 'Choisir les personnages modifiés à écraser et les nouveaux à ajouter au catalogue du site'}>{creature ? 'Publier dans le bestiaire' : 'Publier sur le site'}</button>
       <button type="button" class="button" onclick={() => actions.openChatGpt()} title="Connecter ChatGPT pour qu'il crée des fiches dans votre Forge">ChatGPT{received.length ? ` (${received.length})` : ''}</button>
       <label class="forge-existing-toggle" title="Décoché : les fiches du site sont en lecture seule (consultation, export, duplication)">
         <input type="checkbox" checked={prefs.editExisting} onchange={event => { prefs.editExisting = event.currentTarget.checked; }} />
@@ -128,7 +128,7 @@
   {#if existing.length}
     <section class="forge-register" aria-labelledby="forge-existing">
       <h2 id="forge-existing" class="forge-register-title"><span class="section-label">{creature ? 'PNJ du bestiaire' : 'PJ du catalogue'}</span><span class="forge-count">{existing.length}</span></h2>
-      <p class="forge-register-empty">{prefs.editExisting ? 'Modification autorisée : vos changements restent dans ce navigateur, la version du site n\'est pas touchée.' : 'Lecture seule. Cochez « Modifier les PJ et PNJ existants » pour les modifier, ou dupliquez une fiche.'}</p>
+      <p class="forge-register-empty">{prefs.editExisting ? 'Modification autorisée : vos changements restent dans ce navigateur tant que vous ne publiez pas.' : 'Lecture seule. Cochez « Modifier les PJ et PNJ existants » pour les modifier, ou dupliquez une fiche.'}</p>
       <label class="forge-existing-search"><span class="visually-hidden">Rechercher</span><input type="search" bind:value={query} placeholder="Rechercher par nom" /></label>
       {#if shown.length}
         <ul class="forge-rows">{#each shown as record (record.id)}<CharacterRow {record} {actions} editable={actions.editable(record)} />{/each}</ul>

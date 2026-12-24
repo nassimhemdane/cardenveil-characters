@@ -2,8 +2,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { unzipSync, strFromU8 } from 'fflate';
-import { buildArchive, candidates, changedSections, publishedSheets } from '../src/forge/store/publish.js';
+import { buildArchive, buildCreature, candidates, changedSections, creatureMissing, publishedCreatures, publishedSheets } from '../src/forge/store/publish.js';
 import { newRecord } from '../src/forge/model/records.js';
+import { createNpc } from '../src/forge/model/npc.js';
 import { createSheet } from '../src/forge/model/sheet.js';
 import { handle } from '../../../functions/api/publish.js';
 
@@ -78,6 +79,7 @@ function fakeGitHub(existing = ['gawain']) {
       const id = path.match(/Final\/(.+)\.zip/)[1];
       return existing.includes(id) ? json({ sha: 'x' }) : new Response('{}', { status: 404 });
     }
+    if (path.startsWith('/contents/web/bestiaire/forge/')) return existing.includes(path.match(/forge\/(.+)\.json/)[1]) ? json({ sha: 'x' }) : new Response('{}', { status: 404 });
     if (path === '/git/trees') return json({ sha: 'd'.repeat(40) });
     if (path === '/git/commits') return json({ sha: 'e'.repeat(40) });
     if (path === '/git/refs/heads/main') return json({});
@@ -126,4 +128,46 @@ test('/api/publish : archives transmises à GitHub puis un seul commit', async (
 
   await assert.rejects(handle(request('/api/publish', { method: 'POST', password: 'secret', body: JSON.stringify({ items: [{ ...items[1], id: 'gawain' }] }) }), ENV, fetchImpl), /existe déjà/);
   await assert.rejects(handle(request('/api/publish', { method: 'POST', password: 'secret', body: JSON.stringify({ items: [{ ...items[0], id: '../x' }] }) }), ENV, fetchImpl), /invalide/);
+});
+
+function creature(name, changes = {}) {
+  const npc = createNpc({ name });
+  Object.assign(npc.identity, { tier: 2, niveau: 3 });
+  npc.derived.pvMax = 60;
+  return { ...npc, ...changes };
+}
+
+test('les créatures créées ou modifiées sont publiables dans le bestiaire', () => {
+  const wolf = creature('Loup', { id: 'loup' });
+  const published = publishedCreatures([wolf]);
+  const origin = { type: 'site', key: 'creature:loup', url: '/data/bestiaire/all.json' };
+  const modified = { ...newRecord(published.get('loup').sheet, { origin, kind: 'creature', now: '2026-01-01T00:00:00.000Z' }), updatedAt: '2026-01-02T00:00:00.000Z' };
+  modified.sheet = structuredClone(modified.sheet);
+  modified.sheet.derived.pvMax = 90;
+  const fresh = newRecord(creature('Ogre des neiges'), { kind: 'creature' });
+  const character = newRecord(createSheet({ name: 'Élise' }));
+  const list = candidates([modified, fresh, character], published, 'creature');
+  assert.deepEqual(list.map(item => [item.mode, item.id, item.changes]), [['overwrite', 'loup', ['Statistiques secondaires']], ['add', 'ogre-des-neiges', []]]);
+  assert.deepEqual(creatureMissing(fresh.sheet), []);
+  assert.deepEqual(creatureMissing(createNpc()), ['nom', 'tier', 'niveau', 'PV max']);
+});
+
+test('/api/publish : une créature est écrite dans le bestiaire avec son portrait', async () => {
+  const { npc, portrait } = buildCreature(creature('Ogre', { portrait: PNG, capacities: [{ name: 'Coup', image: PNG }] }), 'ogre');
+  assert.equal(new TextDecoder().decode(portrait.bytes), 'fake-png');
+  assert.ok(!JSON.stringify(npc).includes('data:'));
+  const { calls, fetchImpl } = fakeGitHub(['loup']);
+  const send = items => handle(request('/api/publish', { method: 'POST', password: 'secret', body: JSON.stringify({ items }) }), ENV, fetchImpl);
+  const item = { id: 'ogre', mode: 'add', name: 'Ogre', npc, portrait: { blob: 'b'.repeat(40), extension: 'png' } };
+  assert.deepEqual((await (await send([item])).json()).published, ['ogre']);
+  const { tree } = JSON.parse(calls.find(call => call.path === '/git/trees').body);
+  assert.deepEqual(tree.map(entry => entry.path), ['web/bestiaire/forge/ogre.json', 'web/public/bestiaire-assets/forge/ogre.bbbbbbbbbb.png']);
+  const saved = JSON.parse(tree[0].content);
+  assert.equal(saved.id, 'ogre');
+  assert.equal(saved.portrait, '/bestiaire-assets/forge/ogre.bbbbbbbbbb.png');
+  assert.match(JSON.parse(calls.find(call => call.path === '/git/commits').body).message, /^feat\(bestiaire\)/);
+  await assert.rejects(send([{ ...item, id: 'loup' }]), /existe déjà/);
+  await assert.rejects(send([{ ...item, id: 'all' }]), /réservé/);
+  await assert.rejects(send([{ ...item, npc: createNpc({ name: 'Vide' }) }]), /tier manquant/);
+  await send([{ ...item, id: 'loup', mode: 'overwrite' }]);
 });

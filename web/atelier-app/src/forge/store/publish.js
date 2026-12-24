@@ -15,7 +15,7 @@ export const savedPassword = () => { try { return sessionStorage.getItem(PASSWOR
 export const rememberPassword = value => { try { sessionStorage.setItem(PASSWORD_KEY, value); } catch { /* navigation privée */ } };
 
 /** Identifiant du personnage du site d'où vient une copie de la Forge (« character:gawain » → « gawain »). */
-export const siteId = record => (isExisting(record) ? String(record.origin.key ?? '').replace(/^character:/, '') : '');
+export const siteId = record => (isExisting(record) ? String(record.origin.key ?? '').replace(/^(character|creature):/, '') : '');
 
 /** Copie du site modifiée dans la Forge. */
 export const isModified = record => Boolean(record.updatedAt && record.createdAt && record.updatedAt > record.createdAt);
@@ -26,6 +26,7 @@ const SECTION_LABELS = {
   skills: 'Compétences', weapons: 'Armes', inventory: 'Inventaire', totem: 'Totem', narrative: 'Profil narratif',
   actions: 'Actions', reactions: 'Réactions', tokens: 'Jetons', capacities: 'Capacités', notes: 'Notes',
   abilityControls: 'Contrôle des capacités', weaponMasteries: 'Maîtrises d’armes', elementalMasteries: 'Maîtrises élémentaires',
+  directive: 'Directive', passives: 'Traits et passifs', legendaryBreaks: 'Ruptures légendaires', phases: 'Phases', loot: 'Butin', abstract: 'Profil abstrait',
   equipment: 'Équipement', inventoryItems: 'Objets du sac', feats: 'Feats',
 };
 const IGNORED = new Set(['id', 'createdAt', 'updatedAt', 'schemaVersion', 'templateId', ...SITE_CATALOG_KEYS]);
@@ -50,25 +51,39 @@ export function publishedSheets(charactersJson) {
   return result;
 }
 
+/** Créatures du bestiaire du site (/data/bestiaire/all.json), normalisées comme dans la Forge. */
+export function publishedCreatures(creaturesJson) {
+  const { sheets } = parseImport(JSON.stringify(creaturesJson), 'bestiaire');
+  return new Map(sheets.map(({ sheet }) => [sheet.id, { sheet, catalog: null, name: sheet.identity?.nom ?? sheet.id }]));
+}
+
+/** Champs sans lesquels une créature ne peut pas rejoindre le bestiaire. */
+export function creatureMissing(npc) {
+  return [['nom', npc.identity?.nom?.trim()], ['tier', npc.identity?.tier], ['niveau', Number.isFinite(npc.identity?.niveau)], ['PV max', Number.isFinite(npc.derived?.pvMax)]]
+    .filter(([, value]) => !value).map(([label]) => label);
+}
+
 /**
  * Personnages publiables : copies du site modifiées (à écraser) et personnages créés dans la Forge (à ajouter).
  * @returns [{ record, mode: 'overwrite'|'add', id, name, changes, conflict }]
  */
-export function candidates(records, published) {
+export function candidates(records, published, kind = KINDS.CHARACTER) {
+  const creature = kind === KINDS.CREATURE;
+  const alertsOf = (record, mode) => (creature ? [] : publishAlerts(record, mode));
   const list = [];
   for (const record of records) {
-    if ((record.kind ?? KINDS.CHARACTER) !== KINDS.CHARACTER) continue;
+    if ((record.kind ?? KINDS.CHARACTER) !== kind) continue;
     const name = record.sheet?.identity?.nom || 'Sans nom';
     if (isExisting(record)) {
       const id = siteId(record);
       if (!published.has(id)) continue;
       const changes = isModified(record) ? changedSections(record.sheet, published.get(id).sheet) : [];
       // Une copie du site peut être republiée pour son seul résumé ou ses seuls pictogrammes.
-      const extras = unpublishedExtras(record).map(step => STEP_LABELS[step]);
-      if (changes.length || extras.length) list.push({ record, mode: 'overwrite', id, name, changes: [...changes, ...extras], conflict: false, alerts: publishAlerts(record, 'overwrite') });
+      const extras = creature ? [] : unpublishedExtras(record).map(step => STEP_LABELS[step]);
+      if (changes.length || extras.length) list.push({ record, mode: 'overwrite', id, name, changes: [...changes, ...extras], conflict: false, alerts: alertsOf(record, 'overwrite') });
     } else {
       const id = slugify(record.sheet?.identity?.nom) || slugify(record.sheet?.id) || '';
-      list.push({ record, mode: 'add', id, name, changes: [], conflict: published.has(id), alerts: publishAlerts(record, 'add') });
+      list.push({ record, mode: 'add', id, name, changes: [], conflict: published.has(id), alerts: alertsOf(record, 'add') });
     }
   }
   return list.sort((a, b) => (a.mode === b.mode ? a.name.localeCompare(b.name, 'fr') : a.mode === 'overwrite' ? -1 : 1));
@@ -128,6 +143,20 @@ export async function buildArchive(sheet, id, { catalog = null, fetchBytes = def
   return zipSync(files, { level: 6 });
 }
 
+/** Fiche publiée d'une créature : portrait à envoyer à part, images intégrées des capacités retirées (le bestiaire montre leurs pictogrammes). */
+export function buildCreature(sheet, id) {
+  const npc = structuredClone(sheet);
+  npc.templateId = 'cardenveil-npc';
+  npc.id = id;
+  const portrait = typeof npc.portrait === 'string' && npc.portrait.startsWith('data:') ? decodeDataUrl(npc.portrait) : null;
+  if (portrait?.extension === 'svg') throw new Error(`${npc.identity?.nom || id} : portrait SVG non accepté, choisissez une image.`);
+  if (typeof npc.portrait !== 'string' || !npc.portrait.startsWith('/bestiaire-assets/')) npc.portrait = null;
+  for (const holder of [npc.totem, ...(npc.capacities ?? [])]) {
+    if (typeof holder?.image === 'string' && holder.image.startsWith('data:')) holder.image = '';
+  }
+  return { npc, portrait };
+}
+
 function toBase64(bytes) {
   let binary = '';
   for (let index = 0; index < bytes.length; index += 0x8000) binary += String.fromCharCode(...bytes.subarray(index, index + 0x8000));
@@ -146,20 +175,33 @@ const auth = password => ({ Authorization: `Bearer ${password}` });
 /** { configured } ; avec un mot de passe, le vérifie (erreur s'il est faux). */
 export const status = password => call('/api/publish', password ? { headers: auth(password) } : {});
 
+async function sendBlob(bytes, password) {
+  const { sha } = await call('/api/publish?step=blob', {
+    method: 'POST',
+    headers: { ...auth(password), 'Content-Type': 'application/json' },
+    body: `{"encoding":"base64","content":"${toBase64(bytes)}"}`,
+  });
+  return sha;
+}
+
 /**
- * Publie les personnages choisis : une archive envoyée par personnage, puis un seul commit.
- * @param items [{ sheet, id, mode, name, catalog, metadata?, pictos? }]
+ * Publie les fiches choisies : une archive envoyée par personnage, puis un seul commit.
+ * @param items [{ kind?, sheet, id, mode, name, catalog, metadata?, pictos? }]
  */
 export async function publish(items, password, { onProgress = () => {}, fetchBytes } = {}) {
   const sent = [];
   for (const [index, item] of items.entries()) {
     onProgress(`Préparation de ${item.name} (${index + 1}/${items.length})…`);
+    if (item.kind === KINDS.CREATURE) {
+      const { npc, portrait } = buildCreature(item.sheet, item.id);
+      sent.push({
+        id: item.id, mode: item.mode, name: item.name, npc,
+        ...(portrait ? { portrait: { blob: await sendBlob(portrait.bytes, password), extension: portrait.extension } } : {}),
+      });
+      continue;
+    }
     const archive = await buildArchive(item.sheet, item.id, { catalog: item.catalog, fetchBytes });
-    const { sha } = await call('/api/publish?step=blob', {
-      method: 'POST',
-      headers: { ...auth(password), 'Content-Type': 'application/json' },
-      body: `{"encoding":"base64","content":"${toBase64(archive)}"}`,
-    });
+    const sha = await sendBlob(archive, password);
     sent.push({
       id: item.id, mode: item.mode, name: item.name, blob: sha,
       ...(item.metadata ? { metadata: item.metadata } : {}),

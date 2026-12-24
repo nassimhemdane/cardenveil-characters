@@ -73,7 +73,7 @@
     },
     chatgpt: () => inbox,
     openChatGpt: () => chatgptDialog.open(),
-    openPublish: () => publishDialog.open(),
+    openPublish: (kind = KINDS.CHARACTER, id = null) => publishDialog.open(kind, id),
     refreshInbox,
     /** Importe en brouillon une fiche déposée par ChatGPT, la retire de la boîte, puis l'ouvre. */
     async receive(id, { open = true } = {}) {

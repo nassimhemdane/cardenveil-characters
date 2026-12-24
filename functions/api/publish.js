@@ -6,6 +6,9 @@
 // POST ?step=blob             corps {"encoding":"base64","content":"…"} transmis tel quel à GitHub → { sha }
 // POST                        { items: [{ id, mode: "add"|"overwrite", blob, name }] } → commit
 //
+//   Une créature remplace `blob` par `npc` (fiche cardenveil-npc) et `portrait` facultatif { blob, extension } :
+//   elle est écrite dans web/bestiaire/forge/<id>.json et rejoint le bestiaire.
+//
 // Secrets Cloudflare : FORGE_PUBLISH_PASSWORD, GITHUB_TOKEN (droit « Contents: write » sur le dépôt).
 // Facultatif : GITHUB_REPO (défaut nassimhemdane/cardenveil-characters), GITHUB_BRANCH (défaut main).
 
@@ -40,6 +43,31 @@ export function cleanPictos(value) {
     }
     return [key, { name: line(entry.name, 200), icon: entry.icon, badge: entry.badge ?? null, credit: line(entry.credit, 200) }];
   }));
+}
+
+const CREATURE_DIR = 'web/bestiaire/forge';
+const PORTRAIT_DIR = 'bestiaire-assets/forge';
+const RESERVED_IDS = new Set(['index', 'all', 'improved-initiative']); // fichiers de /data/bestiaire/
+const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+
+/** Créature publiée dans le bestiaire : champs indispensables à la fiche, et aucune image intégrée au JSON. */
+export function cleanCreature(item) {
+  const npc = item.npc;
+  if (!isObject(npc) || npc.templateId !== 'cardenveil-npc' || !isObject(npc.identity) || !isObject(npc.stats) || !isObject(npc.derived)) throw new PublishError('Créature invalide.');
+  const label = line(npc.identity.nom, 80);
+  if (!label) throw new PublishError('Créature sans nom.');
+  if (RESERVED_IDS.has(item.id)) throw new PublishError(`Identifiant réservé : ${item.id}`);
+  if (!Number.isInteger(npc.identity.tier) || npc.identity.tier < 1 || npc.identity.tier > 6) throw new PublishError(`${label} : tier manquant.`);
+  if (!Number.isFinite(npc.identity.niveau) || !Number.isFinite(npc.derived.pvMax)) throw new PublishError(`${label} : niveau ou PV manquants.`);
+  if (['force', 'agilite', 'esprit', 'social'].some(key => !Number.isFinite(npc.stats[key]))) throw new PublishError(`${label} : caractéristiques incomplètes.`);
+  let portrait = typeof npc.portrait === 'string' && npc.portrait.startsWith('/bestiaire-assets/') ? npc.portrait : null;
+  if (item.portrait != null) {
+    if (!SHA_PATTERN.test(item.portrait.blob ?? '') || !/^(png|jpg|webp|gif)$/.test(item.portrait.extension ?? '')) throw new PublishError(`${label} : portrait invalide.`);
+    portrait = `/${PORTRAIT_DIR}/${item.id}.${item.portrait.blob.slice(0, 10)}.${item.portrait.extension}`;
+  }
+  const text = JSON.stringify({ ...npc, id: item.id, portrait }, null, 1) + '\n';
+  if (text.length > 400_000 || /"data:/.test(text)) throw new PublishError(`${label} : fiche trop volumineuse.`);
+  return { text, portrait };
 }
 
 function decodeBase64Text(content) {
@@ -136,14 +164,15 @@ export async function handle(request, env, fetchImpl = fetch) {
   let payload;
   try { payload = await request.json(); } catch { throw new PublishError('JSON invalide.'); }
   const items = Array.isArray(payload?.items) ? payload.items : [];
-  if (!items.length) throw new PublishError('Aucun personnage à publier.');
-  if (items.length > MAX_ITEMS) throw new PublishError(`${MAX_ITEMS} personnages au plus par publication.`);
+  if (!items.length) throw new PublishError('Aucune fiche à publier.');
+  if (items.length > MAX_ITEMS) throw new PublishError(`${MAX_ITEMS} fiches au plus par publication.`);
   const seen = new Set();
   for (const item of items) {
     if (!ID_PATTERN.test(item?.id ?? '')) throw new PublishError(`Identifiant invalide : ${String(item?.id).slice(0, 80)}`);
     if (seen.has(item.id)) throw new PublishError(`Identifiant en double : ${item.id}`);
     seen.add(item.id);
     if (item.mode !== 'add' && item.mode !== 'overwrite') throw new PublishError('Mode de publication invalide.');
+    if (item.npc != null) { item.creature = cleanCreature(item); continue; }
     if (!SHA_PATTERN.test(item.blob ?? '')) throw new PublishError('Archive non envoyée.');
     if (item.pictos != null) item.pictos = cleanPictos(item.pictos);
   }
@@ -152,33 +181,38 @@ export async function handle(request, env, fetchImpl = fetch) {
   if (!ref) throw new PublishError('Branche introuvable.', 502);
   const parent = await api.call(`/git/commits/${ref.object.sha}`);
   for (const item of items) {
-    const existing = await api.call(`/contents/Final/${item.id}.zip?ref=${ref.object.sha}`);
+    // Une créature peut remplacer un PNJ d'origine du bestiaire, absent de CREATURE_DIR : seul l'ajout est contrôlé.
+    if (item.creature && item.mode === 'overwrite') continue;
+    const existing = await api.call(`/contents/${item.creature ? `${CREATURE_DIR}/${item.id}.json` : `Final/${item.id}.zip`}?ref=${ref.object.sha}`);
     if (item.mode === 'add' && existing) throw new PublishError(`« ${item.id} » existe déjà sur le site : choisissez « écraser » ou un autre identifiant.`, 409);
     if (item.mode === 'overwrite' && !existing) throw new PublishError(`« ${item.id} » n’existe pas sur le site.`, 409);
   }
-  const entries = items.map(item => ({ path: `Final/${item.id}.zip`, mode: '100644', type: 'blob', sha: item.blob }));
+  const entries = items.flatMap(item => (item.creature ? [
+    { path: `${CREATURE_DIR}/${item.id}.json`, mode: '100644', type: 'blob', content: item.creature.text },
+    ...(item.portrait ? [{ path: `web/public${item.creature.portrait}`, mode: '100644', type: 'blob', sha: item.portrait.blob }] : []),
+  ] : [{ path: `Final/${item.id}.zip`, mode: '100644', type: 'blob', sha: item.blob }]));
   // Résumés du catalogue et pictogrammes préparés dans la Forge : mêmes fichiers que les scripts locaux.
   const readJson = async path => {
     const file = await api.call(`/contents/${path}?ref=${ref.object.sha}`);
     if (!file?.content) throw new PublishError(`${path} introuvable.`, 502);
     return JSON.parse(decodeBase64Text(file.content));
   };
-  if (items.some(item => item.metadata != null)) {
+  if (items.some(item => !item.creature && item.metadata != null)) {
     const document = await readJson(METADATA_FILE);
-    for (const item of items) if (item.metadata != null) document.characters[item.id] = cleanMetadata(item.metadata, document.classVocabulary ?? []);
+    for (const item of items) if (!item.creature && item.metadata != null) document.characters[item.id] = cleanMetadata(item.metadata, document.classVocabulary ?? []);
     entries.push({ path: METADATA_FILE, mode: '100644', type: 'blob', content: JSON.stringify(document, null, 2) + '\n' });
   }
-  if (items.some(item => item.pictos != null)) {
+  if (items.some(item => !item.creature && item.pictos != null)) {
     const document = await readJson(PICTOS_FILE);
     document.characters ??= {};
-    for (const item of items) if (item.pictos != null) document.characters[item.id] = item.pictos;
+    for (const item of items) if (!item.creature && item.pictos != null) document.characters[item.id] = item.pictos;
     entries.push({ path: PICTOS_FILE, mode: '100644', type: 'blob', content: JSON.stringify(document, null, 1) + '\n' });
   }
   const tree = await api.call('/git/trees', { method: 'POST', body: { base_tree: parent.tree.sha, tree: entries } });
   const names = items.map(item => String(item.name || item.id).replace(/[\r\n]+/g, ' ').slice(0, 80));
   const added = items.filter(item => item.mode === 'add').length;
   const message = [
-    `feat(personnages): publication depuis la Forge (${items.length - added} mis à jour, ${added} ajouté${added > 1 ? 's' : ''})`,
+    `feat(${items.every(item => item.creature) ? 'bestiaire' : 'personnages'}): publication depuis la Forge (${items.length - added} mis à jour, ${added} ajouté${added > 1 ? 's' : ''})`,
     '',
     ...items.map((item, index) => `- ${item.mode === 'add' ? 'Ajout' : 'Mise à jour'} : ${names[index]} (${item.id})`),
   ].join('\n');

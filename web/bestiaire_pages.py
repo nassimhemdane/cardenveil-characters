@@ -12,6 +12,7 @@ import json
 import math
 import re
 import shutil
+import tempfile
 import unicodedata
 from html import escape
 from pathlib import Path
@@ -437,6 +438,92 @@ def load_custom() -> list[tuple[dict, dict, dict]]:
     return items
 
 
+FORGE_DIR = CUSTOM_DIR.with_name("forge")
+
+
+def without_none(value):
+    """Drop unset fields: the Forge stores them as null, the pages expect them absent."""
+    if isinstance(value, dict):
+        return {key: without_none(item) for key, item in value.items() if item is not None}
+    return [without_none(item) for item in value if item is not None] if isinstance(value, list) else value
+
+
+def complete_forge(source: dict, replaced: dict | None = None) -> dict:
+    """Make a creature published from the Forge displayable, whatever its author left empty."""
+    npc = without_none(source)
+    for section, defaults in {
+        "stats": dict.fromkeys(STAT_LABELS, 10),
+        "derived": {"mouvement": None, "initiative": 0, "zoneControle": 1.5, "seuilMiss": 1},
+        "defense": {"armure": 0, **{key: [] for key in (
+            "resistancesMajeures", "resistancesMineures", "immunites", "vulnerabilitesMajeures", "vulnerabilitesMineures")}},
+        "resources": {"actions": 1, "bonusActions": 0, "reactions": 0}, "legendaryBreaks": {"nombre": 0},
+    }.items():
+        npc[section] = {**defaults, **(npc.get(section) or {})}
+    npc["weapons"] = [weapon for weapon in npc.get("weapons", []) if weapon.get("nom") and weapon.get("de")]
+    for index, weapon in enumerate(npc["weapons"]):
+        weapon.setdefault("id", f"arme-{index + 1}")
+        weapon.setdefault("bonusDegats", 0)
+        if weapon.get("caracteristique") not in STAT_LABELS:
+            weapon["caracteristique"] = "force"
+    npc["capacities"] = [capacity for capacity in npc.get("capacities", []) if capacity.get("name")]
+    for capacity in npc["capacities"]:
+        capacity["cost"] = {"color": None, "total": 0, **capacity.get("cost", {})}
+        capacity.setdefault("description", "")
+        capacity.setdefault("usage", "Action")
+        capacity["damage"] = [item for item in capacity.get("damage", []) if item.get("mode") and "value" in item]
+        if not {"skill", "dc"} <= set(capacity.get("save") or {}):
+            capacity.pop("save", None)
+    passives = npc.setdefault("passives", {})
+    passives["traits"] = [{"description": "", **trait} for trait in passives.get("traits", []) if trait.get("nom")]
+    totem = npc.get("totem") or {}
+    npc["totem"] = {"description": "", **totem} if totem.get("nom") else None
+    npc["narrative"] = npc.get("narrative") if isinstance(npc.get("narrative"), dict) else {}
+    budget = (npc.get("abstract") or {}).get("budgetOffensif")
+    if budget:
+        npc["abstract"]["budgetOffensif"] = {"action": 0, "bonusAction": 0, "reaction": 0, **budget}
+    if replaced:  # Updated site creature: keep its collection, attribution and illustration.
+        npc["identity"]["nomSource"] = replaced["identity"]["nomSource"]
+    npc = complete_custom(npc)
+    # Private GM notes stay in the native JSON, not on the public page.
+    npc["source"]["noteEquipement"] = None
+    if replaced:
+        npc["source"] = {**replaced["source"], "statut": "Création MJ"}
+        if not str(npc.get("portrait") or "").startswith("/bestiaire-assets/forge/"):
+            npc["portrait"] = replaced.get("portrait")
+            if replaced.get("credit"):
+                npc["credit"] = replaced["credit"]
+    npc.setdefault("portrait", None)
+    return npc
+
+
+def merge_forge(items: list[tuple[dict, dict, dict]], folder: Path = FORGE_DIR) -> list[tuple[dict, dict, dict]]:
+    """Add the creatures published from the Forge; the same identifier replaces the site creature.
+
+    An unusable sheet is skipped with a warning (the previous version stays): one publication must
+    never block the whole site.
+    """
+    from bestiary_pdf import export
+
+    result = {npc["id"]: (npc, entry, original) for npc, entry, original in items}
+    for path in sorted(folder.glob("*.json")) if folder.is_dir() else []:
+        try:
+            source = {**json.loads(path.read_text(encoding="utf-8")), "id": path.stem, "templateId": "cardenveil-npc"}
+            npc = complete_forge(source, result[path.stem][0] if path.stem in result else None)
+            entry = catalogue_entry(npc)
+            detail_body(npc, entry)
+        except Exception as error:  # noqa: BLE001 - any malformed sheet, whatever the cause
+            print(f"WARNING bestiaire: {path.name} ignorée ({type(error).__name__}: {error})")
+            continue
+        try:
+            with tempfile.TemporaryDirectory() as temporary:
+                export(npc, Path(temporary) / "essai.pdf")
+        except Exception as error:  # noqa: BLE001
+            print(f"WARNING bestiaire: {path.name} publiée sans PDF ({error})")
+            npc["sansPdf"] = True
+        result[path.stem] = (npc, entry, source)
+    return list(result.values())
+
+
 def icon_credit(icon: str) -> dict:
     author, symbol = icon.split("--", 1)
     return {"titre": symbol, "auteur": author,
@@ -733,8 +820,8 @@ def detail_body(npc: dict, catalogue: dict) -> str:
         f'{" checked disabled" if verified else ""}> Vérifiée</label>'
         f'<button type="button" class="button primary" data-add="{npc_id}" data-name="{escape(identity["nom"])}">Ajouter à la rencontre</button>'
         f'<a class="button" href="/initiative/?pnj={npc_id}">Ouvrir seul dans Initiative</a>'
-        f'<a class="button" href="/print.html?creature={npc_id}&amp;v=2">Fiche PDF</a>'
-        f'<a class="button" download href="/data/bestiaire/{npc_id}.json">JSON natif</a>'
+        + ("" if npc.get("sansPdf") else f'<a class="button" href="/print.html?creature={npc_id}&amp;v=2">Fiche PDF</a>')
+        + f'<a class="button" download href="/data/bestiaire/{npc_id}.json">JSON natif</a>'
         + (f'<a class="button" download href="/data/bestiaire/improved-initiative/{npc_id}.json">JSON Improved Initiative</a>'
            if npc["source"]["statut"] != "Création MJ" else "")
     )
@@ -789,7 +876,9 @@ def apply_illustrations(items: list[tuple[dict, dict, dict]]) -> list[tuple[dict
     for npc, _entry, original in items:
         picture = curated.get(npc["id"])
         icon = icons.get(npc["id"])
-        if icon and npc["id"] not in validated:
+        if str(npc.get("portrait") or "").startswith("/bestiaire-assets/forge/"):
+            pass  # Portrait published from the Forge: always kept.
+        elif icon and npc["id"] not in validated:
             npc["portrait"] = f"/bestiaire-assets/ng/{icon}.png"
             npc["credit"] = icon_credit(icon)
         elif picture:
@@ -817,9 +906,9 @@ def write_bestiary(public: Path, source: Path, images: Path, notes: Path | None 
     items += load_ng()
     if len({npc["id"] for npc, _, _ in items}) != len(items):
         raise ValueError("Identifiant en double dans le bestiaire")
-    items = apply_illustrations(items)
+    items = apply_illustrations(merge_forge(items))
     from bestiary_pdf import export_collection
-    export_collection(items, public)
+    export_collection([item for item in items if not item[0].get("sansPdf")], public)
     data_dir = public / "data" / "bestiaire"
     original_dir = data_dir / "improved-initiative"
     shutil.rmtree(data_dir, ignore_errors=True)

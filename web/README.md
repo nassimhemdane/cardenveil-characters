@@ -185,6 +185,15 @@ Les pictogrammes dont la capacité a été renommée sont retirés au build ; la
 son illustration jusqu'au prochain passage du modèle de pictogrammes. La classe, la
 difficulté et les résumés d’un nouveau personnage sont à compléter dans `web/catalog-metadata.json`.
 
+### Publier des créatures dans le bestiaire
+
+L'onglet Créatures de la Forge et l'éditeur de créature ont le même bouton, « Publier dans le
+bestiaire ». La fiche est écrite dans `web/bestiaire/forge/<id>.json` et son portrait dans
+`web/public/bestiaire-assets/forge/`. Avec l'identifiant d'une créature du site, elle la remplace ;
+supprimer le fichier rétablit la fiche d'origine. Nom, tier, niveau et PV sont obligatoires. Une fiche
+inutilisable est ignorée au build avec un avertissement ; si elle ne tient pas sur une page A4, elle est
+publiée sans PDF.
+
 ## Préparation pour le site (éditeur de personnage de la Forge)
 
 La dernière section de l'éditeur, « Préparation pour le site », propose trois outils facultatifs ;

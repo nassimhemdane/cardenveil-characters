@@ -201,7 +201,9 @@ export function createForgeStore(repository, { normalize = () => {}, editExistin
       const snapshot = $state.snapshot(current);
       const sheet = { ...snapshot.sheet, id: siteId };
       const prep = Object.fromEntries(Object.entries(snapshot.prep ?? {}).map(([step, value]) => [step, { ...value, published: true }]));
-      return persistNow({ ...snapshot, sheet, prep, origin: { type: 'site', key: `character:${siteId}`, url: '/data/characters.json' }, createdAt: now, updatedAt: now });
+      const creature = snapshot.kind === records.KINDS.CREATURE;
+      const origin = { type: 'site', key: `${creature ? 'creature' : 'character'}:${siteId}`, url: creature ? '/data/bestiaire/all.json' : '/data/characters.json' };
+      return persistNow({ ...snapshot, sheet, prep, origin, createdAt: now, updatedAt: now });
     },
 
     /**
