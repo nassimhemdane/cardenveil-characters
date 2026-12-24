@@ -20,7 +20,7 @@ if(d.documentElement.scrollWidth>w.innerWidth+1)throw Error('Mobile horizontal o
 if(d.querySelector('.docs-nav details').open)throw Error('Mobile menu should be collapsed');
 if(d.querySelector('.docs-toc,.mobile-toc'))throw Error('Duplicate contents still present');
 const outer=d.querySelector('.docs-nav details');outer.open=true;
-if(d.querySelectorAll('.chapter-navigation').length!==8)throw Error('Some chapters have no subsections');
+if(d.querySelectorAll('.chapter-navigation').length!==9)throw Error('Some chapters have no subsections');
 for(const summary of d.querySelectorAll('.chapter-navigation>summary')){
   if(w.getComputedStyle(summary).display!=='flex')throw Error('Chapter arrow alignment layout');
   if(w.getComputedStyle(summary.querySelector('.chapter-heading')).display!=='flex')throw Error('Missing shared arrow/title row');

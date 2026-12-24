@@ -56,3 +56,6 @@ html{scroll-behavior:smooth;scroll-padding-top:100px}
 #reading p strong,#reading li strong,#reading td strong{font-weight:700;color:var(--text)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.docs-card{transition:none}}
 @media print{.rules-site{--ink:#000;--text:#000;--muted:#444;--bg:#fff;--paper:#fff;--surface2:#eee;--gold2:#333;--line:#aaa;background:#fff;color:#000}.site-header,.docs-nav,.docs-toc,.mobile-toc,.docs-search,.reading-tools,.chapter-links,.skip-link,footer{display:none!important}.docs-layout{display:block;padding:0}#reading{max-width:none}.source-notice,.rule-example{background:white;color:black}.table-scroll{overflow:visible}h2,h3{break-after:avoid}.original-page{display:none}}
+/* Collapsible reference blocks and full documents kept in their source language. */
+.rule-document>ul{font-size:var(--reading-size);line-height:1.85;color:var(--ink);max-width:72ch}
+.rule-details{border:1px solid var(--line);border-radius:10px;padding:0 20px;margin:28px 0;background:var(--paper)}.rule-details>summary{cursor:pointer;padding:16px 0;font-size:var(--reading-size);color:var(--gold2)}.rule-details[open]{padding-bottom:12px}#reading .rule-details>summary strong{color:inherit}

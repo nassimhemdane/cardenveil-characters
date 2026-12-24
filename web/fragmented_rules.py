@@ -1,4 +1,4 @@
-"""Render the versioned player-only Markdown edition, including Obsidian race art."""
+"""Render the versioned Markdown rules, including Obsidian race art and the GM sheet."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote
 
-from rules_pages import CHAPTERS, shell, slug
+from rules_pages import CHAPTERS, language_mark, shell, slug
 
 
 class Text(HTMLParser):
@@ -126,6 +126,20 @@ class Markdown:
             elif re.fullmatch(r'(?:-{3,}|\*{3,}|_{3,})', line):
                 result.append('<hr>')
                 index += 1
+            elif line == '<details>' and any(row.strip() == '</details>' for row in lines[index:]):
+                # The only HTML accepted from the sources: a plain collapsible block, without attributes.
+                inner = []
+                index += 1
+                while lines[index].strip() != '</details>':
+                    inner.append(lines[index])
+                    index += 1
+                index += 1
+                summary = re.fullmatch(r'<summary>(.+)</summary>', next((row.strip() for row in inner if row.strip()), ''))
+                label = 'Détails'
+                if summary:
+                    label = re.sub(r'</?strong>', '**', summary[1])
+                    inner = inner[next(i for i, row in enumerate(inner) if row.strip()) + 1:]
+                result.append('<details class="rule-details"><summary>' + self.inline(label) + '</summary>' + self.blocks(inner) + '</details>')
             elif line.startswith('```'):
                 code = []
                 index += 1
@@ -292,7 +306,7 @@ def indexed_rule_files(root: Path, *, locale: str = 'fr') -> tuple[dict, dict[st
     selected = {}
     for key, data in manifest['documents'].items():
         source = directory / data['file']
-        if locale == 'en':
+        if locale == 'en' and data.get('language') != 'fr':
             translated = root / 'docs/rules/en' / data['file']
             if not translated.is_file():
                 matches = list((root / 'docs/rules/en').rglob(Path(data['file']).name))
@@ -307,12 +321,14 @@ def indexed_rule_files(root: Path, *, locale: str = 'fr') -> tuple[dict, dict[st
 
 
 def build(root: Path, public: Path, *, locale: str = 'fr') -> None:
-    """Publish only the player snapshot, preserve old URLs as redirects and foreground the quick reference."""
+    """Publish the selected documents, preserve old URLs as redirects and foreground the quick reference."""
     directory = root / 'docs/rules/fragmented'
     manifest, localized_files = indexed_rule_files(root, locale=locale)
     _, french_files = indexed_rule_files(root)
-    if len(manifest['documents']) != 7 or any('MJ' in d['source'] for d in manifest['documents'].values()):
-        raise ValueError('Only the seven player documents may be published')
+    # Seven player documents, plus the GM documents explicitly marked as such.
+    players = [d for d in manifest['documents'].values() if d.get('audience') != 'mj']
+    if len(players) != 7 or any('MJ' in d['source'] for d in players):
+        raise ValueError('Unexpected document in the player rules')
     output = public / 'regles'
     output.mkdir(parents=True, exist_ok=True)
     for image in manifest['images'].values() if locale == 'fr' else []:
@@ -368,13 +384,16 @@ def build(root: Path, public: Path, *, locale: str = 'fr') -> None:
         for offset, caption in [(-1, 'Précédent'), (1, 'Suivant')]:
             if 0 <= position + offset < len(CHAPTERS):
                 neighbor = CHAPTERS[position + offset]
-                adjacent.append(f'<a href="/regles/{neighbor[1]}/"><small>{caption}</small>{escape(neighbor[2])}</a>')
+                adjacent.append(f'<a href="/regles/{neighbor[1]}/"><small>{caption}</small><span{language_mark(neighbor[1])}>{escape(neighbor[2])}</span></a>')
+        mark = language_mark(key)
+        if mark:
+            body = f'<div class="rule-document"{mark}>{body}</div>'
         body += '<nav class="chapter-links" aria-label="Parcours de lecture">' + ''.join(adjacent) + '</nav>'
         target = output / key
         target.mkdir(exist_ok=True)
         (target / 'index.html').write_text(shell(title, description, body, key,
                                               chapter_sections=chapter_sections), encoding='utf-8')
-    featured = '<section class="quick-reference-feature"><h2>Référence rapide</h2><a class="button primary" href="/regles/reference-rapide/">Ouvrir →</a><a class="button" href="/regles/races/">Races illustrées</a></section>'
+    featured = '<section class="quick-reference-feature"><h2>Référence rapide</h2><a class="button primary" href="/regles/reference-rapide/">Ouvrir →</a><a class="button" href="/regles/races/">Races illustrées</a><a class="button" href="/regles/fiche-mj/">Fiche MJ</a></section>'
     quick = re.sub(r'<a class="source-cite".*?</a>', '', quick)
     cards = re.split(r'(?=<h2\b)', quick)
     body = '<section class="quick-reference-home" aria-label="Référence rapide">' + ''.join('<article>' + card + '</article>' for card in cards if '<h2' in card) + '</section>'
@@ -382,7 +401,7 @@ def build(root: Path, public: Path, *, locale: str = 'fr') -> None:
         body += f'<section id="{slug(group)}"><h2 class="group-title">{escape(group)}</h2><div class="docs-cards">'
         for section, key, title, description, _ in CHAPTERS:
             if section == group:
-                body += f'<a class="docs-card" href="/regles/{key}/"><h3>{escape(title)} ↗</h3></a>'
+                body += f'<a class="docs-card" href="/regles/{key}/"><h3{language_mark(key)}>{escape(title)} ↗</h3></a>'
         body += '</div></section>'
     (output / 'index.html').write_text(shell('Les règles de Cardenveil', 'La référence rapide et les règles joueurs, organisées pour préparer et jouer une partie.', body, featured=featured, chapter_sections=chapter_sections), encoding='utf-8')
     (output / 'search.json').write_text(json.dumps(searchable, ensure_ascii=False), encoding='utf-8')

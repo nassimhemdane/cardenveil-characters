@@ -47,17 +47,17 @@ def test_rules_build_and_links(tmp_path, monkeypatch):
     monkeypatch.syspath_prepend(str(ROOT / "web"))
     module = importlib.import_module("rules_pages")
     module.build_rules(ROOT, tmp_path)
-    assert len(module.CHAPTERS) == 8
+    assert len(module.CHAPTERS) == 9
     assert module.CHAPTERS[0][1] == "reference-rapide"
-    assert {chapter[0] for chapter in module.CHAPTERS} == {"Règles générales", "Campagne — optionnel"}
+    assert {chapter[0] for chapter in module.CHAPTERS} == {"Règles générales", "Campagne — optionnel", "Règles pour MJ"}
     progression = next(chapter for chapter in module.CHAPTERS if chapter[1] == "progression")
     assert progression[2] == "Progression de campagne"
     assert progression[4] == "campagne/progression.md"
     active = {chapter[1] for chapter in module.CHAPTERS}
     assert active == {"reference-rapide", "systeme-de-base", "creation", "races",
-                      "progression", "combat", "capacites", "narration"}
+                      "progression", "combat", "capacites", "narration", "fiche-mj"}
     pages = list((tmp_path / "regles").rglob("index.html"))
-    assert len(pages) == 17  # Eight chapters, home, eight compatibility redirects.
+    assert len(pages) == 18  # Nine chapters, home, eight compatibility redirects.
     for path in pages:
         source = path.read_text("utf-8")
         parser = Links()
@@ -144,14 +144,16 @@ def test_rules_build_and_links(tmp_path, monkeypatch):
 
 
 def test_source_text_is_not_rewritten(tmp_path, monkeypatch):
-    """Canonical Markdown stays in the repo, while the MJ file is never published."""
+    """Canonical Markdown stays in the repo, while the old MJ file is never published."""
     monkeypatch.syspath_prepend(str(ROOT / "web"))
     module = importlib.import_module("rules_pages")
     module.build_rules(ROOT, tmp_path)
     snapshot = ROOT / "docs/rules/fragmented"
     manifest = json.loads((snapshot / "manifest.json").read_text("utf-8"))
-    assert len(manifest["documents"]) == 7
-    assert len(manifest["documents"]) == 7
+    players = [d for d in manifest["documents"].values() if d.get("audience") != "mj"]
+    assert len(players) == 7
+    assert set(manifest["documents"]) - {"fiche-mj"} == {
+        key for key, d in manifest["documents"].items() if d.get("audience") != "mj"}
     assert not (snapshot / "Partie MJ.md").exists()
     for key, source in manifest["documents"].items():
         raw = (snapshot / source["file"]).read_bytes()
@@ -181,3 +183,31 @@ def test_current_markdown_renderer_nested_lists_and_safety(monkeypatch):
     assert "<script>" not in html and 'href="javascript:' not in html
     assert "Illustration non disponible" in html
     assert len({anchor for anchor, _ in renderer.toc}) == len(renderer.toc)
+
+
+def test_gm_sheet_is_complete_and_identical_in_both_editions(tmp_path, monkeypatch):
+    """The GM sheet keeps every source word, its collapsible memo and its French text in English pages."""
+    import re
+    monkeypatch.syspath_prepend(str(ROOT / "web"))
+    rules = importlib.import_module("fragmented_rules")
+    localization = importlib.import_module("localization")
+    words = lambda text: re.findall(r"\w+", text)
+    source = (ROOT / "docs/rules/fragmented/mj/fiche-combat.md").read_text("utf-8")
+    plain = re.sub(r"</?(?:details|summary|strong)>", "", source)
+    plain = re.sub(r"\]\([^)]+\)", "]", plain).split("\n", 1)[1]
+    ui = json.loads((ROOT / "web/i18n/ui.en.json").read_text("utf-8"))
+    for locale in ("fr", "en"):
+        rules.build(ROOT, tmp_path / locale, locale=locale)
+        page = (tmp_path / locale / "regles/fiche-mj/index.html").read_text("utf-8")
+        if locale == "en":
+            parser = localization.LocalizedHTML(ui)
+            parser.feed(page)
+            page = "".join(parser.parts)
+            assert 'href="https://cardenveil-characters.pages.dev/en/regles/combat/' in page
+            assert "GM rules" in page
+        body = page.split('<div class="rule-document"', 1)[1].split(">", 1)[1].split('<nav class="chapter-links"')[0]
+        assert words(rules.Text(body).value) == words(plain)
+        assert body.count('<details class="rule-details">') == body.count("</details>") == 1
+        assert "&lt;" not in body and "**" not in body
+        for anchor in ("interactions-elementaires", "combinaisons-elementaires"):
+            assert f'id="{anchor}"' in (tmp_path / locale / "regles/combat/index.html").read_text("utf-8")

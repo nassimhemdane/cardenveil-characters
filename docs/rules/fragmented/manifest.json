@@ -35,6 +35,13 @@
       "source": "Système de progression.md",
       "file": "campagne/progression.md",
       "sha256": "92808c289dbe581acd55246abbf0733e96420e6ba7c4bbc06937ed1094cbb8e4"
+    },
+    "fiche-mj": {
+      "source": "Cardenveil_Fiche_MJ.md",
+      "file": "mj/fiche-combat.md",
+      "sha256": "ae84fa7c2b2b37d232daf1dbb83cac773914dc88ba9510f276096a7c2e612630",
+      "audience": "mj",
+      "language": "fr"
     }
   },
   "images": {

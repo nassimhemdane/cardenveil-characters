@@ -121,6 +121,9 @@ La source publique unique est `docs/rules/fragmented/*.md`, lue directement à c
 `web/fragmented_rules.py`. Sept documents produisent huit chapitres : les races sont extraites
 du document de création. Le manifeste sert uniquement à associer les chapitres et leurs
 illustrations ; ses empreintes historiques ne peuvent pas bloquer une correction Markdown.
+Le groupe « Règles pour MJ » vient des documents marqués `"audience": "mj"` dans le manifeste
+(`mj/fiche-combat.md` → `/regles/fiche-mj/`). `"language": "fr"` publie le même texte français
+dans l'édition anglaise, sans traduction.
 Les anciennes transcriptions PDF dans `docs/rules/sources/` restent des références internes ;
 elles ne remplacent jamais les règles actuelles sur le site.
 

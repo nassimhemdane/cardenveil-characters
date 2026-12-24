@@ -49,6 +49,9 @@ def sync(source: Path, destination: Path) -> dict:
             by_name[path.name.casefold()].append(path)
     destination.mkdir(parents=True, exist_ok=True)
     (destination / "assets").mkdir(exist_ok=True)
+    # GM documents are added by hand, outside the player vault: a sync must not drop them.
+    current = destination / "manifest.json"
+    previous = json.loads(current.read_text(encoding="utf-8"))["documents"] if current.is_file() else {}
     manifest = {"edition": "Cardenveil Fragmented", "documents": {}, "images": {}, "missingImages": []}
     total_original = total_compressed = 0
     for key, filename in DOCUMENTS.items():
@@ -80,6 +83,7 @@ def sync(source: Path, destination: Path) -> dict:
                                                "source": path.relative_to(vault).as_posix()}
             total_original += path.stat().st_size
             total_compressed += len(payload)
+    manifest["documents"].update({key: data for key, data in previous.items() if data.get("audience") == "mj"})
     (destination / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Imported {len(DOCUMENTS)} player documents; {len(manifest['images'])} illustrations: {total_original} -> {total_compressed} bytes")
     if manifest["missingImages"]:

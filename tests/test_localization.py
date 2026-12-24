@@ -65,7 +65,10 @@ def test_english_markdown_tracks_only_manifest_selected_french_markdown(monkeypa
     _, english = indexed_rule_files(ROOT, locale='en')
     assert set(french) == set(english) == set(manifest['documents'])
     assert 'Encounter-creation.md' not in {path.name for path in french.values()}
-    for path in french.values():
+    for key, path in french.items():
+        if manifest['documents'][key].get('language') == 'fr':
+            assert english[key] == path  # Published in French on both editions.
+            continue
         current = hashlib.sha256(path.read_text(encoding='utf-8').encode()).hexdigest()
         assert hashes[path.name] == current
 

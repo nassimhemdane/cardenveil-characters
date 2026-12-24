@@ -69,11 +69,12 @@ class LocalizedHTML(HTMLParser):
         self.translations, self.english, self.collect = translations, english, collect
         self.parts = []
         self.blocked = 0
+        self.kept = None  # [tag, depth] of the open element that stays in French
         self.already_english = already_english or set()
 
     def text(self, value):
         stripped = value.strip()
-        if not stripped:
+        if not stripped or self.kept:
             return value
         if stripped in self.already_english:
             return value
@@ -90,6 +91,10 @@ class LocalizedHTML(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
+        if self.kept and self.kept[0] == tag:
+            self.kept[1] += 1
+        elif not self.kept and 'data-keep-language' in values:
+            self.kept = [tag, 1]
         converted = []
         for key, value in attrs:
             if value is None:
@@ -124,6 +129,10 @@ class LocalizedHTML(HTMLParser):
 
     def handle_endtag(self, tag):
         self.parts.append('</' + tag + '>')
+        if self.kept and self.kept[0] == tag:
+            self.kept[1] -= 1
+            if not self.kept[1]:
+                self.kept = None
         if tag in {'script', 'style'}:
             self.blocked = max(0, self.blocked - 1)
 
@@ -177,8 +186,10 @@ def build(public, characters, *, collect_only=False):
                 continue
             raise ValueError(f'English character translation is missing or outdated: {character["id"]}')
     source_hashes = json.loads((ROOT / 'docs/rules/en/sources.json').read_text(encoding='utf-8'))
-    _, french_rule_files = indexed_rule_files(ROOT)
-    for path in french_rule_files.values():
+    rules_manifest, french_rule_files = indexed_rule_files(ROOT)
+    for key, path in french_rule_files.items():
+        if rules_manifest['documents'][key].get('language') == 'fr':
+            continue  # Published in French on both editions.
         current = hashlib.sha256(path.read_text(encoding='utf-8').encode()).hexdigest()
         if source_hashes.get(path.name) != current:
             raise ValueError(f'English rule translation is missing or outdated: {path.name}')
@@ -222,7 +233,9 @@ def build(public, characters, *, collect_only=False):
         fragment.feed(value)
     from fragmented_rules import Markdown
     manifest, english_rule_files = indexed_rule_files(ROOT, locale='en')
-    for path in english_rule_files.values():
+    for key, path in english_rule_files.items():
+        if manifest['documents'][key].get('language') == 'fr':
+            continue
         fragment = LocalizedHTML({}, collect=known_english)
         fragment.feed(Markdown(manifest['images'], {}).render(path.read_text(encoding='utf-8'), skip_title=False))
     for path in english.rglob('*.html'):

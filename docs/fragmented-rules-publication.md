@@ -7,7 +7,8 @@ Le site utilise désormais les sept Markdown joueurs du dossier
 `docs/rules/fragmented/` avec leurs empreintes SHA-256.
 
 `Partie MJ.md` est exclu explicitement de l’import, de la navigation et de la
-recherche. Les mentions du MJ présentes dans les règles joueurs restent intactes.
+recherche. La seule page destinée au MJ est la fiche de combat (`mj/fiche-combat.md`),
+publiée en français dans le groupe « Règles pour MJ ». Les mentions du MJ présentes dans les règles joueurs restent intactes.
 L’Agent MJ existant est un outil distinct ; cette mise à jour ne modifie pas son
 moteur ni les données de règles utilisées par son serveur local.
 

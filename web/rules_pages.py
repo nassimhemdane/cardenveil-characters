@@ -21,6 +21,7 @@ DESCRIPTIONS = {
     "combat": "Rounds, initiative, déplacements, attaques et défense.",
     "capacites": "Activer ses pouvoirs et gérer ses cartes.",
     "narration": "Aspects, objectifs, interactions et flashbacks.",
+    "fiche-mj": "Le déroulé du combat, la main du MJ et les conditions sur une seule fiche.",
     "progression": "Règles optionnelles de progression, d’XP et d’évolution du pool.",
 }
 
@@ -39,6 +40,8 @@ def markdown_chapters(directory: Path = RULES_ROOT) -> list[tuple[str, str, str,
         group = "Règles générales" if len(relative.parts) == 1 else relative.parts[0].replace("-", " ").title()
         if relative.parts[0].casefold() == "campagne":
             group = "Campagne — optionnel"
+        elif record.get("audience") == "mj":
+            group = "Règles pour MJ"
         chapters.append((group, key, title, DESCRIPTIONS.get(key, f"Consulter {title}."), relative.as_posix()))
         if key == "creation":
             chapters.append((group, "races", "Races jouables", DESCRIPTIONS["races"], relative.as_posix()))
@@ -46,6 +49,18 @@ def markdown_chapters(directory: Path = RULES_ROOT) -> list[tuple[str, str, str,
 
 
 CHAPTERS = markdown_chapters()
+# Documents published only in French: the English edition shows them untouched.
+FRENCH_ONLY = {
+    key for key, record in json.loads((RULES_ROOT / "manifest.json").read_text(encoding="utf-8"))["documents"].items()
+    if record.get("language") == "fr"
+}
+
+
+def language_mark(key: str) -> str:
+    """Flag French-only text for browsers and for the English localization pass."""
+    return ' lang="fr" data-keep-language' if key in FRENCH_ONLY else ""
+
+
 RULE_TITLES = {
     "character.stats.modifier": "Calculer un modificateur",
     "character.health.max": "Points de vie maximum",
@@ -192,13 +207,14 @@ def navigation(current: str, chapter_sections: dict | None = None) -> str:
     def topics_html(key: str, topics: list, depth: int = 0) -> str:
         """Recursively preserve the heading hierarchy beneath any chapter."""
         css = 'chapter-sections' if depth == 0 else 'chapter-subsections'
+        mark = language_mark(key) if depth == 0 else ''
         rows = []
         for topic in topics:
             row = f'<li><a href="/regles/{key}/#{escape(topic["anchor"])}">{escape(topic["label"])}</a>'
             if topic.get('children'):
                 row += topics_html(key, topic['children'], depth + 1)
             rows.append(row + '</li>')
-        return f'<ul class="{css}">' + ''.join(rows) + '</ul>'
+        return f'<ul class="{css}"{mark}>' + ''.join(rows) + '</ul>'
 
     parts = ['<a class="library-home" href="/regles/">Bibliothèque des règles</a>']
     for group in dict.fromkeys(c[0] for c in CHAPTERS):
@@ -209,10 +225,10 @@ def navigation(current: str, chapter_sections: dict | None = None) -> str:
                 topics = (chapter_sections or {}).get(key, [])
                 if topics:
                     opened = ' open' if key == current else ''
-                    parts.append(f'<li><details class="chapter-navigation" data-chapter="{key}"{opened}><summary><span class="chapter-heading"><span class="chapter-caret" aria-hidden="true">›</span><a href="/regles/{key}/"{active}>{escape(title)}</a></span></summary>')
+                    parts.append(f'<li><details class="chapter-navigation" data-chapter="{key}"{opened}><summary><span class="chapter-heading"><span class="chapter-caret" aria-hidden="true">›</span><a href="/regles/{key}/"{active}{language_mark(key)}>{escape(title)}</a></span></summary>')
                     parts.append(topics_html(key, topics) + '</details></li>')
                 else:
-                    parts.append(f'<li><a href="/regles/{key}/"{active}>{escape(title)}</a></li>')
+                    parts.append(f'<li><a href="/regles/{key}/"{active}{language_mark(key)}>{escape(title)}</a></li>')
         parts.append("</ul>")
     return "".join(parts)
 
@@ -222,6 +238,7 @@ def shell(
     *, featured: str = "", chapter_sections: dict | None = None,
 ) -> str:
     """Build a two-column reading layout with one unified desktop/mobile navigation."""
+    audience = "Règles pour MJ" if any(c[1] == current and c[0] == "Règles pour MJ" for c in CHAPTERS) else "Règles joueurs"
     # New HTML must never reuse a browser-cached stylesheet with the old summary layout.
     css_hash = hashlib.sha256((Path(__file__).parent / "public/rules.css").read_bytes()).hexdigest()[:12]
     search_box = '''<section class="docs-search" aria-label="Recherche de règles">
@@ -236,16 +253,16 @@ def shell(
 <header class="site-header"><a class="brand" href="/">CARDENVEIL</a><nav><a href="/">Personnages</a><a href="/statistiques/">Statistiques</a><a href="/regles/" aria-current="page">Règles & docs</a><a href="/gm/">Agent MJ</a></nav></header>
 <div class="docs-layout"><aside class="docs-nav"><details open><summary>Explorer les règles</summary><nav aria-label="Chapitres">{navigation(current, chapter_sections)}</nav></details></aside>
 <main id="reading"><div class="breadcrumb"><a href="/">Cardenveil</a> / <a href="/regles/">Règles</a></div>
-<h1>{escape(title)}</h1>
+<h1{language_mark(current)}>{escape(title)}</h1>
 {featured}
 {search_box}
 {content}</main></div>
-<footer>Cardenveil · Règles joueurs · <a href="/regles/reference-rapide/">Référence rapide</a></footer>
+<footer>Cardenveil · {audience} · <a href="/regles/reference-rapide/">Référence rapide</a></footer>
 <script src="/rules.js" defer></script></body></html>'''
 
 
 def build_rules(root: Path, public: Path) -> None:
-    """Publish the player-only Fragmented snapshot instead of the legacy PDF edition."""
+    """Publish the versioned Fragmented snapshot instead of the legacy PDF edition."""
     from fragmented_rules import build
 
     build(root, public)
