@@ -1,0 +1,119 @@
+{
+ "templateId": "cardenveil-npc",
+ "schemaVersion": 1,
+ "id": "mouches",
+ "portrait": "/bestiaire-assets/forge/mouches.ef87f0816c.webp",
+ "identity": {
+  "nom": "Mouches",
+  "niveau": 1,
+  "tier": 1,
+  "taille": null,
+  "typeCreature": null
+ },
+ "stats": {
+  "force": 10,
+  "agilite": 10,
+  "esprit": 10,
+  "social": 10
+ },
+ "derived": {
+  "pvMax": 5,
+  "mouvement": 10,
+  "initiative": 0,
+  "zoneControle": 1.5,
+  "seuilMiss": 1,
+  "seuilCritique": 1,
+  "seuilPerception": 10
+ },
+ "skills": {
+  "maitrisees": []
+ },
+ "defense": {
+  "armure": 0,
+  "resistancesMineures": [],
+  "resistancesMajeures": [],
+  "immunites": [],
+  "vulnerabilitesMineures": [],
+  "vulnerabilitesMajeures": []
+ },
+ "legendaryBreaks": {
+  "nombre": 0,
+  "sacrificeSupplementaire": null
+ },
+ "resources": {
+  "actions": 0,
+  "bonusActions": 0,
+  "reactions": 1
+ },
+ "weapons": [],
+ "equipment": {
+  "armes": [],
+  "armure": {
+   "nom": "",
+   "valeur": null,
+   "deflexion": 1
+  },
+  "autres": []
+ },
+ "directive": {
+  "description": "",
+  "prioritesCiblage": [],
+  "conditionsDefaite": ""
+ },
+ "passives": {
+  "pioche": 0,
+  "modesDeplacement": [
+   "marche"
+  ],
+  "sens": [],
+  "effetsRegionaux": [],
+  "traits": []
+ },
+ "totem": null,
+ "capacities": [
+  {
+   "id": "activation",
+   "name": "Activation des mouches",
+   "usage": "Réaction",
+   "description": "Lorsqu’une créature s’approche à 3 m ou moins, les mouches s’activent et infligent 3d6 dégâts dans un rayon de 3 m autour d’elles.",
+   "code": "AT",
+   "categorie": "Attaque gratuite",
+   "cost": {
+    "total": 0,
+    "color": null
+   },
+   "resourceCost": {
+    "actions": 0,
+    "bonusActions": 0,
+    "reactions": 1
+   },
+   "damage": [
+    {
+     "mode": "VB",
+     "value": 3,
+     "damageType": ""
+    }
+   ],
+   "trigger": "Une créature s’approche à 3 m ou moins.",
+   "nature": null
+  }
+ ],
+ "phases": [],
+ "loot": {
+  "feats": []
+ },
+ "abstract": {
+  "equivalentPj": null,
+  "budgetCaracteristiques": 40,
+  "budgetVitalite": null,
+  "budgetOffensif": {
+   "global": null,
+   "action": null,
+   "bonusAction": null,
+   "reaction": null
+  }
+ },
+ "narrative": {},
+ "notes": "",
+ "updatedAt": "2026-12-24T17:50:40.739Z"
+}

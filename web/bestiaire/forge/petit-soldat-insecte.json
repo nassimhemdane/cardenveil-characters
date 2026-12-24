@@ -1,0 +1,118 @@
+{
+ "templateId": "cardenveil-npc",
+ "schemaVersion": 1,
+ "id": "petit-soldat-insecte",
+ "portrait": "/bestiaire-assets/forge/petit-soldat-insecte.e9d8cf65f7.webp",
+ "identity": {
+  "nom": "Petit soldat insecte",
+  "niveau": 1,
+  "tier": 1,
+  "taille": null,
+  "typeCreature": null
+ },
+ "stats": {
+  "force": 10,
+  "agilite": 10,
+  "esprit": 10,
+  "social": 10
+ },
+ "derived": {
+  "pvMax": 0,
+  "mouvement": 10,
+  "initiative": 0,
+  "zoneControle": 1.5,
+  "seuilMiss": 1,
+  "seuilCritique": 1,
+  "seuilPerception": 10
+ },
+ "skills": {
+  "maitrisees": []
+ },
+ "defense": {
+  "armure": 0,
+  "resistancesMineures": [],
+  "resistancesMajeures": [],
+  "immunites": [],
+  "vulnerabilitesMineures": [],
+  "vulnerabilitesMajeures": []
+ },
+ "legendaryBreaks": {
+  "nombre": 0,
+  "sacrificeSupplementaire": null
+ },
+ "resources": {
+  "actions": 1,
+  "bonusActions": 0,
+  "reactions": 0
+ },
+ "weapons": [],
+ "equipment": {
+  "armes": [],
+  "armure": {
+   "nom": "",
+   "valeur": null,
+   "deflexion": 1
+  },
+  "autres": []
+ },
+ "directive": {
+  "description": "",
+  "prioritesCiblage": [],
+  "conditionsDefaite": ""
+ },
+ "passives": {
+  "pioche": 0,
+  "modesDeplacement": [
+   "marche"
+  ],
+  "sens": [],
+  "effetsRegionaux": [],
+  "traits": []
+ },
+ "totem": null,
+ "capacities": [
+  {
+   "id": "frappe-ciblee",
+   "name": "Frappe ciblée",
+   "usage": "Action",
+   "description": "Frappe une cible et lui inflige 2d6 dégâts.",
+   "code": "AT",
+   "categorie": "Attaque gratuite",
+   "cost": {
+    "total": 0,
+    "color": null
+   },
+   "resourceCost": {
+    "actions": 1,
+    "bonusActions": 0,
+    "reactions": 0
+   },
+   "damage": [
+    {
+     "mode": "VB",
+     "value": 2,
+     "damageType": ""
+    }
+   ],
+   "nature": null
+  }
+ ],
+ "phases": [],
+ "loot": {
+  "feats": []
+ },
+ "abstract": {
+  "equivalentPj": null,
+  "budgetCaracteristiques": 40,
+  "budgetVitalite": null,
+  "budgetOffensif": {
+   "global": null,
+   "action": null,
+   "bonusAction": null,
+   "reaction": null
+  }
+ },
+ "narrative": {},
+ "notes": "PV max fixés à 0 selon le profil de rencontre.",
+ "updatedAt": "2026-12-24T17:52:16.772Z"
+}

@@ -1,0 +1,317 @@
+{
+ "templateId": "cardenveil-npc",
+ "schemaVersion": 1,
+ "id": "trobio-p1-b-solo",
+ "portrait": "/bestiaire-assets/forge/trobio-p1-b-solo.dcf5126c4d.webp",
+ "identity": {
+  "nom": "Trobio — P1 B (Solo)",
+  "niveau": 29,
+  "tier": 5,
+  "taille": null,
+  "typeCreature": null
+ },
+ "stats": {
+  "force": 12,
+  "agilite": 20,
+  "esprit": 18,
+  "social": 24
+ },
+ "derived": {
+  "pvMax": 250,
+  "mouvement": 15,
+  "initiative": 10,
+  "zoneControle": 3,
+  "seuilMiss": 1,
+  "seuilCritique": "max. du dé",
+  "seuilPerception": 14
+ },
+ "skills": {
+  "maitrisees": []
+ },
+ "defense": {
+  "armure": 2,
+  "resistancesMineures": [],
+  "resistancesMajeures": [],
+  "immunites": [],
+  "vulnerabilitesMineures": [
+   "Feu"
+  ],
+  "vulnerabilitesMajeures": []
+ },
+ "legendaryBreaks": {
+  "nombre": 3,
+  "sacrificeSupplementaire": null
+ },
+ "resources": {
+  "actions": 3,
+  "bonusActions": 1,
+  "reactions": 1
+ },
+ "weapons": [],
+ "equipment": {
+  "armes": [],
+  "armure": {
+   "nom": "",
+   "valeur": 2,
+   "deflexion": 1
+  },
+  "autres": []
+ },
+ "directive": {
+  "description": "Rencontre pour 3 PJ. Utilisez une seule variante de P1. Une fois Trobio vaincu, ouvrez la fiche Trobio P2 Duo.",
+  "prioritesCiblage": [],
+  "conditionsDefaite": "À 0 PV, Trobio revient en phase 2 et son jumeau entre en scène."
+ },
+ "passives": {
+  "pioche": 3,
+  "modesDeplacement": [
+   "marche"
+  ],
+  "sens": [],
+  "effetsRegionaux": [],
+  "traits": [
+   {
+    "nom": "Résistance toxique",
+    "description": "Intensité non précisée."
+   },
+   {
+    "nom": "Dernier acte",
+    "description": "À 0 PV, passez à la fiche P2 Duo. Trobio revient à 250 PV et son jumeau entre à 250 PV. Remplacez les ruptures restantes par une nouvelle réserve commune de 3."
+   }
+  ]
+ },
+ "totem": null,
+ "capacities": [
+  {
+   "id": "5-boules-de-fumee-toxique",
+   "name": "Boules de fumée toxique",
+   "description": "12d6 toxique. AOE. Portée 20 m, rayon 3 m. Sauvegarde AGI, DD 18.",
+   "usage": "Action",
+   "code": "R2",
+   "categorie": "Assaut",
+   "cost": {
+    "total": 5,
+    "color": "red"
+   },
+   "resourceCost": {
+    "actions": 1,
+    "bonusActions": 0,
+    "reactions": 0
+   },
+   "damage": [
+    {
+     "mode": "VB",
+     "value": 12,
+     "damageType": "toxique"
+    }
+   ],
+   "save": {
+    "skill": "agilite",
+    "dc": 18,
+    "effectOnSuccess": "Moitié des dégâts et annule les conditions associées."
+   },
+   "concentration": false,
+   "portee": "20 m",
+   "nature": null
+  },
+  {
+   "id": "5-bombes-souterraines",
+   "name": "Bombes souterraines",
+   "description": "16d6 feu. AOE. Portée 20 m, rayon 4 m. Sauvegarde AGI, DD 18.",
+   "usage": "Action",
+   "code": "R3",
+   "categorie": "Assaut",
+   "cost": {
+    "total": 9,
+    "color": "red"
+   },
+   "resourceCost": {
+    "actions": 1,
+    "bonusActions": 0,
+    "reactions": 0
+   },
+   "damage": [
+    {
+     "mode": "VB",
+     "value": 16,
+     "damageType": "feu"
+    }
+   ],
+   "save": {
+    "skill": "agilite",
+    "dc": 18,
+    "effectOnSuccess": "Moitié des dégâts et annule les conditions associées."
+   },
+   "concentration": false,
+   "portee": "20 m",
+   "nature": null
+  },
+  {
+   "id": "5-rotation-tourbillonnante",
+   "name": "Rotation tourbillonnante",
+   "description": "10d6 tranchant. AOE de rayon 5 m autour de Trobio. Sauvegarde AGI, DD 20. Repousse de 3 m en cas d'échec.",
+   "usage": "Action",
+   "code": "R1",
+   "categorie": "Assaut",
+   "cost": {
+    "total": 2,
+    "color": "red"
+   },
+   "resourceCost": {
+    "actions": 1,
+    "bonusActions": 0,
+    "reactions": 0
+   },
+   "damage": [
+    {
+     "mode": "VB",
+     "value": 10,
+     "damageType": "tranchant"
+    }
+   ],
+   "save": {
+    "skill": "agilite",
+    "dc": 20,
+    "effectOnSuccess": "Moitié des dégâts et annule les conditions associées."
+   },
+   "concentration": false,
+   "nature": null
+  },
+  {
+   "id": "5-vol",
+   "name": "Vol",
+   "description": "Effectue un déplacement aérien de 15 m. Trobio peut rester en l'air à la fin de son déplacement.",
+   "usage": "Bonus Action",
+   "code": "N2",
+   "categorie": "Manœuvre",
+   "cost": {
+    "total": 5,
+    "color": "black"
+   },
+   "resourceCost": {
+    "actions": 0,
+    "bonusActions": 1,
+    "reactions": 0
+   },
+   "damage": [],
+   "save": null,
+   "concentration": false,
+   "nature": null
+  },
+  {
+   "id": "5-illusion-de-foule",
+   "name": "Illusion de foule",
+   "description": "Invoque des acteurs illusoires pour se dissimuler. Les attaques ciblant Trobio subissent un désavantage pendant 1 round.",
+   "usage": "Bonus Action",
+   "code": "N2",
+   "categorie": "Manœuvre",
+   "cost": {
+    "total": 5,
+    "color": "black"
+   },
+   "resourceCost": {
+    "actions": 0,
+    "bonusActions": 1,
+    "reactions": 0
+   },
+   "damage": [],
+   "save": null,
+   "concentration": false,
+   "nature": null
+  },
+  {
+   "id": "5-petit-chant",
+   "name": "Petit chant",
+   "description": "7d6 psychique. AOE de rayon 3 m autour de Trobio. Sauvegarde ESP, DD 24.",
+   "usage": "Bonus Action",
+   "code": "R1",
+   "categorie": "Assaut",
+   "cost": {
+    "total": 2,
+    "color": "red"
+   },
+   "resourceCost": {
+    "actions": 0,
+    "bonusActions": 1,
+    "reactions": 0
+   },
+   "damage": [
+    {
+     "mode": "VB",
+     "value": 7,
+     "damageType": "psychique"
+    }
+   ],
+   "save": {
+    "skill": "esprit",
+    "dc": 24,
+    "effectOnSuccess": "Moitié des dégâts et annule les conditions associées."
+   },
+   "concentration": false,
+   "nature": null
+  },
+  {
+   "id": "5-manipulation-des-lumieres",
+   "name": "Manipulation des lumières",
+   "description": "Lorsqu'un joueur attaque Trobio, celui-ci réduit la visibilité pendant 1 round. Les attaques dans la zone affectée subissent un désavantage.",
+   "usage": "Réaction",
+   "code": "N3",
+   "categorie": "Manœuvre",
+   "cost": {
+    "total": 9,
+    "color": "black"
+   },
+   "resourceCost": {
+    "actions": 0,
+    "bonusActions": 0,
+    "reactions": 1
+   },
+   "damage": [],
+   "save": null,
+   "concentration": false,
+   "trigger": "Lorsqu'un joueur attaque Trobio, celui-ci réduit la visibilité pendant 1 round",
+   "nature": null
+  },
+  {
+   "id": "5-disparition-par-trappe",
+   "name": "Disparition par trappe",
+   "description": "Lorsqu'il est ciblé par une attaque, Trobio disparaît et réapparaît par une trappe située à 10 m maximum. L'attaque est annulée uniquement si Trobio sort de sa portée.",
+   "usage": "Réaction",
+   "code": "N2",
+   "categorie": "Manœuvre",
+   "cost": {
+    "total": 5,
+    "color": "black"
+   },
+   "resourceCost": {
+    "actions": 0,
+    "bonusActions": 0,
+    "reactions": 1
+   },
+   "damage": [],
+   "save": null,
+   "concentration": false,
+   "trigger": "Lorsqu'il est ciblé par une attaque, Trobio disparaît et réapparaît par une trappe située à 10 m maximum",
+   "nature": null
+  }
+ ],
+ "phases": [],
+ "loot": {
+  "feats": []
+ },
+ "abstract": {
+  "equivalentPj": null,
+  "budgetCaracteristiques": 74,
+  "budgetVitalite": 250,
+  "budgetOffensif": {
+   "global": 45,
+   "action": null,
+   "bonusAction": null,
+   "reaction": null
+  },
+  "equilibrageAuto": false
+ },
+ "narrative": {},
+ "notes": "## 1. Profil abstrait\n\n| Paramètre | P1 A · Solo | P1 B · Solo | P2 · Duo |\n|---|---:|---:|---:|\n| PV de Trobio | 200 | 250 | 250 |\n| PV du jumeau | — | — | 250 |\n| Budget offensif par round | 45d6 | 45d6 | 70d6 partagés |\n| Actions | 3 | 3 | 3 chacun |\n| Bonus Actions | 1 | 1 | 1 chacun |\n| Réactions | 1 | 1 | 1 chacun |\n| Pioche par round | 3 | 3 | 3 chacun |\n| Ruptures légendaires | 3 | 3 | 3 partagées |\n\n**Vitalité totale** — 700 PV avec la variante A, 750 PV avec la variante B. Les PV sont définitifs, sans déduction pour les protections ou les esquives. Les deux variantes utilisent exactement le même répertoire.\n\n**Budget offensif** — Les valeurs sont des cibles par round. Chaque AOE compte une seule fois, quel que soit le nombre de cibles. Aucune restriction supplémentaire au premier round. Le duo puise dans un budget commun sans répartition fixe entre les artistes. Les coûts R/N déterminent l’accès aux capacités. Les dés inscrits dans chaque capacité restent inchangés.\n\n**Exemple en P1** — Boules de fumée toxique (12d6) + Bombes souterraines (16d6) + Rotation tourbillonnante (10d6) + Petit chant (7d6) atteignent **45d6** en 3 Actions et 1 Bonus Action, si la main permet de tout payer.\n\n## 2. Suivi du combat\n\n| Phase | Trobio | Jumeau | Ruptures à cocher |\n|---|---|---|---|\n| P1 A | ____ / 200 PV | — | ☐ ☐ ☐ |\n| P1 B | ____ / 250 PV | — | ☐ ☐ ☐ |\n| P2 | ____ / 250 PV | ____ / 250 PV | ☐ ☐ ☐ en commun |\n\n- **Rupture légendaire** — Dépenser une rupture pour annuler une condition subie par l’artiste concerné. Les ruptures inutilisées de P1 sont perdues au changement de phase.\n- **Passage en P2** — Ouvrir une nouvelle réserve de trois ruptures. Conserver le répertoire de Trobio, ajouter le jumeau et débloquer les combos.\n- **Premier artiste vaincu en P2** — Le survivant poursuit le combat avec ses capacités individuelles, ses propres ressources et les ruptures communes restantes. Les combos disparaissent. Sa contribution à la prochaine pioche est de 3 cartes.\n- **Décor** — Les éléments du décor sont réservés aux artistes.\n\n## 3. Cartes et résolution\n\n| Famille | Niveau 1 | Niveau 2 | Niveau 3 |\n|---|---|---|---|\n| 🔴 Manœuvre | R1 · 2 | R2 · 5 | R3 · 9 |\n| ⚫ Assaut | N1 · 2 | N2 · 5 | N3 · 9 |\n\n- **Main commune du MJ** — Au début du round, avant la pioche, défausser les cartes excédant deux fois le nombre réel de PJ, soit 6 pour 3 PJ. Piocher ensuite 3 cartes par artiste présent, soit 6 pour le duo.\n- **Paiement** — Dépenser une ou plusieurs cartes de la couleur indiquée dont la somme atteint au moins le coût. Une AT ne coûte aucune carte et consomme l’Action indiquée.\n- **Disponibilité** — Toutes les capacités individuelles sont disponibles dès le début de la phase de leur artiste. Chacune peut servir une fois par round, seule ou dans un combo. Les deux artistes suivent leurs utilisations séparément.\n- **Durées** — Dans les textes d’origine reproduits ci-dessous, lire « 1 tour » comme « 1 round » et « fin de son tour » comme « fin du round ».\n- **AOE** — Aucun Miss ni critique. Une sauvegarde réussie divise les dégâts par deux et annule les conditions associées. Pour les effets sans dégâts, appliquer le résultat indiqué dans la capacité.\n- **Sauvegardes** — AGI désigne l’Agilité et ESP l’Esprit. Conserver les DD indiqués pour chaque capacité.\n\n## 4. Caractéristiques communes aux deux artistes\n\n| Force | Agilité | Esprit | Social |\n|---:|---:|---:|---:|\n| 12 | 20 | 18 | 24 |\n\n**Budget de caractéristiques** — 12 + 20 + 18 + 24 = 74 points, soit 45 + 29.\n\n| Statistique | Valeur par artiste |\n|---|---|\n| Armure | 2 |\n| Mouvement | Marche de 15 m |\n| Initiative | +10, sans avantage |\n| Seuil de perception | 14 (10 + 4 en Esprit) |\n| Seuil de Miss | 1 pour les attaques DB |\n| Résistance | Toxique, intensité non précisée |\n| Vulnérabilité | Feu, mineure |\n| Immunités aux dégâts et aux états | Aucune indiquée |\n| Ressources par round | 3 Actions · 1 Bonus Action · 1 Réaction · Pioche (3) |\n\n## 8. Notes de conversion pour le MJ\n\n- **Capacités** — Les noms et les descriptions reprennent mot pour mot les fichiers TrobioP1.txt et TrobioP2.txt. Les étiquettes AT, R et N précisent leur coût dans le nouveau système.\n- **Ancienne règle de critique** — Les fiches indiquaient un seuil de 3 et une règle spéciale sur le premier dé des attaques ciblées. Dans le nouveau système, seules les attaques DB peuvent critiquer, sur le maximum du dé. Le répertoire fourni ne comporte aucune attaque DB ciblée.\n- **Applaudissements** — Le jumeau ne dispose d’aucun jet d’attaque explicite dans ce répertoire. L’avantage reste inscrit tel quel et ne modifie pas les sauvegardes des PJ.\n- **Manipulation des lumières** — La fiche ne précise pas les dimensions de la zone. La position des trappes dépend également du décor.\n- **Données absentes** — Les sources ne spécifient ni taille, ni espèce, ni zone de contrôle, ni arme, ni compétence maîtrisée, ni sens particulier, ni totem, ni capacité hors combat distincte, ni récompense.\n\nNomenclature Forge — Rouge R = Assaut, noir N = Manœuvre. Les codes, couleurs et coûts du document sont conservés.",
+ "updatedAt": "2026-12-24T17:39:27.875Z"
+}
