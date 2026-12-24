@@ -688,6 +688,15 @@
         "Roublard",
         "Rôdeur"
       ]
+    },
+    "aasgar": {
+      "loreSummary": "Aasgar est un Goliath chasseur claustrophobe cherchant à rendre les terres des hommes à la nature tout en étant guidé par une divinité naturelle.",
+      "gameplaySummary": "Ce personnage utilise un totem pour altérer le terrain et invoquer des éléments environnementaux afin de contrôler ses ennemis et renforcer ses attaques de force.",
+      "difficulty": 3.5,
+      "creator": "",
+      "class": [
+        "Guerrier"
+      ]
     }
   }
 }
