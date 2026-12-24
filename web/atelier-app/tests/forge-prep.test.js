@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { unzlibSync } from 'fflate';
 import { archivePixels, encodeIndexedPng, medianCut, thumbnailSize } from '../src/forge/model/imageArchive.js';
-import { createModel, hungarian, mapCharacter, mappingEntry } from '../src/forge/pictos/model.js';
+import { createModel, hungarian, mapCharacter, mappingEntry, loadModel } from '../src/forge/pictos/model.js';
 import { STEPS, publishAlerts, publishExtras, signatures, stepState, unpublishedExtras } from '../src/forge/store/prep.js';
 import { annotationInput, annotationRequest, handle as aiApi, normalizeAnnotation, normalizeMetadata } from '../../../functions/api/forge-ai.js';
 import { cleanPictos, handle as publishApi } from '../../../functions/api/publish.js';
@@ -96,6 +96,19 @@ test('assistant : entrées, annotation contrôlée et résumé borné', () => {
   assert.deepEqual(normalizeMetadata({ loreSummary: ' Un\nhéros. ', difficulty: 2.3, class: ['Mage', 'Pirate'] }), {
     loreSummary: 'Un héros.', gameplaySummary: '', difficulty: null, creator: '', class: ['Mage'],
   });
+});
+
+test('pictogrammes : table d’une autre version relue sans cache, puis message clair', async () => {
+  const index = { concepts: ['a', 'b'], icons: ['x/1'], tableHash: 'abc' }, calls = [];
+  const site = sizes => async (url, { cache }) => {
+    calls.push(`${url} ${cache}`);
+    return url.includes('index.json') ? Response.json(index) : new Response(new Uint8Array(sizes.shift()));
+  };
+  await assert.rejects(loadModel(site([2, 2]), '/m/'), /mise à jour/);
+  calls.length = 0;
+  const model = await loadModel(site([2, 4]), '/m/');
+  assert.equal(model.table.length, 2);
+  assert.deepEqual(calls, ['/m/index.json no-cache', '/m/table.bin?v=abc no-cache', '/m/index.json reload', '/m/table.bin?v=abc reload']);
 });
 
 test('assistant : la requête d’annotation montre des capacités proches déjà annotées', () => {

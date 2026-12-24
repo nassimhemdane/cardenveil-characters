@@ -7,14 +7,24 @@
 export const MODEL_BASE = '/pictos/model/';
 let loading = null;
 
-/** Charge l'index et la table (≈ 5 Mo, une seule fois par page). */
+async function fetchModel(fetchImpl, base, cache) {
+  const get = async (file, name) => {
+    const response = await fetchImpl(base + file, { cache });
+    if (!response.ok) throw new Error(`${name} indisponible (${response.status})`);
+    return response;
+  };
+  const index = await (await get('index.json', 'modèle')).json();
+  // L'empreinte dans l'adresse empêche d'associer cet index à la table d'une autre version gardée en cache.
+  const table = await (await get(`table.bin${index.tableHash ? `?v=${index.tableHash}` : ''}`, 'table')).arrayBuffer();
+  return table.byteLength === index.concepts.length * index.icons.length * 2 ? createModel(index, new Int16Array(table)) : null;
+}
+
+/** Charge l'index et la table (≈ 6 Mo, une seule fois par page) ; relit tout sans cache si les versions diffèrent. */
 export function loadModel(fetchImpl = fetch, base = MODEL_BASE) {
   loading ??= (async () => {
-    const [index, buffer] = await Promise.all([
-      fetchImpl(base + 'index.json').then(response => { if (!response.ok) throw new Error(`modèle indisponible (${response.status})`); return response.json(); }),
-      fetchImpl(base + 'table.bin').then(response => { if (!response.ok) throw new Error(`table indisponible (${response.status})`); return response.arrayBuffer(); }),
-    ]);
-    return createModel(index, new Int16Array(buffer));
+    const model = await fetchModel(fetchImpl, base, 'no-cache') ?? await fetchModel(fetchImpl, base, 'reload');
+    if (!model) throw new Error('le site est en cours de mise à jour. Réessayez dans une minute.');
+    return model;
   })().catch(error => { loading = null; throw error; });
   return loading;
 }
