@@ -4,6 +4,7 @@
   ``scripts/fill_catalog_metadata.py`` (src/cardenveil/importers/pdf/prompts/extract_catalog_metadata.md);
 - pictogram stage 1: the annotation brief and the V0.4 ontology vocabulary (contract cardenveil-picto/1.0,
   D:\\Cardenveil\\picto_pipeline\\CONTRACT.md). Gemini only annotates; it never sees any icon.
+  The annotated examples shown with each request come from scripts/export_forge_annotation_examples.py.
 
     py -3.11 scripts/export_forge_ai.py
 """
@@ -52,9 +53,16 @@ Pour chaque capacité fournie :
   effet de règle, un ciblage ou une temporalité notable. `confidence` : `explicit` si le texte le dit,
   `inferred` sinon. Choisis le concept le plus spécifique qui existe ; n'invente aucun identifiant.
 - `families` : 1 à 3 familles mécaniques, la principale d'abord.
-- `damage_type` : seulement si le texte ou la valeur le donne, sinon null.
+- `damage_type` : seulement si le type est écrit dans le texte ou la valeur, sinon null. Une arme, un coup ou
+  « dégâts » seuls ne donnent pas de type.
+« Totem », « Concentration » et « bloquer une carte » sont des termes de règle du jeu : ils ne justifient pas à eux
+seuls `object.tool.totem` ni `object.tool.card`. Pour un Totem, annote ce que son pouvoir montre.
 Pense à ce qui DISTINGUE chaque capacité des autres capacités du même personnage : le concept primaire
-doit porter cette différence. Recopie `ability_id` tel quel. Aucun texte libre, ni nom, ni description."""
+doit porter cette différence. Recopie `ability_id` tel quel. Aucun texte libre, ni nom, ni description.
+
+Le message commence par des capacités d'autres fiches, déjà annotées et proches de celles à traiter. Suis leurs
+conventions : même niveau de précision, même usage des rôles, même choix entre concepts voisins. Ne recopie pas une
+annotation : garde ce qui vaut aussi pour la capacité à traiter, remplace le reste par les concepts du catalogue."""
 
 
 def concept_catalogue(document: dict) -> tuple[str, list[str], list[str]]:
@@ -70,8 +78,13 @@ def concept_catalogue(document: dict) -> tuple[str, list[str], list[str]]:
             lines.append(f"\n## {current} — {facet.get('label', {}).get('fr', current)} : {facet.get('scope_fr', '')}".rstrip(" :"))
         aliases = f" ({', '.join(concept['aliases'])})" if concept.get("aliases") else ""
         group = " [groupe]" if concept["kind"] == "group" else ""
-        lines.append(f"- `{concept['id']}` — {concept['label']['fr']}{aliases}{group}")
+        definition = f" : {concept['definition_fr']}" if concept.get("definition_fr") else ""
+        contrast = " ; ".join(f"`{other['concept']}` si {other['prefer_when']}" for other in concept.get("distinguish_fr", []))
         ids.append(concept["id"])
+        # Moderne ou science-fiction : accepté dans une annotation existante, jamais proposé à Gemini.
+        if concept["scope"] != "optional_nonfantasy":
+            lines.append(f"- `{concept['id']}` — {concept['label']['fr']}{aliases}{group}{definition}"
+                         + (f" Plutôt {contrast}." if contrast else ""))
         if concept["id"].startswith("marker."):
             markers.append(concept["id"])
     return "\n".join(lines).strip(), ids, markers
@@ -87,7 +100,7 @@ def main() -> None:
         "catalogPrompt": CATALOG_PROMPT.read_text(encoding="utf-8").strip(),
         "classVocabulary": json.loads(METADATA.read_text(encoding="utf-8"))["classVocabulary"],
         "annotatePrompt": annotate_prompt,
-        "ontologyVersion": "0.4.0",
+        "ontologyVersion": ontology["version"],
         "concepts": ids,
         "markers": markers,
         "families": list(FAMILIES),

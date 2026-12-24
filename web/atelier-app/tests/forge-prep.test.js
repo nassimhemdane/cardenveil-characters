@@ -5,7 +5,7 @@ import { unzlibSync } from 'fflate';
 import { archivePixels, encodeIndexedPng, medianCut, thumbnailSize } from '../src/forge/model/imageArchive.js';
 import { createModel, hungarian, mapCharacter, mappingEntry } from '../src/forge/pictos/model.js';
 import { STEPS, publishAlerts, publishExtras, signatures, stepState, unpublishedExtras } from '../src/forge/store/prep.js';
-import { annotationInput, handle as aiApi, normalizeAnnotation, normalizeMetadata } from '../../../functions/api/forge-ai.js';
+import { annotationInput, annotationRequest, handle as aiApi, normalizeAnnotation, normalizeMetadata } from '../../../functions/api/forge-ai.js';
 import { cleanPictos, handle as publishApi } from '../../../functions/api/publish.js';
 import DATA from '../../../functions/_lib/forge-ai-data.js';
 
@@ -50,6 +50,9 @@ test('étape 2 : combinaison des concepts et affectation sans doublon, comme pic
   assert.deepEqual(mappingEntry('Boule de feu', result.items[0]), {
     name: 'Boule de feu', icon: '/pictos/bank/a--fire.svg', badge: null, credit: 'fire — a, game-icons.net (CC BY 3.0)',
   });
+  const credited = tinyModel();
+  credited.index.credits = { 'a/fire': 'Flamme — A (CC0 1.0)' };
+  assert.equal(mappingEntry('Boule de feu', mapCharacter(credited, annotation).items[0]).credit, 'Flamme — A (CC0 1.0)');
 });
 
 const sheet = () => ({
@@ -93,6 +96,18 @@ test('assistant : entrées, annotation contrôlée et résumé borné', () => {
   assert.deepEqual(normalizeMetadata({ loreSummary: ' Un\nhéros. ', difficulty: 2.3, class: ['Mage', 'Pirate'] }), {
     loreSummary: 'Un héros.', gameplaySummary: '', difficulty: null, creator: '', class: ['Mage'],
   });
+});
+
+test('assistant : la requête d’annotation montre des capacités proches déjà annotées', () => {
+  const input = { character: 'test', items: [{ ability_id: 'test:capacity:1', name: 'Lance de givre', description: 'Projette un javelot de glace.' }] };
+  const shown = keep => annotationRequest(input, keep).user.split('\n').filter(line => line.startsWith('{"name"')).map(line => JSON.parse(line));
+  const examples = shown();
+  assert.equal(examples.length, 8);
+  assert.ok(examples.some(example => /glace|givre|gel|glac/i.test(example.name + example.description)));
+  assert.ok(examples.every(example => example.themes.some(theme => theme.role === 'primary')));
+  assert.equal(shown(() => false).length, 0);
+  const unknown = { character: 'test', items: [{ ability_id: 'test:capacity:1', name: 'Zzyx', description: '' }] };
+  assert.ok(annotationRequest(unknown).user.startsWith('Capacités à annoter'));
 });
 
 const ENV = { FORGE_PUBLISH_PASSWORD: 'secret', GITHUB_TOKEN: 'token', GITHUB_REPO: 'owner/repo', GEMINI_API_KEY: 'k', GEMINI_FREE_TIER_CONFIRMED: '1' };

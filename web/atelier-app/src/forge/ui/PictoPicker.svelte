@@ -1,7 +1,7 @@
 <script>
   // Choix d'un pictogramme : recherche par mot-clé (français ou anglais), couleur, aperçu.
   // Retourne l'image colorée en data URL via onpick({ image, picto, color }).
-  import { PICTO_COLORS, PICTO_LICENSE, pictoDataUrl, searchPictos, suitColor } from '../reference/pictos.js';
+  import { loadPictoLibrary, PICTO_COLORS, PICTO_LICENSE, PICTOS, pictoDataUrl, searchPictos, suitColor } from '../reference/pictos.js';
 
   let { onpick } = $props();
   let dialog = $state();
@@ -11,7 +11,10 @@
   let busy = $state(false);
   let error = $state('');
 
-  const results = $derived(searchPictos(query, 120));
+  let library = $state.raw(PICTOS);
+  let libraryError = $state('');
+
+  const results = $derived(searchPictos(query, 240, library));
 
   export function open({ picto = null, color: initial = null, suit = '' } = {}) {
     query = '';
@@ -19,6 +22,7 @@
     color = initial ?? suitColor(suit);
     error = '';
     dialog.showModal();
+    loadPictoLibrary().then(list => { library = list; libraryError = ''; }).catch(problem => { libraryError = problem.message; });
     setTimeout(() => dialog.querySelector('input[type=search]')?.focus(), 0);
   }
 
@@ -73,7 +77,9 @@
           </label>
         </div>
         {#if error}<p class="forge-field-error" role="alert">{error}</p>{/if}
-        <p class="forge-picto-license">{PICTO_LICENSE}</p>
+        {#if libraryError}<p class="forge-field-error" role="alert">{libraryError}</p>{/if}
+        <p class="forge-picto-license">{selected ? selected.credit : PICTO_LICENSE}</p>
+        <p class="forge-picto-license">{library.length} pictogrammes · <a href="/pictos/LICENSES.txt" target="_blank" rel="noopener">licences</a></p>
       </aside>
     </div>
 

@@ -5,6 +5,10 @@ Source: ``web/public/pictos/gi/*.svg`` (game-icons.net, CC BY 3.0) and ``web/pub
 (the abilities each icon already illustrates on the site). Each icon gets French and English keywords
 so the picker can be searched in both languages.
 
+When the annotated library of picto_model is available (``export_site_table.py``), the script also writes
+``web/public/pictos/library.json``: every medieval-fantasy icon of the bank with its label, category, keywords
+and the ontology concepts the model finds closest. The picker loads that file on demand.
+
     py -3.11 scripts/export_forge_pictos.py
 """
 
@@ -17,6 +21,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PICTOS = ROOT / "web" / "public" / "pictos"
 OUTPUT = ROOT / "web" / "atelier-app" / "src" / "forge" / "reference" / "pictos.generated.json"
+ANNOTATED = Path("D:/Cardenveil/pictos/extra/library_annotated.json")
+LIBRARY = PICTOS / "library.json"
 
 # English icon words → French search words (hand-written; the icon names are English).
 FRENCH = {
@@ -93,6 +99,33 @@ def words(name: str) -> list[str]:
     return [part for part in re.split(r"[-_ ]+", name.lower()) if part and not part.isdigit()]
 
 
+def french_words(english: list[str], name: str) -> set[str]:
+    return {FRENCH[word] for word in [*english, name] if word in FRENCH}
+
+
+def export_library() -> None:
+    icons = []
+    for icon in json.loads(ANNOTATED.read_text(encoding="utf-8"))["icons"]:
+        if not icon["fantasy"]:
+            continue
+        author, name = icon["ref"].split("/")
+        english = words(icon.get("name", name))
+        keywords = {*english, *french_words(english, name), *icon.get("keywords_fr", []), *icon["concept_labels"]}
+        entry = {"id": f"{author}--{name}", "keywords": sorted(keywords), "concepts": icon["concepts"]}
+        if "label_fr" in icon:
+            entry |= {
+                "label": icon["label_fr"],
+                "author": icon["author"],
+                "category": icon["category"],
+                "source": icon["source"],
+                "credit": f"{icon['label_fr']} — {icon['author']}, {icon['collection']} ({icon['license']})",
+            }
+        icons.append(entry)
+    icons.sort(key=lambda entry: ("label" not in entry, entry["id"]))
+    LIBRARY.write_text(json.dumps({"icons": icons}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    print(f"Wrote {LIBRARY.relative_to(ROOT)} ({len(icons)} icônes)")
+
+
 def main() -> None:
     mapping = json.loads((PICTOS / "mapping.json").read_text(encoding="utf-8"))
     used_by: dict[str, list[str]] = {}
@@ -104,7 +137,7 @@ def main() -> None:
     for path in sorted((PICTOS / "gi").glob("*.svg")):
         author, _, name = path.stem.partition("--")
         english = words(name)
-        french = sorted({FRENCH[word] for word in english if word in FRENCH} | {FRENCH[name] for _ in [0] if name in FRENCH})
+        french = sorted(french_words(english, name))
         url = f"/pictos/gi/{path.name}"
         icons.append({
             "id": path.stem,
@@ -121,6 +154,8 @@ def main() -> None:
         "icons": icons,
     }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"Wrote {OUTPUT.relative_to(ROOT)} ({len(icons)} icônes)")
+    if ANNOTATED.is_file():
+        export_library()
 
 
 if __name__ == "__main__":

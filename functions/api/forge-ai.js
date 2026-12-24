@@ -10,6 +10,8 @@
 //                                     puis rédigée en capacité Cardenveil à partir de ce formel (coût de base 10).
 // Protégé par le mot de passe de publication ; utilise la clé Gemini du site (palier gratuit confirmé).
 import DATA from '../_lib/forge-ai-data.js';
+import ANNOTATED from '../_lib/forge-annotation-data.js';
+import { createExampleIndex, examplesFor } from '../_lib/annotation-examples.js';
 import ABILITY from '../_lib/forge-ability-data.js';
 import { abilityErrors, completeAbility } from '../_lib/ability-validate.js';
 import { samePassword } from './publish.js';
@@ -19,6 +21,8 @@ const MAX_BODY = 600 * 1024;
 const CONCEPTS = new Set(DATA.concepts);
 const FAMILIES = new Set(DATA.families);
 const DAMAGE_TYPES = new Set(DATA.damageTypes);
+const EXAMPLE_INDEX = createExampleIndex(ANNOTATED);
+const EXAMPLES_PER_ITEM = 8; // Mesuré : web/README.md, « Annotation par Gemini ».
 const SUITS = new Set(['heart', 'diamond', 'club', 'spade']);
 const ROLES = new Set(['primary', 'secondary', 'contextual']);
 
@@ -70,6 +74,22 @@ export function annotationInput(sheet, id) {
     items.push({ ability_id: `${id}:totem:1`, kind: 'totem', name: text(totem.nom), description: text(totem.description), card_suit: null });
   }
   return { character: id, items };
+}
+
+const shownExample = ({ name, description, families, damage_type, themes }) => JSON.stringify({
+  name, description, families, damage_type, themes: themes.map(([concept, role, confidence]) => ({ concept, role, confidence })),
+});
+
+/** Requête d'annotation : consigne et catalogue, puis les capacités déjà annotées les plus proches, puis la fiche. */
+export function annotationRequest(input, keep) {
+  const examples = examplesFor(EXAMPLE_INDEX, input.items, EXAMPLES_PER_ITEM, keep);
+  return {
+    system: DATA.annotatePrompt,
+    user: `${examples.length ? `Exemples déjà annotés :\n${examples.map(shownExample).join('\n')}\n\n` : ''}`
+      + `Capacités à annoter (personnage ${input.character}) :\n${JSON.stringify(input.items)}`,
+    schema: ANNOTATION_SCHEMA,
+    maxOutputTokens: 8000,
+  };
 }
 
 /** Contrôle et corrige l'annotation de Gemini selon le contrat (comme check_annotation.py). */
@@ -431,12 +451,7 @@ export async function handle(request, env, fetchImpl = fetch) {
     const id = /^[a-z0-9][a-z0-9-]{0,63}$/.test(payload.id ?? '') ? payload.id : 'personnage';
     const input = annotationInput(sheet, id);
     if (!input.items.length) throw new AiError('Aucune capacité à annoter.');
-    const raw = await gemini(env, fetchImpl, {
-      system: DATA.annotatePrompt,
-      user: `Capacités à annoter (personnage ${id}) :\n${JSON.stringify(input.items)}`,
-      schema: ANNOTATION_SCHEMA,
-      maxOutputTokens: 8000,
-    });
+    const raw = await gemini(env, fetchImpl, annotationRequest(input));
     return reply({ ...normalizeAnnotation(raw, input), model: MODEL });
   }
   throw new AiError('Tâche inconnue.');

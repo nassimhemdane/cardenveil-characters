@@ -199,9 +199,12 @@ la fenêtre « Publier sur le site » signale par une alerte ce qui n'est pas fa
     contrat `cardenveil-picto/1.0`, contrôlée côté serveur (concepts, rôles, familles) ;
   - étape 2, `picto_model` sans modèle de langage : la Forge combine la table concept × icône
     exportée par `D:\Cardenveil\picto_model\export_site_table.py` (`web/public/pictos/model/`,
-    CLIP ViT-L/14, alpha 0,4, filtre fantasy) et fait l'affectation hongroise. Le portage donne les
-    mêmes 639 pictogrammes que le modèle Python sur les 70 personnages publiés. Les glyphes de toute la
-    banque sont dans `web/public/pictos/bank/`. Le résultat est écrit dans
+    CLIP ViT-L/14, alpha 0,4, filtre fantasy) et fait l'affectation hongroise. Les glyphes de toute la
+    banque sont dans `web/public/pictos/bank/` : game-icons.net et une banque complémentaire
+    médiévale-fantasy (héraldique, bêtes, runes, alchimie, astrologie…), normalisée en une seule encre
+    et décrite dans `D:\Cardenveil\picto_model\README.md`. Le sélecteur de la Forge cherche dans
+    `web/public/pictos/library.json` (libellés, mots-clés, concepts), écrit par
+    `scripts/export_forge_pictos.py` ; les licences sont dans `web/public/pictos/LICENSES.txt`. Le résultat est écrit dans
     `web/public/pictos/mapping.json` à la publication.
 
 Gemini utilise les secrets déjà configurés pour le guide (`GEMINI_API_KEY`,
@@ -209,6 +212,29 @@ Gemini utilise les secrets déjà configurés pour le guide (`GEMINI_API_KEY`,
 Les données de la consigne et du vocabulaire sont générées par
 `py -3.11 scripts/export_forge_ai.py` (`functions/_lib/forge-ai-data.js`). Après un changement de
 l'ontologie ou du modèle, relancer ce script et `export_site_table.py`.
+
+### Annotation par Gemini
+
+Chaque demande montre à Gemini, pour chaque capacité, les 8 capacités déjà annotées les plus proches
+(`functions/_lib/annotation-examples.js`, recherche par mots, sans modèle ni appel réseau). Les 639 exemples viennent
+de `py -3.11 scripts/export_forge_annotation_examples.py` : à relancer quand des annotations sont ajoutées ou corrigées.
+
+Mesure sur 134 capacités et Totems de 14 personnages absents des exemples et des réglages, avant → après, en %
+(entre crochets, intervalle à 95 % de l'écart) : F1 des concepts visuels 60,1 → 64,7 [+0,3 ; +8,9] ; F1 des concepts de règle
+68,7 → 71,9 [−4,1 ; +10,3] ; type de dégâts 82,1 → 88,1 [−1,6 ; +13,1] ; même pictogramme que la référence
+42,5 → 48,5 [−5,0 ; +16,6] ; concept principal trouvé 72,4 → 70,1 [−8,8 ; +4,3]. Seul le premier écart est établi. La référence a été
+annotée par des agents LLM, pas par des humains : ces scores mesurent un accord avec elle, pas une vérité.
+Essayés sans gain clair : réflexion activée, liste fermée de concepts dans le schéma, description de l'image avant
+les concepts. Demander davantage de concepts n'a pas aidé. Banc d'essai : `D:\Cardenveil\onto_model\gemini`.
+
+La consigne contient aussi les définitions de l'ontologie V0.4.1 (`Ontologies/cardenveil_ontology_v0.4/definitions_fr.tsv`,
+à modifier puis relancer `enrich_v04.py` et `export_forge_ai.py`) et ne propose plus les concepts modernes. Mesure sur 105 éléments de
+12 autres personnages, préparation précédente → avec définitions : concept principal 65,7 → 69,5 [−3,2 ; +11,0], concepts
+visuels 60,6 → 62,2 [−2,1 ; +6,4], concepts de règle 72,1 → 75,8 [+0,5 ; +7,4], même pictogramme 39,0 → 35,2 [−10,5 ; +4,2],
+première famille 87,6 → 83,8 [−7,1 ; −0,9]. Stabilité de Gemini quand l'ordre et les exemples changent (F1 des concepts
+visuels), même vocabulaire sans → avec définitions : 74,3 → 79,9 [+0,5 ; +11,2]. Sur les 13 personnages de réglage, l'accord
+n'a pas progressé. « Soin » y est compté comme « Vie » et les quatre autres concepts ajoutés sont ignorés, car la référence
+est antérieure.
 
 ## Capacité depuis un texte (Forge, section Totem et capacités)
 

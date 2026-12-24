@@ -98,7 +98,7 @@ try {
     if (nav?.getAttribute('href') !== '/forge/') throw Error('Lien Forge non actif dans la navigation');
     click('Nouveau personnage', document.querySelector('.forge-list-head'));
     await until(() => document.querySelector('.forge-editor'), 'éditeur');
-    if (document.querySelectorAll('.forge-section').length !== 9) throw Error('9 sections attendues');
+    if (document.querySelectorAll('.forge-section').length !== 10) throw Error('10 sections attendues');
     if (!document.querySelector('.forge-steps')) throw Error('Le mode tutoriel doit afficher les étapes');
     const campaign = [...document.querySelectorAll('.forge-modes .chip')].find(b => b.textContent.includes('Campagne'));
     if (!campaign?.disabled) throw Error('Le mode Campagne doit être grisé');
@@ -200,7 +200,7 @@ try {
     click('Pictogramme…', body);
     const pictoDialog = await until(() => document.querySelector('dialog.forge-picto-dialog[open]'), 'choix de pictogramme');
     fill(pictoDialog.querySelector('input[type=search]'), 'bouclier');
-    await until(() => pictoDialog.querySelectorAll('.forge-picto-cell').length > 0 && pictoDialog.querySelectorAll('.forge-picto-cell').length < 20, 'résultats filtrés');
+    await until(() => pictoDialog.querySelectorAll('.forge-picto-cell').length > 0 && pictoDialog.querySelectorAll('.forge-picto-cell').length < 240, 'résultats filtrés');
     pictoDialog.querySelector('.forge-picto-cell').click();
     await until(() => !button('Choisir', pictoDialog)?.disabled, 'choix activé');
     click('Choisir', pictoDialog);

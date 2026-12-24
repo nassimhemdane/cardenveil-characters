@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { BLANK_SHEET } from '../src/forge/model/sheet.js';
 import { DERIVED_RULES, derive, integer, modifier, pendingCalculations, racialCalculations, skillModifier } from '../src/forge/rules/derive.js';
 import { canTrain, skillReport } from '../src/forge/rules/skills.js';
@@ -11,7 +12,7 @@ import { blankItem, coerce, validateSheet } from '../src/forge/model/sheet.js';
 import { skillBonusChanges, syncSkillBonuses, synchronization, normalizeSheet } from '../src/forge/rules/sync.js';
 import { addItem, equipItem, findTemplate, garde, handSlots, itemFromTemplate, paradeModifier, removeItem, unequipItem } from '../src/forge/rules/equipment.js';
 import { ARCHETYPES, KINDS, detectArchetype, generateTemplates } from '../src/forge/reference/capacityTemplates.js';
-import { pictoFromImage, searchPictos } from '../src/forge/reference/pictos.js';
+import { findPicto, loadPictoLibrary, pictoFromImage, searchPictos } from '../src/forge/reference/pictos.js';
 import { diagnoseStats, malusCount } from '../src/forge/rules/diagnose.js';
 
 const sheetWith = (stats, trained = []) => {
@@ -364,4 +365,31 @@ test('pictogrammes : recherche en français et lecture d\'un choix', () => {
   assert.deepEqual(pictoFromImage(image).color, '#9e2535');
   assert.equal(pictoFromImage(image).picto.id, 'lorc--aura');
   assert.equal(pictoFromImage('data:image/webp;base64,xx'), null);
+});
+
+test('bibliothèque de pictogrammes : annotée, monochrome, créditée et cherchable en français', async () => {
+  const pictos = new URL('../../public/pictos/', import.meta.url);
+  const text = path => readFileSync(new URL(path, pictos), 'utf8');
+  const library = await loadPictoLibrary(async () => ({ ok: true, json: async () => JSON.parse(text('library.json')) }));
+  assert.ok(library.length > 3500);
+  assert.equal(new Set(library.map(picto => picto.id)).size, library.length);
+  const model = new Set(JSON.parse(text('model/index.json')).icons.map(ref => ref.replace('/', '--')));
+  const added = library.filter(picto => picto.category);
+  assert.ok(added.length > 700);
+  for (const picto of library) {
+    assert.ok(model.has(picto.id), picto.id);
+    assert.ok(picto.credit && picto.keywords.length, picto.id);
+  }
+  for (const picto of added) {
+    const svg = text(`bank/${picto.id}.svg`);
+    assert.match(svg, /viewBox="0 0 512 512"/, picto.id);
+    assert.deepEqual([...new Set(svg.match(/(?:fill|stroke)="[^"]*"/g))].filter(paint => !/"(#000|none)"/.test(paint)), [], picto.id);
+    assert.doesNotMatch(picto.credit, /NC|ND/, picto.id);
+  }
+  const first = query => searchPictos(query, 20, library).map(picto => picto.id);
+  assert.ok(first('licorne').includes('pinhead--unicorn-rearing'));
+  assert.ok(first('rune soleil').includes('noto--rune-sowilo-sun'));
+  assert.ok(!library.some(picto => /volleyball|cloud-download|ak47|bird-twitter/.test(picto.id)));
+  assert.equal(findPicto('armoria--ouroboros').file, '/pictos/bank/armoria--ouroboros.svg');
+  assert.equal(findPicto('n\'importe quoi'), null);
 });

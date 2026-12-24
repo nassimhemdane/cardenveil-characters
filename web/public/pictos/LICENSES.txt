@@ -1,2 +1,243 @@
-game-icons.net — CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Auteurs : aussiesim, caro-asercion, cathelineau, darkzaitzev, delapouite, felbrigg, lorc, lucasms, sbed, seregacthtuf, skoll, willdabeast. Les SVG ont été modifiés (fond retiré, recoloriage CSS).
+game-icons.net — CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Auteurs : andymeneely, aussiesim, carl-olsen, caro-asercion, cathelineau, catsu, darkzaitzev, delapouite, faithtoken, felbrigg, generalace135, guard13007, heavenly-dog, irongamer, john-colburn, john-redman, kier-heyl, lorc, lord-berandas, lucasms, pepijn-poolman, pierre-leducq, priorblue, quoting, rihlsul, sbed, seregacthtuf, skoll, sparker, spencerdub, starseeker, various-artists, viscious-speed, willdabeast, zajkonur, zeromancer. Les SVG ont été modifiés (fond retiré, recoloriage CSS).
 Lucide — ISC License, Copyright (c) Lucide Icons and Contributors.
+
+Banque complémentaire. Tous les SVG ont été modifiés : recadrés, ramenés à une seule encre et, pour Armoria et PhyloPic, revectorisés.
+Les pictogrammes sous licence CC BY-SA restent sous cette même licence après modification.
+
+Armoria (112) :
+  armoria--ant — Celbusro — CC0 1.0 — https://commons.wikimedia.org/wiki/File:Blason_St_Maurice_sur_Moselle_88.svg
+  armoria--centaur — Leonid 2 — CC0 1.0 — https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_Halszany,_Belarus.svg
+  armoria--dragonfly — auteur non précisé — CC0 1.0 — https://commons.wikimedia.org/wiki/File:Ra%C5%86%C4%B7u_pagasta_%C4%A3erbonis.svg
+  armoria--kraken — Abjiklam — CC BY-SA 3.0 — https://awoiaf.westeros.org/index.php/File:House_Greyjoy.svg
+  armoria--ladybird — Christie L. Ward — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Insect_Ladybird.svg
+  armoria--ouroboros — toa267 — CC0 1.0 — https://commons.wikimedia.org/wiki/File:Ouroboros-simple.svg
+  armoria--polypus — Christie L. Ward — CC BY-SA 3.0 — http://www.vikinganswerlady.com/Stars/Heraldry_SVG_Images/Polypus.svg
+  armoria--rat-rampant — Jacques63 — CC BY-SA 4.0 — https://upload.wikimedia.org/wikipedia/commons/c/cf/Meuble_h%C3%A9raldique_rat_rampant.svg
+  armoria--salmon — Pierre Huttin — CC BY-SA 3.0 — https://upload.wikimedia.org/wikipedia/commons/2/29/H%C3%A9raldique_Meuble_Saumon.svg
+  armoria--snail — auteur non précisé — CC0 1.0 — https://commons.wikimedia.org/wiki/File:Zell-blazon.svg
+  armoria--spider — MostEpic — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Arms_of_the_house_of_Ranjina.svg
+  armoria--squirrel — auteur non précisé — CC0 1.0 — https://commons.wikimedia.org/wiki/File:Coa_England_Family_Rosalinda_Lucinda_Mandragon_de_la_Vega.svg
+  armoria--stork — Zorlot — CC0 1.0 — https://commons.wikimedia.org/wiki/File:Blason_Ville_La_Haye.svg
+  armoria--wasp — Celbusro — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Coat_of_arms_elements_-_wasps_2.svg
+  armoria--archer — Leonid 2 — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_Tura%C5%AD,_Belarus.svg
+  armoria--cavalier — auteur non précisé — CC0 1.0 — https://commons.wikimedia.org/wiki/File:Belarus_knight.svg
+  armoria--cossack — Alex Tora — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Herb_Viyska_Zaporozkoho.svg
+  armoria--hermit — Jacques63 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Ermite.svg
+  armoria--arm-embowed-holding-sabre — Madboy74 — CC0 1.0 — https://commons.wikimedia.org/wiki/File:Coa_Hungary_Family_Zutori_Szab%C3%B3_Luk%C3%A1cs_(1548).svg
+  armoria--arm-embowed-vambraced — Madboy74 — CC0 1.0 — https://commons.wikimedia.org/wiki/File:Coa_Hungary_Family_Balogh_-_Marosv%C3%A1s%C3%A1rhely.svg
+  armoria--arm-embowed-vambraced-holding-sword — Madboy74 — CC0 1.0 — https://commons.wikimedia.org/wiki/File:Coa_Hungary_Family_Balogh_-_Marosv%C3%A1s%C3%A1rhely.svg
+  armoria--bow-with-three-arrows — Inkscaper — CC0 1.0 — https://commons.wikimedia.org/wiki/File:1129_%D0%97%D0%A0%D0%9F_%D0%BA.svg
+  armoria--flamberge — Inkscaper — CC0 1.0 — https://commons.wikimedia.org/wiki/File:%D0%9D%D0%97_%D0%9A%D0%94%D0%A8%D0%92_%D0%BA.svg
+  armoria--flanged-mace — Madboy74 — CC0 1.0 — https://commons.wikimedia.org/wiki/File:Coa_Hungary_Family_Reznek_K%C3%B3sa.svg
+  armoria--gladius — Christie L. Ward — CC BY-SA 3.0 — http://www.vikinganswerlady.com/Stars/Heraldry_SVG_Images/Gladius.svg
+  armoria--lance-with-banner — Jean-Paul Gibert — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_lance_avec_banderole.svg
+  armoria--mace — Inkscaper — CC0 1.0 — https://commons.wikimedia.org/wiki/File:%D0%9D%D0%97_%D0%9C%D0%9E_%D0%9D%D0%93%D0%A8.svg
+  armoria--maces — Inkscaper — CC0 1.0 — https://commons.wikimedia.org/wiki/File:%D0%9D%D0%97_%D0%9C%D0%9E_%D0%9D%D0%93%D0%A8.svg
+  armoria--rapier — Christie L. Ward — CC BY-SA 3.0 — http://www.vikinganswerlady.com/Stars/Heraldry_SVG_Images/Rapier.svg
+  armoria--trident — Wilfredor — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Heraldic_Trident.svg
+  armoria--grenade — Jean-Paul Gibert — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_Grenade_enflamm%C3%A9e.svg
+  armoria--scythe — Spedona — CC BY-SA 3.0 — https://upload.wikimedia.org/wikipedia/commons/1/12/Blason_ville_fr_Butten_%28Bas-Rhin%29.svg
+  armoria--helmet-corinthian — Chatsam — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Blason_ville_fr_Betoncourt-l%C3%A8s-Brotte_70.svg
+  armoria--helmet-great — Paladium — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Wappen_at_gilgenberg_am_weilhart.svg
+  armoria--helmet-zischagge — Madboy74 — CC0 1.0 — https://commons.wikimedia.org/wiki/File:Coa_Hungary_Family_Apafi.svg
+  armoria--amphora — Baseluna014 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Villadose-Stemma.svg
+  armoria--anchor — auteur non précisé — CC0 1.0 — https://commons.wikimedia.org/wiki/File:Wappen_R%C3%BCdigheim_(Neuberg).svg
+  armoria--annulet — Azgaar — CC0 1.0 — https://github.com/Azgaar/Armoria
+  armoria--bone — Heralder — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_Spanish_Army_Paratrooper_Brigade_Anti-Tank_Defense_Company.svg
+  armoria--book-open — auteur non précisé — CC BY-SA 4.0 — https://upload.wikimedia.org/wikipedia/commons/9/93/Meuble_h%C3%A9raldique_Livre_ouvert_2.svg
+  armoria--chalice2 — Anenja — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Escudo_de_Calcena.svg
+  armoria--drawing-compass — auteur non précisé — CC0 1.0 — https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_compas_menuisier.svg
+  armoria--drum — Erlenmeyer — CC BY-SA 4.0 — https://upload.wikimedia.org/wikipedia/commons/c/cd/Drum_with_crossed_drumsticks.svg
+  armoria--fan — Mukai — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Japanese_Crest_Gohonnhone_Oogi.svg
+  armoria--feather — Madboy74 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_literacy_Pen.svg
+  armoria--gear — Jean-Paul GIBERT — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_Roue_dent%C3%A9e_de_12_pi%C3%A8ces.svg
+  armoria--hourglass — Syryatsu — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Meuble_sablier_s%27%C3%A9coulant.svg
+  armoria--lyre — Milenioscuro — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Heraldic_lyre.svg
+  armoria--violin — Jpgibert — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_Violon.svg
+  armoria--pincers — Yorick — CC BY 1.0 — https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_cisaille.svg
+  armoria--saw — Adalric67 — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_Scie_%C3%A0_main.svg
+  armoria--scale — auteur non précisé — CC0 1.0 — https://commons.wikimedia.org/wiki/File:Imbalanced_justice_scale_silhouette.svg
+  armoria--scale-imbalanced — auteur non précisé — CC0 1.0 — https://commons.wikimedia.org/wiki/File:Imbalanced_justice_scale_silhouette.svg
+  armoria--scales-hanging — Wikibelgiaan — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Blason_ville_be_Opdorp.svg
+  armoria--scissors2 — Yorick — CC BY 1.0 — https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_ciseaux.svg
+  armoria--scroll-closed — Jacques63 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_rouleau_parchemin.svg
+  armoria--shears — Marmelad — CC0 1.0 — https://commons.wikimedia.org/wiki/File:Bor%C3%A5s_vapen.svg
+  armoria--trowel — Jacques63 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_truelle.svg
+  armoria--ship-wheel — Lidingo — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Steering_wheel_ship.svg
+  armoria--crossed-bones — Heralder — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_Spanish_Army_Paratrooper_Brigade_Anti-Tank_Defense_Company.svg
+  armoria--skull — auteur non précisé — CC0 1.0 — https://freesvg.org/white-skull-1635536980
+  armoria--skull2 — Inkscaper — CC0 1.0 — https://commons.wikimedia.org/wiki/File:72_%D0%9E%D0%9C%D0%91%D1%80.svg
+  armoria--ribbon2 — Eugenio Hansen, OFS — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Listel_3.svg
+  armoria--bridge2 — В.А. Ляхор — CC0 1.0 — https://commons.wikimedia.org/wiki/File:BIA_Mosty_COA.svg
+  armoria--church — spax89 — CC0 1.0 — https://commons.wikimedia.org/wiki/File:Blason_de_la_ville_d%27Ammertzwiller_(68).svg
+  armoria--lighthouse — Tretinville — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Blason_ville_fr_Plogoff_%28Finist%C3%A8re%29.svg
+  armoria--pillar — Madboy74 — CC0 1.0 — https://commons.wikimedia.org/wiki/File:Coa_Hungary_Town_Bakonyoszlop.svg
+  armoria--windmill — Christie L. Ward — CC BY-SA 3.0 — http://www.vikinganswerlady.com/Stars/Heraldry_SVG_Images/Windmill.svg
+  armoria--drakkar — Spedona — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:H%C3%A9raldique_meuble_Drakkar.svg
+  armoria--raft — В.А. Ляхор — CC0 1.0 — https://commons.wikimedia.org/wiki/File:BIA_Mosty_COA.svg
+  armoria--comet — Chatsam — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Meuble_comets.svg
+  armoria--crescent — Azgaar — CC0 1.0 — https://github.com/Azgaar/Armoria
+  armoria--sun — Azgaar — CC0 1.0 — https://github.com/Azgaar/Armoria
+  armoria--sun-in-splendour — Azgaar — CC0 1.0 — https://github.com/Azgaar/Armoria
+  armoria--ear-of-wheat — Madboy74 — CC0 1.0 — https://commons.wikimedia.org/wiki/File:Coa_Hungary_Town_Bag.svg
+  armoria--grape-bunch — Madboy74 — CC0 1.0 — https://commons.wikimedia.org/wiki/File:Coa_Hungary_County_Bereg_(history)_v2.svg
+  armoria--laurel-wreath2 — Fedor Taran — CC0 1.0 — https://commons.wikimedia.org/wiki/File:Greek_Roman_Laurel_wreath_with_branches_vector.svg
+  armoria--thistle — Sodacan — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Scottish_Thistle_(Heraldry).svg
+  armoria--snowflake — Lokal_Profil — CC BY-SA 2.5 — https://commons.wikimedia.org/wiki/File:Frostviken_vapen.svg
+  armoria--goutte — Azgaar — CC0 1.0 — https://github.com/Azgaar/Armoria
+  armoria--spiral — auteur non précisé — CC0 1.0 — https://commons.wikimedia.org/wiki/File:Fusa_komm.svg
+  armoria--caduceus — Rama — CC0 1.0 — https://commons.wikimedia.org/wiki/File:Caduceus.svg
+  armoria--compass-rose — Azgaar — CC0 1.0 — https://github.com/Azgaar/Armoria
+  armoria--fleur-de-lis — Azgaar — CC0 1.0 — https://github.com/Azgaar/Armoria
+  armoria--heart — Azgaar — CC0 1.0 — https://github.com/Azgaar/Armoria
+  armoria--pique — Azgaar — CC0 1.0 — https://github.com/Azgaar/Armoria
+  armoria--trefle — Azgaar — CC0 1.0 — https://github.com/Azgaar/Armoria
+  armoria--mullet — Azgaar — CC0 1.0 — https://github.com/Azgaar/Armoria
+  armoria--mullet4 — Azgaar — CC0 1.0 — https://github.com/Azgaar/Armoria
+  armoria--mullet6-pierced — Azgaar — CC0 1.0 — https://github.com/Azgaar/Armoria
+  armoria--mullet8 — Azgaar — CC0 1.0 — https://github.com/Azgaar/Armoria
+  armoria--mullet-faceted — Azgaar — CC0 1.0 — https://github.com/Azgaar/Armoria
+  armoria--cross-ankh — Azgaar — CC0 1.0 — https://github.com/Azgaar/Armoria
+  armoria--cross-arrowed — Azgaar — CC0 1.0 — https://github.com/Azgaar/Armoria
+  armoria--cross-burgundy — Azgaar — CC0 1.0 — https://github.com/Azgaar/Armoria
+  armoria--cross-calvary — Azgaar — CC0 1.0 — https://github.com/Azgaar/Armoria
+  armoria--cross-carolingian — Gothika — CC0 1.0 — https://en.wikipedia.org/wiki/File:Triquetra-Cross.svg
+  armoria--cross-celtic — Azgaar — CC0 1.0 — https://github.com/Azgaar/Armoria
+  armoria--cross-celtic2 — Azgaar — CC0 1.0 — https://github.com/Azgaar/Armoria
+  armoria--cross-fitchy — Azgaar — CC0 1.0 — https://github.com/Azgaar/Armoria
+  armoria--cross-fleury — Azgaar — CC0 1.0 — https://github.com/Azgaar/Armoria
+  armoria--cross-jerusalem — Azgaar — CC0 1.0 — https://github.com/Azgaar/Armoria
+  armoria--cross-maltese — Azgaar — CC0 1.0 — https://github.com/Azgaar/Armoria
+  armoria--cross-moline — Azgaar — CC0 1.0 — https://github.com/Azgaar/Armoria
+  armoria--cross-occitan — Azgaar — CC0 1.0 — https://github.com/Azgaar/Armoria
+  armoria--cross-orthodox — Azgaar — CC0 1.0 — https://github.com/Azgaar/Armoria
+  armoria--cross-patriarchal — Azgaar — CC0 1.0 — https://github.com/Azgaar/Armoria
+  armoria--cross-saltire — Azgaar — CC0 1.0 — https://github.com/Azgaar/Armoria
+  armoria--cross-santiago — Azgaar — CC0 1.0 — https://github.com/Azgaar/Armoria
+  armoria--cross-tau — Azgaar — CC0 1.0 — https://github.com/Azgaar/Armoria
+  armoria--cross-templar — Azgaar — CC0 1.0 — https://github.com/Azgaar/Armoria
+  armoria--cross-triquetra — Azgaar — CC0 1.0 — https://github.com/Azgaar/Armoria
+Esoteric Icons (9) — Esoteric Icons — CC BY 4.0 — https://icon-sets.iconify.design/esoteric/
+Fluent Emoji (125) — Microsoft — MIT — https://github.com/microsoft/fluentui-emoji
+Font Awesome Free (41) — Fonticons, Inc. — CC BY 4.0 — https://fontawesome.com
+Material Design Icons (75) — Pictogrammers — Apache 2.0 — https://pictogrammers.com/library/mdi/
+Material Symbols (8) — Google — Apache 2.0 — https://fonts.google.com/icons
+Noto (86) — The Noto Project Authors — OFL 1.1 — https://github.com/notofonts/symbols
+Phosphor (23) — Phosphor Icons — MIT — https://phosphoricons.com
+PhyloPic (115) :
+  phylopic--wolf — Jeff Haight — CC0 1.0 — https://www.phylopic.org/images/f787cef9-1801-4387-8f6c-4234b5c8d72a
+  phylopic--hound — Margot Michaud — CC0 1.0 — https://www.phylopic.org/images/92321113-b648-4609-85a0-75722cea4eec
+  phylopic--red-fox — Margot Michaud — CC0 1.0 — https://www.phylopic.org/images/ca0d9304-02d5-4294-8600-78308c39f1ab
+  phylopic--brown-bear — Kai Caspar — CC0 1.0 — https://www.phylopic.org/images/1cddcd20-9c80-4c98-9a3a-881e724ee4e7
+  phylopic--polar-bear — Margot Michaud — CC0 1.0 — https://www.phylopic.org/images/35fbff4d-c0e6-4c53-9f27-f0a6ecbe7720
+  phylopic--lion — Margot Michaud — CC0 1.0 — https://www.phylopic.org/images/76a5e7ce-53fa-46ae-af9e-fabd8b863dcf
+  phylopic--tiger — Margot Michaud — CC0 1.0 — https://www.phylopic.org/images/47fa6a39-4e55-46f9-a767-d2fb2befe8a9
+  phylopic--leopard — Margot Michaud — CC0 1.0 — https://www.phylopic.org/images/9f33e613-944c-483d-8275-cc59a1b470c2
+  phylopic--cheetah — Matthew Speight — CC0 1.0 — https://www.phylopic.org/images/1b25ddef-22f8-467e-a8b1-0846bcba9b3b
+  phylopic--lynx — Margot Michaud — CC0 1.0 — https://www.phylopic.org/images/b2656d2a-6366-4186-9f75-b9b0a28596b7
+  phylopic--cat — Margot Michaud — CC0 1.0 — https://www.phylopic.org/images/08db8ea0-95b9-4729-8bdb-ee03f86f8464
+  phylopic--saber-toothed-tiger — Margot Michaud — CC0 1.0 — https://www.phylopic.org/images/490d5b5c-c50c-44e0-8cc5-a9f55ddd0187
+  phylopic--woolly-mammoth — Amy Beauvois — CC0 1.0 — https://www.phylopic.org/images/6f0acd79-1f7d-402f-8679-dc3036b1a504
+  phylopic--giant-elk — Steven Traver — CC0 1.0 — https://www.phylopic.org/images/a85b378b-2287-4cf1-a0f1-0ad53cd56f56
+  phylopic--doe-hind — anonyme — CC0 1.0 — https://www.phylopic.org/images/61e74aaf-60f0-40a9-b9d4-44bef0b5b9f9
+  phylopic--moose — Kai Caspar — CC0 1.0 — https://www.phylopic.org/images/94397ceb-67dc-4dcd-93bf-1a5bf38bba61
+  phylopic--reindeer — anonyme — Domaine public — https://www.phylopic.org/images/76bb1db0-18b9-4aa4-9c6e-75c88c91741f
+  phylopic--wild-boar — Kai Caspar — CC0 1.0 — https://www.phylopic.org/images/5cf39625-0de7-4ffe-a28f-9c88670af448
+  phylopic--horse — Andy Wilson — CC0 1.0 — https://www.phylopic.org/images/9f550f9e-b8df-43c4-9f00-396548507424
+  phylopic--donkey — Mathew Stewart — CC0 1.0 — https://www.phylopic.org/images/eed9512e-fb13-46b2-a846-8b149cea7288
+  phylopic--ox — anonyme — CC0 1.0 — https://www.phylopic.org/images/8a2d5863-cd6c-4158-a164-d62e789c2210
+  phylopic--bison — Caleb M. Gordon — CC0 1.0 — https://www.phylopic.org/images/dbf2f035-6c04-4c4f-a9aa-f01a1e35ea9c
+  phylopic--goat — Kai Caspar — CC0 1.0 — https://www.phylopic.org/images/8a78f168-49fc-446a-9be4-5fc54e78074e
+  phylopic--ibex — Steven Traver — CC0 1.0 — https://www.phylopic.org/images/2b07a361-5d1b-4bb9-a61e-a7708cf57ecb
+  phylopic--sheep — anonyme — CC0 1.0 — https://www.phylopic.org/images/d9c0cddb-6f19-4570-94f4-60316d3f3051
+  phylopic--dromedary-camel — Katy Lawler — CC0 1.0 — https://www.phylopic.org/images/93c5e5b0-6606-4e10-97e8-699156c57042
+  phylopic--war-elephant — Kai Caspar — CC0 1.0 — https://www.phylopic.org/images/91e44407-08f2-4b96-b8a6-ab4ce6d4d38d
+  phylopic--rhinoceros — Christophe Mallet — CC0 1.0 — https://www.phylopic.org/images/55b24c01-3552-4c09-a485-087e4d2c4889
+  phylopic--hippopotamus — An Ignorant Atheist — CC0 1.0 — https://www.phylopic.org/images/e130f877-a96c-48d8-9f26-bb131021397f
+  phylopic--hyena — Margot Michaud — CC0 1.0 — https://www.phylopic.org/images/9d2832fd-5b5a-4876-bbc5-ea0971079410
+  phylopic--wolverine — Margot Michaud — CC0 1.0 — https://www.phylopic.org/images/bee678d0-5742-430e-9a59-e877a47eaaf1
+  phylopic--badger — Margot Michaud — CC0 1.0 — https://www.phylopic.org/images/39f78b1e-d567-4ca4-957a-be385498e0c5
+  phylopic--otter — Margot Michaud — CC0 1.0 — https://www.phylopic.org/images/1661668b-7e13-48c6-a946-d20876cca279
+  phylopic--ermine — Margot Michaud — CC0 1.0 — https://www.phylopic.org/images/001f56ab-8383-4dfb-9673-67872280449e
+  phylopic--marten — Margot Michaud — CC0 1.0 — https://www.phylopic.org/images/a4ace614-3c3a-4f1b-849a-5ae361acd6d6
+  phylopic--red-squirrel — Ferran Sayol — CC0 1.0 — https://www.phylopic.org/images/23c700c9-e695-404a-8d0c-146e1fc4bada
+  phylopic--hare — Ferran Sayol — CC0 1.0 — https://www.phylopic.org/images/9ab9aa41-a1b2-4def-84e9-b86de786064a
+  phylopic--rat — Arcadia Science — CC0 1.0 — https://www.phylopic.org/images/6b8ecf3f-a5c2-4ca4-adbc-1c7280c380d4
+  phylopic--mouse — Matthew Schmitz — CC0 1.0 — https://www.phylopic.org/images/11ccace5-9ad4-409b-97fe-9320058280c7
+  phylopic--mole — Birgit Lang — CC0 1.0 — https://www.phylopic.org/images/823fa387-793a-41b0-8c91-73f4519504ce
+  phylopic--gorilla — Andy Wilson — CC0 1.0 — https://www.phylopic.org/images/dd10acd5-fef8-41b4-b7af-fd8f651cc8b3
+  phylopic--vampire-bat — Lucas Damásio — CC0 1.0 — https://www.phylopic.org/images/bfe2f90b-136c-4199-9552-9f85287df468
+  phylopic--bat — Archibald Thorburn — Domaine public — https://www.phylopic.org/images/f962019c-bbf9-41fc-8432-ee1c1f348697
+  phylopic--sperm-whale — anonyme — Domaine public — https://www.phylopic.org/images/2756dc6c-79a4-4507-a486-3cc613671a54
+  phylopic--humpback-whale — anonyme — Domaine public — https://www.phylopic.org/images/fd8d3e5e-24a0-4aa2-9211-987ff86007dd
+  phylopic--orca — anonyme — CC0 1.0 — https://www.phylopic.org/images/c8cbec13-a69c-40d8-836b-902a6b1defcf
+  phylopic--dolphin — anonyme — CC0 1.0 — https://www.phylopic.org/images/6260355c-1f7b-491c-baa5-4268710276d6
+  phylopic--walrus — Margot Michaud — CC0 1.0 — https://www.phylopic.org/images/d2575005-1fcb-4a86-8c83-e3bda619adf2
+  phylopic--raven — Caleb M. Gordon — CC0 1.0 — https://www.phylopic.org/images/b4e2e9ef-2b55-4c5e-99b5-5b0db859f59b
+  phylopic--crow — Andy Wilson — CC0 1.0 — https://www.phylopic.org/images/be215386-95b3-4477-a657-cbf0d7b6d669
+  phylopic--magpie — anonyme — CC0 1.0 — https://www.phylopic.org/images/1f3bf322-4ca3-402f-80c9-0260843de5e4
+  phylopic--golden-eagle — anonyme — CC0 1.0 — https://www.phylopic.org/images/20f92e20-e65b-4efd-b40f-b3aa8fde6011
+  phylopic--peregrine-falcon — Andy Wilson — CC0 1.0 — https://www.phylopic.org/images/2a94bd08-2911-4173-a6b8-11ec42594b77
+  phylopic--buzzard — Andy Wilson — CC0 1.0 — https://www.phylopic.org/images/673ec775-5d61-46dd-8606-a21edcbbb823
+  phylopic--vulture — Ferran Sayol — CC0 1.0 — https://www.phylopic.org/images/609b0780-ac19-45a6-93e4-d50c0f7809ac
+  phylopic--eagle-owl — the von Wright brothers — Domaine public — https://www.phylopic.org/images/d7d457c1-4c08-4e7e-9af4-f537020c2775
+  phylopic--barn-owl — anonyme — Domaine public — https://www.phylopic.org/images/89ffe48f-32da-430c-bd83-2dce5d5936be
+  phylopic--tawny-owl — Matías Muñoz — CC0 1.0 — https://www.phylopic.org/images/dac289ee-c272-421d-8c5a-cf513e60e477
+  phylopic--pigeon — Amy Beauvois — CC0 1.0 — https://www.phylopic.org/images/310b4994-af54-4d7b-93ac-27bbf80f7706
+  phylopic--rooster — Steven Traver — CC0 1.0 — https://www.phylopic.org/images/2de1c95c-7e1f-429b-9c08-17f0a27d176f
+  phylopic--swan — Andy Wilson — CC0 1.0 — https://www.phylopic.org/images/0f9d6b91-1a7c-4743-a6d8-64391c25a95c
+  phylopic--goose — Andy Wilson — CC0 1.0 — https://www.phylopic.org/images/cfe1cda1-7d85-4146-bfed-0f84eb24a9cc
+  phylopic--duck — Caleb M. Gordon — CC0 1.0 — https://www.phylopic.org/images/f562234a-9b05-439c-aad5-0ea83ed4c553
+  phylopic--heron — anonyme — CC0 1.0 — https://www.phylopic.org/images/5d38ae89-8938-427d-ba49-3ae4cde0016c
+  phylopic--crane-bird — Andy Wilson — CC0 1.0 — https://www.phylopic.org/images/abfaf52a-6fa1-48b7-91ba-b65d369a2fe2
+  phylopic--seagull — Andy Wilson — CC0 1.0 — https://www.phylopic.org/images/1e45eae7-b1eb-4a08-9e1f-4f34f2fb7710
+  phylopic--albatross — Alexandre Vong — CC0 1.0 — https://www.phylopic.org/images/d1e7e88d-20fb-4d4c-8a3e-b3417c392291
+  phylopic--ostrich — Marie Attard — Domaine public — https://www.phylopic.org/images/31789d9c-30e0-4f40-8c21-6f76cd5d339b
+  phylopic--swallow — Andy Wilson — CC0 1.0 — https://www.phylopic.org/images/26c55043-54c5-4d88-9478-1f2073fe5e71
+  phylopic--sparrow — anonyme — CC0 1.0 — https://www.phylopic.org/images/a7c18cef-c5d8-4cf9-95b3-83c166ac8259
+  phylopic--hoopoe — David Martín-Gálvez — CC0 1.0 — https://www.phylopic.org/images/d387a6d0-1d08-4b09-b6e3-c03154cfa6b3
+  phylopic--giant-lizard — Steven Traver — CC0 1.0 — https://www.phylopic.org/images/ce6a78bc-3ef1-4d60-ab40-113eb84c7802
+  phylopic--iguana — Amy Beauvois — CC0 1.0 — https://www.phylopic.org/images/99e98767-3788-41a8-80ac-2394a7e51315
+  phylopic--chameleon — Alex Slavenko — CC0 1.0 — https://www.phylopic.org/images/5346cae2-1543-4aeb-9ef0-7d67005749c3
+  phylopic--venomous-snake — Michael Scroggie, from original photograph by Gary M. Stolz, USFWS (original photograph in public domain). — CC0 1.0 — https://www.phylopic.org/images/b294378c-0b6c-426e-aed4-999b90ad4ee9
+  phylopic--viper — Beth Reinke — CC0 1.0 — https://www.phylopic.org/images/a1cd1814-e0b4-409c-af18-8cb2f841569c
+  phylopic--tortoise — Matthew Speight — CC0 1.0 — https://www.phylopic.org/images/3a5f5f5c-ebf6-4904-b026-4e06af4b6b2e
+  phylopic--sea-turtle — anonyme — CC0 1.0 — https://www.phylopic.org/images/6cebfd77-1ad5-449f-8440-c6f9f18f41d8
+  phylopic--frog — Beth Reinke — CC0 1.0 — https://www.phylopic.org/images/e73c5c1c-7727-4687-bf0b-3957343edfc3
+  phylopic--toad — Beth Reinke — CC0 1.0 — https://www.phylopic.org/images/35ff35a9-fa6c-496f-a279-22908ac7e7ec
+  phylopic--fire-salamander — Beth Reinke — CC0 1.0 — https://www.phylopic.org/images/0a948f02-6e35-42d5-a835-b9360f450d39
+  phylopic--axolotl — Chuanixn Yu — CC0 1.0 — https://www.phylopic.org/images/99c89d19-488d-496a-9fb9-cf4f76da7297
+  phylopic--hammerhead-shark — Andy Wilson — CC0 1.0 — https://www.phylopic.org/images/af51e4b5-39d6-4a39-8705-97799334b7f6
+  phylopic--manta-ray — anonyme — CC0 1.0 — https://www.phylopic.org/images/0c459848-4b59-46ce-b5aa-ff0aa265c07f
+  phylopic--pike-fish — anonyme — Domaine public — https://www.phylopic.org/images/f1b65f8b-967e-4902-8ae3-03675d5daf45
+  phylopic--seahorse — Matthew Speight — CC0 1.0 — https://www.phylopic.org/images/47badac3-c4be-407c-93f7-e7218f81321a
+  phylopic--octopus — Margot Michaud — CC0 1.0 — https://www.phylopic.org/images/f400b519-3564-4183-b4bd-c3b922cc7c5e
+  phylopic--crab — Jebulon (vectorized by T. Michael Keesey) — Domaine public — https://www.phylopic.org/images/422060a1-0c7f-4428-b645-bdd26d815482
+  phylopic--lobster — anonyme — CC0 1.0 — https://www.phylopic.org/images/8d538340-49b0-4950-8dbc-ad4942363bb5
+  phylopic--stag-beetle — Andy Wilson — CC0 1.0 — https://www.phylopic.org/images/db05bb59-7f1f-4a97-b259-7705f27386ad
+  phylopic--sacred-scarab — Matthew Speight — CC0 1.0 — https://www.phylopic.org/images/7c5a60fd-13c3-4337-8d7d-6b2c3a69c6d7
+  phylopic--horned-beetle — anonyme — CC0 1.0 — https://www.phylopic.org/images/db741d09-5f75-49db-91aa-cd803f5b9dfa
+  phylopic--praying-mantis — anonyme — CC0 1.0 — https://www.phylopic.org/images/c5a14ad6-6d6f-49db-97b9-680cb36f8646
+  phylopic--honey-bee — Lubna Maherally — CC0 1.0 — https://www.phylopic.org/images/f551f54e-1e17-4b0e-985c-74d34a53cb63
+  phylopic--hornet — anonyme — CC0 1.0 — https://www.phylopic.org/images/ddfa0a49-bb7b-4bfd-8dd7-10529861553e
+  phylopic--ant — Encyclopædia Britannica — Domaine public — https://www.phylopic.org/images/efecbd35-8143-40a7-9163-ea3120caa15b
+  phylopic--locust — Brockhaus and Efron Encyclopedic Dictionary (1890—1907) — Domaine public — https://www.phylopic.org/images/99c96e5c-37d6-4215-9b26-c0ef7a81d2dd
+  phylopic--butterfly — Margot Michaud — CC0 1.0 — https://www.phylopic.org/images/4156d7fe-1eab-4821-975f-829c6f06cbb5
+  phylopic--death-s-head-moth — Andy Wilson — CC0 1.0 — https://www.phylopic.org/images/69b8305d-4c0a-40f8-a7b6-50bad0b59fcb
+  phylopic--spider — Amy Beauvois — CC0 1.0 — https://www.phylopic.org/images/2f7145fc-002c-40e8-9b35-16f95b05f0e3
+  phylopic--venomous-spider — Sean McCann — CC0 1.0 — https://www.phylopic.org/images/644d0610-5455-47d1-85f7-4d171d861314
+  phylopic--tarantula — Amy Beauvois — CC0 1.0 — https://www.phylopic.org/images/59d388a8-d80b-4052-8dbb-c7f4ae87e977
+  phylopic--scorpion — Caleb M. Gordon — CC0 1.0 — https://www.phylopic.org/images/b97a045d-3f9c-4f86-af90-2c177a1f94ee
+  phylopic--earthworm — anonyme — CC0 1.0 — https://www.phylopic.org/images/f0d839a1-5a3e-42b2-828a-c5e536f0f7b7
+  phylopic--tick — anonyme — CC0 1.0 — https://www.phylopic.org/images/27e86f16-d3d8-4e6a-9fb6-13014f5153de
+  phylopic--leech — anonyme — CC0 1.0 — https://www.phylopic.org/images/f82af611-1d90-4f77-8163-f0ea74a04813
+  phylopic--tyrant-saurian — Richard Rich — CC0 1.0 — https://www.phylopic.org/images/ccb9b896-20b5-4e0b-8979-001742a884c5
+  phylopic--horned-saurian — anonyme — CC0 1.0 — https://www.phylopic.org/images/075de9e2-1b71-49d3-8d22-9eb2a78248e4
+  phylopic--raptor — Richard Rich — CC0 1.0 — https://www.phylopic.org/images/8d1c194f-3bf7-4114-a32e-5b895167a017
+  phylopic--pteranodon — Scott Hartman — CC0 1.0 — https://www.phylopic.org/images/0433aae5-9d7b-4a19-9de3-767c38ed9412
+  phylopic--winged-saurian — Tasman Dixon — CC0 1.0 — https://www.phylopic.org/images/bb56d24a-c7a5-4ca8-90e7-7e02df3d09f2
+  phylopic--lake-monster — Arthur S. Brum — CC0 1.0 — https://www.phylopic.org/images/d3a6f6eb-1b95-4d5f-9c3b-99d8b271911a
+  phylopic--armored-saurian — Marie Aimée ALLARD — CC0 1.0 — https://www.phylopic.org/images/27b3da7c-e651-485a-97cd-b3bf8eebcd26
+  phylopic--colossal-saurian — Amy Beauvois — CC0 1.0 — https://www.phylopic.org/images/2003b4f6-7b8d-4c98-9797-1aca028dc2ac
+  phylopic--fly-agaric-mushroom — Mason McNair — CC0 1.0 — https://www.phylopic.org/images/237a0fb1-7b73-43ec-b0a5-eff95e7237df
+Pinhead Map Icons (147) — Pinhead — CC0 1.0 — https://pinhead.ink

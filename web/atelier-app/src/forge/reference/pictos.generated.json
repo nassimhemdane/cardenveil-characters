@@ -162,7 +162,7 @@
     "blender"
    ],
    "usedFor": [
-    "Télékinesie sifflée",
+    "Lame sanguine",
     "ZAAARNATH'ÛÛN"
    ],
    "credit": "blender — caro-asercion, game-icons.net (CC BY 3.0)"
@@ -288,9 +288,7 @@
     "char",
     "chariot"
    ],
-   "usedFor": [
-    "Sifflement d’arrêt"
-   ],
+   "usedFor": [],
    "credit": "chariot — cathelineau, game-icons.net (CC BY 3.0)"
   },
   {
@@ -436,8 +434,7 @@
    ],
    "usedFor": [
     "Boucle Incarnée",
-    "Esquiflore",
-    "Twisted Fate"
+    "Esquiflore"
    ],
    "credit": "arrow cursor — delapouite, game-icons.net (CC BY 3.0)"
   },
@@ -470,7 +467,6 @@
    ],
    "usedFor": [
     "Hypnotic Jam",
-    "Murderous Waltz",
     "Valse écarlate"
    ],
    "credit": "ballerina shoes — delapouite, game-icons.net (CC BY 3.0)"
@@ -598,7 +594,7 @@
     "blindfold"
    ],
    "usedFor": [
-    "Blackout",
+    "Embrasement aveuglant",
     "Erase",
     "Le voile du phantome",
     "Shadehunter",
@@ -676,8 +672,8 @@
     "Attaque dashée",
     "Charge glaciale",
     "Charge à Réacteur",
-    "Raven's Passage",
-    "Ruéclair"
+    "Ruéclair",
+    "Élan Destructeur"
    ],
    "credit": "boulder dash — delapouite, game-icons.net (CC BY 3.0)"
   },
@@ -863,6 +859,7 @@
     "signs"
    ],
    "usedFor": [
+    "Contre",
     "Deflect",
     "Garde fulminante",
     "Riposte Reflétée"
@@ -1074,9 +1071,7 @@
     "flute",
     "flûte"
    ],
-   "usedFor": [
-    "Totem du sifflement"
-   ],
+   "usedFor": [],
    "credit": "flute — delapouite, game-icons.net (CC BY 3.0)"
   },
   {
@@ -1637,7 +1632,6 @@
     "Chant entraînant",
     "Interférence Rythmique",
     "La Prise",
-    "Musicothérapie",
     "On m’appelle l’ovni"
    ],
    "credit": "musical notes — delapouite, game-icons.net (CC BY 3.0)"
@@ -2208,9 +2202,7 @@
     "hirondelle",
     "swallow"
    ],
-   "usedFor": [
-    "A Murder of Crows"
-   ],
+   "usedFor": [],
    "credit": "swallow — delapouite, game-icons.net (CC BY 3.0)"
   },
   {
@@ -2519,9 +2511,7 @@
     "sifflet",
     "whistle"
    ],
-   "usedFor": [
-    "Encouragement sifflé"
-   ],
+   "usedFor": [],
    "credit": "whistle — delapouite, game-icons.net (CC BY 3.0)"
   },
   {
@@ -2627,9 +2617,7 @@
     "griffe",
     "oiseau"
    ],
-   "usedFor": [
-    "Crimson Talons"
-   ],
+   "usedFor": [],
    "credit": "bird claw — lorc, game-icons.net (CC BY 3.0)"
   },
   {
@@ -2643,8 +2631,7 @@
     "twitter"
    ],
    "usedFor": [
-    "Hypnose des oiseaux",
-    "Raven's Grasp"
+    "Hypnose des oiseaux"
    ],
    "credit": "bird twitter — lorc, game-icons.net (CC BY 3.0)"
   },
@@ -3078,7 +3065,7 @@
     "wing"
    ],
    "usedFor": [
-    "Featherstep"
+    "Survol"
    ],
    "credit": "feathered wing — lorc, game-icons.net (CC BY 3.0)"
   },
@@ -3231,8 +3218,7 @@
     "trèfle"
    ],
    "usedFor": [
-    "Hellstrength",
-    "Suggestion"
+    "Hellstrength"
    ],
    "credit": "fluffy trefoil — lorc, game-icons.net (CC BY 3.0)"
   },
@@ -3522,10 +3508,10 @@
    "usedFor": [
     "Fool's grace",
     "Guérison d’Urgence",
+    "Immortalité",
     "Nainbulance",
     "Purification",
-    "Régénération vitale",
-    "Soin rapide"
+    "Régénération vitale"
    ],
    "credit": "life in the balance — lorc, game-icons.net (CC BY 3.0)"
   },
@@ -4235,9 +4221,7 @@
     "masque",
     "skull"
    ],
-   "usedFor": [
-    "Death Omen"
-   ],
+   "usedFor": [],
    "credit": "skull mask — lorc, game-icons.net (CC BY 3.0)"
   },
   {
@@ -4597,7 +4581,7 @@
     "L'Echo Spectral",
     "Onde de Grâce",
     "Onde de choc",
-    "Onde psychique"
+    "One de Choc"
    ],
    "credit": "wave crest — lorc, game-icons.net (CC BY 3.0)"
   },
@@ -4750,6 +4734,7 @@
     "falling"
    ],
    "usedFor": [
+    "Ascension",
     "Comédie macabre",
     "Poids du Néant"
    ],
@@ -4859,6 +4844,20 @@
     "gazlight"
    ],
    "credit": "thought bubble — seregacthtuf, game-icons.net (CC BY 3.0)"
+  },
+  {
+   "id": "skoll--blood",
+   "file": "/pictos/gi/skoll--blood.svg",
+   "label": "blood",
+   "author": "skoll",
+   "keywords": [
+    "blood",
+    "sang"
+   ],
+   "usedFor": [
+    "Bloodflame"
+   ],
+   "credit": "blood — skoll, game-icons.net (CC BY 3.0)"
   },
   {
    "id": "skoll--breaking-chain",

@@ -77,7 +77,8 @@ def vocabulary():
     )
     index = defaultdict(set)
     for c in concepts["concepts"]:
-        if c.get("kind") == "group":
+        # Les concepts de la V0.4.1 servent à l'annotation : ici, ils déplaceraient des icônes déjà publiées.
+        if c.get("kind") == "group" or c.get("added_in") == "0.4.1":
             continue
         for word in tokens([*c["label"].values(), *c.get("aliases", [])]):
             index[word].add(c["id"])

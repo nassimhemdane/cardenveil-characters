@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
+  "version": "0.4.1",
   "facets": [
     {
       "id": "origin",
@@ -176,7 +176,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Le pouvoir vient d'une technique de combat apprise : arme, école, enchaînement.",
+      "distinguish_fr": [
+        {
+          "concept": "origin.physical.athletic",
+          "prefer_when": "force ou souplesse sans technique d'arme"
+        }
+      ]
     },
     {
       "id": "origin.physical.athletic",
@@ -191,7 +198,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Le pouvoir vient du corps : force brute, endurance, saut, course."
     },
     {
       "id": "origin.physical.biological",
@@ -209,7 +217,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Le pouvoir vient d'une particularité du vivant : organe, mutation, sécrétion.",
+      "distinguish_fr": [
+        {
+          "concept": "origin.supernatural.primal",
+          "prefer_when": "lien magique avec la nature"
+        }
+      ]
     },
     {
       "id": "origin.physical.chemical",
@@ -227,7 +242,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Le pouvoir vient d'une préparation : potion, alchimie, drogue, mélange."
     },
     {
       "id": "origin.supernatural",
@@ -259,7 +275,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Magie savante ou sorcellerie, sans source divine, naturelle ni démoniaque précisée."
     },
     {
       "id": "origin.supernatural.divine",
@@ -278,7 +295,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Pouvoir accordé par un dieu, un ange ou une foi."
     },
     {
       "id": "origin.supernatural.primal",
@@ -296,7 +314,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Magie de la nature, des bêtes, des plantes ou des éléments bruts.",
+      "distinguish_fr": [
+        {
+          "concept": "origin.supernatural.divine",
+          "prefer_when": "un dieu nommé"
+        }
+      ]
     },
     {
       "id": "origin.supernatural.occult",
@@ -314,7 +339,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Magie interdite : démons, morts, sang, secrets.",
+      "distinguish_fr": [
+        {
+          "concept": "origin.supernatural.arcane",
+          "prefer_when": "magie neutre"
+        }
+      ]
     },
     {
       "id": "origin.supernatural.spiritual",
@@ -332,7 +364,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Pouvoir tiré des esprits, du souffle intérieur ou de la méditation."
     },
     {
       "id": "origin.supernatural.psionic",
@@ -351,7 +384,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Pouvoir de la pensée seule : télépathie, contrôle mental, télékinésie.",
+      "distinguish_fr": [
+        {
+          "concept": "origin.social.emotional",
+          "prefer_when": "effet obtenu en jouant sur les sentiments"
+        }
+      ]
     },
     {
       "id": "origin.supernatural.cosmic",
@@ -383,7 +423,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Le pouvoir demande une cérémonie, un cercle ou des gestes codifiés, ou s'appelle « rituel »."
     },
     {
       "id": "origin.technological",
@@ -411,7 +452,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "optional_nonfantasy"
+      "scope": "core_or_compatible",
+      "definition_fr": "Mécanisme, engrenages, automate ou machine médiévale."
     },
     {
       "id": "origin.technological.electronic",
@@ -553,7 +595,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "L'effet passe par ce qui est dit : ordre, insulte, négociation.",
+      "distinguish_fr": [
+        {
+          "concept": "delivery.channel.voice",
+          "prefer_when": "l'effet passe par le son de la voix"
+        }
+      ]
     },
     {
       "id": "origin.social.artistic",
@@ -568,7 +617,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Le pouvoir vient d'une pratique artistique : musique, danse, peinture, théâtre."
     },
     {
       "id": "origin.social.tactical",
@@ -583,7 +633,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Le pouvoir vient d'un plan, d'une analyse ou d'une coordination."
     },
     {
       "id": "origin.social.emotional",
@@ -598,7 +649,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Le pouvoir joue sur les sentiments : pitié, colère, désir, honte.",
+      "distinguish_fr": [
+        {
+          "concept": "domain.metaphysics.mind",
+          "prefer_when": "contrôle direct de l'esprit"
+        }
+      ]
     },
     {
       "id": "domain.physics",
@@ -629,7 +687,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Énergie du mouvement accumulée, transmise ou rendue.",
+      "distinguish_fr": [
+        {
+          "concept": "form.motion.push",
+          "prefer_when": "simple recul"
+        }
+      ]
     },
     {
       "id": "domain.physics.telekinesis",
@@ -648,7 +713,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Déplacer objets ou créatures à distance par la volonté.",
+      "distinguish_fr": [
+        {
+          "concept": "form.manifestation.animated_object",
+          "prefer_when": "l'objet agit seul"
+        }
+      ]
     },
     {
       "id": "domain.physics.gravity",
@@ -671,7 +743,14 @@
       "related": [
         "environment.celestial.black_hole"
       ],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Alourdir, alléger, faire tomber ou attirer par la gravité.",
+      "distinguish_fr": [
+        {
+          "concept": "domain.physics.magnetism",
+          "prefer_when": "attraction par aimantation"
+        }
+      ]
     },
     {
       "id": "domain.physics.magnetism",
@@ -689,7 +768,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Attirer ou repousser par aimantation ou polarité."
     },
     {
       "id": "domain.physics.thermodynamics",
@@ -734,7 +814,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "domain.physics.space",
@@ -751,7 +831,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Plier, découper ou réorganiser l'espace lui-même.",
+      "distinguish_fr": [
+        {
+          "concept": "domain.physics.teleportation",
+          "prefer_when": "passer d'un lieu à un autre"
+        }
+      ]
     },
     {
       "id": "domain.physics.time",
@@ -771,7 +858,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Accélérer, ralentir, figer ou remonter le temps.",
+      "distinguish_fr": [
+        {
+          "concept": "form.state.slowed",
+          "prefer_when": "ralentissement sans magie du temps"
+        }
+      ]
     },
     {
       "id": "domain.physics.causality",
@@ -801,7 +895,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "domain.physics.probability",
@@ -820,7 +914,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Le résultat dépend d'un tirage : dé, pile ou face, effet aléatoire.",
+      "distinguish_fr": [
+        {
+          "concept": "domain.metaphysics.fate",
+          "prefer_when": "destin écrit, prédiction"
+        }
+      ]
     },
     {
       "id": "domain.physics.inertia",
@@ -837,7 +938,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Résister au mouvement ou conserver son élan."
     },
     {
       "id": "domain.physics.mass",
@@ -852,7 +954,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Changer le poids d'un corps.",
+      "distinguish_fr": [
+        {
+          "concept": "form.manifestation.resize",
+          "prefer_when": "changement de taille"
+        }
+      ]
     },
     {
       "id": "domain.physics.entropy",
@@ -913,7 +1022,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Force vitale prise, donnée, liée ou prolongée ; immortalité.",
+      "distinguish_fr": [
+        {
+          "concept": "domain.metaphysics.healing",
+          "prefer_when": "on rend des points de vie"
+        }
+      ]
     },
     {
       "id": "domain.metaphysics.death",
@@ -932,7 +1048,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Mort, nécromancie, mise à mort ou au-delà."
     },
     {
       "id": "domain.metaphysics.soul",
@@ -950,7 +1067,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "L'âme est vue, prise, liée ou blessée.",
+      "distinguish_fr": [
+        {
+          "concept": "entity.fantasy.spirit",
+          "prefer_when": "un esprit agit comme personnage"
+        }
+      ]
     },
     {
       "id": "domain.metaphysics.mind",
@@ -970,7 +1094,14 @@
       "kind": "concept",
       "scope_fr": "Psychisme, pas la caractéristique Esprit de Cardenveil.",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Pensée lue, contrôlée ou attaquée.",
+      "distinguish_fr": [
+        {
+          "concept": "form.state.charmed",
+          "prefer_when": "la cible est sous le charme"
+        }
+      ]
     },
     {
       "id": "domain.metaphysics.memory",
@@ -988,7 +1119,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Souvenirs effacés, lus ou modifiés."
     },
     {
       "id": "domain.metaphysics.dream",
@@ -1026,7 +1158,18 @@
       "related": [
         "form.manifestation.hologram"
       ],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Ce qui est vu est faux : mirage, hallucination, décor trompeur.",
+      "distinguish_fr": [
+        {
+          "concept": "form.manifestation.decoy",
+          "prefer_when": "une fausse cible précise"
+        },
+        {
+          "concept": "form.manifestation.duplicate",
+          "prefer_when": "une copie de quelqu'un"
+        }
+      ]
     },
     {
       "id": "domain.metaphysics.reality",
@@ -1044,7 +1187,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "La réalité elle-même est réécrite.",
+      "distinguish_fr": [
+        {
+          "concept": "domain.metaphysics.illusion",
+          "prefer_when": "seule l'apparence change"
+        }
+      ]
     },
     {
       "id": "domain.metaphysics.dimension",
@@ -1063,7 +1213,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Passage vers un autre plan ou une dimension de poche."
     },
     {
       "id": "domain.metaphysics.void",
@@ -1082,7 +1233,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Néant, vide, abîme.",
+      "distinguish_fr": [
+        {
+          "concept": "medium.energy.darkness",
+          "prefer_when": "simple ombre"
+        }
+      ]
     },
     {
       "id": "domain.metaphysics.fate",
@@ -1099,7 +1257,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Destin, prédiction, issue imposée.",
+      "distinguish_fr": [
+        {
+          "concept": "domain.physics.probability",
+          "prefer_when": "hasard"
+        }
+      ]
     },
     {
       "id": "domain.metaphysics.chaos",
@@ -1114,7 +1279,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Désordre imprévisible assumé."
     },
     {
       "id": "domain.metaphysics.order",
@@ -1163,7 +1329,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Malédiction posée sur une cible, qui dure ou se déclenche plus tard.",
+      "distinguish_fr": [
+        {
+          "concept": "marker.rule.debuff",
+          "prefer_when": "malus ordinaire"
+        }
+      ]
     },
     {
       "id": "domain.metaphysics.blessing",
@@ -1181,7 +1354,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Faveur protectrice ou bénéfique accordée à quelqu'un."
     },
     {
       "id": "domain.metaphysics.corruption",
@@ -1196,7 +1370,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Quelque chose est souillé, perverti ou dégradé."
     },
     {
       "id": "domain.information",
@@ -1362,7 +1537,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "optional_nonfantasy"
+      "scope": "core_or_compatible",
+      "definition_fr": "Observer, repérer ou espionner à distance."
     },
     {
       "id": "domain.information.identity",
@@ -1377,7 +1553,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "optional_nonfantasy"
+      "scope": "core_or_compatible",
+      "definition_fr": "Changer, voler ou révéler une identité.",
+      "distinguish_fr": [
+        {
+          "concept": "form.manifestation.camouflage",
+          "prefer_when": "se cacher"
+        }
+      ]
     },
     {
       "id": "domain.culture",
@@ -1411,7 +1594,14 @@
       "related": [
         "medium.energy.sound"
       ],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Musique, chant ou rythme.",
+      "distinguish_fr": [
+        {
+          "concept": "medium.energy.sound",
+          "prefer_when": "bruit ou onde sonore sans musique"
+        }
+      ]
     },
     {
       "id": "domain.culture.dance",
@@ -1428,7 +1618,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "La danse comme art ou thème.",
+      "distinguish_fr": [
+        {
+          "concept": "form.motion.dance",
+          "prefer_when": "le personnage danse pendant l'effet"
+        }
+      ]
     },
     {
       "id": "domain.culture.theatre",
@@ -1447,7 +1644,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Jeu, mise en scène, rôle, masque.",
+      "distinguish_fr": [
+        {
+          "concept": "domain.culture.circus",
+          "prefer_when": "numéro de cirque"
+        }
+      ]
     },
     {
       "id": "domain.culture.visual_art",
@@ -1467,7 +1671,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Peinture, dessin, sculpture."
     },
     {
       "id": "domain.culture.language",
@@ -1540,7 +1745,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Échange, vente, marchandage."
     },
     {
       "id": "domain.culture.leadership",
@@ -1557,7 +1763,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Commander ou galvaniser un groupe."
     },
     {
       "id": "medium.matter",
@@ -1785,7 +1992,18 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Papier, feuille, page.",
+      "distinguish_fr": [
+        {
+          "concept": "object.tool.origami",
+          "prefer_when": "papier plié"
+        },
+        {
+          "concept": "object.tool.scroll",
+          "prefer_when": "parchemin roulé"
+        }
+      ]
     },
     {
       "id": "medium.matter.fabric",
@@ -1818,7 +2036,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Encre ou peinture liquide."
     },
     {
       "id": "medium.matter.wax",
@@ -1851,7 +2070,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "medium.matter.ice",
@@ -1873,7 +2092,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Glace, givre ou gel visibles.",
+      "distinguish_fr": [
+        {
+          "concept": "medium.energy.cold",
+          "prefer_when": "froid sans glace visible"
+        }
+      ]
     },
     {
       "id": "medium.matter.water",
@@ -1979,7 +2205,18 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Fumée opaque, y compris écran de fumée.",
+      "distinguish_fr": [
+        {
+          "concept": "medium.matter.mist",
+          "prefer_when": "brouillard naturel"
+        },
+        {
+          "concept": "medium.matter.gas",
+          "prefer_when": "gaz nocif"
+        }
+      ]
     },
     {
       "id": "medium.matter.steam",
@@ -2042,7 +2279,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "medium.matter.antimatter",
@@ -2057,7 +2294,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "medium.matter.dark_matter",
@@ -2072,7 +2309,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "medium.organic",
@@ -2105,7 +2342,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Sang versé, bu, manipulé ou payé."
     },
     {
       "id": "medium.organic.bone",
@@ -2180,7 +2418,18 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Substance toxique préparée ou répandue.",
+      "distinguish_fr": [
+        {
+          "concept": "medium.organic.venom",
+          "prefer_when": "produite par un animal"
+        },
+        {
+          "concept": "form.state.poisoned",
+          "prefer_when": "on montre la victime"
+        }
+      ]
     },
     {
       "id": "medium.organic.disease",
@@ -2302,7 +2551,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Flammes ou braises.",
+      "distinguish_fr": [
+        {
+          "concept": "medium.energy.heat",
+          "prefer_when": "chaleur sans flamme"
+        }
+      ]
     },
     {
       "id": "medium.energy.heat",
@@ -2361,7 +2617,14 @@
       "kind": "concept",
       "scope_fr": "Foudre et électricité comme énergie; ne présume pas un effet de paralysie.",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Foudre, étincelles, décharge.",
+      "distinguish_fr": [
+        {
+          "concept": "environment.natural.storm",
+          "prefer_when": "l'orage entier est montré"
+        }
+      ]
     },
     {
       "id": "medium.energy.light",
@@ -2381,7 +2644,8 @@
       "kind": "concept",
       "scope_fr": "Lumière visible; radiant est un alias de recherche ambigu, pas une équivalence avec les dégâts radiants.",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Lumière, éclat radiant."
     },
     {
       "id": "medium.energy.darkness",
@@ -2403,7 +2667,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Ombre, ténèbres, noirceur."
     },
     {
       "id": "medium.energy.sound",
@@ -2424,7 +2689,14 @@
       "related": [
         "domain.culture.music"
       ],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Bruit ou onde sonore.",
+      "distinguish_fr": [
+        {
+          "concept": "domain.culture.music",
+          "prefer_when": "mélodie ou chant"
+        }
+      ]
     },
     {
       "id": "medium.energy.vibration",
@@ -2461,7 +2733,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "medium.energy.laser",
@@ -2476,7 +2748,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "medium.energy.force",
@@ -2495,7 +2767,8 @@
       "kind": "concept",
       "scope_fr": "Énergie ou force fictive; ne pas confondre avec la caractéristique Force.",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Poussée invisible sans élément précis."
     },
     {
       "id": "medium.energy.arcane_energy",
@@ -2513,7 +2786,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Énergie magique brute, sans élément précis.",
+      "distinguish_fr": [
+        {
+          "concept": "origin.supernatural.arcane",
+          "prefer_when": "dire d'où vient le pouvoir plutôt que ce qu'on voit"
+        }
+      ]
     },
     {
       "id": "medium.energy.spiritual_energy",
@@ -2545,7 +2825,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Énergie mentale visible, dégâts psychiques."
     },
     {
       "id": "medium.energy.negative_energy",
@@ -2563,7 +2844,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Énergie nécrotique ou drainante.",
+      "distinguish_fr": [
+        {
+          "concept": "medium.energy.darkness",
+          "prefer_when": "simple absence de lumière"
+        }
+      ]
     },
     {
       "id": "medium.energy.dark_energy",
@@ -2578,7 +2866,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "medium.energy.zero_point_energy",
@@ -2593,7 +2881,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "medium.engineered",
@@ -2657,7 +2945,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "optional_nonfantasy"
+      "scope": "core_or_compatible"
     },
     {
       "id": "medium.engineered.fuel",
@@ -2705,7 +2993,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "optional_nonfantasy"
+      "scope": "core_or_compatible"
     },
     {
       "id": "form.emission",
@@ -2738,7 +3026,14 @@
       "kind": "concept",
       "scope_fr": "Faisceau perceptible; le mot rayon d’une zone ne suffit pas.",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Rayon continu qui relie la source à la cible.",
+      "distinguish_fr": [
+        {
+          "concept": "form.emission.bolt",
+          "prefer_when": "trait bref"
+        }
+      ]
     },
     {
       "id": "form.emission.projectile",
@@ -2756,7 +3051,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Objet ou masse tirés vers une cible, sans forme plus précise.",
+      "distinguish_fr": [
+        {
+          "concept": "form.motion.throw",
+          "prefer_when": "on voit quelqu'un lancer"
+        }
+      ]
     },
     {
       "id": "form.emission.orb",
@@ -2775,7 +3077,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Boule ou sphère d'énergie.",
+      "distinguish_fr": [
+        {
+          "concept": "form.emission.projectile",
+          "prefer_when": "objet non sphérique"
+        }
+      ]
     },
     {
       "id": "form.emission.bolt",
@@ -2794,7 +3103,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Trait ou éclair bref qui frappe un point.",
+      "distinguish_fr": [
+        {
+          "concept": "form.emission.beam",
+          "prefer_when": "rayon continu"
+        }
+      ]
     },
     {
       "id": "form.emission.stream",
@@ -2812,7 +3128,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Jet continu de matière : eau, flammes, gaz.",
+      "distinguish_fr": [
+        {
+          "concept": "form.emission.spray",
+          "prefer_when": "gouttelettes dispersées"
+        }
+      ]
     },
     {
       "id": "form.emission.wave",
@@ -2831,7 +3154,18 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Onde de choc ou vague qui avance ou s'étend.",
+      "distinguish_fr": [
+        {
+          "concept": "form.emission.cone",
+          "prefer_when": "le texte dit « cône »"
+        },
+        {
+          "concept": "form.emission.explosion",
+          "prefer_when": "déflagration"
+        }
+      ]
     },
     {
       "id": "form.emission.cone",
@@ -2848,7 +3182,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Tout effet en cône devant le personnage : souffle, cri, coup balayé. Le texte dit presque toujours « cône ».",
+      "distinguish_fr": [
+        {
+          "concept": "form.emission.wave",
+          "prefer_when": "onde circulaire ou qui avance"
+        }
+      ]
     },
     {
       "id": "form.emission.spray",
@@ -2884,7 +3225,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "L'effet rebondit d'une cible à la suivante.",
+      "distinguish_fr": [
+        {
+          "concept": "object.tool.chain",
+          "prefer_when": "chaîne en métal"
+        }
+      ]
     },
     {
       "id": "form.emission.volley",
@@ -2902,7 +3250,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Plusieurs tirs ou objets partent ensemble.",
+      "distinguish_fr": [
+        {
+          "concept": "form.motion.flurry",
+          "prefer_when": "plusieurs coups portés au contact"
+        }
+      ]
     },
     {
       "id": "form.emission.rain",
@@ -2920,7 +3275,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Les projectiles tombent d'en haut sur une zone."
     },
     {
       "id": "form.emission.explosion",
@@ -2940,7 +3296,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Déflagration avec dégâts dans un rayon.",
+      "distinguish_fr": [
+        {
+          "concept": "form.emission.burst",
+          "prefer_when": "éclat sans déflagration"
+        }
+      ]
     },
     {
       "id": "form.emission.burst",
@@ -2958,7 +3321,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Jaillissement bref autour du personnage : lumière, énergie, pointes.",
+      "distinguish_fr": [
+        {
+          "concept": "form.emission.explosion",
+          "prefer_when": "déflagration"
+        }
+      ]
     },
     {
       "id": "form.emission.pulse",
@@ -2976,7 +3346,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Impulsion unique ou répétée, comme un battement."
     },
     {
       "id": "form.field",
@@ -3004,7 +3375,18 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Halo permanent qui entoure un être et le suit.",
+      "distinguish_fr": [
+        {
+          "concept": "form.field.dome",
+          "prefer_when": "volume fermé"
+        },
+        {
+          "concept": "marker.target.area",
+          "prefer_when": "simple zone d'effet"
+        }
+      ]
     },
     {
       "id": "form.field.vortex",
@@ -3022,7 +3404,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Tourbillon qui tourne ou aspire.",
+      "distinguish_fr": [
+        {
+          "concept": "form.motion.spin",
+          "prefer_when": "c'est le personnage qui tourne"
+        }
+      ]
     },
     {
       "id": "form.field.cloud",
@@ -3040,7 +3429,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Nuage qui reste dans une zone."
     },
     {
       "id": "form.field.ring",
@@ -3058,7 +3448,18 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Cercle tracé ou anneau d'énergie.",
+      "distinguish_fr": [
+        {
+          "concept": "form.field.aura",
+          "prefer_when": "halo attaché à un être"
+        },
+        {
+          "concept": "marker.target.area",
+          "prefer_when": "« rayon » qui ne dit que la portée"
+        }
+      ]
     },
     {
       "id": "form.field.dome",
@@ -3075,7 +3476,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Bulle ou sphère qui enferme ou abrite.",
+      "distinguish_fr": [
+        {
+          "concept": "form.field.barrier",
+          "prefer_when": "écran ou bouclier d'énergie"
+        }
+      ]
     },
     {
       "id": "form.field.wall",
@@ -3093,7 +3501,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Mur qui bloque le passage."
     },
     {
       "id": "form.field.barrier",
@@ -3112,7 +3521,14 @@
       "kind": "concept",
       "scope_fr": "Barrière visible, sans supposer la protection effective.",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Protection d'énergie qui absorbe ou bloque les coups.",
+      "distinguish_fr": [
+        {
+          "concept": "object.armor.shield",
+          "prefer_when": "bouclier tenu en main"
+        }
+      ]
     },
     {
       "id": "form.field.portal",
@@ -3130,7 +3546,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Ouverture par laquelle on passe.",
+      "distinguish_fr": [
+        {
+          "concept": "domain.physics.teleportation",
+          "prefer_when": "aucun passage visible"
+        }
+      ]
     },
     {
       "id": "form.field.rune",
@@ -3150,7 +3573,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Signe magique inscrit au sol, sur un objet ou un corps.",
+      "distinguish_fr": [
+        {
+          "concept": "form.manifestation.symbol",
+          "prefer_when": "emblème sans magie écrite"
+        }
+      ]
     },
     {
       "id": "form.field.tether",
@@ -3169,7 +3599,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Lien visible entre deux êtres ou objets.",
+      "distinguish_fr": [
+        {
+          "concept": "form.emission.chain",
+          "prefer_when": "effet qui saute de cible en cible"
+        }
+      ]
     },
     {
       "id": "form.field.web",
@@ -3187,7 +3624,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Toile ou filet."
     },
     {
       "id": "form.field.trail",
@@ -3205,7 +3643,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Trace laissée derrière un trajet, ou couloir en ligne droite."
     },
     {
       "id": "form.field.pillar",
@@ -3223,7 +3662,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Colonne verticale : geyser, pilier de lumière."
     },
     {
       "id": "form.field.trap_form",
@@ -3238,7 +3678,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Piège posé, qui attend une victime."
     },
     {
       "id": "form.motion",
@@ -3269,7 +3710,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Coup de taille qui trace un arc.",
+      "distinguish_fr": [
+        {
+          "concept": "form.motion.flurry",
+          "prefer_when": "plusieurs coups d'affilée"
+        }
+      ]
     },
     {
       "id": "form.motion.thrust",
@@ -3286,7 +3734,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Coup d'estoc, pointe en avant."
     },
     {
       "id": "form.motion.impact",
@@ -3304,7 +3753,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Choc d'un coup ou d'un corps contre une cible.",
+      "distinguish_fr": [
+        {
+          "concept": "form.motion.stomp",
+          "prefer_when": "le choc frappe le sol"
+        }
+      ]
     },
     {
       "id": "form.motion.spin",
@@ -3322,7 +3778,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Le personnage ou son arme tourne sur lui-même.",
+      "distinguish_fr": [
+        {
+          "concept": "form.field.vortex",
+          "prefer_when": "tourbillon d'air ou d'énergie"
+        }
+      ]
     },
     {
       "id": "form.motion.leap",
@@ -3340,7 +3803,18 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Saut ou bond, vers une cible ou en retrait.",
+      "distinguish_fr": [
+        {
+          "concept": "form.motion.dash",
+          "prefer_when": "course au sol"
+        },
+        {
+          "concept": "form.motion.flip",
+          "prefer_when": "figure acrobatique"
+        }
+      ]
     },
     {
       "id": "form.motion.stomp",
@@ -3357,7 +3831,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Frapper ou écraser le sol, du pied, du corps ou d'une arme.",
+      "distinguish_fr": [
+        {
+          "concept": "form.motion.plant",
+          "prefer_when": "l'arme reste plantée"
+        }
+      ]
     },
     {
       "id": "form.motion.grab",
@@ -3374,7 +3855,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Saisir, agripper ou retenir quelqu'un.",
+      "distinguish_fr": [
+        {
+          "concept": "form.motion.pull",
+          "prefer_when": "faire venir à soi"
+        }
+      ]
     },
     {
       "id": "form.motion.gesture",
@@ -3391,7 +3879,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Geste des mains bien visible, sans arme."
     },
     {
       "id": "form.motion.dance",
@@ -3406,7 +3895,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Pas de danse exécutés pendant l'effet.",
+      "distinguish_fr": [
+        {
+          "concept": "domain.culture.dance",
+          "prefer_when": "la danse comme thème"
+        }
+      ]
     },
     {
       "id": "form.manifestation",
@@ -3452,7 +3948,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Un être ou un objet surgit soudain.",
+      "distinguish_fr": [
+        {
+          "concept": "entity.fantasy.summon",
+          "prefer_when": "la créature invoquée reste et agit"
+        }
+      ]
     },
     {
       "id": "form.manifestation.swarm",
@@ -3470,7 +3973,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Nuée de petites créatures ou d'objets."
     },
     {
       "id": "form.manifestation.growth",
@@ -3488,7 +3992,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Quelque chose pousse : plante, os, cristal.",
+      "distinguish_fr": [
+        {
+          "concept": "form.manifestation.resize",
+          "prefer_when": "un être change de taille"
+        }
+      ]
     },
     {
       "id": "form.manifestation.metamorphosis",
@@ -3503,7 +4014,18 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Un être ou un objet se change en autre chose.",
+      "distinguish_fr": [
+        {
+          "concept": "form.manifestation.resize",
+          "prefer_when": "seule la taille change"
+        },
+        {
+          "concept": "form.manifestation.camouflage",
+          "prefer_when": "déguisement"
+        }
+      ]
     },
     {
       "id": "form.manifestation.hologram",
@@ -3523,7 +4045,7 @@
       "related": [
         "domain.metaphysics.illusion"
       ],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "form.manifestation.projection",
@@ -3556,7 +4078,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Fissure, brisure ou os cassé."
     },
     {
       "id": "form.manifestation.disintegration",
@@ -3589,7 +4112,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Emblème ou marque dessinée.",
+      "distinguish_fr": [
+        {
+          "concept": "form.field.rune",
+          "prefer_when": "signe magique"
+        }
+      ]
     },
     {
       "id": "entity.person",
@@ -3637,7 +4167,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Un combattant est montré comme sujet.",
+      "distinguish_fr": [
+        {
+          "concept": "origin.physical.martial",
+          "prefer_when": "technique de combat"
+        }
+      ]
     },
     {
       "id": "entity.person.mage",
@@ -3700,7 +4237,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "entity.person.engineer",
@@ -3715,7 +4252,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "entity.person.pilot",
@@ -3730,7 +4267,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "entity.person.musician",
@@ -3766,7 +4303,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Plusieurs personnes ou alliés ensemble.",
+      "distinguish_fr": [
+        {
+          "concept": "marker.target.ally",
+          "prefer_when": "l'effet vise un allié"
+        }
+      ]
     },
     {
       "id": "entity.fauna",
@@ -4346,7 +4890,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Être fait d'un élément."
     },
     {
       "id": "entity.fantasy.spirit",
@@ -4366,7 +4911,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Fantôme ou esprit qui agit."
     },
     {
       "id": "entity.fantasy.skeleton",
@@ -4399,7 +4945,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Mort-vivant fait de chair, cadavre relevé.",
+      "distinguish_fr": [
+        {
+          "concept": "entity.fantasy.skeleton",
+          "prefer_when": "os seuls"
+        }
+      ]
     },
     {
       "id": "entity.fantasy.vampire",
@@ -4476,7 +5029,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Être qui change de forme par nature.",
+      "distinguish_fr": [
+        {
+          "concept": "form.manifestation.metamorphosis",
+          "prefer_when": "on montre la transformation"
+        }
+      ]
     },
     {
       "id": "entity.fantasy.deity",
@@ -4526,7 +5086,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Compagnon animal ou magique permanent.",
+      "distinguish_fr": [
+        {
+          "concept": "entity.fantasy.summon",
+          "prefer_when": "appelé pour un temps"
+        }
+      ]
     },
     {
       "id": "entity.synthetic",
@@ -4558,7 +5125,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "entity.synthetic.drone",
@@ -4573,7 +5140,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "entity.synthetic.mech",
@@ -4590,7 +5157,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "entity.synthetic.cyborg",
@@ -4605,7 +5172,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "entity.synthetic.nanobot",
@@ -4623,7 +5190,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "entity.synthetic.ai_agent",
@@ -4638,7 +5205,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "entity.extraterrestrial.alien",
@@ -4672,7 +5239,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "entity.synthetic.swarm_intelligence",
@@ -4687,7 +5254,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "anatomy.parts",
@@ -4751,7 +5318,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Crâne nu, en os.",
+      "distinguish_fr": [
+        {
+          "concept": "anatomy.parts.head",
+          "prefer_when": "tête vivante"
+        }
+      ]
     },
     {
       "id": "anatomy.parts.brain",
@@ -4786,7 +5360,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Œil visible.",
+      "distinguish_fr": [
+        {
+          "concept": "delivery.channel.gaze",
+          "prefer_when": "l'effet passe par le regard"
+        }
+      ]
     },
     {
       "id": "anatomy.parts.mouth",
@@ -4803,7 +5384,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Bouche ou gueule.",
+      "distinguish_fr": [
+        {
+          "concept": "anatomy.parts.teeth",
+          "prefer_when": "crocs"
+        }
+      ]
     },
     {
       "id": "anatomy.parts.teeth",
@@ -4887,7 +5475,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Main ouverte, paume ou doigts.",
+      "distinguish_fr": [
+        {
+          "concept": "anatomy.parts.fist",
+          "prefer_when": "poing fermé"
+        }
+      ]
     },
     {
       "id": "anatomy.parts.fist",
@@ -5410,7 +6005,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "object.weapon.pistol",
@@ -5425,7 +6020,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "object.weapon.rifle",
@@ -5440,7 +6035,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "object.weapon.shotgun",
@@ -5455,7 +6050,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "object.weapon.sniper_rifle",
@@ -5470,7 +6065,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "object.weapon.cannon",
@@ -5500,7 +6095,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "object.weapon.missile",
@@ -5518,7 +6113,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "object.weapon.energy_weapon",
@@ -5537,7 +6132,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "object.weapon.railgun",
@@ -5552,7 +6147,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "object.weapon.orbital_weapon",
@@ -5567,7 +6162,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "object.weapon.energy_blade",
@@ -5597,7 +6192,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "object.weapon.chainsaw",
@@ -5612,7 +6207,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "object.weapon.siege",
@@ -5631,7 +6226,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Catapulte, baliste, trébuchet."
     },
     {
       "id": "object.armor",
@@ -5662,7 +6258,14 @@
       "kind": "concept",
       "scope_fr": "Objet bouclier, sans présumer une protection active.",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Bouclier tenu en main.",
+      "distinguish_fr": [
+        {
+          "concept": "form.field.barrier",
+          "prefer_when": "protection d'énergie"
+        }
+      ]
     },
     {
       "id": "object.armor.armor",
@@ -5680,7 +6283,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Armure portée, ou capacité sur l'armure."
     },
     {
       "id": "object.armor.helmet",
@@ -5772,7 +6376,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "object.armor.exoskeleton",
@@ -5787,7 +6391,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "object.tool",
@@ -5900,7 +6504,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Une carte à jouer fait partie de l'image ou du pouvoir."
     },
     {
       "id": "object.tool.dice",
@@ -5917,7 +6522,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Un dé fait partie de l'image ou du pouvoir.",
+      "distinguish_fr": [
+        {
+          "concept": "domain.physics.probability",
+          "prefer_when": "hasard sans dé montré"
+        }
+      ]
     },
     {
       "id": "object.tool.chain",
@@ -5969,7 +6581,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Fil, y compris de couture ou magique.",
+      "distinguish_fr": [
+        {
+          "concept": "form.field.tether",
+          "prefer_when": "lien entre deux êtres"
+        }
+      ]
     },
     {
       "id": "object.tool.needle",
@@ -6279,7 +6898,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Statuette ou poteau sculpté montré dans l'image ; jamais parce que l'élément est le Totem du personnage."
     },
     {
       "id": "object.tool.amulet",
@@ -6363,7 +6983,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Potion à boire ou à lancer.",
+      "distinguish_fr": [
+        {
+          "concept": "object.consumable.flask",
+          "prefer_when": "récipient seul"
+        }
+      ]
     },
     {
       "id": "object.consumable.flask",
@@ -6381,7 +7008,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Fiole ou bouteille comme objet.",
+      "distinguish_fr": [
+        {
+          "concept": "object.consumable.potion",
+          "prefer_when": "c'est l'effet du breuvage qui compte"
+        }
+      ]
     },
     {
       "id": "object.consumable.capsule",
@@ -6396,7 +7030,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "object.consumable.syringe",
@@ -6411,7 +7045,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "object.consumable.pill",
@@ -6428,7 +7062,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "object.consumable.food",
@@ -6699,7 +7333,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "optional_nonfantasy"
+      "scope": "core_or_compatible"
     },
     {
       "id": "object.technology.satellite",
@@ -6808,7 +7442,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "optional_nonfantasy"
+      "scope": "core_or_compatible"
     },
     {
       "id": "object.technology.module",
@@ -7111,7 +7745,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Orage ou tempête entière.",
+      "distinguish_fr": [
+        {
+          "concept": "medium.energy.electricity",
+          "prefer_when": "simple éclair"
+        }
+      ]
     },
     {
       "id": "environment.natural.earthquake",
@@ -7129,7 +7770,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Le sol tremble ou se soulève.",
+      "distinguish_fr": [
+        {
+          "concept": "form.motion.stomp",
+          "prefer_when": "coup porté au sol"
+        }
+      ]
     },
     {
       "id": "environment.natural.avalanche",
@@ -7292,7 +7940,14 @@
       "related": [
         "domain.physics.gravity"
       ],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Trou noir ou singularité.",
+      "distinguish_fr": [
+        {
+          "concept": "domain.physics.gravity",
+          "prefer_when": "gravité sans trou noir"
+        }
+      ]
     },
     {
       "id": "environment.celestial.wormhole",
@@ -7307,7 +7962,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "environment.celestial.supernova",
@@ -7322,7 +7977,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "environment.celestial.nebula",
@@ -7445,7 +8100,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Cage ou cellule qui enferme.",
+      "distinguish_fr": [
+        {
+          "concept": "form.field.dome",
+          "prefer_when": "bulle"
+        }
+      ]
     },
     {
       "id": "environment.built.laboratory",
@@ -7475,7 +8137,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "environment.built.city",
@@ -7505,7 +8167,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "environment.built.bunker",
@@ -7520,7 +8182,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "environment.built.orbital_platform",
@@ -7535,7 +8197,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "environment.built.virtual_world",
@@ -7553,7 +8215,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "delivery.channel",
@@ -7583,7 +8245,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "L'effet passe par un toucher."
     },
     {
       "id": "delivery.channel.melee",
@@ -7600,7 +8263,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Attaque au corps à corps, sans geste plus précis."
     },
     {
       "id": "delivery.channel.ranged",
@@ -7617,7 +8281,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Effet envoyé de loin, sans forme plus précise."
     },
     {
       "id": "delivery.channel.gaze",
@@ -7634,7 +8299,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "L'effet passe par le regard.",
+      "distinguish_fr": [
+        {
+          "concept": "anatomy.parts.eye",
+          "prefer_when": "l'œil est l'image"
+        }
+      ]
     },
     {
       "id": "delivery.channel.voice",
@@ -7654,7 +8326,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "L'effet passe par un cri, un chant, un sifflement ou une parole."
     },
     {
       "id": "delivery.channel.gesture",
@@ -7688,7 +8361,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "L'effet vient de ce qu'on mange ou boit."
     },
     {
       "id": "delivery.channel.injection",
@@ -7735,7 +8409,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "delivery.channel.wireless",
@@ -7750,7 +8424,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "delivery.channel.network",
@@ -7765,7 +8439,7 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "optional_nonfantasy"
     },
     {
       "id": "delivery.channel.field",
@@ -7868,7 +8542,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Ambiance sombre : sang, mort, damnation."
     },
     {
       "id": "theme.genre.mythic",
@@ -8094,7 +8769,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Ton inquiétant."
     },
     {
       "id": "theme.tone.whimsical",
@@ -8109,7 +8785,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Ton merveilleux ou absurde, léger.",
+      "distinguish_fr": [
+        {
+          "concept": "theme.tone.comic",
+          "prefer_when": "ton drôle"
+        }
+      ]
     },
     {
       "id": "theme.tone.brutal",
@@ -8124,7 +8807,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Ton violent, coup sans retenue."
     },
     {
       "id": "theme.tone.elegant",
@@ -8169,7 +8853,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Ton drôle, jeu de mots, parodie."
     },
     {
       "id": "style.rendering",
@@ -8511,7 +9196,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Serment, promesse ou vœu qui engage."
     },
     {
       "id": "domain.metaphysics.true_name",
@@ -8562,7 +9248,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Le pouvoir vient d'un contrat avec une entité.",
+      "distinguish_fr": [
+        {
+          "concept": "domain.metaphysics.oath",
+          "prefer_when": "promesse sans entité"
+        }
+      ]
     },
     {
       "id": "origin.supernatural.ancestral",
@@ -8596,7 +9289,14 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Le pouvoir vient de runes gravées ou tracées.",
+      "distinguish_fr": [
+        {
+          "concept": "form.field.rune",
+          "prefer_when": "la rune est visible dans l'effet"
+        }
+      ]
     },
     {
       "id": "theme.genre.sword_sorcery",
@@ -8648,7 +9348,8 @@
       ],
       "kind": "concept",
       "related": [],
-      "scope": "core_or_compatible"
+      "scope": "core_or_compatible",
+      "definition_fr": "Machines et magie mêlées."
     },
     {
       "id": "theme.genre.folkloric",
@@ -8749,7 +9450,18 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Une cible ne peut plus bouger.",
+      "distinguish_fr": [
+        {
+          "concept": "form.state.restrained",
+          "prefer_when": "liens visibles"
+        },
+        {
+          "concept": "form.state.stunned",
+          "prefer_when": "sonnée un instant"
+        }
+      ]
     },
     {
       "id": "form.state.stunned",
@@ -8769,7 +9481,8 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Une cible est sonnée (« stun », étourdie)."
     },
     {
       "id": "form.state.frightened",
@@ -8788,7 +9501,14 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Une cible a peur (« apeurée », « frightened »).",
+      "distinguish_fr": [
+        {
+          "concept": "domain.metaphysics.fear",
+          "prefer_when": "la peur est le sujet même"
+        }
+      ]
     },
     {
       "id": "form.state.charmed",
@@ -8808,7 +9528,8 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Une cible est charmée, envoûtée ou hypnotisée."
     },
     {
       "id": "form.state.invisible",
@@ -8845,7 +9566,14 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Traverser la matière ou être traversé.",
+      "distinguish_fr": [
+        {
+          "concept": "form.state.invisible",
+          "prefer_when": "ne pas être vu"
+        }
+      ]
     },
     {
       "id": "form.state.blinded",
@@ -8937,7 +9665,8 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Une cible est mise à terre (« prone »)."
     },
     {
       "id": "form.state.restrained",
@@ -8956,7 +9685,14 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Une cible est retenue par des liens, des racines ou une prise.",
+      "distinguish_fr": [
+        {
+          "concept": "form.state.slowed",
+          "prefer_when": "elle bouge encore, moins vite"
+        }
+      ]
     },
     {
       "id": "form.state.confused",
@@ -8974,7 +9710,8 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Une cible ne sait plus où elle est ni qui attaquer."
     },
     {
       "id": "form.state.enraged",
@@ -8993,7 +9730,8 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Quelqu'un entre en rage ou est rendu furieux."
     },
     {
       "id": "form.state.poisoned",
@@ -9047,7 +9785,14 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Une cible est affaiblie, épuisée ou fatiguée.",
+      "distinguish_fr": [
+        {
+          "concept": "marker.rule.debuff",
+          "prefer_when": "malus chiffré"
+        }
+      ]
     },
     {
       "id": "form.state.suffocating",
@@ -9085,7 +9830,18 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Arrêter un coup avec une arme ou un bouclier, avec ou sans riposte.",
+      "distinguish_fr": [
+        {
+          "concept": "form.motion.dodge",
+          "prefer_when": "éviter sans contact"
+        },
+        {
+          "concept": "form.emission.redirect",
+          "prefer_when": "renvoyer l'attaque"
+        }
+      ]
     },
     {
       "id": "form.motion.dodge",
@@ -9104,7 +9860,14 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Éviter un coup en bougeant.",
+      "distinguish_fr": [
+        {
+          "concept": "form.motion.parry",
+          "prefer_when": "bloquer au contact"
+        }
+      ]
     },
     {
       "id": "form.motion.guard_stance",
@@ -9123,7 +9886,14 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Garder une posture défensive ou de combat.",
+      "distinguish_fr": [
+        {
+          "concept": "form.motion.parry",
+          "prefer_when": "réponse à un coup précis"
+        }
+      ]
     },
     {
       "id": "form.motion.dash",
@@ -9142,7 +9912,18 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Foncer ou charger au sol sur une distance.",
+      "distinguish_fr": [
+        {
+          "concept": "form.motion.leap",
+          "prefer_when": "bond"
+        },
+        {
+          "concept": "domain.physics.teleportation",
+          "prefer_when": "sans trajet"
+        }
+      ]
     },
     {
       "id": "form.motion.flurry",
@@ -9160,7 +9941,14 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Plusieurs coups rapides portés au contact.",
+      "distinguish_fr": [
+        {
+          "concept": "form.emission.volley",
+          "prefer_when": "tirs groupés"
+        }
+      ]
     },
     {
       "id": "form.motion.quick_draw",
@@ -9179,7 +9967,8 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Dégainer et frapper d'un même geste."
     },
     {
       "id": "form.motion.charge_up",
@@ -9197,7 +9986,14 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Accumuler de la puissance avant un coup unique.",
+      "distinguish_fr": [
+        {
+          "concept": "form.field.imbuement",
+          "prefer_when": "l'arme garde le pouvoir plusieurs coups"
+        }
+      ]
     },
     {
       "id": "form.motion.mount",
@@ -9216,7 +10012,8 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Monter une créature ou un engin."
     },
     {
       "id": "form.motion.pull",
@@ -9235,7 +10032,14 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Attirer une cible vers soi ou vers un point.",
+      "distinguish_fr": [
+        {
+          "concept": "form.motion.grab",
+          "prefer_when": "tenir sans déplacer"
+        }
+      ]
     },
     {
       "id": "form.motion.push",
@@ -9254,7 +10058,8 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Repousser ou projeter une cible au loin."
     },
     {
       "id": "form.motion.throw",
@@ -9272,7 +10077,14 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Lancer un objet ou une arme à la main.",
+      "distinguish_fr": [
+        {
+          "concept": "form.emission.projectile",
+          "prefer_when": "tir ou projectile magique"
+        }
+      ]
     },
     {
       "id": "form.motion.juggle",
@@ -9307,7 +10119,14 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Salto, pirouette, acrobatie.",
+      "distinguish_fr": [
+        {
+          "concept": "form.motion.dodge",
+          "prefer_when": "esquive sans figure"
+        }
+      ]
     },
     {
       "id": "form.motion.intercept",
@@ -9326,7 +10145,14 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "S'interposer ou agir à la place d'un allié visé.",
+      "distinguish_fr": [
+        {
+          "concept": "form.motion.parry",
+          "prefer_when": "se défendre soi-même"
+        }
+      ]
     },
     {
       "id": "form.motion.flee",
@@ -9344,7 +10170,8 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "S'enfuir ou faire fuir."
     },
     {
       "id": "form.motion.plant",
@@ -9362,7 +10189,14 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Planter une arme ou s'ancrer dans le sol.",
+      "distinguish_fr": [
+        {
+          "concept": "form.motion.stomp",
+          "prefer_when": "frapper le sol"
+        }
+      ]
     },
     {
       "id": "form.manifestation.duplicate",
@@ -9382,7 +10216,14 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Copie visible d'une personne ou d'une créature : clone, image rémanente.",
+      "distinguish_fr": [
+        {
+          "concept": "form.manifestation.decoy",
+          "prefer_when": "faux qui n'est pas une copie"
+        }
+      ]
     },
     {
       "id": "form.manifestation.decoy",
@@ -9401,7 +10242,14 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Fausse cible faite pour tromper.",
+      "distinguish_fr": [
+        {
+          "concept": "form.manifestation.duplicate",
+          "prefer_when": "copie qui agit ou combat"
+        }
+      ]
     },
     {
       "id": "form.manifestation.resize",
@@ -9420,7 +10268,8 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Grandir ou rétrécir."
     },
     {
       "id": "form.manifestation.camouflage",
@@ -9438,7 +10287,14 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Se cacher, se fondre dans le décor, se déguiser.",
+      "distinguish_fr": [
+        {
+          "concept": "form.state.invisible",
+          "prefer_when": "totalement invisible"
+        }
+      ]
     },
     {
       "id": "form.manifestation.levitation",
@@ -9456,7 +10312,14 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Flotter ou être soulevé en l'air.",
+      "distinguish_fr": [
+        {
+          "concept": "form.motion.leap",
+          "prefer_when": "saut"
+        }
+      ]
     },
     {
       "id": "form.manifestation.spikes",
@@ -9475,7 +10338,14 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Pointes qui sortent du sol ou d'un corps.",
+      "distinguish_fr": [
+        {
+          "concept": "entity.flora.thorn",
+          "prefer_when": "épines de plante"
+        }
+      ]
     },
     {
       "id": "form.manifestation.animated_object",
@@ -9493,7 +10363,14 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Un objet bouge ou combat seul : arme flottante, statue.",
+      "distinguish_fr": [
+        {
+          "concept": "domain.physics.telekinesis",
+          "prefer_when": "on voit quelqu'un le diriger"
+        }
+      ]
     },
     {
       "id": "form.emission.siphon",
@@ -9512,7 +10389,14 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Vie, énergie ou ressource aspirée d'une cible vers soi.",
+      "distinguish_fr": [
+        {
+          "concept": "domain.metaphysics.healing",
+          "prefer_when": "soin sans rien voler"
+        }
+      ]
     },
     {
       "id": "form.emission.redirect",
@@ -9532,7 +10416,18 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Une attaque est renvoyée ou déviée vers une autre cible.",
+      "distinguish_fr": [
+        {
+          "concept": "form.motion.parry",
+          "prefer_when": "l'attaque est seulement arrêtée"
+        },
+        {
+          "concept": "form.motion.intercept",
+          "prefer_when": "on se met devant un allié"
+        }
+      ]
     },
     {
       "id": "form.field.veil",
@@ -9550,7 +10445,14 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Voile d'ombre ou de brume qui cache.",
+      "distinguish_fr": [
+        {
+          "concept": "form.manifestation.camouflage",
+          "prefer_when": "se fondre dans le décor"
+        }
+      ]
     },
     {
       "id": "form.field.imbuement",
@@ -9569,7 +10471,14 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Une arme ou un objet reçoit un pouvoir pour un temps.",
+      "distinguish_fr": [
+        {
+          "concept": "form.motion.charge_up",
+          "prefer_when": "un seul coup préparé"
+        }
+      ]
     },
     {
       "id": "entity.fantasy.summon",
@@ -9588,7 +10497,14 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Créature appelée qui agit pour le lanceur. Ajoute aussi l'animal ou l'être précis s'il est nommé.",
+      "distinguish_fr": [
+        {
+          "concept": "form.manifestation.animated_object",
+          "prefer_when": "c'est un objet"
+        }
+      ]
     },
     {
       "id": "entity.fantasy.doppelganger",
@@ -9606,7 +10522,14 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Double maléfique indépendant.",
+      "distinguish_fr": [
+        {
+          "concept": "form.manifestation.duplicate",
+          "prefer_when": "clone allié ou illusoire"
+        }
+      ]
     },
     {
       "id": "entity.fantasy.monster",
@@ -9624,7 +10547,8 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Monstre sans espèce précise."
     },
     {
       "id": "entity.person.parent",
@@ -9679,7 +10603,14 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "« Votre arme », sans type précisé.",
+      "distinguish_fr": [
+        {
+          "concept": "object.weapon.sword",
+          "prefer_when": "le texte nomme une épée"
+        }
+      ]
     },
     {
       "id": "object.tool.ball",
@@ -9783,7 +10714,14 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "La peur comme force ou sujet de la capacité.",
+      "distinguish_fr": [
+        {
+          "concept": "form.state.frightened",
+          "prefer_when": "une cible est apeurée"
+        }
+      ]
     },
     {
       "id": "domain.metaphysics.rage",
@@ -9802,7 +10740,14 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "La colère comme source de pouvoir.",
+      "distinguish_fr": [
+        {
+          "concept": "form.state.enraged",
+          "prefer_when": "quelqu'un entre en rage"
+        }
+      ]
     },
     {
       "id": "domain.metaphysics.possession",
@@ -9820,7 +10765,14 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Un être prend le contrôle du corps d'un autre.",
+      "distinguish_fr": [
+        {
+          "concept": "form.state.charmed",
+          "prefer_when": "influence sans occuper le corps"
+        }
+      ]
     },
     {
       "id": "domain.metaphysics.sacrifice",
@@ -9838,7 +10790,8 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Payer avec ses points de vie, un allié ou un bien pour obtenir l'effet."
     },
     {
       "id": "domain.physics.teleportation",
@@ -9857,7 +10810,18 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Disparaître d'un lieu et réapparaître dans un autre, sans trajet.",
+      "distinguish_fr": [
+        {
+          "concept": "form.motion.dash",
+          "prefer_when": "déplacement rapide mais continu"
+        },
+        {
+          "concept": "form.motion.swap",
+          "prefer_when": "deux êtres échangent leur place"
+        }
+      ]
     },
     {
       "id": "domain.physics.scale",
@@ -9875,7 +10839,14 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Notion abstraite de grandeur ; rarement utile.",
+      "distinguish_fr": [
+        {
+          "concept": "form.manifestation.resize",
+          "prefer_when": "on voit quelque chose grandir ou rétrécir"
+        }
+      ]
     },
     {
       "id": "domain.culture.humor",
@@ -9894,7 +10865,14 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "L'effet repose sur une blague ou un gag.",
+      "distinguish_fr": [
+        {
+          "concept": "theme.tone.comic",
+          "prefer_when": "simple ton comique"
+        }
+      ]
     },
     {
       "id": "domain.culture.circus",
@@ -9913,7 +10891,8 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Cirque, clown, jongleur, ménagerie."
     },
     {
       "id": "medium.energy.prismatic",
@@ -9932,7 +10911,8 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Plusieurs éléments au choix ou au hasard."
     },
     {
       "id": "marker.rule",
@@ -9964,7 +10944,8 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "La capacité s'utilise en réaction, ou répond à un événement."
     },
     {
       "id": "marker.rule.extra_action",
@@ -9982,7 +10963,8 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Donne une action ou une attaque de plus."
     },
     {
       "id": "marker.rule.cost_reduction",
@@ -9998,7 +10980,8 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Réduit un coût de carte ou d'action."
     },
     {
       "id": "marker.rule.buff",
@@ -10016,7 +10999,8 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Améliore durablement un allié ou soi-même : bonus, avantage, dégâts accrus."
     },
     {
       "id": "marker.rule.debuff",
@@ -10034,7 +11018,14 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Impose un malus : désavantage, dégâts réduits.",
+      "distinguish_fr": [
+        {
+          "concept": "form.state.weakened",
+          "prefer_when": "on voit la cible affaiblie"
+        }
+      ]
     },
     {
       "id": "marker.rule.negation",
@@ -10053,7 +11044,8 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Annule une attaque, un sort ou un effet."
     },
     {
       "id": "marker.rule.duration",
@@ -10071,7 +11063,14 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "L'effet dure un ou plusieurs tours, ou se répète.",
+      "distinguish_fr": [
+        {
+          "concept": "marker.rule.concentration",
+          "prefer_when": "il dure tant qu'on se concentre"
+        }
+      ]
     },
     {
       "id": "marker.rule.concentration",
@@ -10087,7 +11086,8 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "La capacité demande la concentration."
     },
     {
       "id": "marker.rule.recharge",
@@ -10105,7 +11105,14 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Rend une carte, une action ou une utilisation.",
+      "distinguish_fr": [
+        {
+          "concept": "domain.metaphysics.healing",
+          "prefer_when": "rend des points de vie"
+        }
+      ]
     },
     {
       "id": "marker.target",
@@ -10135,7 +11142,8 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "L'effet porte d'abord sur le lanceur."
     },
     {
       "id": "marker.target.ally",
@@ -10151,7 +11159,8 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "L'effet vise ou protège un allié."
     },
     {
       "id": "marker.target.enemy",
@@ -10167,7 +11176,14 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Une créature ennemie précise est visée.",
+      "distinguish_fr": [
+        {
+          "concept": "marker.target.area",
+          "prefer_when": "plusieurs cibles dans une zone"
+        }
+      ]
     },
     {
       "id": "marker.target.mark",
@@ -10186,7 +11202,8 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "Une cible est marquée ou désignée pour la suite."
     },
     {
       "id": "marker.target.area",
@@ -10202,7 +11219,151 @@
       "kind": "concept",
       "related": [],
       "scope": "core_or_compatible",
-      "added_in": "0.4.0"
+      "added_in": "0.4.0",
+      "definition_fr": "L'effet touche une zone : rayon, cône, cercle, ligne."
+    },
+    {
+      "id": "domain.metaphysics.healing",
+      "facet": "domain",
+      "label": {
+        "fr": "Soin",
+        "en": "Healing"
+      },
+      "aliases": [
+        "guérison",
+        "régénération",
+        "soigner"
+      ],
+      "broader": [
+        "domain.metaphysics"
+      ],
+      "kind": "concept",
+      "related": [],
+      "scope": "core_or_compatible",
+      "added_in": "0.4.1",
+      "definition_fr": "Rendre des points de vie, refermer des blessures, régénérer, soi-même ou un allié ; principal seulement si soigner est le but même.",
+      "distinguish_fr": [
+        {
+          "concept": "domain.metaphysics.life",
+          "prefer_when": "énergie vitale sans soin"
+        },
+        {
+          "concept": "form.emission.siphon",
+          "prefer_when": "le soin vient de la vie volée à une cible"
+        }
+      ]
+    },
+    {
+      "id": "form.motion.bite",
+      "facet": "form",
+      "label": {
+        "fr": "Morsure",
+        "en": "Biting"
+      },
+      "aliases": [
+        "mordre",
+        "dévorer"
+      ],
+      "broader": [
+        "form.motion"
+      ],
+      "kind": "concept",
+      "related": [],
+      "scope": "core_or_compatible",
+      "added_in": "0.4.1",
+      "definition_fr": "Mordre, croquer ou dévorer une cible.",
+      "distinguish_fr": [
+        {
+          "concept": "anatomy.parts.teeth",
+          "prefer_when": "on montre des crocs sans attaque"
+        }
+      ]
+    },
+    {
+      "id": "form.motion.taunt",
+      "facet": "form",
+      "label": {
+        "fr": "Provocation",
+        "en": "Taunting"
+      },
+      "aliases": [
+        "provoquer",
+        "narguer"
+      ],
+      "broader": [
+        "form.motion"
+      ],
+      "kind": "concept",
+      "related": [],
+      "scope": "core_or_compatible",
+      "added_in": "0.4.1",
+      "definition_fr": "Provoquer un ennemi pour qu'il s'en prenne à soi, à un allié ou à un leurre.",
+      "distinguish_fr": [
+        {
+          "concept": "form.manifestation.decoy",
+          "prefer_when": "on montre la fausse cible"
+        },
+        {
+          "concept": "origin.social.verbal",
+          "prefer_when": "parler sans provoquer"
+        }
+      ]
+    },
+    {
+      "id": "form.motion.swap",
+      "facet": "form",
+      "label": {
+        "fr": "Échange de place",
+        "en": "Swapping places"
+      },
+      "aliases": [
+        "permutation",
+        "transposition"
+      ],
+      "broader": [
+        "form.motion"
+      ],
+      "kind": "concept",
+      "related": [],
+      "scope": "core_or_compatible",
+      "added_in": "0.4.1",
+      "definition_fr": "Deux êtres, ou un être et un objet, échangent leur place.",
+      "distinguish_fr": [
+        {
+          "concept": "domain.physics.teleportation",
+          "prefer_when": "un seul se déplace"
+        }
+      ]
+    },
+    {
+      "id": "form.state.slowed",
+      "facet": "form",
+      "label": {
+        "fr": "Ralenti",
+        "en": "Slowed"
+      },
+      "aliases": [
+        "ralentissement",
+        "mouvement réduit"
+      ],
+      "broader": [
+        "form.state"
+      ],
+      "kind": "concept",
+      "related": [],
+      "scope": "core_or_compatible",
+      "added_in": "0.4.1",
+      "definition_fr": "La vitesse ou le mouvement d'une cible est réduit.",
+      "distinguish_fr": [
+        {
+          "concept": "form.state.restrained",
+          "prefer_when": "elle est retenue"
+        },
+        {
+          "concept": "domain.physics.time",
+          "prefer_when": "le temps est ralenti"
+        }
+      ]
     }
   ],
   "policy": "Fantasy par défaut ; motifs technologiques conservés comme option. Aucune relation automatique vers un type de dégâts ou une mécanique."

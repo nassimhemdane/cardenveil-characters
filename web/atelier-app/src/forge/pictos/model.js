@@ -106,6 +106,7 @@ export function mapCharacter(model, annotation) {
       return {
         ...base,
         icon: index.icons[icon],
+        credit: index.credits?.[index.icons[icon]] ?? null,
         score: Math.round(entry.scores[icon] * 1000) / 1000,
         top5: topIndices(entry.scores, 5).map(position => index.icons[position]),
       };
@@ -121,6 +122,6 @@ export function mappingEntry(name, result) {
     name,
     icon: `/pictos/bank/${author}--${icon}.svg`,
     badge: result.badge ? `/pictos/badges/${result.badge}.svg` : null,
-    credit: `${icon.replace(/-/g, ' ')} — ${author}, game-icons.net (CC BY 3.0)`,
+    credit: result.credit ?? `${icon.replace(/-/g, ' ')} — ${author}, game-icons.net (CC BY 3.0)`,
   };
 }

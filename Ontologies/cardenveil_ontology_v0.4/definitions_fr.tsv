@@ -1,0 +1,212 @@
+# concept	définition	à ne pas confondre avec (concept : quand le préférer ; séparés par « ; »)
+origin.physical.martial	Le pouvoir vient d'une technique de combat apprise : arme, école, enchaînement.	origin.physical.athletic : force ou souplesse sans technique d'arme
+origin.physical.athletic	Le pouvoir vient du corps : force brute, endurance, saut, course.	
+origin.physical.biological	Le pouvoir vient d'une particularité du vivant : organe, mutation, sécrétion.	origin.supernatural.primal : lien magique avec la nature
+origin.physical.chemical	Le pouvoir vient d'une préparation : potion, alchimie, drogue, mélange.	
+origin.supernatural.arcane	Magie savante ou sorcellerie, sans source divine, naturelle ni démoniaque précisée.	
+origin.supernatural.divine	Pouvoir accordé par un dieu, un ange ou une foi.	
+origin.supernatural.primal	Magie de la nature, des bêtes, des plantes ou des éléments bruts.	origin.supernatural.divine : un dieu nommé
+origin.supernatural.occult	Magie interdite : démons, morts, sang, secrets.	origin.supernatural.arcane : magie neutre
+origin.supernatural.spiritual	Pouvoir tiré des esprits, du souffle intérieur ou de la méditation.	
+origin.supernatural.psionic	Pouvoir de la pensée seule : télépathie, contrôle mental, télékinésie.	origin.social.emotional : effet obtenu en jouant sur les sentiments
+origin.supernatural.ritual	Le pouvoir demande une cérémonie, un cercle ou des gestes codifiés, ou s'appelle « rituel ».	
+origin.supernatural.pact	Le pouvoir vient d'un contrat avec une entité.	domain.metaphysics.oath : promesse sans entité
+origin.supernatural.rune_magic	Le pouvoir vient de runes gravées ou tracées.	form.field.rune : la rune est visible dans l'effet
+origin.technological.mechanical	Mécanisme, engrenages, automate ou machine médiévale.	
+origin.social.verbal	L'effet passe par ce qui est dit : ordre, insulte, négociation.	delivery.channel.voice : l'effet passe par le son de la voix
+origin.social.artistic	Le pouvoir vient d'une pratique artistique : musique, danse, peinture, théâtre.	
+origin.social.tactical	Le pouvoir vient d'un plan, d'une analyse ou d'une coordination.	
+origin.social.emotional	Le pouvoir joue sur les sentiments : pitié, colère, désir, honte.	domain.metaphysics.mind : contrôle direct de l'esprit
+domain.physics.kinetics	Énergie du mouvement accumulée, transmise ou rendue.	form.motion.push : simple recul
+domain.physics.telekinesis	Déplacer objets ou créatures à distance par la volonté.	form.manifestation.animated_object : l'objet agit seul
+domain.physics.gravity	Alourdir, alléger, faire tomber ou attirer par la gravité.	domain.physics.magnetism : attraction par aimantation
+domain.physics.magnetism	Attirer ou repousser par aimantation ou polarité.	
+domain.physics.space	Plier, découper ou réorganiser l'espace lui-même.	domain.physics.teleportation : passer d'un lieu à un autre
+domain.physics.time	Accélérer, ralentir, figer ou remonter le temps.	form.state.slowed : ralentissement sans magie du temps
+domain.physics.probability	Le résultat dépend d'un tirage : dé, pile ou face, effet aléatoire.	domain.metaphysics.fate : destin écrit, prédiction
+domain.physics.inertia	Résister au mouvement ou conserver son élan.	
+domain.physics.mass	Changer le poids d'un corps.	form.manifestation.resize : changement de taille
+domain.physics.teleportation	Disparaître d'un lieu et réapparaître dans un autre, sans trajet.	form.motion.dash : déplacement rapide mais continu ; form.motion.swap : deux êtres échangent leur place
+domain.physics.scale	Notion abstraite de grandeur ; rarement utile.	form.manifestation.resize : on voit quelque chose grandir ou rétrécir
+domain.metaphysics.life	Force vitale prise, donnée, liée ou prolongée ; immortalité.	domain.metaphysics.healing : on rend des points de vie
+domain.metaphysics.healing	Rendre des points de vie, refermer des blessures, régénérer, soi-même ou un allié ; principal seulement si soigner est le but même.	domain.metaphysics.life : énergie vitale sans soin ; form.emission.siphon : le soin vient de la vie volée à une cible
+domain.metaphysics.death	Mort, nécromancie, mise à mort ou au-delà.	
+domain.metaphysics.soul	L'âme est vue, prise, liée ou blessée.	entity.fantasy.spirit : un esprit agit comme personnage
+domain.metaphysics.mind	Pensée lue, contrôlée ou attaquée.	form.state.charmed : la cible est sous le charme
+domain.metaphysics.memory	Souvenirs effacés, lus ou modifiés.	
+domain.metaphysics.illusion	Ce qui est vu est faux : mirage, hallucination, décor trompeur.	form.manifestation.decoy : une fausse cible précise ; form.manifestation.duplicate : une copie de quelqu'un
+domain.metaphysics.reality	La réalité elle-même est réécrite.	domain.metaphysics.illusion : seule l'apparence change
+domain.metaphysics.dimension	Passage vers un autre plan ou une dimension de poche.	
+domain.metaphysics.void	Néant, vide, abîme.	medium.energy.darkness : simple ombre
+domain.metaphysics.fate	Destin, prédiction, issue imposée.	domain.physics.probability : hasard
+domain.metaphysics.chaos	Désordre imprévisible assumé.	
+domain.metaphysics.curse	Malédiction posée sur une cible, qui dure ou se déclenche plus tard.	marker.rule.debuff : malus ordinaire
+domain.metaphysics.blessing	Faveur protectrice ou bénéfique accordée à quelqu'un.	
+domain.metaphysics.corruption	Quelque chose est souillé, perverti ou dégradé.	
+domain.metaphysics.oath	Serment, promesse ou vœu qui engage.	
+domain.metaphysics.fear	La peur comme force ou sujet de la capacité.	form.state.frightened : une cible est apeurée
+domain.metaphysics.rage	La colère comme source de pouvoir.	form.state.enraged : quelqu'un entre en rage
+domain.metaphysics.possession	Un être prend le contrôle du corps d'un autre.	form.state.charmed : influence sans occuper le corps
+domain.metaphysics.sacrifice	Payer avec ses points de vie, un allié ou un bien pour obtenir l'effet.	
+domain.information.surveillance	Observer, repérer ou espionner à distance.	
+domain.information.identity	Changer, voler ou révéler une identité.	form.manifestation.camouflage : se cacher
+domain.culture.music	Musique, chant ou rythme.	medium.energy.sound : bruit ou onde sonore sans musique
+domain.culture.dance	La danse comme art ou thème.	form.motion.dance : le personnage danse pendant l'effet
+domain.culture.theatre	Jeu, mise en scène, rôle, masque.	domain.culture.circus : numéro de cirque
+domain.culture.visual_art	Peinture, dessin, sculpture.	
+domain.culture.leadership	Commander ou galvaniser un groupe.	
+domain.culture.commerce	Échange, vente, marchandage.	
+domain.culture.humor	L'effet repose sur une blague ou un gag.	theme.tone.comic : simple ton comique
+domain.culture.circus	Cirque, clown, jongleur, ménagerie.	
+medium.matter.ice	Glace, givre ou gel visibles.	medium.energy.cold : froid sans glace visible
+medium.matter.smoke	Fumée opaque, y compris écran de fumée.	medium.matter.mist : brouillard naturel ; medium.matter.gas : gaz nocif
+medium.matter.paper	Papier, feuille, page.	object.tool.origami : papier plié ; object.tool.scroll : parchemin roulé
+medium.matter.ink	Encre ou peinture liquide.	
+medium.organic.blood	Sang versé, bu, manipulé ou payé.	
+medium.organic.poison	Substance toxique préparée ou répandue.	medium.organic.venom : produite par un animal ; form.state.poisoned : on montre la victime
+medium.energy.fire	Flammes ou braises.	medium.energy.heat : chaleur sans flamme
+medium.energy.electricity	Foudre, étincelles, décharge.	environment.natural.storm : l'orage entier est montré
+medium.energy.light	Lumière, éclat radiant.	
+medium.energy.darkness	Ombre, ténèbres, noirceur.	
+medium.energy.sound	Bruit ou onde sonore.	domain.culture.music : mélodie ou chant
+medium.energy.force	Poussée invisible sans élément précis.	
+medium.energy.arcane_energy	Énergie magique brute, sans élément précis.	origin.supernatural.arcane : dire d'où vient le pouvoir plutôt que ce qu'on voit
+medium.energy.psychic_energy	Énergie mentale visible, dégâts psychiques.	
+medium.energy.negative_energy	Énergie nécrotique ou drainante.	medium.energy.darkness : simple absence de lumière
+medium.energy.prismatic	Plusieurs éléments au choix ou au hasard.	
+form.emission.beam	Rayon continu qui relie la source à la cible.	form.emission.bolt : trait bref
+form.emission.projectile	Objet ou masse tirés vers une cible, sans forme plus précise.	form.motion.throw : on voit quelqu'un lancer
+form.emission.orb	Boule ou sphère d'énergie.	form.emission.projectile : objet non sphérique
+form.emission.bolt	Trait ou éclair bref qui frappe un point.	form.emission.beam : rayon continu
+form.emission.stream	Jet continu de matière : eau, flammes, gaz.	form.emission.spray : gouttelettes dispersées
+form.emission.wave	Onde de choc ou vague qui avance ou s'étend.	form.emission.cone : le texte dit « cône » ; form.emission.explosion : déflagration
+form.emission.cone	Tout effet en cône devant le personnage : souffle, cri, coup balayé. Le texte dit presque toujours « cône ».	form.emission.wave : onde circulaire ou qui avance
+form.emission.chain	L'effet rebondit d'une cible à la suivante.	object.tool.chain : chaîne en métal
+form.emission.volley	Plusieurs tirs ou objets partent ensemble.	form.motion.flurry : plusieurs coups portés au contact
+form.emission.rain	Les projectiles tombent d'en haut sur une zone.	
+form.emission.explosion	Déflagration avec dégâts dans un rayon.	form.emission.burst : éclat sans déflagration
+form.emission.burst	Jaillissement bref autour du personnage : lumière, énergie, pointes.	form.emission.explosion : déflagration
+form.emission.pulse	Impulsion unique ou répétée, comme un battement.	
+form.emission.siphon	Vie, énergie ou ressource aspirée d'une cible vers soi.	domain.metaphysics.healing : soin sans rien voler
+form.emission.redirect	Une attaque est renvoyée ou déviée vers une autre cible.	form.motion.parry : l'attaque est seulement arrêtée ; form.motion.intercept : on se met devant un allié
+form.field.aura	Halo permanent qui entoure un être et le suit.	form.field.dome : volume fermé ; marker.target.area : simple zone d'effet
+form.field.vortex	Tourbillon qui tourne ou aspire.	form.motion.spin : c'est le personnage qui tourne
+form.field.cloud	Nuage qui reste dans une zone.	
+form.field.ring	Cercle tracé ou anneau d'énergie.	form.field.aura : halo attaché à un être ; marker.target.area : « rayon » qui ne dit que la portée
+form.field.dome	Bulle ou sphère qui enferme ou abrite.	form.field.barrier : écran ou bouclier d'énergie
+form.field.wall	Mur qui bloque le passage.	
+form.field.barrier	Protection d'énergie qui absorbe ou bloque les coups.	object.armor.shield : bouclier tenu en main
+form.field.portal	Ouverture par laquelle on passe.	domain.physics.teleportation : aucun passage visible
+form.field.rune	Signe magique inscrit au sol, sur un objet ou un corps.	form.manifestation.symbol : emblème sans magie écrite
+form.field.tether	Lien visible entre deux êtres ou objets.	form.emission.chain : effet qui saute de cible en cible
+form.field.web	Toile ou filet.	
+form.field.trail	Trace laissée derrière un trajet, ou couloir en ligne droite.	
+form.field.pillar	Colonne verticale : geyser, pilier de lumière.	
+form.field.trap_form	Piège posé, qui attend une victime.	
+form.field.veil	Voile d'ombre ou de brume qui cache.	form.manifestation.camouflage : se fondre dans le décor
+form.field.imbuement	Une arme ou un objet reçoit un pouvoir pour un temps.	form.motion.charge_up : un seul coup préparé
+form.motion.slash	Coup de taille qui trace un arc.	form.motion.flurry : plusieurs coups d'affilée
+form.motion.thrust	Coup d'estoc, pointe en avant.	
+form.motion.impact	Choc d'un coup ou d'un corps contre une cible.	form.motion.stomp : le choc frappe le sol
+form.motion.spin	Le personnage ou son arme tourne sur lui-même.	form.field.vortex : tourbillon d'air ou d'énergie
+form.motion.leap	Saut ou bond, vers une cible ou en retrait.	form.motion.dash : course au sol ; form.motion.flip : figure acrobatique
+form.motion.stomp	Frapper ou écraser le sol, du pied, du corps ou d'une arme.	form.motion.plant : l'arme reste plantée
+form.motion.grab	Saisir, agripper ou retenir quelqu'un.	form.motion.pull : faire venir à soi
+form.motion.bite	Mordre, croquer ou dévorer une cible.	anatomy.parts.teeth : on montre des crocs sans attaque
+form.motion.taunt	Provoquer un ennemi pour qu'il s'en prenne à soi, à un allié ou à un leurre.	form.manifestation.decoy : on montre la fausse cible ; origin.social.verbal : parler sans provoquer
+form.motion.swap	Deux êtres, ou un être et un objet, échangent leur place.	domain.physics.teleportation : un seul se déplace
+form.motion.gesture	Geste des mains bien visible, sans arme.	
+form.motion.dance	Pas de danse exécutés pendant l'effet.	domain.culture.dance : la danse comme thème
+form.motion.parry	Arrêter un coup avec une arme ou un bouclier, avec ou sans riposte.	form.motion.dodge : éviter sans contact ; form.emission.redirect : renvoyer l'attaque
+form.motion.dodge	Éviter un coup en bougeant.	form.motion.parry : bloquer au contact
+form.motion.guard_stance	Garder une posture défensive ou de combat.	form.motion.parry : réponse à un coup précis
+form.motion.dash	Foncer ou charger au sol sur une distance.	form.motion.leap : bond ; domain.physics.teleportation : sans trajet
+form.motion.flurry	Plusieurs coups rapides portés au contact.	form.emission.volley : tirs groupés
+form.motion.quick_draw	Dégainer et frapper d'un même geste.	
+form.motion.charge_up	Accumuler de la puissance avant un coup unique.	form.field.imbuement : l'arme garde le pouvoir plusieurs coups
+form.motion.mount	Monter une créature ou un engin.	
+form.motion.pull	Attirer une cible vers soi ou vers un point.	form.motion.grab : tenir sans déplacer
+form.motion.push	Repousser ou projeter une cible au loin.	
+form.motion.throw	Lancer un objet ou une arme à la main.	form.emission.projectile : tir ou projectile magique
+form.motion.flip	Salto, pirouette, acrobatie.	form.motion.dodge : esquive sans figure
+form.motion.intercept	S'interposer ou agir à la place d'un allié visé.	form.motion.parry : se défendre soi-même
+form.motion.flee	S'enfuir ou faire fuir.	
+form.motion.plant	Planter une arme ou s'ancrer dans le sol.	form.motion.stomp : frapper le sol
+form.manifestation.apparition	Un être ou un objet surgit soudain.	entity.fantasy.summon : la créature invoquée reste et agit
+form.manifestation.swarm	Nuée de petites créatures ou d'objets.	
+form.manifestation.growth	Quelque chose pousse : plante, os, cristal.	form.manifestation.resize : un être change de taille
+form.manifestation.metamorphosis	Un être ou un objet se change en autre chose.	form.manifestation.resize : seule la taille change ; form.manifestation.camouflage : déguisement
+form.manifestation.fracture	Fissure, brisure ou os cassé.	
+form.manifestation.symbol	Emblème ou marque dessinée.	form.field.rune : signe magique
+form.manifestation.duplicate	Copie visible d'une personne ou d'une créature : clone, image rémanente.	form.manifestation.decoy : faux qui n'est pas une copie
+form.manifestation.decoy	Fausse cible faite pour tromper.	form.manifestation.duplicate : copie qui agit ou combat
+form.manifestation.resize	Grandir ou rétrécir.	
+form.manifestation.camouflage	Se cacher, se fondre dans le décor, se déguiser.	form.state.invisible : totalement invisible
+form.manifestation.levitation	Flotter ou être soulevé en l'air.	form.motion.leap : saut
+form.manifestation.spikes	Pointes qui sortent du sol ou d'un corps.	entity.flora.thorn : épines de plante
+form.manifestation.animated_object	Un objet bouge ou combat seul : arme flottante, statue.	domain.physics.telekinesis : on voit quelqu'un le diriger
+form.state.paralyzed	Une cible ne peut plus bouger.	form.state.restrained : liens visibles ; form.state.stunned : sonnée un instant
+form.state.stunned	Une cible est sonnée (« stun », étourdie).	
+form.state.frightened	Une cible a peur (« apeurée », « frightened »).	domain.metaphysics.fear : la peur est le sujet même
+form.state.charmed	Une cible est charmée, envoûtée ou hypnotisée.	
+form.state.intangible	Traverser la matière ou être traversé.	form.state.invisible : ne pas être vu
+form.state.prone	Une cible est mise à terre (« prone »).	
+form.state.restrained	Une cible est retenue par des liens, des racines ou une prise.	form.state.slowed : elle bouge encore, moins vite
+form.state.slowed	La vitesse ou le mouvement d'une cible est réduit.	form.state.restrained : elle est retenue ; domain.physics.time : le temps est ralenti
+form.state.confused	Une cible ne sait plus où elle est ni qui attaquer.	
+form.state.enraged	Quelqu'un entre en rage ou est rendu furieux.	
+form.state.weakened	Une cible est affaiblie, épuisée ou fatiguée.	marker.rule.debuff : malus chiffré
+entity.person.warrior	Un combattant est montré comme sujet.	origin.physical.martial : technique de combat
+entity.person.group	Plusieurs personnes ou alliés ensemble.	marker.target.ally : l'effet vise un allié
+entity.fantasy.spirit	Fantôme ou esprit qui agit.	
+entity.fantasy.zombie	Mort-vivant fait de chair, cadavre relevé.	entity.fantasy.skeleton : os seuls
+entity.fantasy.elemental	Être fait d'un élément.	
+entity.fantasy.familiar	Compagnon animal ou magique permanent.	entity.fantasy.summon : appelé pour un temps
+entity.fantasy.summon	Créature appelée qui agit pour le lanceur. Ajoute aussi l'animal ou l'être précis s'il est nommé.	form.manifestation.animated_object : c'est un objet
+entity.fantasy.monster	Monstre sans espèce précise.	
+entity.fantasy.shapeshifter	Être qui change de forme par nature.	form.manifestation.metamorphosis : on montre la transformation
+entity.fantasy.doppelganger	Double maléfique indépendant.	form.manifestation.duplicate : clone allié ou illusoire
+anatomy.parts.skull	Crâne nu, en os.	anatomy.parts.head : tête vivante
+anatomy.parts.hand	Main ouverte, paume ou doigts.	anatomy.parts.fist : poing fermé
+anatomy.parts.mouth	Bouche ou gueule.	anatomy.parts.teeth : crocs
+anatomy.parts.eye	Œil visible.	delivery.channel.gaze : l'effet passe par le regard
+object.weapon.generic	« Votre arme », sans type précisé.	object.weapon.sword : le texte nomme une épée
+object.weapon.siege	Catapulte, baliste, trébuchet.	
+object.armor.shield	Bouclier tenu en main.	form.field.barrier : protection d'énergie
+object.armor.armor	Armure portée, ou capacité sur l'armure.	
+object.tool.card	Une carte à jouer fait partie de l'image ou du pouvoir.	
+object.tool.dice	Un dé fait partie de l'image ou du pouvoir.	domain.physics.probability : hasard sans dé montré
+object.tool.totem	Statuette ou poteau sculpté montré dans l'image ; jamais parce que l'élément est le Totem du personnage.	
+object.tool.thread	Fil, y compris de couture ou magique.	form.field.tether : lien entre deux êtres
+object.consumable.potion	Potion à boire ou à lancer.	object.consumable.flask : récipient seul
+object.consumable.flask	Fiole ou bouteille comme objet.	object.consumable.potion : c'est l'effet du breuvage qui compte
+environment.natural.storm	Orage ou tempête entière.	medium.energy.electricity : simple éclair
+environment.natural.earthquake	Le sol tremble ou se soulève.	form.motion.stomp : coup porté au sol
+environment.celestial.black_hole	Trou noir ou singularité.	domain.physics.gravity : gravité sans trou noir
+environment.built.prison	Cage ou cellule qui enferme.	form.field.dome : bulle
+delivery.channel.contact	L'effet passe par un toucher.	
+delivery.channel.melee	Attaque au corps à corps, sans geste plus précis.	
+delivery.channel.ranged	Effet envoyé de loin, sans forme plus précise.	
+delivery.channel.gaze	L'effet passe par le regard.	anatomy.parts.eye : l'œil est l'image
+delivery.channel.voice	L'effet passe par un cri, un chant, un sifflement ou une parole.	
+delivery.channel.ingestion	L'effet vient de ce qu'on mange ou boit.	
+theme.genre.dark_fantasy	Ambiance sombre : sang, mort, damnation.	
+theme.genre.magitech	Machines et magie mêlées.	
+theme.tone.sinister	Ton inquiétant.	
+theme.tone.whimsical	Ton merveilleux ou absurde, léger.	theme.tone.comic : ton drôle
+theme.tone.brutal	Ton violent, coup sans retenue.	
+theme.tone.comic	Ton drôle, jeu de mots, parodie.	
+marker.rule.reaction	La capacité s'utilise en réaction, ou répond à un événement.	
+marker.rule.extra_action	Donne une action ou une attaque de plus.	
+marker.rule.cost_reduction	Réduit un coût de carte ou d'action.	
+marker.rule.buff	Améliore durablement un allié ou soi-même : bonus, avantage, dégâts accrus.	
+marker.rule.debuff	Impose un malus : désavantage, dégâts réduits.	form.state.weakened : on voit la cible affaiblie
+marker.rule.negation	Annule une attaque, un sort ou un effet.	
+marker.rule.duration	L'effet dure un ou plusieurs tours, ou se répète.	marker.rule.concentration : il dure tant qu'on se concentre
+marker.rule.concentration	La capacité demande la concentration.	
+marker.rule.recharge	Rend une carte, une action ou une utilisation.	domain.metaphysics.healing : rend des points de vie
+marker.target.self	L'effet porte d'abord sur le lanceur.	
+marker.target.ally	L'effet vise ou protège un allié.	
+marker.target.enemy	Une créature ennemie précise est visée.	marker.target.area : plusieurs cibles dans une zone
+marker.target.mark	Une cible est marquée ou désignée pour la suite.	
+marker.target.area	L'effet touche une zone : rayon, cône, cercle, ligne.	
