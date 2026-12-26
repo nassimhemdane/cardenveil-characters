@@ -89,7 +89,7 @@ const bestiaryIndexPath = path.join(bestiarySource, "index.json");
 const bestiary = fs.existsSync(bestiaryIndexPath) ? JSON.parse(fs.readFileSync(bestiaryIndexPath, "utf8")) : [];
 const bestiaryMetas = bestiary.map(entry => {
   fs.copyFileSync(path.join(bestiarySource, `${entry.id}.json`), path.join(bestiaryTarget, `${entry.id}.json`));
-  return { Id: entry.id, Name: entry.nom, ImageURL: entry.portrait || "", Path: "Bestiaire Cardenveil", Link: `/initiative/data/bestiaire/${entry.id}.json`, SearchHint: `${entry.rangLabel} ${entry.typeCreature} ${entry.nomSource}`, FilterDimensions: { Level: String(entry.niveau), Source: entry.nomSource.startsWith("Cardenveil NG") ? entry.nomSource : "Cardenveil · SRD 5.1", Type: entry.typeCreature }, LastUpdateMs: 0 };
+  return { Id: entry.id, Name: entry.nom, ImageURL: entry.portrait || "", Path: "Bestiaire Cardenveil", Link: `/initiative/data/bestiaire/${entry.id}.json`, SearchHint: `${entry.rangLabel} ${entry.typeCreature} ${entry.nomSource} ${entry.ancienNom || ""}`, FilterDimensions: { Level: String(entry.niveau), Source: entry.nomSource.startsWith("Cardenveil NG") ? entry.nomSource : "Cardenveil · SRD 5.1", Type: entry.typeCreature }, LastUpdateMs: 0 };
 });
 fs.writeFileSync(path.join(bestiaryTarget, "index.json"), JSON.stringify(bestiaryMetas));
 if (!bestiaryMetas.length) console.warn("Bestiaire absent : lancer web/build.py avant npm run build:cardenveil.");

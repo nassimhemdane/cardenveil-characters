@@ -122,14 +122,14 @@
     const rankButtons = [...document.querySelectorAll('[data-rank]')];
     const sourceFilter = document.createElement('select');
     sourceFilter.setAttribute('aria-label','Collection');
-    sourceFilter.innerHTML='<option value="">Toutes les collections</option><option value="forge">Ma Forge</option><option value="ng">Cardenveil NG</option><option value="solo">NG · Créatures autonomes</option><option value="parts">NG · Composants de rencontre</option>';
+    sourceFilter.innerHTML='<option value="">Tout le catalogue</option><option value="forge">Ma Forge</option><option value="ng">Cardenveil NG</option><option value="solo">NG · Créatures autonomes</option><option value="parts">NG · Modules de rencontre</option>';
     sourceFilter.value=params.get('collection')||'';
     document.querySelector('.rank-filters').prepend(sourceFilter);
     sourceFilter.onchange=draw;
     function selectedSource(c){
       const ng=c.nomSource?.startsWith('Cardenveil NG');
       const part=ng&&c.nomSource.includes('Composant');
-      return {ng:ng,solo:ng&&!part,parts:part,forge:!!c.forge}[sourceFilter.value]??true;
+      return {ng:ng,solo:ng&&!part,parts:part,forge:!!c.forge}[sourceFilter.value]??!part;
     }
     let onlyVerified = params.get('verifiees') === '1';
     const verifiedChip = document.createElement('button');
@@ -137,7 +137,7 @@
     document.querySelector('.rank-filters')?.append(verifiedChip);
     verifiedChip.onclick = () => { onlyVerified = !onlyVerified; draw(); };
     document.addEventListener('bestiaire:verified', () => onlyVerified && draw());
-    const haystack = c => norm([c.nom, c.nomSource, c.typeCreature, c.rangLabel, c.taille, c.aventure || '', ...c.capacites.map(a => `${a.code} ${a.name}`)].join(' '));
+    const haystack = c => norm([c.nom, c.ancienNom || '', c.nomSource, c.typeCreature, c.rangLabel, c.taille, c.aventure || '', ...c.capacites.map(a => `${a.code} ${a.name}`)].join(' '));
     function draw() {
       const words = norm($('search').value).split(/\s+/).filter(Boolean);
       const type = $('type-filter').value, sort = $('sort').value;
@@ -145,7 +145,7 @@
       const list = catalogue.filter(c => selectedSource(c) && words.every(w => haystack(c).includes(w)) && (!type || c.typeCreature === type) && (!activeRanks.size || activeRanks.has(String(c.tier))) && (!onlyVerified || isVerified(c.id)));
       verifiedChip.classList.toggle('active', onlyVerified); verifiedChip.setAttribute('aria-pressed', onlyVerified);
       list.sort((a, b) => sort === 'name' ? a.nom.localeCompare(b.nom, 'fr') : sort === 'level' ? b.niveau - a.niveau || a.nom.localeCompare(b.nom, 'fr') : sort === 'hp' ? b.pvMax - a.pvMax : a.tier - b.tier || a.niveau - b.niveau || a.nom.localeCompare(b.nom, 'fr'));
-      $('count').textContent = `${list.length} créature${list.length > 1 ? 's' : ''} sur ${catalogue.length}`;
+      $('count').textContent = `${list.length} créature${list.length > 1 ? 's' : ''} sur ${catalogue.filter(c => sourceFilter.value === 'parts' || !c.nomSource?.includes('Composant')).length}`;
       grid.innerHTML = list.map(card).join('') || '<div class="empty-state">Aucune créature ne réunit ces critères. Retirez un filtre ou essayez un autre mot.</div>';
       watchPortraits(grid);
       render(load());
@@ -170,7 +170,7 @@
   /* --- Créatures de la Forge (même navigateur) ----------------------------------------- */
   const FORGE = 'forge:';
   let redraw = () => {};
-  const TIERS = {1: 'Sbire', 2: 'Mineur', 3: 'Standard', 4: 'Majeur', 5: 'Boss', 6: 'Calamité'};
+  const TIERS = {1: 'Sbire', 2: 'Mineur', 3: 'Commun', 4: 'Majeur', 5: 'Boss', 6: 'Calamité'};
   const SIZES = {TP: 'Très petite', P: 'Petite', M: 'Moyenne', G: 'Grande', TG: 'Très grande', Gig: 'Gigantesque'};
   const CODE_ICON = code => code?.[0] === 'R' ? '/pictos/gi/lorc--charged-arrow.svg' : code?.[0] === 'N' ? '/pictos/gi/lorc--claw-slashes.svg' : '/pictos/gi/lorc--bloody-sword.svg';
   const num = v => Number.isFinite(Number(v)) && v !== '' && v !== null ? Number(v) : 0;

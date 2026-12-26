@@ -1,0 +1,3239 @@
+{
+  "type": "catalogue-de-reference",
+  "version": 1,
+  "statBlocksRecalcules": false,
+  "nombreEntreesAutonomes": 225,
+  "nombreSorties": 64,
+  "distribution": {
+    "1": 35,
+    "2": 20,
+    "3": 65,
+    "4": 71,
+    "5": 26,
+    "6": 8
+  },
+  "creatures": [
+    {
+      "id": "mushroom-warrior-berserk",
+      "nom": "Berserker fongique",
+      "nomOriginal": "Mushroom warrior berserk",
+      "tier": 1,
+      "categorie": "Sbire",
+      "numeroHistorique": 179,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "putrid-crops",
+      "nom": "Cadavre putride",
+      "nomOriginal": "Putrid crops",
+      "tier": 1,
+      "categorie": "Sbire",
+      "numeroHistorique": 219,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "canide-creux-hollow-dog",
+      "nom": "Canidé creux",
+      "nomOriginal": "Canidé creux (Hollow Dog)",
+      "tier": 1,
+      "categorie": "Sbire",
+      "numeroHistorique": 32,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "cerf-hunt",
+      "nom": "Cerf",
+      "nomOriginal": "Cerf (hunt)",
+      "tier": 1,
+      "categorie": "Sbire",
+      "numeroHistorique": 37,
+      "sourcesFusionnees": [
+        {
+          "id": "mouton",
+          "nomOriginal": "Mouton",
+          "nomValide": "Mouton",
+          "tier": 1,
+          "traitement": "FUSION_PRIORITAIRE",
+          "idCible": "cerf-hunt",
+          "consigne": "Animal à cornes ; conserver charge et coup de corne repoussant en variante, fuite du cerf en alternative."
+        }
+      ],
+      "modulesRencontre": []
+    },
+    {
+      "id": "clerc-steleth",
+      "nom": "Clerc revenant",
+      "nomOriginal": "Clerc Steleth",
+      "tier": 1,
+      "categorie": "Sbire",
+      "numeroHistorique": 44,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "fleure-aggripeuse",
+      "nom": "Fleur agrippeuse",
+      "nomOriginal": "Fleure Aggripeuse",
+      "tier": 1,
+      "categorie": "Sbire",
+      "numeroHistorique": 90,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "fleur-hysterique",
+      "nom": "Fleur hystérique",
+      "nomOriginal": "Fleur Hysterique",
+      "tier": 1,
+      "categorie": "Sbire",
+      "numeroHistorique": 88,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "fee-qq",
+      "nom": "Fée lumineuse",
+      "nomOriginal": "Fée Qq",
+      "tier": 1,
+      "categorie": "Sbire",
+      "numeroHistorique": 96,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "gargouille-mineure",
+      "nom": "Gargouille Mineure",
+      "nomOriginal": "Gargouille Mineure",
+      "tier": 1,
+      "categorie": "Sbire",
+      "numeroHistorique": 101,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "mushroom-warrior-daggers",
+      "nom": "Guerrier fongique aux doubles lames",
+      "nomOriginal": "Mushroom warrior daggers",
+      "tier": 1,
+      "categorie": "Sbire",
+      "numeroHistorique": 180,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "mushroom-warrior-hammer-shield",
+      "nom": "Guerrier fongique marteau-bouclier",
+      "nomOriginal": "Mushroom warrior hammer shield",
+      "tier": 1,
+      "categorie": "Sbire",
+      "numeroHistorique": 183,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "mushroom-warrior-greatsword",
+      "nom": "Guerrier fongique à l'espadon",
+      "nomOriginal": "Mushroom warrior Greatsword",
+      "tier": 1,
+      "categorie": "Sbire",
+      "numeroHistorique": 182,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "mushroom-warrior-polearm",
+      "nom": "Lancier fongique",
+      "nomOriginal": "Mushroom warrior polearm",
+      "tier": 1,
+      "categorie": "Sbire",
+      "numeroHistorique": 185,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "loup-mecanique",
+      "nom": "Loup mécanique",
+      "nomOriginal": "Loup mécanique",
+      "tier": 1,
+      "categorie": "Sbire",
+      "numeroHistorique": 146,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "mushroom-mage-long-range",
+      "nom": "Mage fongique archer",
+      "nomOriginal": "Mushroom mage long range",
+      "tier": 1,
+      "categorie": "Sbire",
+      "numeroHistorique": 177,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "moustique-boulon",
+      "nom": "Moustique illusionniste",
+      "nomOriginal": "Moustique boulon",
+      "tier": 1,
+      "categorie": "Sbire",
+      "numeroHistorique": 170,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "ice-mephit",
+      "nom": "Méphyte de glace",
+      "nomOriginal": "Ice Mephit",
+      "tier": 1,
+      "categorie": "Sbire",
+      "numeroHistorique": 127,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "petit-blob",
+      "nom": "Petit Blob",
+      "nomOriginal": "Petit Blob",
+      "tier": 1,
+      "categorie": "Sbire",
+      "numeroHistorique": 207,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "pyke-skeleton",
+      "nom": "Piquier squelette",
+      "nomOriginal": "Pyke Skeleton",
+      "tier": 1,
+      "categorie": "Sbire",
+      "numeroHistorique": 220,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "corrupted-rat",
+      "nom": "Rat corrompu",
+      "nomOriginal": "Corrupted Rat",
+      "tier": 1,
+      "categorie": "Sbire",
+      "numeroHistorique": 48,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "melee-misbigotten",
+      "nom": "Ravageur terrestre",
+      "nomOriginal": "Melee Misbigotten",
+      "tier": 1,
+      "categorie": "Sbire",
+      "numeroHistorique": 162,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "flying-misbigotten",
+      "nom": "Ravageur volant",
+      "nomOriginal": "Flying misbigotten",
+      "tier": 1,
+      "categorie": "Sbire",
+      "numeroHistorique": 91,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "dagues-steleth",
+      "nom": "Revenant aux dagues",
+      "nomOriginal": "Dagues Steleth",
+      "tier": 1,
+      "categorie": "Sbire",
+      "numeroHistorique": 57,
+      "sourcesFusionnees": [
+        {
+          "id": "hollow-assassin",
+          "nomOriginal": "Hollow Assassin",
+          "nomValide": "Assassin creux",
+          "tier": 1,
+          "traitement": "FUSION_A_ARBITRER",
+          "idCible": "dagues-steleth",
+          "consigne": "Assassin sbire à attaque perforante/parade ; vérifier la dague dans la source originale, le champ weapons est vide. Invisibilité conditionnelle à Griggs comme option."
+        }
+      ],
+      "modulesRencontre": []
+    },
+    {
+      "id": "halebarde-steleth",
+      "nom": "Revenant à la hallebarde",
+      "nomOriginal": "Halebarde Steleth",
+      "tier": 1,
+      "categorie": "Sbire",
+      "numeroHistorique": 116,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "serpent-c",
+      "nom": "Serpent agrippeur",
+      "nomOriginal": "Serpent C",
+      "tier": 1,
+      "categorie": "Sbire",
+      "numeroHistorique": 231,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "soldat-archer",
+      "nom": "Soldat Archer",
+      "nomOriginal": "Soldat Archer",
+      "tier": 1,
+      "categorie": "Sbire",
+      "numeroHistorique": 236,
+      "sourcesFusionnees": [
+        {
+          "id": "archer-skeleton",
+          "nomOriginal": "Archer Skeleton",
+          "nomValide": "Archer squelette",
+          "tier": 1,
+          "traitement": "FUSION_PRIORITAIRE",
+          "idCible": "soldat-archer",
+          "consigne": "Archer à arc : conserver dague de secours et blocage en option."
+        },
+        {
+          "id": "archer-steleth",
+          "nomOriginal": "Archer stéléth",
+          "nomValide": "Archer revenant",
+          "tier": 1,
+          "traitement": "FUSION_PRIORITAIRE",
+          "idCible": "soldat-archer",
+          "consigne": "Même rôle d'archer ; imprégnation élémentaire et retour à 1 PV comme variante revenante."
+        },
+        {
+          "id": "mushroom-warrior-archer",
+          "nomOriginal": "Mushroom warrior Archer",
+          "nomValide": "Archer fongique",
+          "tier": 1,
+          "traitement": "FUSION_PRIORITAIRE",
+          "idCible": "soldat-archer",
+          "consigne": "Même arc ; volée étourdissante et spores/régénération comme option fongique, pas en cumul."
+        }
+      ],
+      "modulesRencontre": []
+    },
+    {
+      "id": "soldat-ashina",
+      "nom": "Soldat au katana",
+      "nomOriginal": "Soldat ashina",
+      "tier": 1,
+      "categorie": "Sbire",
+      "numeroHistorique": 237,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "soldat-lance-bouclier",
+      "nom": "Soldat lance-bouclier",
+      "nomOriginal": "Soldat Lance bouclier",
+      "tier": 1,
+      "categorie": "Sbire",
+      "numeroHistorique": 239,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "soldat-mage",
+      "nom": "Soldat mage",
+      "nomOriginal": "Soldat mage",
+      "tier": 1,
+      "categorie": "Sbire",
+      "numeroHistorique": 240,
+      "sourcesFusionnees": [
+        {
+          "id": "mage-steleth",
+          "nomOriginal": "Mage Steleth",
+          "nomValide": "Mage revenant",
+          "tier": 1,
+          "traitement": "FUSION_PRIORITAIRE",
+          "idCible": "soldat-mage",
+          "consigne": "Bâton arcanique ; variante revenante avec Altération et résilience."
+        },
+        {
+          "id": "mushroom-mage-close-range",
+          "nomOriginal": "Mushroom mage close range",
+          "nomValide": "Mage fongique de mêlée",
+          "tier": 1,
+          "traitement": "FUSION_PRIORITAIRE",
+          "idCible": "soldat-mage",
+          "consigne": "Bâton arcanique ; variante fongique feu/spores et absorption, remplaçant des sorts et non ajoutée au kit."
+        }
+      ],
+      "modulesRencontre": []
+    },
+    {
+      "id": "soldat-marteau-de-guerre",
+      "nom": "Soldat marteau de guerre",
+      "nomOriginal": "Soldat marteau de guerre",
+      "tier": 1,
+      "categorie": "Sbire",
+      "numeroHistorique": 242,
+      "sourcesFusionnees": [
+        {
+          "id": "marteau-steleth",
+          "nomOriginal": "Marteau Steleth",
+          "nomValide": "Revenant au marteau",
+          "tier": 1,
+          "traitement": "FUSION_PRIORITAIRE",
+          "idCible": "soldat-marteau-de-guerre",
+          "consigne": "Marteau et projection ; retour à 1 PV pour la variante revenante."
+        },
+        {
+          "id": "mushroom-warrior-greathammer",
+          "nomOriginal": "Mushroom warrior Greathammer",
+          "nomValide": "Guerrier fongique au marteau lourd",
+          "tier": 1,
+          "traitement": "FUSION_PRIORITAIRE",
+          "idCible": "soldat-marteau-de-guerre",
+          "consigne": "Marteau lourd ; onde de choc et bonus sur cible à terre ; conserver spores comme option fongique."
+        }
+      ],
+      "modulesRencontre": []
+    },
+    {
+      "id": "soldat-marteau-bouclier",
+      "nom": "Soldat marteau-bouclier",
+      "nomOriginal": "Soldat Marteau Bouclier",
+      "tier": 1,
+      "categorie": "Sbire",
+      "numeroHistorique": 241,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "soldat-rapiere",
+      "nom": "Soldat rapière",
+      "nomOriginal": "Soldat rapière",
+      "tier": 1,
+      "categorie": "Sbire",
+      "numeroHistorique": 243,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "soldat-epee",
+      "nom": "Soldat à l'épée",
+      "nomOriginal": "Soldat Epee",
+      "tier": 1,
+      "categorie": "Sbire",
+      "numeroHistorique": 238,
+      "sourcesFusionnees": [
+        {
+          "id": "mushroom-warrior-longsword",
+          "nomOriginal": "Mushroom warrior longsword",
+          "nomValide": "Guerrier fongique à l'épée longue",
+          "tier": 1,
+          "traitement": "FUSION_A_ARBITRER",
+          "idCible": "soldat-epee",
+          "consigne": "Épée longue T1 ; arc secondaire et options d'étourdissement/spores à conserver explicitement. Si l'arc est central, garder distinct."
+        }
+      ],
+      "modulesRencontre": []
+    },
+    {
+      "id": "squelette",
+      "nom": "Squelette",
+      "nomOriginal": "Squelette",
+      "tier": 1,
+      "categorie": "Sbire",
+      "numeroHistorique": 245,
+      "sourcesFusionnees": [
+        {
+          "id": "abomination-slave",
+          "nomOriginal": "Abomination Slave",
+          "nomValide": "Pantin de chair",
+          "tier": 1,
+          "traitement": "FUSION_PRIORITAIRE",
+          "idCible": "squelette",
+          "consigne": "Frappe simple ; contrôle par un invocateur comme règle de convocation, pas une fiche additionnelle."
+        }
+      ],
+      "modulesRencontre": []
+    },
+    {
+      "id": "shield-skeleton",
+      "nom": "Squelette au bouclier",
+      "nomOriginal": "Shield Skeleton",
+      "tier": 1,
+      "categorie": "Sbire",
+      "numeroHistorique": 234,
+      "sourcesFusionnees": [
+        {
+          "id": "epee-bouclier-steleth",
+          "nomOriginal": "Epee Bouclier Steleth",
+          "nomValide": "Revenant porte-bouclier",
+          "tier": 1,
+          "traitement": "FUSION_A_ARBITRER",
+          "idCible": "shield-skeleton",
+          "consigne": "Infanterie morte-vivante à bouclier, parade similaire. Confirmer l'épée d'origine absente de weapons avant fusion ; si différente, conserver les deux."
+        }
+      ],
+      "modulesRencontre": []
+    },
+    {
+      "id": "the-bee",
+      "nom": "Abeille géante",
+      "nomOriginal": "The Bee",
+      "tier": 2,
+      "categorie": "Mineur",
+      "numeroHistorique": 261,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "arachnobot",
+      "nom": "Arachnobot",
+      "nomOriginal": "Arachnobot",
+      "tier": 2,
+      "categorie": "Mineur",
+      "numeroHistorique": 9,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "lockjaw-enforcer",
+      "nom": "Automate agrippeur",
+      "nomOriginal": "🔗 Lockjaw Enforcer",
+      "tier": 2,
+      "categorie": "Mineur",
+      "numeroHistorique": 289,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "pulse-harrier",
+      "nom": "Automate à impulsions",
+      "nomOriginal": "⚡ Pulse Harrier",
+      "tier": 2,
+      "categorie": "Mineur",
+      "numeroHistorique": 287,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "blob-infectieux",
+      "nom": "Blob infectieux",
+      "nomOriginal": "Blob infectieux",
+      "tier": 2,
+      "categorie": "Mineur",
+      "numeroHistorique": 22,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "chauve-souris-geante",
+      "nom": "Chauve-souris géante",
+      "nomOriginal": "Chauve souris géante",
+      "tier": 2,
+      "categorie": "Mineur",
+      "numeroHistorique": 38,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "drone-sentinelle",
+      "nom": "Drone-Sentinelle",
+      "nomOriginal": "Drone-Sentinelle",
+      "tier": 2,
+      "categorie": "Mineur",
+      "numeroHistorique": 67,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "swarm-of-chitinous-glass-winged-hornets",
+      "nom": "Essaim de frelons aux ailes de verre",
+      "nomOriginal": "Swarm of Chitinous Glass-Winged Hornets",
+      "tier": 2,
+      "categorie": "Mineur",
+      "numeroHistorique": 250,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "swarm-of-rotflies",
+      "nom": "Essaim de mouches putrides",
+      "nomOriginal": "Swarm of Rotflies",
+      "tier": 2,
+      "categorie": "Mineur",
+      "numeroHistorique": 251,
+      "sourcesFusionnees": [
+        {
+          "id": "swarm-of-ashen-moths",
+          "nomOriginal": "Swarm of Ashen Moths",
+          "nomValide": "Essaim de papillons cendrés",
+          "tier": 2,
+          "traitement": "FUSION_PRIORITAIRE",
+          "idCible": "swarm-of-rotflies",
+          "consigne": "Essaim T2 de nuisance ; version cendrée (nécrotique, aveuglement) en alternative à la version putride (toxique, malus de perception)."
+        }
+      ],
+      "modulesRencontre": []
+    },
+    {
+      "id": "swarm-of-scarabs",
+      "nom": "Essaim de scarabées",
+      "nomOriginal": "Swarm of scarabs",
+      "tier": 2,
+      "categorie": "Mineur",
+      "numeroHistorique": 252,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "garde-a-la-hallebarde",
+      "nom": "Garde à la hallebarde",
+      "nomOriginal": "Garde à la hallebarde",
+      "tier": 2,
+      "categorie": "Mineur",
+      "numeroHistorique": 98,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "garde-epee-et-bouclier",
+      "nom": "Garde épée et bouclier",
+      "nomOriginal": "Garde épée et bouclier",
+      "tier": 2,
+      "categorie": "Mineur",
+      "numeroHistorique": 99,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "grand-blob",
+      "nom": "Grand Blob",
+      "nomOriginal": "Grand Blob",
+      "tier": 2,
+      "categorie": "Mineur",
+      "numeroHistorique": 111,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "taro-troop",
+      "nom": "Géant marteleur",
+      "nomOriginal": "Taro troop",
+      "tier": 2,
+      "categorie": "Mineur",
+      "numeroHistorique": 257,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "wax-general",
+      "nom": "Lieutenant de cire",
+      "nomOriginal": "Wax General",
+      "tier": 2,
+      "categorie": "Mineur",
+      "numeroHistorique": 279,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "mante-spectrale",
+      "nom": "Mante spectrale",
+      "nomOriginal": "Mante spectrale",
+      "tier": 2,
+      "categorie": "Mineur",
+      "numeroHistorique": 155,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "moyen-blob",
+      "nom": "Moyen Blob",
+      "nomOriginal": "Moyen Blob",
+      "tier": 2,
+      "categorie": "Mineur",
+      "numeroHistorique": 172,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "nuee-d-aberrations-minuscules",
+      "nom": "Nuée d’aberrations minuscules",
+      "nomOriginal": "Nuée d’aberrations minuscules",
+      "tier": 2,
+      "categorie": "Mineur",
+      "numeroHistorique": 190,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "turtelia",
+      "nom": "Tortue protectrice",
+      "nomOriginal": "Turtélia",
+      "tier": 2,
+      "categorie": "Mineur",
+      "numeroHistorique": 270,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "tourelle-automatisee",
+      "nom": "Tourelle Automatisée",
+      "nomOriginal": "Tourelle Automatisée",
+      "tier": 2,
+      "categorie": "Mineur",
+      "numeroHistorique": 268,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "annonceur",
+      "nom": "Annonceur",
+      "nomOriginal": "Annonceur",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 8,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "selwyn-the-coward",
+      "nom": "Archer venimeux",
+      "nomOriginal": "Selwyn the coward",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 230,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "hammer-animated-armor",
+      "nom": "Armure animée au marteau",
+      "nomOriginal": "Hammer Animated Armor",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 117,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "blade-animated-armor",
+      "nom": "Armure animée à l'espadon",
+      "nomOriginal": "Blade Animated Armor",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 20,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "cleaver-animated-armor",
+      "nom": "Armure animée à la hache",
+      "nomOriginal": "Cleaver Animated Armor",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 43,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "cleagor",
+      "nom": "Assassin entraveur",
+      "nomOriginal": "Cleagor",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 42,
+      "sourcesFusionnees": [
+        {
+          "id": "cintra",
+          "nomOriginal": "Cintra",
+          "nomValide": "Assassin bondissant",
+          "tier": 3,
+          "traitement": "FUSION_A_ARBITRER",
+          "idCible": "cleagor",
+          "consigne": "Assassin T3 très mobile ; bond entre frappes en alternative au contrôle par chaîne. L'arme source de 41 n'est pas renseignée ; confirmer avant consolidation."
+        }
+      ],
+      "modulesRencontre": []
+    },
+    {
+      "id": "helmar",
+      "nom": "Assassin félin",
+      "nomOriginal": "Helmar",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 121,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "george-le-chef",
+      "nom": "Assassin venimeux",
+      "nomOriginal": "George le chef",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 104,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "echo-spinner",
+      "nom": "Automate réplicateur",
+      "nomOriginal": "🌀 Echo Spinner",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 288,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "orielle",
+      "nom": "Barde-clerc",
+      "nomOriginal": "Orielle",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 194,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "marcus",
+      "nom": "Berserker à l'espadon",
+      "nomOriginal": "Marcus",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 158,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "avatar-de-bave-de-thalos",
+      "nom": "Blob fragmentaire",
+      "nomOriginal": "Avatar de Bave de Thalos",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 18,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "sylas",
+      "nom": "Bouffon psychique",
+      "nomOriginal": "Sylas",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 253,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "ymure",
+      "nom": "Brute corrosive",
+      "nomOriginal": "Ymure",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 283,
+      "sourcesFusionnees": [
+        {
+          "id": "throg-le-putride",
+          "nomOriginal": "Throg le Putride",
+          "nomValide": "Géant putride",
+          "tier": 3,
+          "traitement": "FUSION_PRIORITAIRE",
+          "idCible": "ymure",
+          "consigne": "Brute corrosive T3, bond et vomi ; garder griffes, morsure, flaques et régénération conditionnelle en variante."
+        }
+      ],
+      "modulesRencontre": []
+    },
+    {
+      "id": "randal-le-superviseur",
+      "nom": "Chevalier du feu noir",
+      "nomOriginal": "Randal le superviseur",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 221,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "morgath-le-mur",
+      "nom": "Colosse au bouclier",
+      "nomOriginal": "Morgath le Mur",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 169,
+      "sourcesFusionnees": [
+        {
+          "id": "durn",
+          "nomOriginal": "Durn",
+          "nomValide": "Gardien au bouclier",
+          "tier": 3,
+          "traitement": "FUSION_A_ARBITRER",
+          "idCible": "morgath-le-mur",
+          "consigne": "Masse + bouclier T3 ; variantes protecteur (interception) ou lutteur (saisie/projection). Conserver le vrai rôle défensif, pas seulement la masse."
+        }
+      ],
+      "modulesRencontre": []
+    },
+    {
+      "id": "facture",
+      "nom": "Colosse élémentaire",
+      "nomOriginal": "Facture",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 85,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "nilaren-la-couturiere",
+      "nom": "Couturière arcanique",
+      "nomOriginal": "Nilaren la Couturière",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 189,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "italique-cryomancien-de-terrain",
+      "nom": "Cryomancien tactique",
+      "nomOriginal": "Italique — cryomancien de terrain",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 130,
+      "sourcesFusionnees": [
+        {
+          "id": "synapse",
+          "nomOriginal": "Synapse",
+          "nomValide": "Cryomancienne aquatique",
+          "tier": 3,
+          "traitement": "FUSION_A_ARBITRER",
+          "idCible": "italique-cryomancien-de-terrain",
+          "consigne": "Cryomancien T3, glace de terrain ; conserver gels de cuve, soutien de glace et armes lance/bâton sous profil spécifique si ces armes sont réellement utilisées. Sans confirmation pas de fusion."
+        }
+      ],
+      "modulesRencontre": []
+    },
+    {
+      "id": "tharion-le-drakeide",
+      "nom": "Drakéide aux flammes",
+      "nomOriginal": "Tharion, le Drakéide",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 260,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "garde-de-ferchant",
+      "nom": "Garde d'élite",
+      "nomOriginal": "Garde de Ferchant",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 97,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "garrick",
+      "nom": "Garde du corps",
+      "nomOriginal": "Garrick",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 102,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "thorbjorn",
+      "nom": "Gardien mycélien",
+      "nomOriginal": "Thorbjorn",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 265,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "great-undead-warior",
+      "nom": "Grand guerrier mort-vivant",
+      "nomOriginal": "Great Undead warior",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 112,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "giant-ice-frog",
+      "nom": "Grenouille de glace géante",
+      "nomOriginal": "Giant Ice Frog",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 106,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "fral-domos-voix-guerriere",
+      "nom": "Guerrier jumeau",
+      "nomOriginal": "Fral-Domos — Voix Guerrière",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 94,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "elinor",
+      "nom": "Guerrière au bouclier",
+      "nomOriginal": "Elinor",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 74,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "kargra-la-fureur",
+      "nom": "Géante des flammes",
+      "nomOriginal": "Kargra la Fureur",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 134,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "azedin",
+      "nom": "Hallebardier illusionniste",
+      "nomOriginal": "Azedin",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 19,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "glossaire",
+      "nom": "Illusionniste dimensionnel",
+      "nomOriginal": "Glossaire",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 108,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "valariel",
+      "nom": "Inquisiteur du silence",
+      "nomOriginal": "Valariel",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 273,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "fosmir",
+      "nom": "Lancier sentinelle",
+      "nomOriginal": "Fosmir",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 92,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "loup-geant",
+      "nom": "Loup Géant",
+      "nomOriginal": "Loup Géant",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 145,
+      "sourcesFusionnees": [
+        {
+          "id": "korvath-loup-blanc",
+          "nomOriginal": "Korvath , Loup Blanc",
+          "nomValide": "Loup blanc",
+          "tier": 3,
+          "traitement": "FUSION_PRIORITAIRE",
+          "idCible": "loup-geant",
+          "consigne": "Deux grands loups T3 : bond, capture, morsure ; variante de lien avec le souverain mycélien et protection racinaire."
+        }
+      ],
+      "modulesRencontre": []
+    },
+    {
+      "id": "maestro-croakini",
+      "nom": "Maestro amphibien",
+      "nomOriginal": "Maestro Croakini",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 149,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "lirena-mage",
+      "nom": "Mage amplificateur",
+      "nomOriginal": "Lirena mage",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 144,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "evanna",
+      "nom": "Mage au bouclier flottant",
+      "nomOriginal": "Evanna",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 84,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "main-majeure",
+      "nom": "Main majeure",
+      "nomOriginal": "Main majeure",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 152,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "saria-main-de-fer",
+      "nom": "Marteleuse de forge",
+      "nomOriginal": "Saria \"Main-de-Fer\"",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 226,
+      "sourcesFusionnees": [
+        {
+          "id": "ivan",
+          "nomOriginal": "Ivan",
+          "nomValide": "Marteleur tellurique",
+          "tier": 3,
+          "traitement": "FUSION_A_ARBITRER",
+          "idCible": "saria-main-de-fer",
+          "consigne": "Marteau T3 ; conserver plateforme écrasante comme choix de contrôle de terrain et martèlement rythmique comme alternative."
+        }
+      ],
+      "modulesRencontre": []
+    },
+    {
+      "id": "heron",
+      "nom": "Maître esclavagiste",
+      "nomOriginal": "Heron",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 122,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "frozek",
+      "nom": "Mentaliste immuable",
+      "nomOriginal": "Frozek",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 95,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "shadow-stalker",
+      "nom": "Minotaure ardent",
+      "nomOriginal": "Shadow stalker",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 232,
+      "sourcesFusionnees": [
+        {
+          "id": "minotaur-mushroom",
+          "nomOriginal": "Minotaur mushroom",
+          "nomValide": "Minotaure fongique",
+          "tier": 3,
+          "traitement": "FUSION_PRIORITAIRE",
+          "idCible": "shadow-stalker",
+          "consigne": "Minotaure T3 à la hache et charge ; garder brisure, spores/riposte bestiale en variante fongique ; pas de hausse de tier."
+        }
+      ],
+      "modulesRencontre": []
+    },
+    {
+      "id": "brask-le-muet",
+      "nom": "Moine tellurique",
+      "nomOriginal": "Brask le Muet",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 28,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "velissandre",
+      "nom": "Muse féline",
+      "nomOriginal": "Velissandre",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 274,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "brug-the-eating-dwarf",
+      "nom": "Nain glouton",
+      "nomOriginal": "Brug the eating Dwarf",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 29,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "ours",
+      "nom": "Ours",
+      "nomOriginal": "Ours",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 196,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "pilleur",
+      "nom": "Pilleur",
+      "nomOriginal": "Pilleur",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 208,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "harlepin",
+      "nom": "Prestidigitateur gravitationnel",
+      "nomOriginal": "Harlepin",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 118,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "grumpazard",
+      "nom": "Prophète cadavérique",
+      "nomOriginal": "Grumpazard",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 114,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "pretre-suspendu",
+      "nom": "Prêtre Suspendu",
+      "nomOriginal": "Prêtre Suspendu",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 217,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "ysmera-vision-trouble",
+      "nom": "Pyro-alchimiste",
+      "nomOriginal": "Ysmera \"Vision Trouble\"",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 284,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "fire-witch",
+      "nom": "Pyromancienne de mêlée",
+      "nomOriginal": "Fire Witch",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 87,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "reflet-acquatique-kazehira",
+      "nom": "Reflet aquatique",
+      "nomOriginal": "Reflet acquatique Kazehira",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 222,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "giant-scorpion-lvl10",
+      "nom": "Scorpion ardent",
+      "nomOriginal": "Giant Scorpion lvl10",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 107,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "scorpion-catapulte",
+      "nom": "Scorpion Catapulte",
+      "nomOriginal": "Scorpion Catapulte",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 228,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "the-dread-warlord",
+      "nom": "Seigneur de guerre mort-vivant",
+      "nomOriginal": "The Dread Warlord",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 262,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "the-monkey",
+      "nom": "Singe guerrier",
+      "nomOriginal": "The monkey",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 264,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "squelette-barde",
+      "nom": "Squelette barde",
+      "nomOriginal": "Squelette barde",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 246,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "statue-des-boulons",
+      "nom": "Statue des Boulons",
+      "nomOriginal": "Statue des Boulons",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 247,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "troll-pisse",
+      "nom": "Troll Pisse",
+      "nomOriginal": "Troll Pisse",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 269,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "pumpkin-head",
+      "nom": "Tête de citrouille",
+      "nomOriginal": "Pumpkin Head",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 218,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "tete-de-four",
+      "nom": "Tête de Four",
+      "nomOriginal": "Tête de Four",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 271,
+      "sourcesFusionnees": [
+        {
+          "id": "patrolos",
+          "nomOriginal": "Patrolos",
+          "nomValide": "Drakéide incendiaire",
+          "tier": 3,
+          "traitement": "FUSION_PRIORITAIRE",
+          "idCible": "tete-de-four",
+          "consigne": "Combattant à mains nues et feu ; conserver souffle draconique en alternative aux jets de fournaise."
+        }
+      ],
+      "modulesRencontre": []
+    },
+    {
+      "id": "ymir",
+      "nom": "Voleur au grappin",
+      "nomOriginal": "Ymir",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 282,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "hulser-voleur-insaisissable",
+      "nom": "Voleur insaisissable",
+      "nomOriginal": "Hulser — voleur insaisissable",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 126,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "eco-de-fer",
+      "nom": "Écho de fer",
+      "nomOriginal": "Eco de Fer",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 69,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "vakal",
+      "nom": "Œil tentaculaire",
+      "nomOriginal": "Vakal",
+      "tier": 3,
+      "categorie": "Commun",
+      "numeroHistorique": 272,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "edifice",
+      "nom": "Abomination coercitive",
+      "nomOriginal": "Edifice",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 70,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "aigle-geant",
+      "nom": "Aigle géant",
+      "nomOriginal": "Aigle geant",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 4,
+      "sourcesFusionnees": [
+        {
+          "id": "corbeau-geant",
+          "nomOriginal": "Corbeau Géant",
+          "nomValide": "Corbeau géant",
+          "tier": 4,
+          "traitement": "FUSION_A_ARBITRER",
+          "idCible": "aigle-geant",
+          "consigne": "Rapace géant T4 : saisie aérienne, battement d'ailes et projection ; conserver appel des corbeaux à la place d'une capacité, bec et serres séparés."
+        }
+      ],
+      "modulesRencontre": []
+    },
+    {
+      "id": "archeoforge",
+      "nom": "Archéoforge",
+      "nomOriginal": "archeoforge",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 12,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "manuscrit",
+      "nom": "Artificier de combat",
+      "nomOriginal": "Manuscrit",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 157,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "daroen-epine-noire",
+      "nom": "Bretteur de la confusion",
+      "nomOriginal": "Daroen Epine Noire",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 58,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "paul",
+      "nom": "Bretteur ivre",
+      "nomOriginal": "Paul",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 206,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "paragraphe",
+      "nom": "Brute au bras colossal",
+      "nomOriginal": "Paragraphe",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 203,
+      "sourcesFusionnees": [
+        {
+          "id": "cyclope-lanceuse",
+          "nomOriginal": "Cyclope lanceuse",
+          "nomValide": "Cyclope lanceuse",
+          "tier": 4,
+          "traitement": "FUSION_PRIORITAIRE",
+          "idCible": "paragraphe",
+          "consigne": "Même brute T4 à mains nues : poing, saisie, lancer et chute écrasante. Garder la portée et la purge légendaire en option, sans cumuler les budgets."
+        },
+        {
+          "id": "demi-human-giant",
+          "nomOriginal": "Demi Human Giant",
+          "nomValide": "Demi-humain géant",
+          "tier": 4,
+          "traitement": "FUSION_PRIORITAIRE",
+          "idCible": "paragraphe",
+          "consigne": "Brute sans arme manufacturée ; maintenir piétinement, masse colossale et saisie/projection."
+        }
+      ],
+      "modulesRencontre": []
+    },
+    {
+      "id": "ozil",
+      "nom": "Brute bondissante",
+      "nomOriginal": "Ozil",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 198,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "boeuf-enflamme",
+      "nom": "Bœuf enflammé",
+      "nomOriginal": "Boeuf Enflammé",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 24,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "capitaine-brise-genoux",
+      "nom": "Capitaine Brise-Genoux",
+      "nomOriginal": "Capitaine Brise Genoux",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 33,
+      "sourcesFusionnees": [
+        {
+          "id": "crucible-knight-devonia",
+          "nomOriginal": "Crucible knight Devonia",
+          "nomValide": "Chevalier du Creuset au marteau",
+          "tier": 4,
+          "traitement": "FUSION_A_ARBITRER",
+          "idCible": "capitaine-brise-genoux",
+          "consigne": "Deux combattants T4 au marteau avec balayage et zone d'impact. Conserver stabilité et momentum du Creuset en alternative au contrôle gravitationnel, ou séparation si leur cadence de jeu est jugée essentielle."
+        }
+      ],
+      "modulesRencontre": []
+    },
+    {
+      "id": "orso-the-captain",
+      "nom": "Capitaine fantomatique",
+      "nomOriginal": "Orso the captain",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 195,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "thulgar-le-centaur",
+      "nom": "Centaure fongique",
+      "nomOriginal": "Thulgar, le centaur",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 267,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "le-centaur",
+      "nom": "Centaure spectral",
+      "nomOriginal": "Le centaur",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 140,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "demi-human-chief",
+      "nom": "Chef demi-humain",
+      "nomOriginal": "Demi-human Chief",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 61,
+      "sourcesFusionnees": [],
+      "modulesRencontre": [
+        {
+          "id": "demi-human",
+          "nomOriginal": "Demi-Human",
+          "nomValide": "Demi-humain",
+          "tier": 1,
+          "traitement": "MODULE_RENCONTRE",
+          "idCible": "demi-human-chief",
+          "consigne": "Infanterie demi-humaine qui se rend après la mort des chefs ; garder lame et variante utilisable par le géant à massue."
+        }
+      ]
+    },
+    {
+      "id": "camille",
+      "nom": "Chevalier aux boucliers flottants",
+      "nomOriginal": "Camille",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 31,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "crucible-knight-seluria",
+      "nom": "Chevalier du Creuset au sceptre",
+      "nomOriginal": "Crucible Knight Seluria",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 51,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "crucible-knight-ordovis",
+      "nom": "Chevalier du Creuset à l'épée",
+      "nomOriginal": "Crucible Knight Ordovis",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 50,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "mushroom-lord-thrall",
+      "nom": "Chevalier fongique",
+      "nomOriginal": "Mushroom lord Thrall",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 175,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "luthras",
+      "nom": "Chirurgien de chair",
+      "nomOriginal": "Luthras",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 147,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "le-barbu",
+      "nom": "Colosse aux marteaux",
+      "nomOriginal": "Le barbu",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 139,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "effaceur",
+      "nom": "Colosse hydraulique",
+      "nomOriginal": "Effaceur",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 71,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "commandant-draven-poigne-de-fer",
+      "nom": "Commandant aux étendards",
+      "nomOriginal": "Commandant Draven \"Poigne de Fer\"",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 45,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "cube-de-remanance",
+      "nom": "Cube de rémanence",
+      "nomOriginal": "Cube de rémanance",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 53,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "cyclope-de-la-tour",
+      "nom": "Cyclope enchaîné",
+      "nomOriginal": "Cyclope de la tour",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 55,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "blaidd",
+      "nom": "Danseur de lames",
+      "nomOriginal": "Blaidd",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 21,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "diodon",
+      "nom": "Diodon",
+      "nomOriginal": "Diodon",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 62,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "eryx-q41p6vs0",
+      "nom": "Dominateur de chimères",
+      "nomOriginal": "Eryx",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 80,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "vyrmalthor",
+      "nom": "Dragon de feu",
+      "nomOriginal": "Vyrmalthor",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 277,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "dragon-elementaire-du-feu",
+      "nom": "Dragon Élémentaire du Feu",
+      "nomOriginal": "Dragon Élémentaire du Feu",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 63,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "esterelle",
+      "nom": "Dryade entomancienne",
+      "nomOriginal": "Esterelle",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 83,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "merek",
+      "nom": "Duelliste cartomancien",
+      "nomOriginal": "Merek",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 163,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "violet",
+      "nom": "Enchanteresse florale",
+      "nomOriginal": "Violet",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 275,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "essaim-squelettes",
+      "nom": "Essaim de squelettes",
+      "nomOriginal": "Essaim Squelettes",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 82,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "fourmilier-geant",
+      "nom": "Fourmilier géant",
+      "nomOriginal": "Fourmilier géant",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 93,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "irelia",
+      "nom": "Gardienne psychique corrompue",
+      "nomOriginal": "Irelia",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 128,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "gargouille-geante",
+      "nom": "Gargouille géante",
+      "nomOriginal": "Gargouille Géante",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 100,
+      "sourcesFusionnees": [],
+      "modulesRencontre": [
+        {
+          "id": "cultiste-du-balcon",
+          "nomOriginal": "Cultiste du Balcon",
+          "nomValide": "Cultiste arbalétrier",
+          "tier": 1,
+          "traitement": "MODULE_RENCONTRE",
+          "idCible": "gargouille-geante",
+          "consigne": "Cultiste arbalétrier canalisant, soignant et invoquant des gargouilles ; garder arbalète et actions dans le module de rencontre."
+        }
+      ]
+    },
+    {
+      "id": "leanor-the-warden",
+      "nom": "Geôlière mécanique",
+      "nomOriginal": "Leanor the Warden",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 141,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "zundyl-le-gnome-gardien",
+      "nom": "Gnome psychobotaniste",
+      "nomOriginal": "Zundyl, le gnome gardien",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 286,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "giant-elden-ring",
+      "nom": "Géant à la massue",
+      "nomOriginal": "Giant Elden Ring",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 105,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "faltrou",
+      "nom": "Hantise animatrice",
+      "nomOriginal": "Faltrou",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 86,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "ozsmos",
+      "nom": "Mage des machines",
+      "nomOriginal": "Ozsmos",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 199,
+      "sourcesFusionnees": [],
+      "modulesRencontre": [
+        {
+          "id": "ozsmos-s-robot",
+          "nomOriginal": "Ozsmos's Robot",
+          "nomValide": "Robot sentinelle",
+          "tier": 1,
+          "traitement": "MODULE_RENCONTRE",
+          "idCible": "ozsmos",
+          "consigne": "Robot relais d'Ozsmos : conserver profil T1, interception et cible prioritaire."
+        }
+      ]
+    },
+    {
+      "id": "erratum",
+      "nom": "Mage dimensionnel",
+      "nomOriginal": "Erratum",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 77,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "asmod",
+      "nom": "Mage du silence",
+      "nomOriginal": "Asmod",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 16,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "marelda-la-stratege",
+      "nom": "Mage voleuse de sorts",
+      "nomOriginal": "Marelda la stratege",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 160,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "eryx",
+      "nom": "Magnétomancien",
+      "nomOriginal": "Eryx",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 79,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "godfrey-maitre-de-l-epee-longue",
+      "nom": "Maître d'armes",
+      "nomOriginal": "Godfrey — maître de l’épée longue",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 109,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "mirandel",
+      "nom": "Maître de la télékinésie",
+      "nomOriginal": "Mirandel",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 166,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "patrick",
+      "nom": "Maître du tambour",
+      "nomOriginal": "Patrick",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 204,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "mille-pattes-de-la-roue",
+      "nom": "Mille-pattes de la Roue",
+      "nomOriginal": "Mille-pattes de la Roue",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 164,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "taurion",
+      "nom": "Minotaure berserker",
+      "nomOriginal": "Taurion",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 258,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "murene",
+      "nom": "Murène",
+      "nomOriginal": "Murène",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 173,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "merou",
+      "nom": "Mérou",
+      "nomOriginal": "Mérou",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 188,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "sanguine-noble",
+      "nom": "Noble sanguin",
+      "nomOriginal": "Sanguine Noble",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 225,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "caroline",
+      "nom": "Nécromancienne runique",
+      "nomOriginal": "Caroline",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 35,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "espadon",
+      "nom": "Orchestratrice des orbes",
+      "nomOriginal": "Espadon",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 81,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "scoll",
+      "nom": "Orque géant",
+      "nomOriginal": "Scoll",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 227,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "owlbear-hunt",
+      "nom": "Ours-hibou",
+      "nomOriginal": "Owlbear (hunt)",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 197,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "poisson-geant",
+      "nom": "Poisson Géant",
+      "nomOriginal": "Poisson Géant",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 210,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "paolo",
+      "nom": "Prêtre profane",
+      "nomOriginal": "Paolo",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 201,
+      "sourcesFusionnees": [
+        {
+          "id": "chef-cultiste",
+          "nomOriginal": "Chef Cultiste",
+          "nomValide": "Chef cultiste",
+          "tier": 4,
+          "traitement": "FUSION_A_ARBITRER",
+          "idCible": "paolo",
+          "consigne": "Prêtre invocateur T4 ; garder rituel, bouclier de porte et chaîne de damnation à la place des options sacrificielles. Les deux rôles peuvent justifier séparation."
+        }
+      ],
+      "modulesRencontre": []
+    },
+    {
+      "id": "papier",
+      "nom": "Requin d'encre",
+      "nomOriginal": "Papier",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 202,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "shiant-shark",
+      "nom": "Requin géant",
+      "nomOriginal": "Shiant Shark",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 233,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "wax-warrior",
+      "nom": "Seigneur de la cire",
+      "nomOriginal": "Wax Warrior",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 280,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "belier-beh",
+      "nom": "Seigneur des béliers",
+      "nomOriginal": "Bélier Béh",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 30,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "mushroom-lord-borlok",
+      "nom": "Seigneur mycélien",
+      "nomOriginal": "Mushroom lord Borlok",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 174,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "skeleton-lord",
+      "nom": "Seigneur squelette",
+      "nomOriginal": "Skeleton Lord",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 235,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "prison-sentinel",
+      "nom": "Sentinelle mécanique lourde",
+      "nomOriginal": "Prison Sentinel",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 216,
+      "sourcesFusionnees": [
+        {
+          "id": "centurion",
+          "nomOriginal": "Centurion",
+          "nomValide": "Centurion mécanique",
+          "tier": 4,
+          "traitement": "FUSION_A_ARBITRER",
+          "idCible": "prison-sentinel",
+          "consigne": "Colosse mécanique T4 : charge et écrasement ; vapeur comme alternative au grappin ventral. Ne pas supprimer la distinction vapeur/grappin si souhaitée."
+        }
+      ],
+      "modulesRencontre": []
+    },
+    {
+      "id": "maitre-eben-thorne",
+      "nom": "Sorcier des racines",
+      "nomOriginal": "Maitre Eben Thorne",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 153,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "portfolio",
+      "nom": "Sorcier spacio-temporel",
+      "nomOriginal": "Portfolio",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 214,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "zaplovski",
+      "nom": "Souverain mycélien",
+      "nomOriginal": "Zaplovski",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 285,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "gaspillage",
+      "nom": "Spectre aquatique",
+      "nomOriginal": "Gaspillage",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 103,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "wyverne-de-la-tour",
+      "nom": "Wyverne de la tour",
+      "nomOriginal": "Wyverne de la tour",
+      "tier": 4,
+      "categorie": "Majeur",
+      "numeroHistorique": 281,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "histoire",
+      "nom": "Abomination aux mille bouches",
+      "nomOriginal": "Histoire",
+      "tier": 5,
+      "categorie": "Boss",
+      "numeroHistorique": 123,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "abyss-watcher",
+      "nom": "Abyss Watcher",
+      "nomOriginal": "Abyss Watcher",
+      "tier": 5,
+      "categorie": "Boss",
+      "numeroHistorique": 2,
+      "sourcesFusionnees": [],
+      "modulesRencontre": [
+        {
+          "id": "watcher",
+          "nomOriginal": "Watcher",
+          "nomValide": "Watcher",
+          "tier": 1,
+          "traitement": "MODULE_RENCONTRE",
+          "idCible": "abyss-watcher",
+          "consigne": "Veilleur secondaire avec armement propre et confusion ; incorporer comme sous-profil T1 indépendant en combat."
+        }
+      ]
+    },
+    {
+      "id": "arbre-geant",
+      "nom": "Arbre géant",
+      "nomOriginal": "Arbre géant",
+      "tier": 5,
+      "categorie": "Boss",
+      "numeroHistorique": 11,
+      "sourcesFusionnees": [],
+      "modulesRencontre": [
+        {
+          "id": "branche-animee",
+          "nomOriginal": "Branche animée",
+          "nomValide": "Branche animée",
+          "tier": 1,
+          "traitement": "MODULE_RENCONTRE",
+          "idCible": "arbre-geant",
+          "consigne": "Branche réveillée lors du rituel ; attaque et vulnérabilité feu conservées."
+        },
+        {
+          "id": "scroll-goblin",
+          "nomOriginal": "Scroll Goblin",
+          "nomValide": "Ritualiste sylvestre",
+          "tier": 1,
+          "traitement": "MODULE_RENCONTRE",
+          "idCible": "arbre-geant",
+          "consigne": "Agent dont la fonction est le rituel d'éveil des branches et de l'arbre ; dague indépendante conservée."
+        }
+      ]
+    },
+    {
+      "id": "majuscule",
+      "nom": "Bretteur dimensionnel",
+      "nomOriginal": "Majuscule",
+      "tier": 5,
+      "categorie": "Boss",
+      "numeroHistorique": 154,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "capra-demon",
+      "nom": "Capra Demon",
+      "nomOriginal": "Capra Demon",
+      "tier": 5,
+      "categorie": "Boss",
+      "numeroHistorique": 34,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "chimera",
+      "nom": "Chimère",
+      "nomOriginal": "Chimera",
+      "tier": 5,
+      "categorie": "Boss",
+      "numeroHistorique": 40,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "eryndra-la-chimere",
+      "nom": "Chimère élémentaire",
+      "nomOriginal": "Eryndra, la chimere",
+      "tier": 5,
+      "categorie": "Boss",
+      "numeroHistorique": 78,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "viseallah",
+      "nom": "Colosse fongique",
+      "nomOriginal": "ViseAllah",
+      "tier": 5,
+      "categorie": "Boss",
+      "numeroHistorique": 276,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "orange",
+      "nom": "Danseuse sanguine",
+      "nomOriginal": "Orange",
+      "tier": 5,
+      "categorie": "Boss",
+      "numeroHistorique": 192,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "ankazyth",
+      "nom": "Dragon de l'Oubli",
+      "nomOriginal": "Ankazyth",
+      "tier": 5,
+      "categorie": "Boss",
+      "numeroHistorique": 7,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "adult-black-dragon-2",
+      "nom": "Dragon noir adulte",
+      "nomOriginal": "Adult Black Dragon 2",
+      "tier": 5,
+      "categorie": "Boss",
+      "numeroHistorique": 3,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "kael",
+      "nom": "Duelliste rémanent",
+      "nomOriginal": "Kael",
+      "tier": 5,
+      "categorie": "Boss",
+      "numeroHistorique": 133,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "armagedon",
+      "nom": "Golem à turbines",
+      "nomOriginal": "Armagedon",
+      "tier": 5,
+      "categorie": "Boss",
+      "numeroHistorique": 15,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "limace-du-reacteur",
+      "nom": "Limace corrosive géante",
+      "nomOriginal": "Limace du Réacteur",
+      "tier": 5,
+      "categorie": "Boss",
+      "numeroHistorique": 143,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "gyoubu-oniwa",
+      "nom": "Maréchal funèbre",
+      "nomOriginal": "Gyoubu Oniwa",
+      "tier": 5,
+      "categorie": "Boss",
+      "numeroHistorique": 115,
+      "sourcesFusionnees": [],
+      "modulesRencontre": [
+        {
+          "id": "onikage",
+          "nomOriginal": "Onikage",
+          "nomValide": "Destrier de guerre",
+          "tier": 3,
+          "traitement": "MODULE_RENCONTRE",
+          "idCible": "gyoubu-oniwa",
+          "consigne": "Destrier de guerre : PV propres et règles d'engagement monté, inchangés dans le module du cavalier."
+        }
+      ]
+    },
+    {
+      "id": "meduse-colossale",
+      "nom": "Méduse colossale",
+      "nomOriginal": "Méduse colossale",
+      "tier": 5,
+      "categorie": "Boss",
+      "numeroHistorique": 187,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "pontiff-sulyvahn",
+      "nom": "Pontife élémentaire",
+      "nomOriginal": "Pontiff Sulyvahn",
+      "tier": 5,
+      "categorie": "Boss",
+      "numeroHistorique": 213,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "manus-father-of-the-abyss",
+      "nom": "Père de l'Abysse",
+      "nomOriginal": "Manus, Father of the Abyss",
+      "tier": 5,
+      "categorie": "Boss",
+      "numeroHistorique": 156,
+      "sourcesFusionnees": [],
+      "modulesRencontre": [
+        {
+          "id": "main-abyssale",
+          "nomOriginal": "Main abyssale",
+          "nomValide": "Main abyssale",
+          "tier": 1,
+          "traitement": "MODULE_RENCONTRE",
+          "idCible": "manus-father-of-the-abyss",
+          "consigne": "Main réinvocable et interceptrice, liée à Manus ; conserver sous-profil T1 distinct de la Main majeure."
+        }
+      ]
+    },
+    {
+      "id": "araignee-toile-souveraine",
+      "nom": "Reine arachnéenne",
+      "nomOriginal": "Araignée toile souveraine",
+      "tier": 5,
+      "categorie": "Boss",
+      "numeroHistorique": 10,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "roi-lear",
+      "nom": "Roi des statues",
+      "nomOriginal": "Roi Lear",
+      "tier": 5,
+      "categorie": "Boss",
+      "numeroHistorique": 223,
+      "sourcesFusionnees": [],
+      "modulesRencontre": [
+        {
+          "id": "auryn",
+          "nomOriginal": "Auryn",
+          "nomValide": "Dragon familier royal",
+          "tier": 3,
+          "traitement": "MODULE_RENCONTRE",
+          "idCible": "roi-lear",
+          "consigne": "Familier agit seulement si le roi dépense une ressource ; sous-profil T3 intact."
+        },
+        {
+          "id": "statue-royale",
+          "nomOriginal": "Statue Royale",
+          "nomValide": "Statue Royale",
+          "tier": 1,
+          "traitement": "MODULE_RENCONTRE",
+          "idCible": "roi-lear",
+          "consigne": "Statue animée par le roi ; conserver sa fiche T1 embarquée et son immobilisation."
+        }
+      ]
+    },
+    {
+      "id": "thalos",
+      "nom": "Seigneur des crapauds",
+      "nomOriginal": "Thalos",
+      "tier": 5,
+      "categorie": "Boss",
+      "numeroHistorique": 259,
+      "sourcesFusionnees": [],
+      "modulesRencontre": [
+        {
+          "id": "dragonnet-de-thalos",
+          "nomOriginal": "Dragonnet de Thalos",
+          "nomValide": "Dragonnet protecteur",
+          "tier": 3,
+          "traitement": "MODULE_RENCONTRE",
+          "idCible": "thalos",
+          "consigne": "Dragonnet lié à la corne de Thalos ; conserver le sous-profil T3 et son souffle."
+        }
+      ]
+    },
+    {
+      "id": "draven-le-fleau",
+      "nom": "Seigneur des fissures",
+      "nomOriginal": "Draven, le fléau",
+      "tier": 5,
+      "categorie": "Boss",
+      "numeroHistorique": 65,
+      "sourcesFusionnees": [],
+      "modulesRencontre": [
+        {
+          "id": "engenace-chamignon",
+          "nomOriginal": "Engenace chamignon",
+          "nomValide": "Engeance champignon",
+          "tier": 1,
+          "traitement": "MODULE_RENCONTRE",
+          "idCible": "draven-le-fleau",
+          "consigne": "Engeance consommable du Seigneur des fissures ; règles d'activation et morsure à conserver."
+        }
+      ]
+    },
+    {
+      "id": "grimoire",
+      "nom": "Seigneur des gelées",
+      "nomOriginal": "Grimoire",
+      "tier": 5,
+      "categorie": "Boss",
+      "numeroHistorique": 113,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "godrick-the-grafted",
+      "nom": "Seigneur des greffes",
+      "nomOriginal": "Godrick the grafted",
+      "tier": 5,
+      "categorie": "Boss",
+      "numeroHistorique": 110,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "mohg",
+      "nom": "Seigneur du sang",
+      "nomOriginal": "Mohg",
+      "tier": 5,
+      "categorie": "Boss",
+      "numeroHistorique": 167,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "heart",
+      "nom": "Vampire",
+      "nomOriginal": "Heart",
+      "tier": 5,
+      "categorie": "Boss",
+      "numeroHistorique": 119,
+      "sourcesFusionnees": [
+        {
+          "id": "heart-beast",
+          "nomOriginal": "Heart - Beast",
+          "nomValide": "Vampire bestial",
+          "tier": 5,
+          "traitement": "FUSION_PRIORITAIRE",
+          "idCible": "heart",
+          "consigne": "Même vampire et même tier ; intégrer forme bestiale, vol et siphon en seconde phase/forme, sans doubler le budget."
+        }
+      ],
+      "modulesRencontre": []
+    },
+    {
+      "id": "ancien-dragon-dore",
+      "nom": "Ancien dragon doré",
+      "nomOriginal": "Ancien dragon doré",
+      "tier": 6,
+      "categorie": "Calamité",
+      "numeroHistorique": 6,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "jolie",
+      "nom": "Déesse de la sénescence",
+      "nomOriginal": "Jolie",
+      "tier": 6,
+      "categorie": "Calamité",
+      "numeroHistorique": 132,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "eidolon",
+      "nom": "Entité du sceptre",
+      "nomOriginal": "Eidolon",
+      "tier": 6,
+      "categorie": "Calamité",
+      "numeroHistorique": 72,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "mael",
+      "nom": "Incarnation de la terreur",
+      "nomOriginal": "Mael",
+      "tier": 6,
+      "categorie": "Calamité",
+      "numeroHistorique": 148,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "la-suspendue",
+      "nom": "La Suspendue",
+      "nomOriginal": "La Suspendue",
+      "tier": 6,
+      "categorie": "Calamité",
+      "numeroHistorique": 138,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "the-leshen",
+      "nom": "Leshen",
+      "nomOriginal": "The Leshen",
+      "tier": 6,
+      "categorie": "Calamité",
+      "numeroHistorique": 263,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "marek-duelliste-telekinetique",
+      "nom": "Maître des lames flottantes",
+      "nomOriginal": "Marek — duelliste télékinétique",
+      "tier": 6,
+      "categorie": "Calamité",
+      "numeroHistorique": 159,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    },
+    {
+      "id": "placidusax",
+      "nom": "Seigneur draconique des orages",
+      "nomOriginal": "Placidusax",
+      "tier": 6,
+      "categorie": "Calamité",
+      "numeroHistorique": 209,
+      "sourcesFusionnees": [],
+      "modulesRencontre": []
+    }
+  ],
+  "sorties": [
+    {
+      "id": "abomination-slave",
+      "nomOriginal": "Abomination Slave",
+      "nomValide": "Pantin de chair",
+      "tier": 1,
+      "traitement": "FUSION_PRIORITAIRE",
+      "idCible": "squelette",
+      "consigne": "Frappe simple ; contrôle par un invocateur comme règle de convocation, pas une fiche additionnelle."
+    },
+    {
+      "id": "albin",
+      "nomOriginal": "Albin",
+      "nomValide": "Bâtonnier de la nature",
+      "tier": 3,
+      "traitement": "ARCHIVE_EDITORIALE",
+      "idCible": null,
+      "consigne": "Combattant au bâton avec enchaînements et mobilité ; candidat d'archive si la nature n'est qu'un thème. Garder le bâton et l'harmonie de la nature dans la fiche archivée."
+    },
+    {
+      "id": "archer-skeleton",
+      "nomOriginal": "Archer Skeleton",
+      "nomValide": "Archer squelette",
+      "tier": 1,
+      "traitement": "FUSION_PRIORITAIRE",
+      "idCible": "soldat-archer",
+      "consigne": "Archer à arc : conserver dague de secours et blocage en option."
+    },
+    {
+      "id": "archer-steleth",
+      "nomOriginal": "Archer stéléth",
+      "nomValide": "Archer revenant",
+      "tier": 1,
+      "traitement": "FUSION_PRIORITAIRE",
+      "idCible": "soldat-archer",
+      "consigne": "Même rôle d'archer ; imprégnation élémentaire et retour à 1 PV comme variante revenante."
+    },
+    {
+      "id": "auryn",
+      "nomOriginal": "Auryn",
+      "nomValide": "Dragon familier royal",
+      "tier": 3,
+      "traitement": "MODULE_RENCONTRE",
+      "idCible": "roi-lear",
+      "consigne": "Familier agit seulement si le roi dépense une ressource ; sous-profil T3 intact."
+    },
+    {
+      "id": "blood-albinauric",
+      "nomOriginal": "Blood Albinauric",
+      "nomValide": "Albinaurique sanguin",
+      "tier": 3,
+      "traitement": "ARCHIVE_EDITORIALE",
+      "idCible": null,
+      "consigne": "Brute à la masse : roulade, saut, coups, stabilité ; archiver plutôt que fusionner avec une arme différente."
+    },
+    {
+      "id": "borka-protectrie-de-zundyl",
+      "nomOriginal": "Borka, protectrie de Zundyl",
+      "nomValide": "Orque sentinelle",
+      "tier": 4,
+      "traitement": "ARCHIVE_EDITORIALE",
+      "idCible": null,
+      "consigne": "Sentinelle T4 à lame à deux mains, protection et bond. Profil martial assez standard ; archiver avec sa combinaison d'arme intacte."
+    },
+    {
+      "id": "boumiel",
+      "nomOriginal": "Boumiel",
+      "nomValide": "Chien gardien",
+      "tier": 3,
+      "traitement": "ARCHIVE_EDITORIALE",
+      "idCible": null,
+      "consigne": "Gardien canin au marteau et morsure : profil de mêlée protecteur assez standard. Archiver uniquement si la combinaison chien/marteau n'est pas recherchée."
+    },
+    {
+      "id": "branche-animee",
+      "nomOriginal": "Branche animée",
+      "nomValide": "Branche animée",
+      "tier": 1,
+      "traitement": "MODULE_RENCONTRE",
+      "idCible": "arbre-geant",
+      "consigne": "Branche réveillée lors du rituel ; attaque et vulnérabilité feu conservées."
+    },
+    {
+      "id": "centurion",
+      "nomOriginal": "Centurion",
+      "nomValide": "Centurion mécanique",
+      "tier": 4,
+      "traitement": "FUSION_A_ARBITRER",
+      "idCible": "prison-sentinel",
+      "consigne": "Colosse mécanique T4 : charge et écrasement ; vapeur comme alternative au grappin ventral. Ne pas supprimer la distinction vapeur/grappin si souhaitée."
+    },
+    {
+      "id": "chef-cultiste",
+      "nomOriginal": "Chef Cultiste",
+      "nomValide": "Chef cultiste",
+      "tier": 4,
+      "traitement": "FUSION_A_ARBITRER",
+      "idCible": "paolo",
+      "consigne": "Prêtre invocateur T4 ; garder rituel, bouclier de porte et chaîne de damnation à la place des options sacrificielles. Les deux rôles peuvent justifier séparation."
+    },
+    {
+      "id": "cintra",
+      "nomOriginal": "Cintra",
+      "nomValide": "Assassin bondissant",
+      "tier": 3,
+      "traitement": "FUSION_A_ARBITRER",
+      "idCible": "cleagor",
+      "consigne": "Assassin T3 très mobile ; bond entre frappes en alternative au contrôle par chaîne. L'arme source de 41 n'est pas renseignée ; confirmer avant consolidation."
+    },
+    {
+      "id": "corbeau-hunt",
+      "nomOriginal": "Corbeau (hunt)",
+      "nomValide": "Corbeau",
+      "tier": 1,
+      "traitement": "ARCHIVE_EDITORIALE",
+      "idCible": null,
+      "consigne": "Picorage/aveuglement sur critique ; rencontre de chasse peu profonde, à garder dans l'annexe faune si nécessaire."
+    },
+    {
+      "id": "corbeau-geant",
+      "nomOriginal": "Corbeau Géant",
+      "nomValide": "Corbeau géant",
+      "tier": 4,
+      "traitement": "FUSION_A_ARBITRER",
+      "idCible": "aigle-geant",
+      "consigne": "Rapace géant T4 : saisie aérienne, battement d'ailes et projection ; conserver appel des corbeaux à la place d'une capacité, bec et serres séparés."
+    },
+    {
+      "id": "crucible-knight-devonia",
+      "nomOriginal": "Crucible knight Devonia",
+      "nomValide": "Chevalier du Creuset au marteau",
+      "tier": 4,
+      "traitement": "FUSION_A_ARBITRER",
+      "idCible": "capitaine-brise-genoux",
+      "consigne": "Deux combattants T4 au marteau avec balayage et zone d'impact. Conserver stabilité et momentum du Creuset en alternative au contrôle gravitationnel, ou séparation si leur cadence de jeu est jugée essentielle."
+    },
+    {
+      "id": "crucible-spawnling",
+      "nomOriginal": "Crucible Spawnling",
+      "nomValide": "Rejeton du Creuset",
+      "tier": 1,
+      "traitement": "ARCHIVE_EDITORIALE",
+      "idCible": null,
+      "consigne": "Rejeton : griffes, bond et opportunité ; annexe de rencontre du Creuset, sans fusionner avec un autre type d'arme."
+    },
+    {
+      "id": "cultiste-du-balcon",
+      "nomOriginal": "Cultiste du Balcon",
+      "nomValide": "Cultiste arbalétrier",
+      "tier": 1,
+      "traitement": "MODULE_RENCONTRE",
+      "idCible": "gargouille-geante",
+      "consigne": "Cultiste arbalétrier canalisant, soignant et invoquant des gargouilles ; garder arbalète et actions dans le module de rencontre."
+    },
+    {
+      "id": "cyclope-lanceuse",
+      "nomOriginal": "Cyclope lanceuse",
+      "nomValide": "Cyclope lanceuse",
+      "tier": 4,
+      "traitement": "FUSION_PRIORITAIRE",
+      "idCible": "paragraphe",
+      "consigne": "Même brute T4 à mains nues : poing, saisie, lancer et chute écrasante. Garder la portée et la purge légendaire en option, sans cumuler les budgets."
+    },
+    {
+      "id": "demi-human-giant",
+      "nomOriginal": "Demi Human Giant",
+      "nomValide": "Demi-humain géant",
+      "tier": 4,
+      "traitement": "FUSION_PRIORITAIRE",
+      "idCible": "paragraphe",
+      "consigne": "Brute sans arme manufacturée ; maintenir piétinement, masse colossale et saisie/projection."
+    },
+    {
+      "id": "demi-human",
+      "nomOriginal": "Demi-Human",
+      "nomValide": "Demi-humain",
+      "tier": 1,
+      "traitement": "MODULE_RENCONTRE",
+      "idCible": "demi-human-chief",
+      "consigne": "Infanterie demi-humaine qui se rend après la mort des chefs ; garder lame et variante utilisable par le géant à massue."
+    },
+    {
+      "id": "dragonnet-de-thalos",
+      "nomOriginal": "Dragonnet de Thalos",
+      "nomValide": "Dragonnet protecteur",
+      "tier": 3,
+      "traitement": "MODULE_RENCONTRE",
+      "idCible": "thalos",
+      "consigne": "Dragonnet lié à la corne de Thalos ; conserver le sous-profil T3 et son souffle."
+    },
+    {
+      "id": "draz-il-de-sang",
+      "nomOriginal": "Draz \"Œil-de-Sang\"",
+      "nomValide": "Chef de gang",
+      "tier": 4,
+      "traitement": "ARCHIVE_EDITORIALE",
+      "idCible": null,
+      "consigne": "Chef de gang T4, hache et poings, ordres et ruse. Archive si le commandement générique ne justifie pas un profil autonome ; armes maintenues dans la fiche d'origine."
+    },
+    {
+      "id": "durn",
+      "nomOriginal": "Durn",
+      "nomValide": "Gardien au bouclier",
+      "tier": 3,
+      "traitement": "FUSION_A_ARBITRER",
+      "idCible": "morgath-le-mur",
+      "consigne": "Masse + bouclier T3 ; variantes protecteur (interception) ou lutteur (saisie/projection). Conserver le vrai rôle défensif, pas seulement la masse."
+    },
+    {
+      "id": "elenya",
+      "nomOriginal": "Elenya",
+      "nomValide": "Bretteur arcanique",
+      "tier": 3,
+      "traitement": "ARCHIVE_EDITORIALE",
+      "idCible": null,
+      "consigne": "Bretteur hybride assez générique : frappe courte/rayon/surcharge/parade ; conserver intégralement en archive, y compris épée courte."
+    },
+    {
+      "id": "engenace-chamignon",
+      "nomOriginal": "Engenace chamignon",
+      "nomValide": "Engeance champignon",
+      "tier": 1,
+      "traitement": "MODULE_RENCONTRE",
+      "idCible": "draven-le-fleau",
+      "consigne": "Engeance consommable du Seigneur des fissures ; règles d'activation et morsure à conserver."
+    },
+    {
+      "id": "epee-bouclier-steleth",
+      "nomOriginal": "Epee Bouclier Steleth",
+      "nomValide": "Revenant porte-bouclier",
+      "tier": 1,
+      "traitement": "FUSION_A_ARBITRER",
+      "idCible": "shield-skeleton",
+      "consigne": "Infanterie morte-vivante à bouclier, parade similaire. Confirmer l'épée d'origine absente de weapons avant fusion ; si différente, conserver les deux."
+    },
+    {
+      "id": "fleur-perforante",
+      "nomOriginal": "Fleur Perforante",
+      "nomValide": "Fleur perforante",
+      "tier": 1,
+      "traitement": "ARCHIVE_EDITORIALE",
+      "idCible": null,
+      "consigne": "Une seule attaque perforante d'épine. Faible intérêt en solitaire ; conserver dans annexe de flore hostile."
+    },
+    {
+      "id": "heart-beast",
+      "nomOriginal": "Heart - Beast",
+      "nomValide": "Vampire bestial",
+      "tier": 5,
+      "traitement": "FUSION_PRIORITAIRE",
+      "idCible": "heart",
+      "consigne": "Même vampire et même tier ; intégrer forme bestiale, vol et siphon en seconde phase/forme, sans doubler le budget."
+    },
+    {
+      "id": "hollow-assassin",
+      "nomOriginal": "Hollow Assassin",
+      "nomValide": "Assassin creux",
+      "tier": 1,
+      "traitement": "FUSION_A_ARBITRER",
+      "idCible": "dagues-steleth",
+      "consigne": "Assassin sbire à attaque perforante/parade ; vérifier la dague dans la source originale, le champ weapons est vide. Invisibilité conditionnelle à Griggs comme option."
+    },
+    {
+      "id": "hubert",
+      "nomOriginal": "Hubert",
+      "nomValide": "Homme-bête frénétique",
+      "tier": 3,
+      "traitement": "ARCHIVE_EDITORIALE",
+      "idCible": null,
+      "consigne": "Homme-bête frénétique : griffes, assaut, bond, rugissement. Archive si un prédateur bipède standard ne justifie pas une fiche autonome."
+    },
+    {
+      "id": "irithyll-slave",
+      "nomOriginal": "Irithyll Slave",
+      "nomValide": "Esclave gelé",
+      "tier": 1,
+      "traitement": "ARCHIVE_EDITORIALE",
+      "idCible": null,
+      "consigne": "Une seule griffure froide, comportement d'esclave ; figurant d'ambiance plutôt que fiche récurrente."
+    },
+    {
+      "id": "ivan",
+      "nomOriginal": "Ivan",
+      "nomValide": "Marteleur tellurique",
+      "tier": 3,
+      "traitement": "FUSION_A_ARBITRER",
+      "idCible": "saria-main-de-fer",
+      "consigne": "Marteau T3 ; conserver plateforme écrasante comme choix de contrôle de terrain et martèlement rythmique comme alternative."
+    },
+    {
+      "id": "kawtar",
+      "nomOriginal": "Kawtar",
+      "nomValide": "Mage des orages",
+      "tier": 3,
+      "traitement": "ARCHIVE_EDITORIALE",
+      "idCible": null,
+      "consigne": "Mage de foudre surtout direct, chaîne et explosion ; archiver si le catalogue privilégie les variantes de foudre aux mécaniques plus prononcées. Ne pas fusionner avec bouclier flottant."
+    },
+    {
+      "id": "korvath-loup-blanc",
+      "nomOriginal": "Korvath , Loup Blanc",
+      "nomValide": "Loup blanc",
+      "tier": 3,
+      "traitement": "FUSION_PRIORITAIRE",
+      "idCible": "loup-geant",
+      "consigne": "Deux grands loups T3 : bond, capture, morsure ; variante de lien avec le souverain mycélien et protection racinaire."
+    },
+    {
+      "id": "la-souche",
+      "nomOriginal": "La souche",
+      "nomValide": "Souche contaminatrice",
+      "tier": 5,
+      "traitement": "MODULE_RENCONTRE",
+      "idCible": null,
+      "consigne": "Souche contaminatrice : propagation et eau, à classer comme danger de rencontre si aucun rôle de combattant n'est prévu. Ne pas perdre le tier historique."
+    },
+    {
+      "id": "leonine-misbegotten",
+      "nomOriginal": "Leonine misbegotten",
+      "nomValide": "Leonine misbegotten",
+      "tier": 4,
+      "traitement": "ARCHIVE_EDITORIALE",
+      "idCible": null,
+      "consigne": "Ravageur T4 frénétique avec bonds, combo, duel et projections. Archive si ce prédateur de mêlée n'apporte pas de choix tactique suffisant ; conserver sa rage et le profil d'origine."
+    },
+    {
+      "id": "mage-steleth",
+      "nomOriginal": "Mage Steleth",
+      "nomValide": "Mage revenant",
+      "tier": 1,
+      "traitement": "FUSION_PRIORITAIRE",
+      "idCible": "soldat-mage",
+      "consigne": "Bâton arcanique ; variante revenante avec Altération et résilience."
+    },
+    {
+      "id": "main-abyssale",
+      "nomOriginal": "Main abyssale",
+      "nomValide": "Main abyssale",
+      "tier": 1,
+      "traitement": "MODULE_RENCONTRE",
+      "idCible": "manus-father-of-the-abyss",
+      "consigne": "Main réinvocable et interceptrice, liée à Manus ; conserver sous-profil T1 distinct de la Main majeure."
+    },
+    {
+      "id": "marteau-steleth",
+      "nomOriginal": "Marteau Steleth",
+      "nomValide": "Revenant au marteau",
+      "tier": 1,
+      "traitement": "FUSION_PRIORITAIRE",
+      "idCible": "soldat-marteau-de-guerre",
+      "consigne": "Marteau et projection ; retour à 1 PV pour la variante revenante."
+    },
+    {
+      "id": "minotaur-mushroom",
+      "nomOriginal": "Minotaur mushroom",
+      "nomValide": "Minotaure fongique",
+      "tier": 3,
+      "traitement": "FUSION_PRIORITAIRE",
+      "idCible": "shadow-stalker",
+      "consigne": "Minotaure T3 à la hache et charge ; garder brisure, spores/riposte bestiale en variante fongique ; pas de hausse de tier."
+    },
+    {
+      "id": "monture-scarabe",
+      "nomOriginal": "monture scarabé",
+      "nomValide": "Monture scarabée",
+      "tier": 1,
+      "traitement": "ARCHIVE_EDITORIALE",
+      "idCible": null,
+      "consigne": "Monture scarabée : économie très simple de charge/sprint ; sortir du catalogue général vers annexe montures, sans perdre son profil T1."
+    },
+    {
+      "id": "mouton",
+      "nomOriginal": "Mouton",
+      "nomValide": "Mouton",
+      "tier": 1,
+      "traitement": "FUSION_PRIORITAIRE",
+      "idCible": "cerf-hunt",
+      "consigne": "Animal à cornes ; conserver charge et coup de corne repoussant en variante, fuite du cerf en alternative."
+    },
+    {
+      "id": "mushroom-mage-close-range",
+      "nomOriginal": "Mushroom mage close range",
+      "nomValide": "Mage fongique de mêlée",
+      "tier": 1,
+      "traitement": "FUSION_PRIORITAIRE",
+      "idCible": "soldat-mage",
+      "consigne": "Bâton arcanique ; variante fongique feu/spores et absorption, remplaçant des sorts et non ajoutée au kit."
+    },
+    {
+      "id": "mushroom-warrior-archer",
+      "nomOriginal": "Mushroom warrior Archer",
+      "nomValide": "Archer fongique",
+      "tier": 1,
+      "traitement": "FUSION_PRIORITAIRE",
+      "idCible": "soldat-archer",
+      "consigne": "Même arc ; volée étourdissante et spores/régénération comme option fongique, pas en cumul."
+    },
+    {
+      "id": "mushroom-warrior-greathammer",
+      "nomOriginal": "Mushroom warrior Greathammer",
+      "nomValide": "Guerrier fongique au marteau lourd",
+      "tier": 1,
+      "traitement": "FUSION_PRIORITAIRE",
+      "idCible": "soldat-marteau-de-guerre",
+      "consigne": "Marteau lourd ; onde de choc et bonus sur cible à terre ; conserver spores comme option fongique."
+    },
+    {
+      "id": "mushroom-warrior-longsword",
+      "nomOriginal": "Mushroom warrior longsword",
+      "nomValide": "Guerrier fongique à l'épée longue",
+      "tier": 1,
+      "traitement": "FUSION_A_ARBITRER",
+      "idCible": "soldat-epee",
+      "consigne": "Épée longue T1 ; arc secondaire et options d'étourdissement/spores à conserver explicitement. Si l'arc est central, garder distinct."
+    },
+    {
+      "id": "my-custom-creature",
+      "nomOriginal": "my custom creature",
+      "nomValide": "Bretteur des ombres",
+      "tier": 3,
+      "traitement": "ARCHIVE_EDITORIALE",
+      "idCible": null,
+      "consigne": "Kit générique de bretteur des ombres ; préserver téléportation et voile sombre dans la fiche archivée, ne pas redistribuer sans validation."
+    },
+    {
+      "id": "onikage",
+      "nomOriginal": "Onikage",
+      "nomValide": "Destrier de guerre",
+      "tier": 3,
+      "traitement": "MODULE_RENCONTRE",
+      "idCible": "gyoubu-oniwa",
+      "consigne": "Destrier de guerre : PV propres et règles d'engagement monté, inchangés dans le module du cavalier."
+    },
+    {
+      "id": "orc-sheep",
+      "nomOriginal": "Orc sheep",
+      "nomValide": "Guerrier demi-orque",
+      "tier": 1,
+      "traitement": "ARCHIVE_EDITORIALE",
+      "idCible": null,
+      "consigne": "Demi-orque à masse/javelot et ténacité. Profil de soldat assez classique ; archive intacte, aucun armement mutualisé."
+    },
+    {
+      "id": "ozsmos-s-robot",
+      "nomOriginal": "Ozsmos's Robot",
+      "nomValide": "Robot sentinelle",
+      "tier": 1,
+      "traitement": "MODULE_RENCONTRE",
+      "idCible": "ozsmos",
+      "consigne": "Robot relais d'Ozsmos : conserver profil T1, interception et cible prioritaire."
+    },
+    {
+      "id": "patrolos",
+      "nomOriginal": "Patrolos",
+      "nomValide": "Drakéide incendiaire",
+      "tier": 3,
+      "traitement": "FUSION_PRIORITAIRE",
+      "idCible": "tete-de-four",
+      "consigne": "Combattant à mains nues et feu ; conserver souffle draconique en alternative aux jets de fournaise."
+    },
+    {
+      "id": "pontiff-beast",
+      "nomOriginal": "Pontiff Beast",
+      "nomValide": "Bête du pontife",
+      "tier": 4,
+      "traitement": "ARCHIVE_EDITORIALE",
+      "idCible": null,
+      "consigne": "Prédateur T4 à morsure et queue : charge, double morsure, saisie. Fiche réutilisable mais assez classique ; archive si sa morsure agrippante ne mérite pas une entrée indépendante. Ne pas fusionner avec une créature d'un autre tier."
+    },
+    {
+      "id": "pontiff-knight",
+      "nomOriginal": "Pontiff Knight",
+      "nomValide": "Chevalier du pontife",
+      "tier": 1,
+      "traitement": "ARCHIVE_EDITORIALE",
+      "idCible": null,
+      "consigne": "Chevalier du pontife : frappe, ruée de givre, parade ; archiver si l'accumulation de givre ne suffit pas à justifier une fiche autonome. La lame froide reste intacte."
+    },
+    {
+      "id": "prieur",
+      "nomOriginal": "Prieur",
+      "nomValide": "Prieur",
+      "tier": 1,
+      "traitement": "ARCHIVE_EDITORIALE",
+      "idCible": null,
+      "consigne": "Frappe simple et variante géante ; conserver le profil géant (taille/PV/dégâts) dans l'annexe, pas fusionner les échelles."
+    },
+    {
+      "id": "roi-octave",
+      "nomOriginal": "Roi Octave",
+      "nomValide": "Roi tyrannique",
+      "tier": 3,
+      "traitement": "ARCHIVE_EDITORIALE",
+      "idCible": null,
+      "consigne": "Donneur d'ordres immobile : intérêt très contextuel. Peut rester en annexe des PNJ de scénario plutôt qu'au catalogue général."
+    },
+    {
+      "id": "scroll-goblin",
+      "nomOriginal": "Scroll Goblin",
+      "nomValide": "Ritualiste sylvestre",
+      "tier": 1,
+      "traitement": "MODULE_RENCONTRE",
+      "idCible": "arbre-geant",
+      "consigne": "Agent dont la fonction est le rituel d'éveil des branches et de l'arbre ; dague indépendante conservée."
+    },
+    {
+      "id": "soldat-relecteur",
+      "nomOriginal": "Soldat relecteur",
+      "nomValide": "Soldat relecteur",
+      "tier": 1,
+      "traitement": "ARCHIVE_EDITORIALE",
+      "idCible": null,
+      "consigne": "Soldat relecteur essentiellement attaque/ralentissement et lien avec Grande Relectrice ; annexe de scénario, ne pas supprimer la répercussion du critique."
+    },
+    {
+      "id": "statue-royale",
+      "nomOriginal": "Statue Royale",
+      "nomValide": "Statue Royale",
+      "tier": 1,
+      "traitement": "MODULE_RENCONTRE",
+      "idCible": "roi-lear",
+      "consigne": "Statue animée par le roi ; conserver sa fiche T1 embarquée et son immobilisation."
+    },
+    {
+      "id": "swarm-of-ashen-moths",
+      "nomOriginal": "Swarm of Ashen Moths",
+      "nomValide": "Essaim de papillons cendrés",
+      "tier": 2,
+      "traitement": "FUSION_PRIORITAIRE",
+      "idCible": "swarm-of-rotflies",
+      "consigne": "Essaim T2 de nuisance ; version cendrée (nécrotique, aveuglement) en alternative à la version putride (toxique, malus de perception)."
+    },
+    {
+      "id": "synapse",
+      "nomOriginal": "Synapse",
+      "nomValide": "Cryomancienne aquatique",
+      "tier": 3,
+      "traitement": "FUSION_A_ARBITRER",
+      "idCible": "italique-cryomancien-de-terrain",
+      "consigne": "Cryomancien T3, glace de terrain ; conserver gels de cuve, soutien de glace et armes lance/bâton sous profil spécifique si ces armes sont réellement utilisées. Sans confirmation pas de fusion."
+    },
+    {
+      "id": "t-warrior",
+      "nomOriginal": "T.Warrior",
+      "nomValide": "Guerrier vétéran",
+      "tier": 3,
+      "traitement": "ARCHIVE_EDITORIALE",
+      "idCible": null,
+      "consigne": "Guerrier vétéran standard polyvalent : épée, arc, bouclier, charge et parade ; archive intacte des armes, pas un kit mutualisé."
+    },
+    {
+      "id": "tambour-de-guerre",
+      "nomOriginal": "Tambour de Guerre",
+      "nomValide": "Tambour de Guerre",
+      "tier": 3,
+      "traitement": "ARCHIVE_EDITORIALE",
+      "idCible": null,
+      "consigne": "Tambour fixe : profil de danger/artefact stationnaire, à conserver dans annexe environnementale plutôt que catalogue général."
+    },
+    {
+      "id": "throg-le-putride",
+      "nomOriginal": "Throg le Putride",
+      "nomValide": "Géant putride",
+      "tier": 3,
+      "traitement": "FUSION_PRIORITAIRE",
+      "idCible": "ymure",
+      "consigne": "Brute corrosive T3, bond et vomi ; garder griffes, morsure, flaques et régénération conditionnelle en variante."
+    },
+    {
+      "id": "watcher",
+      "nomOriginal": "Watcher",
+      "nomValide": "Watcher",
+      "tier": 1,
+      "traitement": "MODULE_RENCONTRE",
+      "idCible": "abyss-watcher",
+      "consigne": "Veilleur secondaire avec armement propre et confusion ; incorporer comme sous-profil T1 indépendant en combat."
+    }
+  ],
+  "note": "Toutes les réductions proposées sont retenues au niveau éditorial. Les fusions mécaniques ne sont pas exécutées ; leurs sources et consignes sont conservées. Les modules et archives ne sont pas pour autant des doublons mécaniques."
+}

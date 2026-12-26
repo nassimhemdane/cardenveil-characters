@@ -22,7 +22,7 @@ from bestiary_icons import match_icon
 RANKS = {
     "Minion": (1, "Sbire"),
     "Minor": (2, "Mineur"),
-    "Common": (3, "Standard"),
+    "Common": (3, "Commun"),
     "Major": (4, "Majeur"),
     "Boss": (5, "Boss"),
     "Calamity": (6, "Calamité"),
@@ -531,30 +531,76 @@ def icon_credit(icon: str) -> dict:
             "licence": "Game-icons.net · CC BY 3.0"}
 
 
+def variant_trait(source: dict, choice: dict) -> dict:
+    """Describe a merged sheet as one optional trait, quoting its own mechanics word for word."""
+    lines = ["Option : remplace des capacités équivalentes, ne s'y ajoute pas."]
+    if choice.get("note"):
+        lines.append(choice["note"])
+    for weapon in source["weapons"]:
+        bonus = modifier(source["stats"][weapon["caracteristique"]]) + weapon["bonusDegats"]
+        details = ", ".join(weapon["typeDegats"] + weapon["proprietes"])
+        lines.append(f'Arme — {weapon["nom"]} : d{weapon["de"]}{signed(bonus)} ({details}).')
+    traits = {trait["nom"]: trait["description"] for trait in source["passives"]["traits"]}
+    lines += [f"{name} : {traits[name]}" for name in choice["traits"]]
+    capacities = {item["id"]: item for item in source["capacities"]}
+    for key in filter(capacities.get, choice["capacites"]):  # Pas de parade sous le rang Commun.
+        item = capacities[key]
+        cost = (item.get("cost") or {}).get("total")
+        lines.append(f'{item["name"]} ({item["usage"]}{f", coût {cost}" if cost else ""}) : {item["description"]}')
+    return {"nom": f'Variante — {choice["nom"]}', "description": "\n".join(lines)}
+
+
 def load_ng() -> list[tuple[dict, dict, dict]]:
-    """Keep the original export separate from display and collision handling."""
+    """Publish the validated catalogue with its balanced values (``equilibre.json``, see ``equilibrer.py``).
+
+    ``creatures.json`` keeps the 289 original sheets untouched.
+
+    ``catalogue.json`` gives names, tiers and withdrawals: merged sheets become optional variants of
+    their target, encounter modules stay playable outside the catalogue, archives are not published.
+    """
     folder = Path(__file__).parent / "bestiaire" / "ng"
     def read(name):
         return json.loads((folder / name).read_text(encoding="utf-8"))
 
     portraits = read("portraits.json")
-    components = set(read("composants.json"))
+    variants = read("variantes.json")
+    catalogue = read("catalogue.json")
+    kept = {item["id"]: item for item in catalogue["creatures"]}
+    modules = {item["id"]: item for item in catalogue["sorties"] if item["traitement"] == "MODULE_RENCONTRE"}
+    sources = {source["id"]: source for source in read("creatures.json")}
+    former = {key: (source["identity"]["nom"], source["identity"]["tier"]) for key, source in sources.items()}
+    balanced = read("equilibre.json")
+    sources.update({source["id"]: source for source in balanced["creatures"] + balanced["variantes"]})
     entries = []
-    for source in read("creatures.json"):
-        key = source["id"]
-        if key == "squelette":
+    for key, source in sources.items():
+        row = kept.get(key) or modules.get(key)
+        if row is None:
+            continue
+        identity = source["identity"]
+        former_name, former_tier = former[key]
+        identity["nom"] = row.get("nom") or row["nomValide"]
+        identity["tier"] = row["tier"]
+        if key == "squelette":  # The SRD collection already publishes a « Squelette ».
             source["id"] = "squelette-ng"
-            source["identity"]["nom"] += " (NG)"
-        if key in {"eryx", "eryx-q41p6vs0"}:
-            source["identity"]["nom"] += " (mage)" if key == "eryx" else " (dague)"
+            identity["nom"] += " (NG)"
+        traits = source["passives"]["traits"]
+        for merged in row.get("sourcesFusionnees", []):
+            traits.append(variant_trait(sources[merged["id"]], {**variants[merged["id"]], "nom": merged["nomValide"]}))
+        linked = row.get("modulesRencontre", [])
+        if linked:
+            traits.append({"nom": "Modules de rencontre", "description": "Fiches séparées, à ajouter au combat : "
+                           + ", ".join(item["nomValide"] for item in linked) + "."})
         icon = portraits[key]
         source["portrait"] = f"/bestiaire-assets/ng/{icon}.png"
         npc = complete_custom(source)
         npc["credit"] = icon_credit(icon)
-        identity = npc["identity"]
-        identity["typeCreature"] = identity.get("typeCreature") or "PNJ"
-        identity["nomSource"] = "Cardenveil NG" + (" · Composant de rencontre" if key in components else "")
+        npc["identity"]["typeCreature"] = npc["identity"].get("typeCreature") or "PNJ"
+        npc["identity"]["nomSource"] = "Cardenveil NG" + (" · Composant de rencontre" if key in modules else "")
         npc["source"]["noteEquipement"] = None
+        # Presentation only: these three fields are not written to the native JSON.
+        npc["ancienNom"] = former_name if former_name != row.get("nom", row.get("nomValide")) else None
+        npc["ancienRang"] = TIER_RANKS[former_tier][1] if former_tier != row["tier"] else None
+        npc["modules"] = [{"id": item["id"], "nom": item["nomValide"]} for item in linked]
         armor = source["equipment"].get("armure")
         if armor:
             npc["equipment"]["armure"].update(armor)
@@ -587,6 +633,7 @@ def catalogue_entry(npc: dict) -> dict:
         "capacites": [{"code": item.get("code") or "—", "name": item["name"], "icon": icon_url(item), "category": capacity_label(item), "price": item["cost"]["total"]} for item in npc["capacities"]],
         "pageUrl": f"/bestiaire/{npc['id']}/", "statut": npc["source"]["statut"],
         "aventure": npc["source"].get("aventure"),
+        "ancienNom": npc.get("ancienNom"),
         "verified": npc["id"] in verified_ids(),
     }
 
@@ -720,7 +767,8 @@ def detail_body(npc: dict, catalogue: dict) -> str:
     chips = "".join(f'<span class="chip {cls}">{escape(text)}</span>' for text, cls in [
         (identity["rangLabel"], f"rank-{identity.get('tier') or 0}"), (f'Niveau {identity["niveau"]}', ""),
         (identity["typeCreature"], ""),
-    ] + ([(f'Aventure : {npc["source"]["aventure"]}', "")] if npc["source"].get("aventure") else []) + ([(f'Équivalent {npc["abstract"]["equivalentPj"]} PJ', "")] if npc["abstract"].get("equivalentPj") else []))
+    ] + ([(f'Aventure : {npc["source"]["aventure"]}', "")] if npc["source"].get("aventure") else []) + ([(f'Équivalent {npc["abstract"]["equivalentPj"]} PJ', "")] if npc["abstract"].get("equivalentPj") else [])
+       + ([(f'Rang modifié (avant : {npc["ancienRang"]})', "")] if npc.get("ancienRang") else []))
     sections = []
     passives = npc["passives"]
     passive_cards = [f'<article class="data-card"><h3>{escape(trait["nom"])}</h3><div class="rich">{escape(trait["description"])}</div></article>'
@@ -739,6 +787,10 @@ def detail_body(npc: dict, catalogue: dict) -> str:
             f'<div class="skill-row"><span>{label}</span><strong>{value}</strong></div>' for label, value in extras) + "</article>")
     if passive_cards:
         sections.append(("Passifs", "Traits, sens et déplacements de la créature.", "".join(passive_cards)))
+    if npc.get("modules"):
+        sections.append(("Modules de rencontre", "Fiches hors catalogue, à ajouter au combat avec cette créature.", "".join(
+            f'<article class="data-card"><h3><a href="/bestiaire/{escape(item["id"])}/">{escape(item["nom"])}</a></h3></article>'
+            for item in npc["modules"])))
     directive = npc.get("directive") or {}
     if directive.get("description"):
         body = f'<div class="rich">{escape(directive["description"])}</div>'
@@ -829,7 +881,7 @@ def detail_body(npc: dict, catalogue: dict) -> str:
         f'<a class="detail-back" href="/bestiaire/">← Tout le bestiaire</a>'
         f'<section class="hero bestiaire-hero"><div class="bestiaire-portrait">{portrait_html(npc, "hero-portrait")}{credit_html(npc)}</div><div class="hero-main"><div class="hero-top"><div>'
         f'<span class="eyebrow">Bestiaire · {escape(identity["rangLabel"])}</span><h1>{escape(identity["nom"])}</h1>'
-        f'<div class="identity">{escape(identity["tailleLabel"] or "")} · {escape(identity["typeCreature"])} · d’après {escape(identity["nomSource"])}</div>'
+        f'<div class="identity">{escape(identity["tailleLabel"] or "")} · {escape(identity["typeCreature"])} · d’après {escape(identity["nomSource"])}{" · anciennement " + escape(npc["ancienNom"]) if npc.get("ancienNom") else ""}</div>'
         f'<div class="tag-row">{chips}</div></div><div class="actions">{actions}</div></div>'
         f'{stat_grid(npc["stats"], "detail-stats")}<div class="quick-stats bestiaire-quick">{quick_html}</div></div></section>'
         f'{panels}{gm_panel}'
@@ -847,7 +899,7 @@ def catalogue_body(entries: list[dict]) -> str:
         for entry in entries)
     return (
         '<section aria-labelledby="bestiaire-title"><div class="catalog-heading"><div><span class="eyebrow">Bestiaire Cardenveil</span>'
-        f'<h1 id="bestiaire-title">Créatures et adversaires</h1><p class="lede">{len(entries)} fiches de créatures et composants de rencontre, prêtes pour l’outil Initiative. '
+        f'<h1 id="bestiaire-title">Créatures et adversaires</h1><p class="lede">{len(entries)} fiches de créatures et modules de rencontre, prêtes pour l’outil Initiative. '
         'Choisissez vos créatures, composez la rencontre puis ouvrez-la dans Initiative.</p></div><a class="button" href="/pdfs/bestiaire.zip" download>Fiches PDF · ZIP</a></div>'
         '<div class="toolbar catalog-filters bestiaire-filters"><label>Rechercher<input id="search" type="search" placeholder="Ex. dragon, gobelin, foudre…"></label>'
         f'<label>Type<select id="type-filter"><option value="">Tous les types</option>{options}</select></label>'
@@ -913,6 +965,10 @@ def write_bestiary(public: Path, source: Path, images: Path, notes: Path | None 
     original_dir = data_dir / "improved-initiative"
     shutil.rmtree(data_dir, ignore_errors=True)
     original_dir.mkdir(parents=True)
+    published = {npc["id"] for npc, _, _ in items}
+    for page in (public / "bestiaire").glob("*/index.html"):  # Generated pages of withdrawn creatures.
+        if page.parent.name not in published:
+            shutil.rmtree(page.parent)
     entries = []
     natives = []
     for npc, entry, original in items:
