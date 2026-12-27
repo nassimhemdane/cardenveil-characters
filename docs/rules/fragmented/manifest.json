@@ -36,10 +36,16 @@
       "file": "campagne/progression.md",
       "sha256": "92808c289dbe581acd55246abbf0733e96420e6ba7c4bbc06937ed1094cbb8e4"
     },
+    "glossaire": {
+      "source": "Cardenveil_Glossaire.md",
+      "file": "glossaire.md",
+      "sha256": "9a874146583b8c20c8dbcb97fc759a26cc1628ca37e1b1d8e3835687e1dfcb8c",
+      "language": "fr"
+    },
     "fiche-mj": {
       "source": "Cardenveil_Fiche_MJ.md",
       "file": "mj/fiche-combat.md",
-      "sha256": "ae84fa7c2b2b37d232daf1dbb83cac773914dc88ba9510f276096a7c2e612630",
+      "sha256": "5a911211bf9330418d680403b9dc049996e30e625abcf33e18c4e92559f8eecc",
       "audience": "mj",
       "language": "fr"
     }

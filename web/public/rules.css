@@ -59,3 +59,4 @@ html{scroll-behavior:smooth;scroll-padding-top:100px}
 /* Collapsible reference blocks and full documents kept in their source language. */
 .rule-document>ul{font-size:var(--reading-size);line-height:1.85;color:var(--ink);max-width:72ch}
 .rule-details{border:1px solid var(--line);border-radius:10px;padding:0 20px;margin:28px 0;background:var(--paper)}.rule-details>summary{cursor:pointer;padding:16px 0;font-size:var(--reading-size);color:var(--gold2)}.rule-details[open]{padding-bottom:12px}#reading .rule-details>summary strong{color:inherit}
+.rule-document td a,.rule-document p a,.rule-document li a{color:var(--gold2);text-decoration:underline;text-underline-offset:3px}

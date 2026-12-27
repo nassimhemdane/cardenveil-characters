@@ -46,10 +46,10 @@
           stat: 'agilite',
           bullets: [
             'Si vous êtes hors de vue ou obscurci, cachez-vous',
-            'Faites un jet de Discrétion contre la Perception ennemie',
-            'Au début de chaque round et chaque fois que vous entrez dans une ligne de vue, refaites un jet',
-            'Toute action hostile vous dévoile',
-            'Une action non hostile exige un nouveau jet pour rester planqué'
+            'Jet de Discrétion contre la Perception passive la plus élevée des ennemis à moins de 20 m ; sans ennemi, réussite automatique',
+            'Impossible à cibler directement, avantage aux attaques et aux sauvegardes contre les zones',
+            'Refaites un jet après une action non hostile sur autre chose que vous, ou au round suivant votre entrée dans une ligne de vue',
+            'Une action hostile vous révèle après sa résolution, des dégâts de mêlée immédiatement'
           ]
         },
         {
@@ -76,10 +76,10 @@
           name: 'Analyse',
           stat: 'esprit',
           bullets: [
-            'Faites un jet d’Investigation : DC 10 + mod. Agilité',
-            'Sur une créature adverse',
-            'Découvre une résistance, une immunité, une vulnérabilité',
-            'Ou un détail contextuel'
+            'Investigation : DC 10 + mod. Agilité de la cible',
+            'Découvre une résistance, une immunité, une vulnérabilité ou un détail contextuel',
+            'Perception : cherchez une créature cachée contre sa Discrétion, avec avantage à moins de 5 m',
+            'Une créature détectée est révélée à tous ses ennemis'
           ]
         },
         {

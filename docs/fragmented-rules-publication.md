@@ -28,6 +28,9 @@ leur texte ni les anciens arbitrages MJ.
 6. Actions et combat.
 7. Totems, capacités et cartes.
 8. Aspects et narration.
+9. Glossaire des règles générales : index alphabétique, ciblage, zones, déplacements
+   et discrétion. Rédigé dans le dépôt (`glossaire.md`), hors du dossier Obsidian,
+   il est conservé par la synchronisation et publié en français dans les deux éditions.
 
 Les titres, listes imbriquées, tableaux, citations et illustrations Obsidian sont
 rendus sans HTML actif. Les sources originales restent dans le dépôt, mais leurs

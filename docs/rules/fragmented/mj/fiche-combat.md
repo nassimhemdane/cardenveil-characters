@@ -115,7 +115,7 @@ Chaque Fatigue réduit de 1 la valeur des cartes, même cristallisées. Minimum 
 
 **PJ** — 1 Action + 1 BA + 1 Réaction. Conversion possible dans le sens Action → BA → Réaction uniquement. Utiliser une capacité de Réaction avec une Action ou une BA ne renouvelle pas la Réaction.
 
-**Mouvement** — 5 + Agilité ÷ 2 mètres, en 2 segments maximum. **Ruée** coûte 1 BA et donne +50 % de distance et un troisième segment. **1 case = 1,5 m** = zone de contrôle standard.
+**Mouvement** — 5 + Agilité ÷ 2 mètres, arrondi à l’inférieur, en 2 segments maximum. **Ruée** coûte 1 BA et donne +50 % de distance et un troisième segment. **1 case = 1,5 m** = zone de contrôle standard.
 
 **Action** — Attaquer ou esquiver. L’Esquive impose le désavantage aux attaques reçues, donne avantage aux sauvegardes et protège des attaques d’opportunité.
 
@@ -174,7 +174,7 @@ Une interdiction prime sur une autorisation. Réussite et échec automatiques op
 | **Nom** | **Description** |
 | --- | --- |
 | **Repoussé** | Est projeté en ligne droite de **5 m** depuis la source de l’effet. Ce mouvement **ne provoque pas d’attaque d’opportunité**. |
-| **Attiré** | Est tiré en ligne droite de **5 m** vers la source de l’effet. Ce mouvement **provoque des attaques d’opportunité**. |
+| **Attiré** | Est tiré en ligne droite de **5 m** vers la source de l’effet. Ce mouvement **ne provoque pas d’attaque d’opportunité**, sauf exception. |
 | **Ralenti** | Vitesse **divisée par deux**. Subit **désavantage aux jets d’Acrobaties**. |
 | **Lévité** | Suspendu dans les airs. Ne peut pas se déplacer librement ni utiliser de déplacement de mêlée. Les attaques contre lui ont **avantage**, et il subit **désavantage aux jets d’Athlétisme et d’Acrobaties**. |
 

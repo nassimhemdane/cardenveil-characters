@@ -47,7 +47,7 @@ def test_rules_build_and_links(tmp_path, monkeypatch):
     monkeypatch.syspath_prepend(str(ROOT / "web"))
     module = importlib.import_module("rules_pages")
     module.build_rules(ROOT, tmp_path)
-    assert len(module.CHAPTERS) == 9
+    assert len(module.CHAPTERS) == 10
     assert module.CHAPTERS[0][1] == "reference-rapide"
     assert {chapter[0] for chapter in module.CHAPTERS} == {"Règles générales", "Campagne — optionnel", "Règles pour MJ"}
     progression = next(chapter for chapter in module.CHAPTERS if chapter[1] == "progression")
@@ -55,9 +55,9 @@ def test_rules_build_and_links(tmp_path, monkeypatch):
     assert progression[4] == "campagne/progression.md"
     active = {chapter[1] for chapter in module.CHAPTERS}
     assert active == {"reference-rapide", "systeme-de-base", "creation", "races",
-                      "progression", "combat", "capacites", "narration", "fiche-mj"}
+                      "progression", "combat", "capacites", "narration", "glossaire", "fiche-mj"}
     pages = list((tmp_path / "regles").rglob("index.html"))
-    assert len(pages) == 18  # Nine chapters, home, eight compatibility redirects.
+    assert len(pages) == 19  # Ten chapters, home, eight compatibility redirects.
     for path in pages:
         source = path.read_text("utf-8")
         parser = Links()
@@ -151,7 +151,7 @@ def test_source_text_is_not_rewritten(tmp_path, monkeypatch):
     snapshot = ROOT / "docs/rules/fragmented"
     manifest = json.loads((snapshot / "manifest.json").read_text("utf-8"))
     players = [d for d in manifest["documents"].values() if d.get("audience") != "mj"]
-    assert len(players) == 7
+    assert len(players) == 8
     assert set(manifest["documents"]) - {"fiche-mj"} == {
         key for key, d in manifest["documents"].items() if d.get("audience") != "mj"}
     assert not (snapshot / "Partie MJ.md").exists()
@@ -211,3 +211,23 @@ def test_gm_sheet_is_complete_and_identical_in_both_editions(tmp_path, monkeypat
         assert "&lt;" not in body and "**" not in body
         for anchor in ("interactions-elementaires", "combinaisons-elementaires"):
             assert f'id="{anchor}"' in (tmp_path / locale / "regles/combat/index.html").read_text("utf-8")
+
+
+def test_glossary_index_is_sorted_and_keeps_floor_rounding(tmp_path, monkeypatch):
+    """Glossary terms stay alphabetical, and both editions publish the French page."""
+    import re
+    import unicodedata
+    monkeypatch.syspath_prepend(str(ROOT / "web"))
+    rules = importlib.import_module("fragmented_rules")
+    source = (ROOT / "docs/rules/fragmented/glossaire.md").read_text("utf-8")
+    index = source.split("## Index alphabétique", 1)[1].split("\n## ", 1)[0]
+    terms = re.findall(r"^\| \[([^\]]+)\]", index, re.M)
+    fold = lambda text: unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().casefold()
+    assert len(terms) > 35 and terms == sorted(terms, key=fold)
+    assert "arrondi à l’inférieur" in source and "supérieur" not in source
+    for locale in ("fr", "en"):
+        rules.build(ROOT, tmp_path / locale, locale=locale)
+        page = (tmp_path / locale / "regles/glossaire/index.html").read_text("utf-8")
+        assert '<div class="rule-document" lang="fr" data-keep-language>' in page
+        for anchor in ("planque", "analyse", "invisibilite", "friendly-fire", "chute"):
+            assert f'id="{anchor}"' in page

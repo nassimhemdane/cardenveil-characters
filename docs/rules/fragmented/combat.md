@@ -8,7 +8,7 @@ Les capacités sont activées en utilisant un **jeu de cartes**, qui simule vos 
 
 **Unités :** le mètre est l’unité principale. Sur une grille ou un VTT, **1 case = 1,5 m**. La zone de contrôle standard s’étend à **1,5 m** autour de la créature.
 
-**Portées standard :** 1,5 m pour la zone de contrôle ; 3 m pour une petite portée autour de soi ; 5 m pour les cercles et cônes moyens ; 7 m pour une portée allongée ; 10 m pour une ligne ; 20 m pour une grande ligne. Un cercle placé à distance mesure 5 m de diamètre et son centre peut être placé jusqu’à 20 m. Une poussée déplace toujours de **5 m**, sauf exception explicite.
+**Portées standard :** 1,5 m pour la zone de contrôle ; 3 m ou 5 m autour de soi ; 5 m ou 10 m de diamètre pour les cercles et les sphères ; 5 m ou 10 m de longueur pour les cônes ; 10 m ou 20 m de longueur sur 1,5 m de largeur pour les lignes. Le centre d’un cercle ou d’une sphère peut être placé jusqu’à 20 m. Une poussée déplace toujours de **5 m**, sauf exception explicite.
 
 ## 1. Ressources et types d’actions
 
@@ -29,7 +29,7 @@ Chaque personnage dispose, par **round global**, des ressources suivantes. Elles
 
 ### 🔹 Mouvement
 
-- Budget total par round : **5 + (Agilité ÷ 2) m**.
+- Budget total par round : **5 + (Agilité ÷ 2) m**, arrondi à l’inférieur.
 - Ce budget peut être **partagé en 2 segments au maximum** dans le round, sauf avec l’**Action Bonus Ruée**, qui autorise un troisième segment ; fractionner le mouvement ne multiplie pas le budget de déplacement (par exemple : un déplacement pendant une intervention en Phase MJ, puis un autre pendant ton tour en Phase Joueurs).
 
 ### 🔹 Hiérarchie
@@ -163,8 +163,15 @@ Dans cette section, nous allons présenter une idée générale des actions poss
 5. **Échange d’Equipement** : Alterner entre deux armes ou équipements.
 6. **Stabilisation :** En Action Bonus, relevez un allié inconscient. Il revient à **1 PV**, conserve son niveau de Fatigue et uniquement les ressources qu’il n’avait pas déjà dépensées ce round. La Stabilisation ne renouvelle aucune ressource.
 7. **Poussée**: Repoussez une créature de **5m,** contestation de vos jets d’**athlétisme**.
-8. **Planque :** Si vous êtes **hors de vue** ou **obscurci, cachez vous** en faisant un jet de **Discrétion** contre la **Perception** ennemie. Au début de **chaque round** et chaque fois que vous e**ntrez dans une ligne de vue**, refaites un jet. Toute action **hostile** vous **dévoile** ; une action non hostile exige un **nouveau jet** pour rester planqué.
-9. **Analyse:** Faites un jet d’investigation (DC 10+mod agilité) d’une creature adverse pour découvrir une de ses résistances, immunités ou vulnérabilité. (Ou un détail contextuel)
+8. **Planque :** **Hors de vue** ou **obscurci**, faites un jet de **Discrétion** contre la **Perception passive la plus élevée** des ennemis à moins de **20 m**. Sans ennemi à cette distance, la réussite est automatique. L’environnement peut donner un avantage ou un désavantage.
+    - **Bénéfices** : aucun ennemi ne peut vous cibler directement ; **avantage** à vos attaques et à vos sauvegardes contre les zones.
+    - **Nouveau jet de Discrétion** : après une action non hostile qui affecte autre chose que vous-même, ou au début du round suivant votre entrée dans une ligne de vue. Un échec met fin à la Planque.
+    - **Aucun nouveau jet** : action non hostile sur vous-même, ennemi arrivant à moins de 20 m, ou simple début de round.
+    - **Révélation** : après la résolution d’une action **hostile**, ou immédiatement si vous subissez des dégâts de **mêlée**. Les autres dégâts ne vous révèlent pas.
+    - Être détecté par un ennemi vous révèle à **tous** les ennemis.
+9. **Analyse :** Choisissez l’un des deux usages.
+    - **Investigation** : étudiez une créature, un objet ou un mécanisme. Contre une créature, le seuil est de **10 + Mod. Agilité de la cible**. Une réussite révèle une résistance, une immunité, une vulnérabilité ou un détail contextuel.
+    - **Perception** : cherchez des créatures cachées durant votre déplacement, avec un jet contre leur **Discrétion**. Vous avez **avantage** contre celles que vous approchez à moins de **5 m**. Une réussite révèle la créature à tous ses ennemis.
 10. **Provocation** : faites un jet de **Représentation** contre la **Perspicacité** d’une créature. En cas de réussite, elle devient **Provoquée** jusqu’à la fin du round.
 11. **Canalisation** : Canalisez votre **catalyseur** et activez son **bonus de couleur** pour ce round et le suivant. Le coût des capacités de la couleur correspondante est réduit de votre **Mod Esprit + le bonus du catalyseur**. Si vous maniez deux catalyseurs à une main, vous pouvez les canaliser simultanément pour combiner leurs couleurs. Le catalyseur s’entoure d’une aura de son type de dégâts. La Canalisation donne avantage aux jets d’attaque avec ce catalyseur et aux jets de valeur brute des capacités concernées.
 12. **Flatterie** : Faites un jet de **Tromperie** contre **Perspicacité de l’allié**. En cas de réussite, l’allié gagne **+ Mod. Social** aux dégâts de sa prochaine attaque.
@@ -742,11 +749,12 @@ L’activation de la combinaison **consomme les deux états élémentaires conce
 ## Invisibilité
 
 - L’Invisibilité n’a pas de durée fixe : elle persiste jusqu’à ce qu’une règle y mette fin.
-- Un ennemi qui vous repère vous détecte directement et peut vous attaquer normalement, sans désavantage lié à votre Invisibilité. Cette détection ne met pas fin à l’Invisibilité à l’égard des autres ennemis.
-- Si vous devenez Invisible hors du champ de vision de tous les ennemis, aucun jet de Perception n’est effectué au déclenchement.
-- Lorsque vous utilisez une capacité qui n’affecte aucun ennemi, chaque ennemi peut faire un jet de **Perception contre votre Discrétion**, avec désavantage parce que vous êtes Invisible. Un ennemi qui réussit vous repère.
-- Une capacité qui affecte un ennemi met automatiquement fin à votre Invisibilité.
-- Si vous vous déplacez à moins de **5 m** d’un ennemi, celui-ci peut faire un jet de **Perception contre votre Discrétion** avec désavantage. S’il réussit, il vous repère.
+- Une créature invisible a **avantage** à ses attaques et à ses sauvegardes contre les zones. Les attaques qui la visent ont **désavantage**. Ces avantages ne se cumulent pas avec ceux de la Planque.
+- **Hors du champ de vision** ennemi, elle est automatiquement **cachée**, sans jet de Discrétion ni Bonus Action.
+- **Dans le champ de vision** ennemi, elle peut tenter une **Planque** avec sa Bonus Action et un jet de Discrétion normal.
+- Invisible mais non cachée, elle peut être ciblée. Invisible et cachée, elle ne peut pas être ciblée directement.
+- Une recherche active réussie (**Analyse**) révèle sa position, sans retirer l’Invisibilité.
+- L’Invisibilité prend fin **après la résolution** d’une attaque de base, d’une capacité ciblant un ennemi ou d’une zone affectant un ennemi. Un effet permettant de voir les créatures invisibles y met aussi fin.
 
 ## Conditions négatives
 
@@ -788,7 +796,7 @@ Sauf si sa description indique une autre durée ou une procédure de sortie, une
 | **Nom** | **Description** |
 | --- | --- |
 | **Repoussé** | Est projeté en ligne droite de **5 m** depuis la source de l’effet. Ce mouvement **ne provoque pas d’attaque d’opportunité**. |
-| **Attiré** | Est tiré en ligne droite de **5 m** vers la source de l’effet. Ce mouvement **provoque des attaques d’opportunité**. |
+| **Attiré** | Est tiré en ligne droite de **5 m** vers la source de l’effet. Ce mouvement **ne provoque pas d’attaque d’opportunité**, sauf exception. |
 | **Ralenti** | Vitesse **divisée par deux**. Subit **désavantage aux jets d’Acrobaties**. |
 | **Lévité** | Suspendu dans les airs. Ne peut pas se déplacer librement ni utiliser de déplacement de mêlée. Les attaques contre lui ont **avantage**, et il subit **désavantage aux jets d’Athlétisme et d’Acrobaties**. |
 
@@ -823,12 +831,14 @@ Voici les zones d'effet (AoE) et leur mode de **ciblage**, incluant une option *
 
 | **Nom** | **Ciblage** | **Description** | **Exemple** |
 | --- | --- | --- | --- |
-| **Cercle autour de soi (3 m de rayon)** | Centré sur le lanceur | Petite zone circulaire de 3 m de rayon entourant le lanceur. | Auras, explosions |
-| **Cercle (5 m de diamètre, à 20 m maximum)** | Centre positionnable jusqu’à 20 m | Zone circulaire de 5 m de diamètre. | Boule de feu |
-| **Cône de 5 m (partant du lanceur)** | Part du lanceur | Attaque ciblée affectant une zone courte mais large. | Souffles courts |
-| **Cône de 7 m (partant du lanceur)** | Part du lanceur | Cône à portée allongée. | Souffle long |
+| **Autour de soi (3 m ou 5 m)** | Centré sur le lanceur | Distance mesurée depuis le lanceur. | Auras, explosions |
+| **Cercle (5 m ou 10 m de diamètre)** | Centre positionnable jusqu’à 20 m | Zone circulaire posée sur une surface. | Boule de feu |
+| **Sphère (5 m ou 10 m de diamètre)** | Centre positionnable jusqu’à 20 m | Zone en trois dimensions, qui touche aussi en hauteur. | Explosion aérienne |
+| **Cône de 5 m (partant du lanceur)** | Part du lanceur | Zone courte mais large, ouverte à 90°. | Souffles courts |
+| **Cône de 10 m (partant du lanceur)** | Part du lanceur | Cône à portée allongée, ouvert à 90°. | Souffle long |
 | **Ligne de 10 m (partant du lanceur)** | Part du lanceur | Ligne droite de 10 m de longueur et 1,5 m de largeur. | Éclair court |
 | **Ligne de 20 m (partant du lanceur)** | Part du lanceur | Ligne droite de 20 m de longueur et 1,5 m de largeur. | Éclair long |
+| **Mur (5 m)** | Variante de la ligne | Ligne de 5 m de longueur et 1,5 m de largeur. | Mur de feu |
 
 ## 📑 Types d’actions des PNJ
 

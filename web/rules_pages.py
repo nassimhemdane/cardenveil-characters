@@ -22,6 +22,7 @@ DESCRIPTIONS = {
     "capacites": "Activer ses pouvoirs et gérer ses cartes.",
     "narration": "Aspects, objectifs, interactions et flashbacks.",
     "fiche-mj": "Le déroulé du combat, la main du MJ et les conditions sur une seule fiche.",
+    "glossaire": "Ciblage, zones d’effet, déplacements et discrétion, avec un index alphabétique.",
     "progression": "Règles optionnelles de progression, d’XP et d’évolution du pool.",
 }
 

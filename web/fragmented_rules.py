@@ -325,9 +325,9 @@ def build(root: Path, public: Path, *, locale: str = 'fr') -> None:
     directory = root / 'docs/rules/fragmented'
     manifest, localized_files = indexed_rule_files(root, locale=locale)
     _, french_files = indexed_rule_files(root)
-    # Seven player documents, plus the GM documents explicitly marked as such.
+    # Eight player documents, plus the GM documents explicitly marked as such.
     players = [d for d in manifest['documents'].values() if d.get('audience') != 'mj']
-    if len(players) != 7 or any('MJ' in d['source'] for d in players):
+    if len(players) != 8 or any('MJ' in d['source'] for d in players):
         raise ValueError('Unexpected document in the player rules')
     output = public / 'regles'
     output.mkdir(parents=True, exist_ok=True)
@@ -393,7 +393,7 @@ def build(root: Path, public: Path, *, locale: str = 'fr') -> None:
         target.mkdir(exist_ok=True)
         (target / 'index.html').write_text(shell(title, description, body, key,
                                               chapter_sections=chapter_sections), encoding='utf-8')
-    featured = '<section class="quick-reference-feature"><h2>Référence rapide</h2><a class="button primary" href="/regles/reference-rapide/">Ouvrir →</a><a class="button" href="/regles/races/">Races illustrées</a><a class="button" href="/regles/fiche-mj/">Fiche MJ</a></section>'
+    featured = '<section class="quick-reference-feature"><h2>Référence rapide</h2><a class="button primary" href="/regles/reference-rapide/">Ouvrir →</a><a class="button" href="/regles/glossaire/">Glossaire</a><a class="button" href="/regles/races/">Races illustrées</a><a class="button" href="/regles/fiche-mj/">Fiche MJ</a></section>'
     quick = re.sub(r'<a class="source-cite".*?</a>', '', quick)
     cards = re.split(r'(?=<h2\b)', quick)
     body = '<section class="quick-reference-home" aria-label="Référence rapide">' + ''.join('<article>' + card + '</article>' for card in cards if '<h2' in card) + '</section>'

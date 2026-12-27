@@ -8,7 +8,7 @@ Abilities are activated using a **deck of cards**, which simulates your resource
 
 **Units:** the meter is the primary unit. On a grid or VTT, **1 square = 1.5 m**. The standard zone of control extends **1.5 m** around the creature.
 
-**Standard ranges:** 1.5 m for the zone of control; 3 m for a small range around yourself; 5 m for medium circles and cones; 7 m for extended range; 10 m for a line; 20 m for a long line. A remotely placed circle is 5 m in diameter and may be centered up to 20 m away. A push always moves its target **5 m**, unless explicitly stated otherwise.
+**Standard ranges:** 1.5 m for the zone of control; 3 m or 5 m around yourself; 5 m or 10 m in diameter for circles and spheres; 5 m or 10 m long for cones; 10 m or 20 m long and 1.5 m wide for lines. A circle or sphere may be centered up to 20 m away. A push always moves its target **5 m**, unless explicitly stated otherwise.
 
 ## 1. Resources and Action Types
 
@@ -29,7 +29,7 @@ Each character has, per **global round**, the following resources. They all rese
 
 ### 🔹 Movement
 
-- Total budget per round: **5 + (Agility ÷ 2) m**.
+- Total budget per round: **5 + (Agility ÷ 2) m**, rounded down.
 - This budget may be **split into at most 2 segments** during the round, except when using the **Dash Bonus Action**, which allows a third segment; splitting movement does not multiply the Movement budget (for example: a movement during an intervention in GM Phase, then another during your turn in Player Phase).
 
 ### 🔹 Hierarchy
@@ -161,8 +161,15 @@ In this section, we will present a general idea of possible actions during a rou
 5. **Equipment Swap**: Alternate between two weapons or equipment.
 6. **Stabilization**: As a Bonus Action, revive an unconscious ally. They return to **1 HP**, keep their Fatigue level, and retain only resources they had not already spent this round. Stabilization does not refresh any resource.
 7. **Push**: Push back a creature by **5m**, contested by your **Athletics** rolls.
-8. **Hide**: If you are **out of sight** or **obscured**, hide yourself by making a **Stealth** roll against enemy **Perception**. At the start of **each round** and every time you **enter a line of sight**, make another roll. Any **hostile** action **reveals** you; a non-hostile action requires a **new roll** to remain hidden.
-9. **Analysis**: Make an Investigation roll (DC 10 + Agility Mod) on an opposing creature to discover one of its resistances, immunities, or vulnerabilities. (Or a contextual detail)
+8. **Hide**: While **out of sight** or **obscured**, make a **Stealth** roll against the **highest passive Perception** among enemies within **20 m**. With no enemy in that range, you succeed automatically. The environment may grant advantage or disadvantage.
+    - **Benefits**: no enemy can target you directly; you have **advantage** on your attacks and on your saving throws against zones.
+    - **New Stealth roll**: after a non-hostile action that affects anything other than yourself, or at the start of the round after you enter a line of sight. A failure ends Hide.
+    - **No new roll**: a non-hostile action on yourself, an enemy coming within 20 m, or simply starting a round.
+    - **Revealed**: after a **hostile** action resolves, or immediately if you take **melee** damage. Other damage does not reveal you.
+    - Being detected by one enemy reveals you to **all** enemies.
+9. **Analysis**: Choose one of two uses.
+    - **Investigation**: study a creature, object or mechanism. Against a creature, the DC is **10 + the target’s Agility Mod**. A success reveals a resistance, an immunity, a vulnerability or a contextual detail.
+    - **Perception**: search for hidden creatures during your movement, with a roll against their **Stealth**. You have **advantage** against those you come within **5 m** of. A success reveals the creature to all its enemies.
 10. **Taunt**: make a **Performance** check against a creature’s **Insight**. On a success, it becomes **Provoked** until the end of the round.
 11. **Channeling**: Channel your **Focus** and activate its **Suit Bonus** for this round and the next. Abilities of the corresponding suit see their **cost reduced by your Spirit Mod + the Focus bonus**. If you wield two one-handed Foci, you can channel them simultaneously to combine their **suits**. The Focus is then surrounded by an aura of its **damage type**. By channeling, you gain **advantage** on your **attack rolls** with the Focus and **Raw Power (contextual Mod d6)** of abilities.
 12. **Flattery**: Make a **Deception** roll against **Ally's Insight**. On success, the ally gains **+ Social Mod** to damage of their next attack.
@@ -740,11 +747,12 @@ Activating the combination **consumes both elemental conditions involved, even i
 ## Invisibility
 
 - Invisibility has no fixed duration: it lasts until a rule ends it.
-- An enemy that detects you can attack you normally, without disadvantage from your Invisibility. This detection does not end your Invisibility toward other enemies.
-- If you become Invisible outside every enemy's field of vision, no Perception check is made when it activates.
-- When you use an ability that affects no enemy, each enemy may make a **Perception check against your Stealth**, with disadvantage because you are Invisible. An enemy that succeeds detects you.
-- An ability that affects an enemy automatically ends your Invisibility.
-- If you move within **5 m** of an enemy, that enemy may make a **Perception check against your Stealth** with disadvantage. On a success, they detect you.
+- An invisible creature has **advantage** on its attacks and on its saving throws against zones. Attacks against it have **disadvantage**. These advantages do not stack with those of Hide.
+- **Outside** every enemy’s field of vision, it is automatically **hidden**, with no Stealth roll or Bonus Action.
+- **Within** an enemy’s field of vision, it may attempt to **Hide** with its Bonus Action and a normal Stealth roll.
+- Invisible but not hidden, it can be targeted. Invisible and hidden, it cannot be targeted directly.
+- A successful active search (**Analysis**) reveals its position without removing Invisibility.
+- Invisibility ends **after the resolution** of a basic attack, an ability targeting an enemy or a zone affecting an enemy. An effect that allows seeing invisible creatures also ends it.
 
 ## Negative Conditions
 
@@ -786,7 +794,7 @@ Unless its description gives another duration or an exit procedure, a condition 
 | **Name** | **Description** |
 | --- | --- |
 | **Pushed Back** | Is projected in a straight line of **5 m** from the source of the effect. This movement **does not provoke opportunity attacks**. |
-| **Pulled** | Is pulled in a straight line of **5 m** toward the source of the effect. This movement **provokes opportunity attacks**. |
+| **Pulled** | Is pulled in a straight line of **5 m** toward the source of the effect. This movement **does not provoke opportunity attacks**, unless stated otherwise. |
 | **Slowed** | Speed **divided by two**. Takes **disadvantage on Acrobatics rolls**. |
 | **Levitation** | Suspended in the air. Cannot move freely or use melee movement. Attacks against it have **advantage**, and it takes **disadvantage on Athletics and Acrobatics rolls**. |
 
@@ -821,12 +829,14 @@ Here are the effect zones (AoE) and their **targeting** mode, including a **targ
 
 | **Name** | **Targeting** | **Description** | **Example** |
 | --- | --- | --- | --- |
-| **Circle around self (3 m radius)** | Centered on the caster | Small circular zone with a 3 m radius around the caster. | Auras, explosions |
-| **Circle (5 m diameter, up to 20 m away)** | Center positionable up to 20 m away | Circular zone with a 5 m diameter. | Fireball |
-| **5 m Cone (from caster)** | From the caster | Targeted attack affecting a short but wide area. | Short breaths |
-| **7 m Cone (from caster)** | From the caster | Cone with extended range. | Long breath |
+| **Around self (3 m or 5 m)** | Centered on the caster | Distance measured from the caster. | Auras, explosions |
+| **Circle (5 m or 10 m diameter)** | Center positionable up to 20 m away | Circular zone laid on a surface. | Fireball |
+| **Sphere (5 m or 10 m diameter)** | Center positionable up to 20 m away | Three-dimensional zone that also reaches upward. | Airburst |
+| **5 m Cone (from caster)** | From the caster | Short but wide area with a 90° opening. | Short breaths |
+| **10 m Cone (from caster)** | From the caster | Extended-range cone with a 90° opening. | Long breath |
 | **10 m Line (from caster)** | From the caster | Straight line 10 m long and 1.5 m wide. | Short lightning |
 | **20 m Line (from caster)** | From the caster | Straight line 20 m long and 1.5 m wide. | Long lightning |
+| **Wall (5 m)** | Line variant | Line 5 m long and 1.5 m wide. | Wall of fire |
 
 ## 📑 NPC Action Types
 

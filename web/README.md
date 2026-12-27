@@ -118,8 +118,8 @@ utilise un index généré au build. Le contenu public est limité explicitement
 `web/rules_pages.py` : les documents techniques internes de `docs/` ne sont pas publiés.
 
 La source publique unique est `docs/rules/fragmented/*.md`, lue directement à chaque build par
-`web/fragmented_rules.py`. Sept documents produisent huit chapitres : les races sont extraites
-du document de création. Le manifeste sert uniquement à associer les chapitres et leurs
+`web/fragmented_rules.py`. Huit documents produisent neuf chapitres joueurs : les races sont extraites
+du document de création, et `glossaire.md` (`/regles/glossaire/`) est rédigé directement dans le dépôt. Le manifeste sert uniquement à associer les chapitres et leurs
 illustrations ; ses empreintes historiques ne peuvent pas bloquer une correction Markdown.
 Le groupe « Règles pour MJ » vient des documents marqués `"audience": "mj"` dans le manifeste
 (`mj/fiche-combat.md` → `/regles/fiche-mj/`). `"language": "fr"` publie le même texte français
