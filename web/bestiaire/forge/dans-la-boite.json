@@ -1,0 +1,268 @@
+{
+ "schemaVersion": 1,
+ "templateId": "cardenveil-npc",
+ "id": "dans-la-boite",
+ "portrait": "/bestiaire-assets/forge/dans-la-boite.81b406cdae.webp",
+ "identity": {
+  "nom": "Dans la Boîte",
+  "niveau": 9,
+  "tier": 3,
+  "taille": "G",
+  "typeCreature": "JarJar"
+ },
+ "stats": {
+  "force": 20,
+  "agilite": 12,
+  "esprit": 10,
+  "social": 12
+ },
+ "derived": {
+  "pvMax": 200,
+  "mouvement": 10,
+  "initiative": 2,
+  "zoneControle": 3,
+  "seuilMiss": 1,
+  "seuilPerception": 10,
+  "seuilCritique": 12
+ },
+ "skills": {
+  "maitrisees": []
+ },
+ "defense": {
+  "armure": 5,
+  "resistancesMineures": [],
+  "resistancesMajeures": [],
+  "immunites": [],
+  "vulnerabilitesMineures": [],
+  "vulnerabilitesMajeures": []
+ },
+ "legendaryBreaks": {
+  "nombre": 1,
+  "sacrificeSupplementaire": null
+ },
+ "resources": {
+  "actions": 1,
+  "bonusActions": 1,
+  "reactions": 1
+ },
+ "weapons": [
+  {
+   "id": "poings",
+   "nom": "Poings de cire",
+   "de": 12,
+   "caracteristique": "force",
+   "bonusDegats": 0,
+   "typeDegats": [
+    "contondant"
+   ],
+   "proprietes": []
+  }
+ ],
+ "equipment": {
+  "armes": [
+   "Poings de cire"
+  ],
+  "armure": null,
+  "autres": []
+ },
+ "directive": {
+  "description": "Cherche à se réchauffer et à survivre ; se défend si on l’agresse.",
+  "prioritesCiblage": [],
+  "conditionsDefaite": ""
+ },
+ "passives": {
+  "pioche": 1,
+  "modesDeplacement": [
+   "Marche : 10 m"
+  ],
+  "sens": [],
+  "effetsRegionaux": [],
+  "traits": [
+   {
+    "nom": "Frileux",
+    "description": "Tourne sur lui-même en marchant et répète « J’ai froid, j’ai froid, j’ai froid ». Se baigne dans le feu pour se réchauffer."
+   },
+   {
+    "nom": "Cire de JarJar",
+    "description": "60 dégâts de feu en un seul coup : fournit assez de cire pour un pilier. 100 dégâts de feu en un seul coup : assez pour deux piliers. Sa destruction permet également de récupérer sa cire."
+   }
+  ]
+ },
+ "totem": null,
+ "capacities": [
+  {
+   "id": "coup-de-poing",
+   "name": "Coup de poing",
+   "description": "Frappe une cible à 3 m : 3 DB contondants.",
+   "usage": "Action",
+   "code": "AT",
+   "cost": {
+    "color": null,
+    "total": 0
+   },
+   "resourceCost": {
+    "actions": 1,
+    "bonusActions": 0,
+    "reactions": 0
+   },
+   "damage": [
+    {
+     "mode": "DB",
+     "value": 3,
+     "weaponId": "poings",
+     "damageType": "contondant"
+    }
+   ],
+   "save": null,
+   "concentration": false,
+   "categorie": "Attaque gratuite",
+   "nature": null
+  },
+  {
+   "id": "tourbillon",
+   "name": "Tourbillon",
+   "description": "Tourne sur lui-même. Toutes les autres créatures à 3 m subissent 2 DB contondants ; sur un échec au jet d’Athlétisme DC 15, elles sont repoussées de 3 m.",
+   "usage": "Action",
+   "code": "R1",
+   "cost": {
+    "color": "red",
+    "total": 2
+   },
+   "resourceCost": {
+    "actions": 1,
+    "bonusActions": 0,
+    "reactions": 0
+   },
+   "damage": [
+    {
+     "mode": "DB",
+     "value": 2,
+     "weaponId": "poings",
+     "damageType": "contondant"
+    }
+   ],
+   "save": {
+    "skill": "athletisme",
+    "dc": 15,
+    "effectOnSuccess": "Pas de projection."
+   },
+   "concentration": false,
+   "image": "",
+   "categorie": "Assaut",
+   "nature": null
+  },
+  {
+   "id": "saut-ecrasant",
+   "name": "Saut écrasant",
+   "description": "Saute jusqu’à 8 m. Les autres créatures dans un rayon de 3 m autour du point d’atterrissage subissent 2,5 DB contondants ; sur un échec à Acrobaties DC 15, elles sont mises à terre.",
+   "usage": "Action",
+   "code": "R2",
+   "cost": {
+    "color": "red",
+    "total": 5
+   },
+   "resourceCost": {
+    "actions": 1,
+    "bonusActions": 0,
+    "reactions": 0
+   },
+   "damage": [
+    {
+     "mode": "DB",
+     "value": 2.5,
+     "weaponId": "poings",
+     "damageType": "contondant"
+    }
+   ],
+   "save": {
+    "skill": "acrobaties",
+    "dc": 15,
+    "effectOnSuccess": "Pas de mise à terre."
+   },
+   "concentration": false,
+   "categorie": "Assaut",
+   "nature": null,
+   "image": ""
+  },
+  {
+   "id": "assise",
+   "name": "Assise",
+   "description": "S’assoit sur une créature à portée de 3 m : 3d6 VB contondants ; sur un échec à Acrobaties DC 15, la cible est mise à terre.",
+   "usage": "Bonus Action",
+   "code": "N1",
+   "cost": {
+    "color": "black",
+    "total": 2
+   },
+   "resourceCost": {
+    "actions": 0,
+    "bonusActions": 1,
+    "reactions": 0
+   },
+   "damage": [
+    {
+     "mode": "VB",
+     "value": 3,
+     "damageType": "contondant"
+    }
+   ],
+   "save": {
+    "skill": "acrobaties",
+    "dc": 15,
+    "effectOnSuccess": "Pas de mise à terre."
+   },
+   "concentration": false,
+   "categorie": "Manœuvre",
+   "nature": null,
+   "image": ""
+  },
+  {
+   "id": "attaque-dopportunite",
+   "name": "Attaque d’opportunité",
+   "description": "Coup de poing : 1,5 DB contondants, portée 3 m.",
+   "usage": "Réaction",
+   "code": "AT",
+   "cost": {
+    "color": null,
+    "total": 0
+   },
+   "resourceCost": {
+    "actions": 0,
+    "bonusActions": 0,
+    "reactions": 1
+   },
+   "damage": [
+    {
+     "mode": "DB",
+     "value": 1.5,
+     "weaponId": "poings",
+     "damageType": "contondant"
+    }
+   ],
+   "save": null,
+   "concentration": false,
+   "trigger": "Une attaque d’opportunité est déclenchée.",
+   "categorie": "Attaque gratuite",
+   "nature": null
+  }
+ ],
+ "abstract": {
+  "budgetCaracteristiques": 54,
+  "budgetVitalite": 200,
+  "budgetOffensif": {
+   "global": 20,
+   "action": 12,
+   "bonusAction": 5,
+   "reaction": 6
+  },
+  "economieActions": 2,
+  "equivalentPj": null
+ },
+ "notes": "Budget de référence 20d6 : 12 A + 5 BA + 0,5 × 6 R. 1 DB = d12+5, critique sur 12 ; moyenne 11,59 dégâts ≈ 3,31d6. Niveau, caractéristiques, pioche, portée, distances et DC sont des choix de conception. Armure naturelle (pas de loot d’armure).",
+ "phases": [],
+ "loot": {
+  "feats": []
+ },
+ "narrative": {},
+ "updatedAt": "2026-12-18T19:56:47.508Z"
+}

@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "templateId": "cardenveil-npc",
+ "id": "joie-de-vivre",
+ "portrait": "/bestiaire-assets/forge/joie-de-vivre.c65e045746.webp",
+ "identity": {
+  "nom": "Joie de vivre",
+  "niveau": 7,
+  "tier": 3,
+  "taille": "G",
+  "typeCreature": "Corbeau géant"
+ },
+ "stats": {
+  "force": 24,
+  "agilite": 16,
+  "esprit": 6,
+  "social": 6
+ },
+ "derived": {
+  "pvMax": 1,
+  "mouvement": 10,
+  "initiative": 6,
+  "zoneControle": 3,
+  "seuilMiss": 1,
+  "seuilPerception": 8,
+  "seuilCritique": 1
+ },
+ "skills": {
+  "maitrisees": []
+ },
+ "defense": {
+  "armure": 0,
+  "resistancesMineures": [],
+  "resistancesMajeures": [],
+  "immunites": [],
+  "vulnerabilitesMineures": [],
+  "vulnerabilitesMajeures": []
+ },
+ "legendaryBreaks": {
+  "nombre": 1,
+  "sacrificeSupplementaire": null
+ },
+ "resources": {
+  "actions": 1,
+  "bonusActions": 1,
+  "reactions": 1
+ },
+ "weapons": [],
+ "equipment": {
+  "armes": [],
+  "armure": null,
+  "autres": []
+ },
+ "directive": {
+  "description": "Fuit systématiquement dans la direction opposée aux PJ.",
+  "prioritesCiblage": [],
+  "conditionsDefaite": "Ne peut pas être tué ; peut être capturé ou calmé."
+ },
+ "passives": {
+  "pioche": 1,
+  "modesDeplacement": [
+   "Marche : 20 m",
+   "Vol : 20 m"
+  ],
+  "sens": [],
+  "effetsRegionaux": [],
+  "traits": [
+   {
+    "nom": "Immortalité",
+    "description": "Joie de vivre ne peut pas mourir. Les dégâts ne peuvent pas le faire tomber à 0 PV."
+   },
+   {
+    "nom": "Pilier mobile",
+    "description": "Porte le second pilier dans son postérieur. S’envole si le pilier est attaqué. Peut être calmé par Dressage ou capturé ; DC déterminée par le MJ."
+   },
+   {
+    "nom": "Allumage et traversée",
+    "description": "Doit avaler de la cire de JarJar pour allumer le pilier. Peut transporter les PJ au-dessus des miasmes."
+   }
+  ]
+ },
+ "totem": null,
+ "capacities": [],
+ "abstract": {
+  "budgetCaracteristiques": 52,
+  "budgetVitalite": 1,
+  "equivalentPj": null,
+  "budgetOffensif": {
+   "global": null,
+   "action": null,
+   "bonusAction": null,
+   "reaction": null
+  }
+ },
+ "notes": "PNJ d'exploration immortel ; pvMax=1 est seulement une valeur technique numérique, jamais une condition de mort. Caractéristiques, tier et ressources provisoires. Ancien nom : Corbeau géant.",
+ "phases": [],
+ "loot": {
+  "feats": []
+ },
+ "narrative": {},
+ "updatedAt": "2026-12-18T19:57:04.075Z"
+}

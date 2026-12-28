@@ -1,0 +1,1005 @@
+{
+ "schemaVersion": 1,
+ "templateId": "cardenveil-npc",
+ "id": "abyss-watcher",
+ "portrait": "/bestiaire-assets/forge/abyss-watcher.36acdd1ee2.webp",
+ "identity": {
+  "nom": "Abyss Watcher",
+  "niveau": 19,
+  "tier": 4,
+  "taille": "M",
+  "typeCreature": "Humanoïde abyssal"
+ },
+ "stats": {
+  "force": 16,
+  "agilite": 20,
+  "esprit": 14,
+  "social": 14
+ },
+ "derived": {
+  "pvMax": 350,
+  "mouvement": 14,
+  "initiative": 10,
+  "zoneControle": 3,
+  "seuilMiss": 1,
+  "seuilCritique": 12,
+  "seuilPerception": 12
+ },
+ "skills": {
+  "maitrisees": [
+   "acrobaties"
+  ]
+ },
+ "defense": {
+  "armure": 2,
+  "resistancesMineures": [
+   "feu"
+  ],
+  "resistancesMajeures": [],
+  "immunites": [],
+  "vulnerabilitesMineures": [
+   "eau",
+   "glace"
+  ],
+  "vulnerabilitesMajeures": []
+ },
+ "legendaryBreaks": {
+  "nombre": 2,
+  "sacrificeSupplementaire": null
+ },
+ "resources": {
+  "actions": 2,
+  "bonusActions": 1,
+  "reactions": 2
+ },
+ "weapons": [
+  {
+   "id": "epee",
+   "nom": "Espadon abyssal",
+   "de": 12,
+   "caracteristique": "force",
+   "bonusDegats": 3,
+   "typeDegats": [
+    "tranchant"
+   ],
+   "proprietes": [
+    "Deux mains"
+   ]
+  },
+  {
+   "id": "dague",
+   "nom": "Dague",
+   "de": 4,
+   "caracteristique": "agilite",
+   "bonusDegats": 2,
+   "typeDegats": [
+    "percant"
+   ],
+   "proprietes": [
+    "Finesse",
+    "Légère"
+   ]
+  }
+ ],
+ "equipment": {
+  "armes": [
+   "Espadon abyssal",
+   "Dague"
+  ],
+  "armure": {
+   "nom": "Armure",
+   "valeur": 1,
+   "deflexion": 1
+  },
+  "autres": []
+ },
+ "directive": {
+  "description": "À chaque attaque, le Veilleur s’en prend à l’adversaire qui lui paraît le plus fort à cet instant.",
+  "prioritesCiblage": [
+   "L’adversaire qui lui paraît le plus fort au moment de l’attaque."
+  ],
+  "conditionsDefaite": ""
+ },
+ "passives": {
+  "pioche": 3,
+  "modesDeplacement": [
+   "Marche : 14 m"
+  ],
+  "sens": [
+   "vision dans le noir 18 m"
+  ],
+  "effetsRegionaux": [],
+  "traits": [
+   {
+    "nom": "Phase 1 — 200 PV",
+    "description": "Duel principal ; des Veilleurs secondaires apparaissent. 2 Ruptures légendaires."
+   },
+   {
+    "nom": "Phase 2 — résurrection",
+    "description": "À 0 PV en phase 1, le Veilleur ressuscite avec 150 PV, passe à 3 Ruptures légendaires et ses attaques gagnent les effets de feu décrits. Le budget 350 PV couvre les deux phases."
+   },
+   {
+    "nom": "Veilleurs secondaires",
+    "description": "Les Veilleurs secondaires utilisent leur fiche dédiée."
+   }
+  ]
+ },
+ "totem": null,
+ "capacities": [
+  {
+   "id": "frappe-abyssale",
+   "name": "Frappe abyssale (P1)",
+   "description": "Phase 1 uniquement. 2 DB tranchants. Portée 3 m.",
+   "usage": "Action",
+   "code": "AT",
+   "cost": {
+    "color": null,
+    "total": 0
+   },
+   "resourceCost": {
+    "actions": 1,
+    "bonusActions": 0,
+    "reactions": 0
+   },
+   "damage": [
+    {
+     "mode": "DB",
+     "value": 2,
+     "weaponId": "epee",
+     "damageType": "tranchant"
+    }
+   ],
+   "save": null,
+   "concentration": false,
+   "categorie": "Attaque gratuite",
+   "nature": "degats"
+  },
+  {
+   "id": "frappe-abyssale-p2",
+   "name": "Frappe abyssale (P2)",
+   "description": "Phase 2 uniquement. 2 DB tranchants + 4d6 VB de feu. Portée 3 m.",
+   "usage": "Action",
+   "code": "AT",
+   "cost": {
+    "color": null,
+    "total": 0
+   },
+   "resourceCost": {
+    "actions": 1,
+    "bonusActions": 0,
+    "reactions": 0
+   },
+   "damage": [
+    {
+     "mode": "DB",
+     "value": 2,
+     "weaponId": "epee",
+     "damageType": "tranchant"
+    },
+    {
+     "mode": "VB",
+     "value": 4,
+     "damageType": "feu"
+    }
+   ],
+   "save": null,
+   "concentration": false,
+   "categorie": "Attaque gratuite",
+   "nature": "degats"
+  },
+  {
+   "id": "cleave",
+   "name": "Cleave (P1)",
+   "description": "Phase 1 uniquement. 2,5 DB tranchants. Rayon 3 m. Acrobaties DD 16 pour moitié.",
+   "usage": "Action",
+   "code": "R1",
+   "cost": {
+    "color": "red",
+    "total": 2
+   },
+   "resourceCost": {
+    "actions": 1,
+    "bonusActions": 0,
+    "reactions": 0
+   },
+   "damage": [
+    {
+     "mode": "DB",
+     "value": 2.5,
+     "weaponId": "epee",
+     "damageType": "tranchant"
+    }
+   ],
+   "save": {
+    "skill": "acrobaties",
+    "dc": 16,
+    "effectOnSuccess": "Moitié des dégâts."
+   },
+   "concentration": false,
+   "categorie": "Assaut",
+   "nature": "degats"
+  },
+  {
+   "id": "cleave-p2",
+   "name": "Cleave (P2)",
+   "description": "Phase 2 uniquement. 2,5 DB tranchants + 4d6 VB de feu. Rayon 3 m. Acrobaties DD 16 pour moitié.",
+   "usage": "Action",
+   "code": "R1",
+   "cost": {
+    "color": "red",
+    "total": 2
+   },
+   "resourceCost": {
+    "actions": 1,
+    "bonusActions": 0,
+    "reactions": 0
+   },
+   "damage": [
+    {
+     "mode": "DB",
+     "value": 2.5,
+     "weaponId": "epee",
+     "damageType": "tranchant"
+    },
+    {
+     "mode": "VB",
+     "value": 4,
+     "damageType": "feu"
+    }
+   ],
+   "save": {
+    "skill": "acrobaties",
+    "dc": 16,
+    "effectOnSuccess": "Moitié des dégâts."
+   },
+   "concentration": false,
+   "categorie": "Assaut",
+   "nature": "degats"
+  },
+  {
+   "id": "attaque-projectrice",
+   "name": "Attaque projectrice (P1)",
+   "description": "Phase 1 uniquement. 1,5 DB tranchants. Athlétisme DD 16. En cas d’échec, repousse la cible de 5 m et la met à terre.",
+   "usage": "Action",
+   "code": "R2",
+   "cost": {
+    "color": "red",
+    "total": 5
+   },
+   "resourceCost": {
+    "actions": 1,
+    "bonusActions": 0,
+    "reactions": 0
+   },
+   "damage": [
+    {
+     "mode": "DB",
+     "value": 1.5,
+     "weaponId": "epee",
+     "damageType": "tranchant"
+    }
+   ],
+   "save": {
+    "skill": "athletisme",
+    "dc": 16,
+    "effectOnSuccess": "Dégâts seuls."
+   },
+   "concentration": false,
+   "categorie": "Assaut",
+   "nature": "soft-cc"
+  },
+  {
+   "id": "attaque-projectrice-p2",
+   "name": "Attaque projectrice (P2)",
+   "description": "Phase 2 uniquement. 1,5 DB tranchants + 4d6 VB de feu. Athlétisme DD 16. En cas d’échec, repousse la cible de 5 m et la met à terre.",
+   "usage": "Action",
+   "code": "R2",
+   "cost": {
+    "color": "red",
+    "total": 5
+   },
+   "resourceCost": {
+    "actions": 1,
+    "bonusActions": 0,
+    "reactions": 0
+   },
+   "damage": [
+    {
+     "mode": "DB",
+     "value": 1.5,
+     "weaponId": "epee",
+     "damageType": "tranchant"
+    },
+    {
+     "mode": "VB",
+     "value": 4,
+     "damageType": "feu"
+    }
+   ],
+   "save": {
+    "skill": "athletisme",
+    "dc": 16,
+    "effectOnSuccess": "Dégâts seuls."
+   },
+   "concentration": false,
+   "categorie": "Assaut",
+   "nature": "soft-cc"
+  },
+  {
+   "id": "triple-attaque",
+   "name": "Triple attaque (P1)",
+   "description": "Phase 1 uniquement. Enchaîne un coup d’épée, un coup de dague et un coup d’épée. Chaque coup d’épée inflige 1,5 DB tranchants. La dague inflige 0,5 DB perçant.",
+   "usage": "Action",
+   "code": "R2",
+   "cost": {
+    "color": "red",
+    "total": 5
+   },
+   "resourceCost": {
+    "actions": 1,
+    "bonusActions": 0,
+    "reactions": 0
+   },
+   "damage": [
+    {
+     "mode": "DB",
+     "value": 1.5,
+     "weaponId": "epee",
+     "damageType": "tranchant"
+    },
+    {
+     "mode": "DB",
+     "value": 0.5,
+     "weaponId": "dague",
+     "damageType": "percant"
+    },
+    {
+     "mode": "DB",
+     "value": 1.5,
+     "weaponId": "epee",
+     "damageType": "tranchant"
+    }
+   ],
+   "save": null,
+   "concentration": false,
+   "categorie": "Assaut",
+   "nature": "degats"
+  },
+  {
+   "id": "triple-attaque-p2",
+   "name": "Triple attaque (P2)",
+   "description": "Phase 2 uniquement. Enchaîne un coup d’épée, un coup de dague et un coup d’épée. Chaque coup d’épée inflige 1,5 DB tranchants et 4d6 VB de feu. La dague inflige 0,5 DB perçant.",
+   "usage": "Action",
+   "code": "R2",
+   "cost": {
+    "color": "red",
+    "total": 5
+   },
+   "resourceCost": {
+    "actions": 1,
+    "bonusActions": 0,
+    "reactions": 0
+   },
+   "damage": [
+    {
+     "mode": "DB",
+     "value": 1.5,
+     "weaponId": "epee",
+     "damageType": "tranchant"
+    },
+    {
+     "mode": "VB",
+     "value": 4,
+     "damageType": "feu"
+    },
+    {
+     "mode": "DB",
+     "value": 0.5,
+     "weaponId": "dague",
+     "damageType": "percant"
+    },
+    {
+     "mode": "DB",
+     "value": 1.5,
+     "weaponId": "epee",
+     "damageType": "tranchant"
+    },
+    {
+     "mode": "VB",
+     "value": 4,
+     "damageType": "feu"
+    }
+   ],
+   "save": null,
+   "concentration": false,
+   "categorie": "Assaut",
+   "nature": "degats"
+  },
+  {
+   "id": "attaque-sautee",
+   "name": "Attaque sautée",
+   "description": "Phase 2 uniquement. Bond de 10 m. Dans un rayon de 5 m autour du point d’impact, inflige 5 DB tranchants et 6d6 VB de feu. Acrobaties DD 16 pour moitié.",
+   "usage": "Action",
+   "code": "R3",
+   "cost": {
+    "color": "red",
+    "total": 9
+   },
+   "resourceCost": {
+    "actions": 1,
+    "bonusActions": 0,
+    "reactions": 0
+   },
+   "damage": [
+    {
+     "mode": "DB",
+     "value": 5,
+     "weaponId": "epee",
+     "damageType": "tranchant"
+    },
+    {
+     "mode": "VB",
+     "value": 6,
+     "damageType": "feu"
+    }
+   ],
+   "save": {
+    "skill": "acrobaties",
+    "dc": 16,
+    "effectOnSuccess": "Moitié des dégâts."
+   },
+   "concentration": false,
+   "categorie": "Assaut",
+   "nature": "degats"
+  },
+  {
+   "id": "attaque-de-sol",
+   "name": "Attaque de sol",
+   "description": "Phase 2 uniquement. La frappe au sol inflige 4,5 DB tranchants et la traînée de feu de 10 m inflige 8d6 VB de feu. Si la cible est touchée par les deux, elle cumule les dégâts. Acrobaties DD 16 pour réduire de moitié les dégâts de zone.",
+   "usage": "Action",
+   "code": "R3",
+   "cost": {
+    "color": "red",
+    "total": 9
+   },
+   "resourceCost": {
+    "actions": 1,
+    "bonusActions": 0,
+    "reactions": 0
+   },
+   "damage": [
+    {
+     "mode": "DB",
+     "value": 4.5,
+     "weaponId": "epee",
+     "damageType": "tranchant"
+    },
+    {
+     "mode": "VB",
+     "value": 8,
+     "damageType": "feu"
+    }
+   ],
+   "save": {
+    "skill": "acrobaties",
+    "dc": 16,
+    "effectOnSuccess": "Moitié des dégâts de zone."
+   },
+   "concentration": false,
+   "categorie": "Assaut",
+   "nature": "degats"
+  },
+  {
+   "id": "dash-tranchant",
+   "name": "Dash tranchant (P1)",
+   "description": "Phase 1 uniquement. Se déplace de 6 m en ligne et inflige 1,5 DB tranchants aux créatures traversées. Acrobaties DD 16 pour moitié.",
+   "usage": "Bonus Action",
+   "code": "R1",
+   "cost": {
+    "color": "red",
+    "total": 2
+   },
+   "resourceCost": {
+    "actions": 0,
+    "bonusActions": 1,
+    "reactions": 0
+   },
+   "damage": [
+    {
+     "mode": "DB",
+     "value": 1.5,
+     "weaponId": "epee",
+     "damageType": "tranchant"
+    }
+   ],
+   "save": {
+    "skill": "acrobaties",
+    "dc": 16,
+    "effectOnSuccess": "Moitié des dégâts."
+   },
+   "concentration": false,
+   "categorie": "Assaut",
+   "nature": "degats"
+  },
+  {
+   "id": "dash-tranchant-p2",
+   "name": "Dash tranchant (P2)",
+   "description": "Phase 2 uniquement. Se déplace de 6 m en ligne et inflige 1,5 DB tranchants aux créatures traversées, plus 3d6 VB de feu dans la traînée. Acrobaties DD 16 pour moitié.",
+   "usage": "Bonus Action",
+   "code": "R1",
+   "cost": {
+    "color": "red",
+    "total": 2
+   },
+   "resourceCost": {
+    "actions": 0,
+    "bonusActions": 1,
+    "reactions": 0
+   },
+   "damage": [
+    {
+     "mode": "DB",
+     "value": 1.5,
+     "weaponId": "epee",
+     "damageType": "tranchant"
+    },
+    {
+     "mode": "VB",
+     "value": 3,
+     "damageType": "feu"
+    }
+   ],
+   "save": {
+    "skill": "acrobaties",
+    "dc": 16,
+    "effectOnSuccess": "Moitié des dégâts."
+   },
+   "concentration": false,
+   "categorie": "Assaut",
+   "nature": "degats"
+  },
+  {
+   "id": "attaque-de-dague",
+   "name": "Attaque de dague (P1)",
+   "description": "Phase 1 uniquement. Une frappe de 1,5 DB perçants. Chaque frappe confère l’Avantage à la prochaine attaque.",
+   "usage": "Bonus Action",
+   "code": "AT",
+   "cost": {
+    "color": null,
+    "total": 0
+   },
+   "resourceCost": {
+    "actions": 0,
+    "bonusActions": 1,
+    "reactions": 0
+   },
+   "damage": [
+    {
+     "mode": "DB",
+     "value": 1.5,
+     "weaponId": "dague",
+     "damageType": "percant"
+    }
+   ],
+   "save": null,
+   "concentration": false,
+   "categorie": "Attaque gratuite",
+   "nature": "degats"
+  },
+  {
+   "id": "attaque-de-dague-p2",
+   "name": "Attaque de dague (P2)",
+   "description": "Phase 2 uniquement. Deux frappes de 1 DB perçant chacune. Chaque frappe confère l’Avantage à la prochaine attaque.",
+   "usage": "Bonus Action",
+   "code": "AT",
+   "cost": {
+    "color": null,
+    "total": 0
+   },
+   "resourceCost": {
+    "actions": 0,
+    "bonusActions": 1,
+    "reactions": 0
+   },
+   "damage": [
+    {
+     "mode": "DB",
+     "value": 1,
+     "weaponId": "dague",
+     "damageType": "percant"
+    },
+    {
+     "mode": "DB",
+     "value": 1,
+     "weaponId": "dague",
+     "damageType": "percant"
+    }
+   ],
+   "save": null,
+   "concentration": false,
+   "categorie": "Attaque gratuite",
+   "nature": "degats"
+  },
+  {
+   "id": "saisie-brutale",
+   "name": "Saisie brutale",
+   "description": "Agrippe une cible puis la projette sur une autre créature. Athlétisme DD 16 pour éviter la saisie. En phase 2, la cible projetée est aussi mise à terre. Aucun dégât.",
+   "usage": "Bonus Action",
+   "code": "N1",
+   "cost": {
+    "color": "black",
+    "total": 2
+   },
+   "resourceCost": {
+    "actions": 0,
+    "bonusActions": 1,
+    "reactions": 0
+   },
+   "damage": [],
+   "save": {
+    "skill": "athletisme",
+    "dc": 16,
+    "effectOnSuccess": "Évite la saisie."
+   },
+   "concentration": false,
+   "categorie": "Manœuvre",
+   "nature": "hard-cc"
+  },
+  {
+   "id": "sacrifice",
+   "name": "Sacrifice",
+   "description": "Lorsqu’il se trouve devant un cadavre, le Veilleur détruit ce cadavre et récupère 18 PV.",
+   "usage": "Bonus Action",
+   "code": "N2",
+   "cost": {
+    "color": "black",
+    "total": 5
+   },
+   "resourceCost": {
+    "actions": 0,
+    "bonusActions": 1,
+    "reactions": 0
+   },
+   "damage": [],
+   "save": null,
+   "concentration": false,
+   "categorie": "Manœuvre",
+   "nature": "soin"
+  },
+  {
+   "id": "ultime-attaque",
+   "name": "Ultime attaque (P1)",
+   "description": "Phase 1 uniquement. Concentration pendant 1 round. Au début du round suivant, s’il est toujours concentré, le Veilleur charge un adversaire et lui inflige 2,5 DB tranchants.",
+   "usage": "Bonus Action",
+   "code": "R3",
+   "cost": {
+    "color": "red",
+    "total": 9
+   },
+   "resourceCost": {
+    "actions": 0,
+    "bonusActions": 1,
+    "reactions": 0
+   },
+   "damage": [
+    {
+     "mode": "DB",
+     "value": 2.5,
+     "weaponId": "epee",
+     "damageType": "tranchant"
+    }
+   ],
+   "save": null,
+   "concentration": true,
+   "categorie": "Assaut",
+   "nature": "degats"
+  },
+  {
+   "id": "ultime-attaque-p2",
+   "name": "Ultime attaque (P2)",
+   "description": "Phase 2 uniquement. Concentration pendant 1 round. Au début du round suivant, s’il est toujours concentré, le Veilleur charge un adversaire et lui inflige 2,5 DB tranchants. Une explosion inflige aussi 7d6 VB de feu autour du Veilleur.",
+   "usage": "Bonus Action",
+   "code": "R3",
+   "cost": {
+    "color": "red",
+    "total": 9
+   },
+   "resourceCost": {
+    "actions": 0,
+    "bonusActions": 1,
+    "reactions": 0
+   },
+   "damage": [
+    {
+     "mode": "DB",
+     "value": 2.5,
+     "weaponId": "epee",
+     "damageType": "tranchant"
+    },
+    {
+     "mode": "VB",
+     "value": 7,
+     "damageType": "feu"
+    }
+   ],
+   "save": null,
+   "concentration": true,
+   "categorie": "Assaut",
+   "nature": "degats"
+  },
+  {
+   "id": "parade",
+   "name": "Parade",
+   "description": "Réduit les dégâts de 7.",
+   "usage": "Réaction",
+   "cost": {
+    "color": null,
+    "total": 0
+   },
+   "resourceCost": {
+    "actions": 0,
+    "bonusActions": 0,
+    "reactions": 1
+   },
+   "damage": [],
+   "save": null,
+   "concentration": false,
+   "trigger": "Le Veilleur reçoit une attaque qu’il peut parer.",
+   "nature": "protection"
+  },
+  {
+   "id": "attaque-d-opportunite-epee",
+   "name": "Attaque d’opportunité — Épée (P1)",
+   "description": "Phase 1 uniquement. Inflige 1,5 DB tranchants. Avantage si la cible est flanquée.",
+   "usage": "Réaction",
+   "code": "AT",
+   "cost": {
+    "color": null,
+    "total": 0
+   },
+   "resourceCost": {
+    "actions": 0,
+    "bonusActions": 0,
+    "reactions": 1
+   },
+   "damage": [
+    {
+     "mode": "DB",
+     "value": 1.5,
+     "weaponId": "epee",
+     "damageType": "tranchant"
+    }
+   ],
+   "save": null,
+   "concentration": false,
+   "trigger": "Une attaque d’opportunité est déclenchée.",
+   "categorie": "Attaque gratuite",
+   "nature": "degats"
+  },
+  {
+   "id": "attaque-d-opportunite-epee-p2",
+   "name": "Attaque d’opportunité — Épée (P2)",
+   "description": "Phase 2 uniquement. Inflige 1,5 DB tranchants et 3d6 VB de feu. Avantage si la cible est flanquée.",
+   "usage": "Réaction",
+   "code": "AT",
+   "cost": {
+    "color": null,
+    "total": 0
+   },
+   "resourceCost": {
+    "actions": 0,
+    "bonusActions": 0,
+    "reactions": 1
+   },
+   "damage": [
+    {
+     "mode": "DB",
+     "value": 1.5,
+     "weaponId": "epee",
+     "damageType": "tranchant"
+    },
+    {
+     "mode": "VB",
+     "value": 3,
+     "damageType": "feu"
+    }
+   ],
+   "save": null,
+   "concentration": false,
+   "trigger": "Une attaque d’opportunité est déclenchée.",
+   "categorie": "Attaque gratuite",
+   "nature": "degats"
+  },
+  {
+   "id": "attaque-d-opportunite-dague",
+   "name": "Attaque d’opportunité — Dague (P1)",
+   "description": "Phase 1 uniquement. Une frappe de 2 DB perçants. La frappe confère l’Avantage à la prochaine attaque.",
+   "usage": "Réaction",
+   "code": "AT",
+   "cost": {
+    "color": null,
+    "total": 0
+   },
+   "resourceCost": {
+    "actions": 0,
+    "bonusActions": 0,
+    "reactions": 1
+   },
+   "damage": [
+    {
+     "mode": "DB",
+     "value": 2,
+     "weaponId": "dague",
+     "damageType": "percant"
+    }
+   ],
+   "save": null,
+   "concentration": false,
+   "trigger": "Une attaque d’opportunité est déclenchée.",
+   "categorie": "Attaque gratuite",
+   "nature": "degats"
+  },
+  {
+   "id": "attaque-d-opportunite-dague-p2",
+   "name": "Attaque d’opportunité — Dague (P2)",
+   "description": "Phase 2 uniquement. Deux frappes de 1,5 DB perçants chacune. Chaque frappe confère l’Avantage à la prochaine attaque.",
+   "usage": "Réaction",
+   "code": "AT",
+   "cost": {
+    "color": null,
+    "total": 0
+   },
+   "resourceCost": {
+    "actions": 0,
+    "bonusActions": 0,
+    "reactions": 1
+   },
+   "damage": [
+    {
+     "mode": "DB",
+     "value": 1.5,
+     "weaponId": "dague",
+     "damageType": "percant"
+    },
+    {
+     "mode": "DB",
+     "value": 1.5,
+     "weaponId": "dague",
+     "damageType": "percant"
+    }
+   ],
+   "save": null,
+   "concentration": false,
+   "trigger": "Une attaque d’opportunité est déclenchée.",
+   "categorie": "Attaque gratuite",
+   "nature": "degats"
+  },
+  {
+   "id": "bouclier-de-chair",
+   "name": "Bouclier de chair",
+   "description": "P1 uniquement. Un cadavre à 5 m ou moins du Veilleur encaisse les dégâts à sa place.",
+   "usage": "Réaction",
+   "code": "N3",
+   "cost": {
+    "color": "black",
+    "total": 9
+   },
+   "resourceCost": {
+    "actions": 0,
+    "bonusActions": 0,
+    "reactions": 1
+   },
+   "damage": [],
+   "save": null,
+   "concentration": false,
+   "trigger": "Le Veilleur est ciblé par une attaque alors qu’un cadavre se trouve à 5 m ou moins de lui.",
+   "categorie": "Manœuvre",
+   "nature": "protection"
+  }
+ ],
+ "phases": [
+  {
+   "nom": "Phase 1 — Duel",
+   "declencheur": "Début du combat",
+   "description": "Le Veilleur commence avec 200 PV et 2 Ruptures légendaires. Les Veilleurs secondaires apparaissent pendant cette phase. Profil abstrait : 35d6 par round, avec 10d6 par action, 7d6 par action bonus et 8d6 par réaction, avant multiplicateurs de rang.",
+   "modifications": {
+    "abstract": {
+     "budgetOffensif": {
+      "global": 35,
+      "action": 10,
+      "bonusAction": 7,
+      "reaction": 8
+     }
+    }
+   },
+   "capacitesDebloquees": [
+    "Frappe abyssale (P1)",
+    "Cleave (P1)",
+    "Attaque projectrice (P1)",
+    "Triple attaque (P1)",
+    "Dash tranchant (P1)",
+    "Attaque de dague (P1)",
+    "Ultime attaque (P1)",
+    "Attaque d’opportunité — Épée (P1)",
+    "Attaque d’opportunité — Dague (P1)",
+    "Bouclier de chair"
+   ],
+   "capacitesDesactivees": [
+    "Frappe abyssale (P2)",
+    "Cleave (P2)",
+    "Attaque projectrice (P2)",
+    "Triple attaque (P2)",
+    "Attaque sautée",
+    "Attaque de sol",
+    "Dash tranchant (P2)",
+    "Attaque de dague (P2)",
+    "Ultime attaque (P2)",
+    "Attaque d’opportunité — Épée (P2)",
+    "Attaque d’opportunité — Dague (P2)"
+   ]
+  },
+  {
+   "nom": "Phase 2 — Résurrection",
+   "declencheur": "Le Veilleur atteint 0 PV pour la première fois.",
+   "description": "Le Veilleur ressuscite avec 150 PV et passe à 3 Ruptures légendaires. Les variantes de phase 2 remplacent leurs équivalents de phase 1. Profil abstrait : 54d6 par round, avec 16d6 par action, 10d6 par action bonus et 12d6 par réaction, avant multiplicateurs de rang.",
+   "modifications": {
+    "abstract": {
+     "budgetOffensif": {
+      "global": 54,
+      "action": 16,
+      "bonusAction": 10,
+      "reaction": 12
+     }
+    }
+   },
+   "capacitesDebloquees": [
+    "Frappe abyssale (P2)",
+    "Cleave (P2)",
+    "Attaque projectrice (P2)",
+    "Triple attaque (P2)",
+    "Attaque sautée",
+    "Attaque de sol",
+    "Dash tranchant (P2)",
+    "Attaque de dague (P2)",
+    "Ultime attaque (P2)",
+    "Attaque d’opportunité — Épée (P2)",
+    "Attaque d’opportunité — Dague (P2)"
+   ],
+   "capacitesDesactivees": [
+    "Frappe abyssale (P1)",
+    "Cleave (P1)",
+    "Attaque projectrice (P1)",
+    "Triple attaque (P1)",
+    "Dash tranchant (P1)",
+    "Attaque de dague (P1)",
+    "Ultime attaque (P1)",
+    "Attaque d’opportunité — Épée (P1)",
+    "Attaque d’opportunité — Dague (P1)",
+    "Bouclier de chair"
+   ]
+  }
+ ],
+ "loot": {
+  "feats": []
+ },
+ "abstract": {
+  "equivalentPj": 2,
+  "budgetCaracteristiques": 64,
+  "budgetVitalite": 350,
+  "budgetOffensif": {
+   "global": 35,
+   "action": 10,
+   "bonusAction": 7,
+   "reaction": 8
+  },
+  "equilibrageAuto": false
+ },
+ "narrative": {
+  "nature": "Dueliste abyssal. FOR 16, AGI 20, ESP 14, SOC 14. 14 m de mouvement. Résistance au Feu. 2 Ruptures légendaires en Phase 1, 3 en Phase 2.",
+  "alias": [
+   "Abys watcher 2"
+  ]
+ },
+ "notes": "Migration Cardenveil NG — source historique hp4p0ck9.\nProfil de conception proposé : Veilleur abyssal ; C4 — système de rencontre ; équivalent 2 PJ.\nPV historiques : 200 ; budget de vitalité 350 ; PV retenus 200.\nFusions : Abys watcher 2.\nÉquilibrage des phases : 200 + 150 PV. Les variantes P1/P2 sont des alternatives. Chaque variante répartit son budget entre tous ses coups et les dés de feu, avec un arrondi au demi-DB inférieur pour respecter le plafond. 1 DB d’espadon ≈ 3,574d6 et 1 DB de dague ≈ 2,857d6 en espérance. La Parade conserve sa réduction de 7 et la Saisie brutale son contrôle lourd. Les changements de phase s’appliquent en suivant les libellés de la fiche.\nBudgets abstraits de base : P1 = 2 × 10 + 7 + 0,5 × 2 × 8 = 35d6. P2 = 2 × 16 + 10 + 0,5 × 2 × 12 = 54d6. Les rangs s’appliquent après répartition par type de ressource. Le profil racine correspond à la phase 1 ; le profil de phase 2 est consigné dans les modifications de cette phase. Les variantes contiennent les dégâts calculés ; l’équilibrage automatique est désactivé.",
+ "updatedAt": "2026-12-28T16:51:12.622Z"
+}
