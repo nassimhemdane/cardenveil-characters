@@ -7,7 +7,8 @@
 // POST                        { items: [{ id, mode: "add"|"overwrite", blob, name }] } → commit
 //
 //   Une créature remplace `blob` par `npc` (fiche cardenveil-npc) et `portrait` facultatif { blob, extension } :
-//   elle est écrite dans web/bestiaire/forge/<id>.json et rejoint le bestiaire.
+//   elle est écrite dans web/bestiaire/forge/<id>.json et rejoint le bestiaire. Son résumé et ses pictogrammes
+//   (metadata, pictos) vont dans web/bestiaire/preparation.json : la fiche native reste sans champ ajouté.
 //
 // Secrets Cloudflare : FORGE_PUBLISH_PASSWORD, GITHUB_TOKEN (droit « Contents: write » sur le dépôt).
 // Facultatif : GITHUB_REPO (défaut nassimhemdane/cardenveil-characters), GITHUB_BRANCH (défaut main).
@@ -46,6 +47,7 @@ export function cleanPictos(value) {
 }
 
 const CREATURE_DIR = 'web/bestiaire/forge';
+const PREPARATION_FILE = 'web/bestiaire/preparation.json';
 const PORTRAIT_DIR = 'bestiaire-assets/forge';
 const RESERVED_IDS = new Set(['index', 'all', 'improved-initiative']); // fichiers de /data/bestiaire/
 const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -172,7 +174,12 @@ export async function handle(request, env, fetchImpl = fetch) {
     if (seen.has(item.id)) throw new PublishError(`Identifiant en double : ${item.id}`);
     seen.add(item.id);
     if (item.mode !== 'add' && item.mode !== 'overwrite') throw new PublishError('Mode de publication invalide.');
-    if (item.npc != null) { item.creature = cleanCreature(item); continue; }
+    if (item.npc != null) {
+      item.creature = cleanCreature(item);
+      if (item.metadata != null) item.metadata = cleanMetadata(item.metadata, []);
+      if (item.pictos != null) item.pictos = cleanPictos(item.pictos);
+      continue;
+    }
     if (!SHA_PATTERN.test(item.blob ?? '')) throw new PublishError('Archive non envoyée.');
     if (item.pictos != null) item.pictos = cleanPictos(item.pictos);
   }
@@ -207,6 +214,14 @@ export async function handle(request, env, fetchImpl = fetch) {
     document.characters ??= {};
     for (const item of items) if (!item.creature && item.pictos != null) document.characters[item.id] = item.pictos;
     entries.push({ path: PICTOS_FILE, mode: '100644', type: 'blob', content: JSON.stringify(document, null, 1) + '\n' });
+  }
+  // Seuls les résultats envoyés remplacent ceux du site : republier une fiche garde son résumé et ses pictogrammes.
+  if (items.some(item => item.creature && (item.metadata != null || item.pictos != null))) {
+    const document = await readJson(PREPARATION_FILE);
+    for (const item of items) if (item.creature && (item.metadata != null || item.pictos != null)) {
+      document[item.id] = { ...document[item.id], ...(item.metadata != null ? { metadata: item.metadata } : {}), ...(item.pictos != null ? { pictos: item.pictos } : {}) };
+    }
+    entries.push({ path: PREPARATION_FILE, mode: '100644', type: 'blob', content: JSON.stringify(document, null, 1) + '\n' });
   }
   const tree = await api.call('/git/trees', { method: 'POST', body: { base_tree: parent.tree.sha, tree: entries } });
   const names = items.map(item => String(item.name || item.id).replace(/[\r\n]+/g, ' ').slice(0, 80));

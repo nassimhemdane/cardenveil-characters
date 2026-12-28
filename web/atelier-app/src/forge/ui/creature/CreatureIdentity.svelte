@@ -19,7 +19,7 @@
     event.currentTarget.value = '';
     if (!file) return;
     error = '';
-    try { update('portrait', await readPortrait(file, 384)); } catch (problem) { error = problem.message; }
+    try { update('portrait', await readPortrait(file)); } catch (problem) { error = problem.message; }
   }
   function openPicto() {
     const current = pictoFromImage(npc.portrait);

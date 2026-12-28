@@ -4,6 +4,7 @@
 import bank from '../reference/creature-bank.generated.json' with { type: 'json' };
 import { CAPACITY_CODES, TIER_RULES } from '../model/npc.js';
 import { integer, modifier } from './numbers.js';
+import { actionEconomy, applyDistribution, distributionOf, resourcesFor, totalsFor } from './distribution.js';
 import { applyAbstract, balanceDiagnostics, missThreshold, offensiveBudget, vitality } from './balance.js';
 
 export const CREATURE_BANK = bank;
@@ -25,6 +26,9 @@ export function npcSuggestions(npc) {
   const esp = integer(npc?.stats?.esprit);
   const tier = tierOf(npc);
   const medians = tierBank(npc);
+  const distribution = distributionOf(npc);
+  // Une valeur fixée à la main reste une simple suggestion : « Synchroniser » ne l'écrase pas.
+  const kindOf = path => (distribution?.manuel.includes(path) ? 'bank' : 'rule');
   const out = [];
   const push = (path, label, value, formula, source, kind) => { if (value !== null && value !== undefined) out.push({ path, label, value, formula, source, kind }); };
   if (agi !== null) {
@@ -33,15 +37,22 @@ export function npcSuggestions(npc) {
     push('derived.seuilMiss', 'Seuil de miss', missThreshold(agi), 'Agilité 10+ → 1 ; 8–9 → 2 ; 6–7 → 3', 'Règles de conversion des PNJ', 'rule');
   }
   if (esp !== null) push('derived.seuilPerception', 'Perception', 10 + modifier(esp), "10 + mod. d'Esprit", SOURCE_TRACKER, 'rule');
-  if (tier) {
+  if (distribution) {
+    const { economy } = totalsFor(npc.abstract.equivalentPj);
+    const resources = resourcesFor(economy);
+    const formula = `économie d'action ${String(actionEconomy(resources)).replace('.', ',')} pour ${String(npc.abstract.equivalentPj).replace('.', ',')} joueur(s)`;
+    for (const [key, label] of [['actions', 'Actions'], ['bonusActions', 'Bonus actions'], ['reactions', 'Réactions']]) push(`resources.${key}`, label, resources[key], formula, 'Profil abstrait', kindOf(`resources.${key}`));
+  } else if (tier) {
     push('resources.actions', 'Actions', tier.actions ?? medians?.actions, `tier ${tier.name}`, tier.actions === null ? SOURCE_BANK : SOURCE_TRACKER, tier.actions === null ? 'bank' : 'rule');
     push('resources.bonusActions', 'Bonus actions', tier.bonusActions ?? medians?.bonusActions, `tier ${tier.name}`, tier.bonusActions === null ? SOURCE_BANK : SOURCE_TRACKER, tier.bonusActions === null ? 'bank' : 'rule');
     push('resources.reactions', 'Réactions', tier.reactions ?? medians?.reactions, `tier ${tier.name}`, tier.reactions === null ? SOURCE_BANK : SOURCE_TRACKER, tier.reactions === null ? 'bank' : 'rule');
+  }
+  if (tier) {
     push('legendaryBreaks.nombre', 'Ruptures légendaires', tier.breaks ?? medians?.ruptures, `tier ${tier.name}`, tier.breaks === null ? SOURCE_BANK : SOURCE_TRACKER, tier.breaks === null ? 'bank' : 'rule');
     push('passives.pioche', 'Pioche', tier.draw ? tier.draw[0] : medians?.pioche, tier.draw ? `tier ${tier.name} : ${tier.draw[0]}–${tier.draw[1]}` : `tier ${tier.name}`, tier.draw ? SOURCE_TRACKER : SOURCE_BANK, tier.draw ? 'rule' : 'bank');
   }
   const life = vitality(npc);
-  if (life) push('derived.pvMax', 'PV max', life.final, `budget de vitalité ${life.budget}${life.correction ? ` − corrections ${life.correction}` : ''}`, 'Règles de conversion des PNJ', 'rule');
+  if (life) push('derived.pvMax', 'PV max', life.final, `budget de vitalité ${life.budget}${life.correction ? ` − corrections ${life.correction}` : ''}`, 'Règles de conversion des PNJ', kindOf('derived.pvMax'));
   const offensive = offensiveBudget(npc);
   if (offensive.global !== null) push('abstract.budgetOffensif.global', 'Budget offensif global', offensive.global, 'A × bA + BA × bBA + 0,5 × R × bR', 'Règles de conversion des PNJ', 'rule');
   if (medians) {
@@ -106,6 +117,7 @@ export function normalizeNpc(npc) {
   if (npc.abstract && typeof npc.abstract === 'object') {
     const stats = ['force', 'agilite', 'esprit', 'social'].map(key => integer(npc.stats?.[key]));
     if (stats.every(value => value !== null)) npc.abstract.budgetCaracteristiques = stats.reduce((a, b) => a + b, 0);
+    applyDistribution(npc); // sans effet tant que la répartition automatique n'est pas activée
     // Option « synchroniser sur le profil abstrait » : PV, dégâts (valeur) et DC suivent le profil à chaque modification.
     if (npc.abstract.equilibrageAuto === true) applyAbstract(npc);
   }

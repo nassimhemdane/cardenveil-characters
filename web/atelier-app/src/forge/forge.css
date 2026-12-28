@@ -618,3 +618,27 @@ dialog.forge-ability-text { width: min(760px, calc(100vw - 32px)); max-width: no
 .forge-ability-formal pre { max-height: 220px; overflow: auto; font-size: 11px; background: #f7f5f0; padding: 8px; border-radius: 4px; }
 .forge-ability-fields > label, .forge-ability-grid > label { display: grid; gap: 3px; font-size: 13px; color: #50564f; }
 .forge-ability-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+
+/* Profil abstrait : jauges, totaux et valeurs calculées ou fixées. */
+.forge-abstract-totals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 4px 0 0; }
+.forge-abstract-totals div { padding: 6px 8px; border-radius: 6px; background: #f4f2ec; }
+.forge-abstract-totals dt { font-size: 11px; color: var(--muted); }
+.forge-abstract-totals dd { margin: 0; font-size: 17px; font-weight: 700; }
+.forge-abstract-thirds { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; }
+.forge-gauge { display: grid; gap: 2px; font-size: 12px; color: #50564f; }
+.forge-gauge-ends { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; }
+.forge-gauge-ends > :last-child { text-align: right; }
+.forge-gauge-ends strong { color: #222521; }
+.forge-gauge input { width: 100%; margin: 0; accent-color: #30382f; }
+.forge-auto-input { position: relative; display: block; }
+.forge-auto-input input { width: 100%; padding-right: 26px; }
+.forge-auto-input .forge-calc-mark { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); }
+.forge-auto-input .forge-action { position: absolute; right: 2px; top: 50%; transform: translateY(-50%); min-height: 0; padding: 1px 6px; line-height: 1.4; }
+.forge-auto-field[data-manual="true"] input { border-color: #a8801f; background: #fdf8ea; }
+.forge-reset-auto { justify-self: start; }
+.forge-abstract-result[data-off="true"] { color: #8a4310; }
+@media (max-width: 1250px) { .forge-abstract-grid { grid-template-columns: 1fr; } }
+
+/* Créature : trop d'actions pour une seule ligne, elles passent sous le nom. */
+.forge-creature .forge-band { row-gap: 2px; padding-top: 6px; padding-bottom: 6px; }
+.forge-creature .forge-band-actions { grid-column: 1 / -1; flex-wrap: wrap; justify-content: flex-end; }

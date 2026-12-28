@@ -39,6 +39,12 @@ def weapon_line(npc, w):
     )
 
 
+def chosen_icon(item, name, description):
+    """Pictogram prepared in the Forge when there is one, otherwise the automatic match."""
+    path = PUBLIC / item.get("picto", "").lstrip("/")
+    return path if item.get("picto") and path.is_file() else match_icon(name, description)
+
+
 def cards(npc):
     """Keep combat text intact. Exclude private notes and conversion diagnostics."""
     p = npc["passives"]
@@ -72,7 +78,7 @@ def cards(npc):
         yield (
             "Totem · " + totem["nom"],
             totem["description"],
-            match_icon(totem["nom"], totem["description"]),
+            chosen_icon(totem, totem["nom"], totem["description"]),
             False,
         )
     for a in npc["capacities"]:
@@ -102,7 +108,7 @@ def cards(npc):
         yield (
             joined([a["name"], meta]),
             joined([joined(extra), body], "\n"),
-            match_icon(a["name"], body),
+            chosen_icon(a, a["name"], body),
             (category + " " + code[1:] if category else "", price, code.startswith("R")),
         )
 

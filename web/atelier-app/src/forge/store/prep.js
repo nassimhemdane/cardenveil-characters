@@ -1,4 +1,4 @@
-// Préparation d'un personnage pour le site : archiveur d'images, résumé et difficulté (Gemini),
+// Préparation d'un personnage ou d'une créature pour le site : archiveur d'images, résumé et difficulté (Gemini),
 // pictogrammes (étape 1 Gemini → annotation ; étape 2 picto_model → pictogramme).
 // Les résultats sont gardés dans l'enregistrement de la Forge (record.prep), jamais dans la fiche,
 // avec l'empreinte des données dont ils dépendent : si la fiche change ensuite, le résultat est « à refaire ».
@@ -25,8 +25,10 @@ const withoutImages = sheet => {
   for (const capacity of copy.capacities ?? []) if (capacity && typeof capacity === 'object') delete capacity.image;
   return copy;
 };
+// Sauvegarde d'une créature : objet, dont le DC suit l'équilibrage sans changer le pictogramme.
+const saveText = save => (save && typeof save === 'object' ? [save.skill, save.effectOnSuccess, save.effectOnFailure] : save);
 const abilities = sheet => ({
-  capacities: (sheet?.capacities ?? []).map(capacity => [capacity?.name, capacity?.description, capacity?.value, capacity?.usage, capacity?.cost?.color, capacity?.incantation, capacity?.save]),
+  capacities: (sheet?.capacities ?? []).map(capacity => [capacity?.name, capacity?.description, capacity?.value, capacity?.usage, capacity?.cost?.color, capacity?.incantation, saveText(capacity?.save)]),
   totem: [sheet?.totem?.nom, sheet?.totem?.description],
 });
 
@@ -59,10 +61,10 @@ export const STEP_LABELS = {
 
 /** Identifiant du personnage sur le site (copie du site : le sien ; sinon tiré du nom). */
 export const publicId = record => (record?.origin?.type === 'site'
-  ? String(record.origin.key ?? '').replace(/^character:/, '')
-  : slugify(record?.sheet?.identity?.nom) || slugify(record?.sheet?.id) || 'personnage');
+  ? String(record.origin.key ?? '').replace(/^(character|creature):/, '')
+  : slugify(record?.sheet?.identity?.nom) || slugify(record?.sheet?.id) || (record?.kind === 'creature' ? 'creature' : 'personnage'));
 
-/** Alertes de publication : ce qui n'est pas fait, ou à refaire, pour un personnage (sans rien bloquer). */
+/** Alertes de publication : ce qui n'est pas fait, ou à refaire, pour une fiche (sans rien bloquer). */
 export function publishAlerts(record, mode) {
   const alerts = [];
   const state = step => stepState(record, step);

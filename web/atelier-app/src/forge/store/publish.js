@@ -69,7 +69,7 @@ export function creatureMissing(npc) {
  */
 export function candidates(records, published, kind = KINDS.CHARACTER) {
   const creature = kind === KINDS.CREATURE;
-  const alertsOf = (record, mode) => (creature ? [] : publishAlerts(record, mode));
+  const alertsOf = publishAlerts;
   const list = [];
   for (const record of records) {
     if ((record.kind ?? KINDS.CHARACTER) !== kind) continue;
@@ -79,7 +79,7 @@ export function candidates(records, published, kind = KINDS.CHARACTER) {
       if (!published.has(id)) continue;
       const changes = isModified(record) ? changedSections(record.sheet, published.get(id).sheet) : [];
       // Une copie du site peut être republiée pour son seul résumé ou ses seuls pictogrammes.
-      const extras = creature ? [] : unpublishedExtras(record).map(step => STEP_LABELS[step]);
+      const extras = unpublishedExtras(record).map(step => STEP_LABELS[step]);
       if (changes.length || extras.length) list.push({ record, mode: 'overwrite', id, name, changes: [...changes, ...extras], conflict: false, alerts: alertsOf(record, 'overwrite') });
     } else {
       const id = slugify(record.sheet?.identity?.nom) || slugify(record.sheet?.id) || '';
@@ -197,6 +197,8 @@ export async function publish(items, password, { onProgress = () => {}, fetchByt
       sent.push({
         id: item.id, mode: item.mode, name: item.name, npc,
         ...(portrait ? { portrait: { blob: await sendBlob(portrait.bytes, password), extension: portrait.extension } } : {}),
+        ...(item.metadata ? { metadata: item.metadata } : {}),
+        ...(item.pictos ? { pictos: item.pictos } : {}),
       });
       continue;
     }

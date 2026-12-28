@@ -102,6 +102,7 @@
       <a class="character-link" href="${esc(c.pageUrl)}"><article class="card">${portrait}${fallback}<div class="card-body">
       <div class="card-title"><div><h3>${esc(c.nom)}</h3><div class="identity">${esc(c.taille || '')} · ${esc(c.typeCreature)}</div></div></div>
       <div class="tag-row"><span class="chip rank-${c.tier}">${esc(c.rangLabel)}</span><span class="chip">Niveau ${c.niveau}</span>${c.aventure ? `<span class="chip chip-adventure">${esc(c.aventure)}</span>` : ''}</div>
+      ${c.resume ? `<p class="card-resume">${esc(c.resume)}</p>` : ''}
       <div class="card-meta"><span><strong>${c.pvMax}</strong> PV</span><span>Armure <strong>${c.armure}</strong></span><span>Init. <strong>${signed(c.initiative)}</strong></span><span>A/BA/R <strong>${c.ressources.actions}/${c.ressources.bonusActions}/${c.ressources.reactions}</strong></span>${c.ruptures ? `<span>Ruptures <strong>${c.ruptures}</strong></span>` : ''}</div>
       <div class="capacity-codes">${c.capacites.map(a => {
         const label = [a.name, a.category, a.price ? 'Coût ' + a.price : 'Gratuit'].filter(Boolean).join(' · ');

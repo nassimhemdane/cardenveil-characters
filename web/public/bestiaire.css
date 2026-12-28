@@ -113,3 +113,4 @@ body.bestiaire-catalogue,body.bestiaire-detail{padding-bottom:120px}
 
 /* Créatures de la Forge (ce navigateur). */
 .chip-forge { background: #30382f; color: #fff; border-color: #30382f; }
+.card-resume{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--muted)}

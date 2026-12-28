@@ -78,7 +78,7 @@ try {
     const click = (text, root) => { const b = button(text, root); if (!b) throw Error('Bouton absent : ' + text); b.click(); };
     const section = id => document.getElementById('section-' + id);
     const field = (root, label) => [...root.querySelectorAll('.forge-field')].find(f => f.querySelector('.forge-field-label')?.firstChild?.textContent.trim() === label)?.querySelector('input, textarea, select');
-    const fill = (element, value) => { if (!element) throw Error('Champ absent'); element.value = value; element.dispatchEvent(new Event(element.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true })); };
+    const fill = (element, value) => { if (!element) throw Error('Champ absent'); element.value = value; if (element.tagName !== 'SELECT') element.dispatchEvent(new Event('input', { bubbles: true })); element.dispatchEvent(new Event('change', { bubbles: true })); };
     const type = (label, value) => fill(field(section('identite'), label), value);
     const confirm = async label => { await until(() => document.querySelector('dialog.forge-confirm[open]:not(.forge-item-dialog):not(.forge-picto-dialog):not(.forge-race-dialog):not(.forge-import)'), 'dialogue'); click(label, document.querySelector('dialog.forge-confirm[open]:not(.forge-item-dialog):not(.forge-picto-dialog):not(.forge-race-dialog):not(.forge-import)')); await until(() => !document.querySelector('dialog[open].forge-confirm:not(.forge-item-dialog):not(.forge-picto-dialog):not(.forge-race-dialog):not(.forge-import)'), 'fermeture dialogue'); };
     const rows = status => [...document.querySelectorAll('.forge-row[data-status="' + status + '"]')];
@@ -407,7 +407,7 @@ try {
     await until(() => document.getElementById('forge-title')?.textContent === 'Mes créatures' && document.querySelector('.forge-empty'), 'onglet créatures vide');
     click('Nouvelle créature', document.querySelector('.forge-list-head'));
     await until(() => document.querySelector('.forge-creature'), 'éditeur de créature');
-    if (document.querySelectorAll('.forge-section').length !== 9) throw Error('9 sections attendues');
+    if (document.querySelectorAll('.forge-section').length !== 10) throw Error('10 sections attendues');
     type('Nom', 'Gargouille de test');
     fill(field(section('identite'), 'Tier'), '3');
     fill(field(section('identite'), 'Type'), 'Construct');
@@ -449,7 +449,25 @@ try {
     const body = await until(() => section('capacites').querySelector('.forge-capacity-body'), 'capacité ouverte');
     if (body.querySelector('input[aria-label="DC"]')?.value !== '18') throw Error('Sauvegarde absente sur la frappe de zone : ' + body.querySelector('input[aria-label="DC"]')?.value);
     // Profil abstrait et équilibrage des capacités.
-    fill(field(section('abstrait'), 'Équivalent joueurs'), '1');
+    // Répartition automatique : totaux par joueur, jauge, valeur fixée puis rendue au calcul.
+    const abstractField = label => field(section('abstrait'), label);
+    fill(abstractField('Équivalent joueurs'), '3');
+    await until(() => abstractField('Budget de vitalité (PV)').value === '600', '600 PV pour 3 joueurs');
+    const read = () => ['Dégâts par round (d6)', 'Actions', 'Bonus Actions', 'Réactions'].map(label => abstractField(label).value).join(' ');
+    if (read() !== '60 3 2 2') throw Error('Répartition pour 3 joueurs : ' + read());
+    if (!section('abstrait').textContent.includes('égal au budget de 60 d6')) throw Error('Somme des budgets : ' + section('abstrait').innerText);
+    const gauge = section('abstrait').querySelector('input[aria-label="Résistance ou dégâts"]');
+    fill(gauge, '25');
+    await until(() => abstractField('Budget de vitalité (PV)').value === '450' && read() === '75 3 2 2', 'jauge vers les dégâts');
+    fill(gauge, '0');
+    fill(abstractField('Actions'), '4');
+    await until(() => section('abstrait').querySelector('button[aria-label="Actions : revenir au calcul"]'), 'valeur fixée');
+    fill(abstractField('Équivalent joueurs'), '1');
+    await until(() => abstractField('Budget de vitalité (PV)').value === '200', 'recalcul pour 1 joueur');
+    if (read() !== '20 4 1 1') throw Error('Valeur fixée perdue : ' + read());
+    section('abstrait').querySelector('button[aria-label="Actions : revenir au calcul"]').click();
+    await until(() => read() === '20 1 1 1', 'retour au calcul');
+    if (!document.querySelector('#section-site .forge-prep-step')) throw Error('Préparation pour le site absente');
     fill(field(section('abstrait'), 'Budget de vitalité (PV)'), '200');
     fill(field(section('abstrait'), 'Régénération / round'), '10');
     fill(field(section('abstrait'), 'Par Action (× 1)'), '13');
@@ -475,6 +493,11 @@ try {
   await screenshot('forge-creature.png', 1440, 1100);
   await evaluate(`(async () => { document.getElementById('section-armes').scrollIntoView(); })()`);
   await screenshot('forge-creature-weapons.png', 1440, 1100);
+  await evaluate(`document.querySelector('#section-abstrait').scrollIntoView({ block: 'start' });`);
+  await screenshot('forge-creature-abstract.png', 1440, 1100);
+  await screenshot('forge-creature-abstract-mobile.png', 390, 1400);
+  await evaluate(`document.querySelector('#section-site').scrollIntoView({ block: 'start' });`);
+  await screenshot('forge-creature-site.png', 1440, 1100);
   const creature = await evaluate(`(async () => {
     const captured = [];
     const original = URL.createObjectURL;

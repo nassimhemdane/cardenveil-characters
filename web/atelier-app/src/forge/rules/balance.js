@@ -180,6 +180,7 @@ export function balanceChanges(npc) {
 export function vitalityChanges(npc) {
   const life = vitality(npc);
   if (!life || integer(npc?.derived?.pvMax) === life.final) return [];
+  if (npc.abstract.repartition?.manuel?.includes?.('derived.pvMax')) return []; // PV fixés à la main
   return [{ path: 'derived.pvMax', value: life.final, from: npc?.derived?.pvMax ?? null, label: `PV max ${life.final}` }];
 }
 

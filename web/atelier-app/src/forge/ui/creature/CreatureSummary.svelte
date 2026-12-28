@@ -2,7 +2,7 @@
   import { STATS } from '../../reference/index.js';
   import { CAPACITY_CODES, TIER_RULES } from '../../model/npc.js';
   import { integer, modifier } from '../../rules/numbers.js';
-  import { RESOURCE_WEIGHT } from '../../rules/npc.js';
+  import { actionEconomy } from '../../rules/distribution.js';
   import Tip from '../Tip.svelte';
 
   let { npc, record, actions, checks = [], diagnostics = [], readonly = false } = $props();
@@ -13,8 +13,11 @@
   const SECTIONS = { identite: 'Identité', caracteristiques: 'Caractéristiques', profil: 'Profil de combat', defenses: 'Défenses', armes: 'Armes', traits: 'Traits', capacites: 'Capacités', synthese: 'Synthèse' };
   const jump = id => document.getElementById(`section-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   const codeClass = code => (code?.startsWith('R') ? 'code-r' : code?.startsWith('N') ? 'code-n' : 'code-at');
-  /** Valeur d'action economy : 1 pour une créature standard, 2 avec actions et réactions légendaires. */
-  const economy = $derived(npc.resources?.legendaryActions && npc.resources?.legendaryReactions ? 2 : tier?.weight ?? 1);
+  /** Économie d'action : 1 avec A + BA + R, +1 par Action, +0,5 par Bonus Action ou Réaction en plus, +1 avec actions et réactions légendaires. */
+  const economy = $derived.by(() => {
+    const [actionCount, bonusActions, reactions] = ['actions', 'bonusActions', 'reactions'].map(key => integer(npc.resources?.[key]));
+    return [actionCount, bonusActions, reactions].includes(null) ? '—' : String(actionEconomy({ actions: actionCount, bonusActions, reactions }) + (npc.resources.legendaryActions && npc.resources.legendaryReactions ? 1 : 0)).replace('.', ',');
+  });
   const capacityCosts = $derived((npc.capacities ?? []).reduce((sum, capacity) => sum + (CAPACITY_CODES[capacity.code]?.cost ?? 0), 0));
 </script>
 

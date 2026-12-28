@@ -100,7 +100,7 @@ export const NPC_SCHEMA = O({
     concentration: S('bool'), trigger: U('str', 'null'), portee: U('str', 'null'), zone: U('str', 'null'), categorie: U('str', 'null'), nature: U('str', 'null'),
   })),
   phases: L({ kind: 'any' }), loot: { kind: 'any' },
-  abstract: O({ equilibrageAuto: U('bool', 'null'), equivalentPj: NUM, budgetCaracteristiques: NUM, budgetVitalite: NUM, regenerationParRound: NUM, reductionDegats: NUM, reductionRounds: NUM,
+  abstract: O({ equilibrageAuto: U('bool', 'null'), equivalentPj: NUM, budgetCaracteristiques: NUM, budgetVitalite: NUM, regenerationParRound: NUM, reductionDegats: NUM, reductionRounds: NUM, repartition: { kind: 'any' },
     budgetOffensif: O({ global: NUM, action: NUM, bonusAction: NUM, reaction: NUM }) }),
   narrative: { kind: 'any' }, notes: TEXT,
 });

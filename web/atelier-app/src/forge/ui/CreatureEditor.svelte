@@ -3,6 +3,7 @@
   import { STATUS, isExisting } from '../model/records.js';
   import { NPC_SCHEMA, TIER_RULES } from '../model/npc.js';
   import { npcChecklist, npcDiagnostics, npcPending } from '../rules/npc.js';
+  import { withLocks, withSheetLocks } from '../rules/distribution.js';
   import { importFile } from '../model/io.js';
   import { prefs } from '../store/prefs.svelte.js';
   import { STATUS_LABELS, formatDate } from './format.js';
@@ -17,6 +18,7 @@
   import CreatureWeapons from './creature/CreatureWeapons.svelte';
   import CreatureTraits from './creature/CreatureTraits.svelte';
   import CreatureCapacities from './creature/CreatureCapacities.svelte';
+  import PrepSection from './sections/PrepSection.svelte';
   import CreatureSummary from './creature/CreatureSummary.svelte';
 
   let { store, actions, id } = $props();
@@ -30,9 +32,12 @@
   const facts = $derived([tier ? `T${npc.identity.tier} ${tier.name}` : '', npc?.identity?.typeCreature ?? ''].filter(Boolean));
 
   const SAVE_LABELS = { saved: 'Enregistré', pending: 'Modifications…', saving: 'Enregistrement…', error: 'Échec de l\'enregistrement' };
-  const update = (path, value) => store.update(id, path, value);
-  const updateMany = changes => store.updateMany(id, changes);
-  const setSheet = next => store.setSheet(id, next);
+  // Une saisie sur une valeur calculée du profil abstrait la fixe (rules/distribution.js).
+  const updateMany = changes => store.updateMany(id, withLocks(store.find(id).sheet, changes));
+  const update = (path, value) => updateMany([{ path, value }]);
+  // Créature publiée : sa page dans le bestiaire.
+  const siteId = $derived(/^creature:([a-z0-9-]+)$/.exec(record?.origin?.key ?? '')?.[1] ?? '');
+  const setSheet = next => store.setSheet(id, withSheetLocks($state.snapshot(store.find(id).sheet), next));
 
   let importInput = $state();
   let mergeDialog = $state();
@@ -71,17 +76,19 @@
     { id: 'traits', label: 'Traits, directive et phases' },
     { id: 'capacites', label: 'Capacités' },
     { id: 'synthese', label: 'Synthèse et validation' },
+    { id: 'site', label: 'Préparation pour le site' },
   ];
   const STEPS = [
     ['identite', 'Nom, tier (Sbire → Calamité), type, taille.'],
     ['caracteristiques', 'Quatre caractéristiques, 45 + niveau points, de 6 à 24.'],
-    ['abstrait', 'Équivalent joueurs, budget de vitalité, budget offensif par ressource.'],
+    ['abstrait', 'Équivalent joueurs : PV, dégâts et actions s\'en déduisent, puis s\'ajustent.'],
     ['profil', 'PV fixes, armure 0–5, initiative, ressources et ruptures selon le tier.'],
     ['defenses', 'Résistances, immunités, vulnérabilités, compétences.'],
     ['armes', 'Une attaque de base au moins : dé, caractéristique, type.'],
     ['traits', 'Traits passifs, déplacements, sens, directive de combat.'],
     ['capacites', 'Attaque gratuite, Assauts (rouge) et Manœuvres (noir), coûts 2 / 5 / 9.'],
     ['synthese', 'Vérifier les avertissements du tracker, exporter, valider.'],
+    ['site', 'Archiver les images, résumer et trouver les pictogrammes avant de publier.'],
   ];
   let active = $state(SECTIONS[0].id);
   const checks = $derived(npc ? npcChecklist(npc) : []);
@@ -143,6 +150,7 @@
         {/if}
         <button type="button" class="forge-action" onclick={() => actions.exportSheet(id)}>Exporter</button>
         <a class="forge-action" href={`/initiative/?forge=${encodeURIComponent(id)}`} title="Ajoute cette fiche au combat en cours de l'Initiative">Ouvrir dans l'Initiative</a>
+        {#if siteId}<a class="forge-action" href={`/bestiaire/${siteId}/`} target="_blank" rel="noopener" title="La fiche publiée de cette créature, dans le bestiaire du site">Voir sur le site</a>{/if}
         <a class="forge-action" href="/bestiaire/?collection=forge" title="Vos créatures apparaissent dans le bestiaire, collection « Ma Forge »">Voir dans le bestiaire</a>
         <button type="button" class="forge-action" onclick={() => actions.openPublish('creature', id)} title="Ajoute cette créature au bestiaire du site, ou met à jour sa fiche">Publier dans le bestiaire</button>
         <button type="button" class="forge-action" onclick={() => actions.sendToChatgpt(id)} title="Rend la fiche lisible par ChatGPT (connecteur Forge), pour qu'il la retouche">Envoyer à ChatGPT</button>
@@ -190,7 +198,8 @@
             {:else if section.id === 'armes'}<CreatureWeapons {...common} />
             {:else if section.id === 'traits'}<CreatureTraits {...common} />
             {:else if section.id === 'capacites'}<CreatureCapacities {...common} />
-            {:else}<CreatureSummary {...common} {record} {actions} {checks} />{/if}
+            {:else if section.id === 'synthese'}<CreatureSummary {...common} {record} {actions} {checks} />
+            {:else}<PrepSection {store} {record} {actions} editable={isDraft} />{/if}
           </SectionShell>
         {/each}
       </div>

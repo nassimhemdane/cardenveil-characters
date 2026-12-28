@@ -8,6 +8,7 @@ catalogue and one detail page per creature with the visual language of the chara
 
 from __future__ import annotations
 
+import copy
 import json
 import math
 import re
@@ -382,6 +383,7 @@ def load_bestiary(source: Path, images: Path, notes_path: Path | None = None) ->
 
 
 TIER_RANKS = {tier: (rank, label) for rank, (tier, label) in RANKS.items()}
+PREPARATION_FILE = Path(__file__).resolve().parent / "bestiaire" / "preparation.json"
 CUSTOM_DIR = Path(__file__).resolve().parent / "bestiaire" / "custom"
 VERIFIED_FILE = Path(__file__).resolve().parent / "bestiaire" / "verified.json"
 
@@ -608,7 +610,35 @@ def load_ng() -> list[tuple[dict, dict, dict]]:
     return entries
 
 
+def apply_preparation(items: list[tuple[dict, dict, dict]], source: Path = PREPARATION_FILE) -> list[tuple[dict, dict, dict]]:
+    """Attach the summary and pictograms prepared in the Forge; the native JSON never carries them.
+
+    Pictograms are matched by capacity name, so a renamed capacity falls back to the default icon.
+    """
+    prepared = json.loads(source.read_text(encoding="utf-8")) if source.is_file() else {}
+    result = []
+    for npc, entry, original in items:
+        ready = prepared.get(npc["id"])
+        # Without a separate native original, npc itself is what gets published as JSON.
+        if not ready or original.get("templateId") != "cardenveil-npc":
+            result.append((npc, entry, original))
+            continue
+        npc = copy.deepcopy(npc)
+        pictos = ready.get("pictos") or {}
+        by_name = {value["name"]: value["icon"] for key, value in pictos.items() if key != "totem"}
+        for capacity in npc["capacities"]:
+            if by_name.get(capacity["name"]):
+                capacity["picto"] = by_name[capacity["name"]]
+        if npc.get("totem") and pictos.get("totem", {}).get("name") == npc["totem"].get("nom"):
+            npc["totem"]["picto"] = pictos["totem"]["icon"]
+        npc["resume"] = ready.get("metadata") or {}
+        result.append((npc, catalogue_entry(npc), original))
+    return result
+
+
 def icon_url(item: dict) -> str:
+    if item.get("picto"):
+        return item["picto"]
     path = match_icon(item.get("name") or item.get("nom", ""), item.get("description", ""))
     return "/pictos/gi/" + path.name
 
@@ -635,6 +665,7 @@ def catalogue_entry(npc: dict) -> dict:
         "aventure": npc["source"].get("aventure"),
         "ancienNom": npc.get("ancienNom"),
         "verified": npc["id"] in verified_ids(),
+        **({"resume": npc["resume"]["loreSummary"]} if npc.get("resume", {}).get("loreSummary") else {}),
     }
 
 
@@ -770,6 +801,14 @@ def detail_body(npc: dict, catalogue: dict) -> str:
     ] + ([(f'Aventure : {npc["source"]["aventure"]}', "")] if npc["source"].get("aventure") else []) + ([(f'Équivalent {npc["abstract"]["equivalentPj"]} PJ', "")] if npc["abstract"].get("equivalentPj") else [])
        + ([(f'Rang modifié (avant : {npc["ancienRang"]})', "")] if npc.get("ancienRang") else []))
     sections = []
+    summary = npc.get("resume") or {}
+    summary_cards = [f'<article class="data-card"><h3>{title}</h3><div class="rich">{escape(summary[key])}</div></article>'
+                     for key, title in (("loreSummary", "Description"), ("gameplaySummary", "Façon de combattre")) if summary.get(key)]
+    if summary.get("difficulty"):
+        summary_cards.append('<article class="data-card"><div class="skill-row"><span>Difficulté à jouer pour le MJ</span>'
+                             f'<strong>{str(summary["difficulty"]).replace(".", ",")} / 5</strong></div></article>')
+    if summary_cards:
+        sections.append(("Résumé", "", "".join(summary_cards)))
     passives = npc["passives"]
     passive_cards = [f'<article class="data-card"><h3>{escape(trait["nom"])}</h3><div class="rich">{escape(trait["description"])}</div></article>'
                      for trait in passives["traits"]]
@@ -958,7 +997,7 @@ def write_bestiary(public: Path, source: Path, images: Path, notes: Path | None 
     items += load_ng()
     if len({npc["id"] for npc, _, _ in items}) != len(items):
         raise ValueError("Identifiant en double dans le bestiaire")
-    items = apply_illustrations(merge_forge(items))
+    items = apply_preparation(apply_illustrations(merge_forge(items)))
     from bestiary_pdf import export_collection
     export_collection([item for item in items if not item[0].get("sansPdf")], public)
     data_dir = public / "data" / "bestiaire"

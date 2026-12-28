@@ -56,6 +56,23 @@ export function metadataInput(sheet) {
   return copy;
 }
 
+const isCreature = sheet => sheet?.templateId === 'cardenveil-npc';
+/** Consigne ajoutée à celle du catalogue quand la fiche est une créature du bestiaire. */
+export const CREATURE_BRIEF = `
+
+# Cette fiche est une CRÉATURE jouée par le MJ, pas un personnage joueur
+Les règles ci-dessus restent valables (rien d'inventé, une phrase par résumé), avec ces différences :
+- \`loreSummary\` : description de la créature — ce qu'elle est, son aspect et son comportement — d'après son nom, son type,
+  sa taille, ses notes, ses traits et sa directive. Aucune valeur chiffrée ni nom de règle.
+- \`gameplaySummary\` : son rôle au combat et sa façon de se battre, d'après ses capacités, armes, défenses et sa directive.
+- \`difficulty\` : complexité à la jouer pour le MJ (nombre de capacités, réactions, phases, déclencheurs), pas sa puissance.
+- \`class\` : toujours une liste vide.`;
+const saveText = save => (save && typeof save === 'object'
+  ? [save.skill, save.dc != null && `DC ${save.dc}`, save.effectOnSuccess && `réussite : ${save.effectOnSuccess}`, save.effectOnFailure && `échec : ${save.effectOnFailure}`].filter(Boolean).join(' — ')
+  : text(save));
+/** Dégâts d'une capacité de créature (« 2.5 DB tranchant »), absents de la fiche d'un personnage. */
+const damageText = damage => (Array.isArray(damage) ? damage : []).map(item => [item?.value, item?.mode, item?.damageType].map(text).filter(Boolean).join(' ')).filter(Boolean).join(' + ');
+
 /** Capacités et totem à annoter, au format des entrées du pipeline (inputs_all/*.json). */
 export function annotationInput(sheet, id) {
   const items = (sheet?.capacities ?? []).map((capacity, index) => ({
@@ -63,10 +80,10 @@ export function annotationInput(sheet, id) {
     kind: 'ability',
     name: text(capacity?.name),
     description: text(capacity?.description),
-    value: [capacity?.value?.main, capacity?.value?.bonus].map(text).filter(Boolean).join(' · ') || text(typeof capacity?.value === 'string' ? capacity.value : ''),
+    value: [capacity?.value?.main, capacity?.value?.bonus].map(text).filter(Boolean).join(' · ') || text(typeof capacity?.value === 'string' ? capacity.value : '') || damageText(capacity?.damage),
     card_suit: SUITS.has(capacity?.cost?.color) ? capacity.cost.color : null,
     incantation: text(capacity?.incantation),
-    save: text(capacity?.save),
+    save: saveText(capacity?.save),
     usage: text(capacity?.usage),
   })).filter(item => item.name || item.description);
   const totem = sheet?.totem;
@@ -440,11 +457,12 @@ export async function handle(request, env, fetchImpl = fetch) {
 
   if (payload.task === 'metadata') {
     const raw = await gemini(env, fetchImpl, {
-      system: DATA.catalogPrompt,
+      system: isCreature(sheet) ? DATA.catalogPrompt + CREATURE_BRIEF : DATA.catalogPrompt,
       user: `Fiche JSON canonique :\n${JSON.stringify(metadataInput(sheet))}`,
       schema: METADATA_SCHEMA,
       maxOutputTokens: 1200,
     });
+    if (isCreature(sheet)) return reply({ metadata: { ...normalizeMetadata(raw), class: [] }, vocabulary: [], model: MODEL });
     return reply({ metadata: normalizeMetadata(raw), vocabulary: DATA.classVocabulary, model: MODEL });
   }
   if (payload.task === 'annotate') {

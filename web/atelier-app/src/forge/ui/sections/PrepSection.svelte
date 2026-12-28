@@ -2,6 +2,7 @@
   // Préparation pour le site : archiveur d'images, résumé et difficulté (Gemini), pictogrammes
   // (étape 1 : Gemini annote les capacités dans l'ontologie ; étape 2 : picto_model choisit les icônes).
   import { archiveSheetImages } from '../../model/imageArchive.js';
+  import { KINDS } from '../../model/records.js';
   import { loadModel, mapCharacter, mappingEntry } from '../../pictos/model.js';
   import { STEPS, STEP_LABELS, annotate, generateMetadata, publicId, signatures, stepState } from '../../store/prep.js';
   import { rememberPassword, savedPassword } from '../../store/publish.js';
@@ -10,11 +11,12 @@
   let { store, record, actions, editable = false } = $props();
 
   const sheet = $derived(record.sheet);
+  const creature = $derived(record.kind === KINDS.CREATURE);
   const id = $derived(publicId(record));
   const states = $derived(Object.fromEntries(Object.values(STEPS).map(step => [step, stepState(record, step)])));
   const STATE_LABELS = { done: 'Fait', stale: 'À refaire', todo: 'À faire', none: 'Sans objet' };
   const DIFFICULTIES = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5];
-  const SUIT_COLORS = { spade: '#27408b', heart: '#b3263a', diamond: '#c46a0a', club: '#1f7a4a' };
+  const SUIT_COLORS = { spade: '#27408b', heart: '#b3263a', diamond: '#c46a0a', club: '#1f7a4a', red: '#b42332', black: '#222521' };
 
   let busy = $state('');
   let password = $state(savedPassword());
@@ -102,7 +104,7 @@
 </script>
 
 <div class="forge-prep">
-  <Tip>Ces trois outils préparent la publication sur le site. Ils sont facultatifs : la fenêtre « Publier sur le site » signale ce qui n'a pas été fait. Le résumé et l'annotation des capacités sont faits par <strong>Gemini</strong> ; le choix des pictogrammes par <strong>picto_model</strong>, un modèle sans IA générative qui ne voit que l'annotation.</Tip>
+  <Tip>Ces trois outils préparent la publication sur le site. Ils sont facultatifs : la fenêtre « {creature ? 'Publier dans le bestiaire' : 'Publier sur le site'} » signale ce qui n'a pas été fait. Le résumé et l'annotation des capacités sont faits par <strong>Gemini</strong> ; le choix des pictogrammes par <strong>picto_model</strong>, un modèle sans IA générative qui ne voit que l'annotation.</Tip>
 
   {#if asking}
     <label class="forge-prep-password">
@@ -128,14 +130,14 @@
       <h3>{STEP_LABELS.metadata}</h3>
       <span class="forge-prep-state" data-state={states.metadata}>{STATE_LABELS[states.metadata]}</span>
     </header>
-    <p>Gemini lit la fiche et propose le résumé du lore, le résumé du gameplay, la difficulté et la classe du catalogue, sans rien inventer.</p>
+    <p>{creature ? 'Gemini lit la fiche et propose une description de la créature, un résumé de sa façon de combattre et la difficulté à la jouer pour le MJ, sans rien inventer.' : 'Gemini lit la fiche et propose le résumé du lore, le résumé du gameplay, la difficulté et la classe du catalogue, sans rien inventer.'}</p>
     <button type="button" class="button" disabled={busy !== ''} onclick={summarize}>
       {busy === 'metadata' ? 'Gemini rédige…' : metadata ? 'Régénérer avec Gemini' : 'Générer avec Gemini'}
     </button>
     {#if metadata}
       <div class="forge-prep-fields">
-        <label><span>Résumé du lore</span><textarea rows="2" value={metadata.loreSummary} onchange={event => editMetadata('loreSummary', event.currentTarget.value.replace(/\s+/g, ' ').trim())}></textarea></label>
-        <label><span>Résumé du gameplay</span><textarea rows="2" value={metadata.gameplaySummary} onchange={event => editMetadata('gameplaySummary', event.currentTarget.value.replace(/\s+/g, ' ').trim())}></textarea></label>
+        <label><span>{creature ? 'Description' : 'Résumé du lore'}</span><textarea rows="2" value={metadata.loreSummary} onchange={event => editMetadata('loreSummary', event.currentTarget.value.replace(/\s+/g, ' ').trim())}></textarea></label>
+        <label><span>{creature ? 'Façon de combattre' : 'Résumé du gameplay'}</span><textarea rows="2" value={metadata.gameplaySummary} onchange={event => editMetadata('gameplaySummary', event.currentTarget.value.replace(/\s+/g, ' ').trim())}></textarea></label>
         <label><span>Difficulté</span>
           <select value={metadata.difficulty == null ? '' : String(metadata.difficulty)} onchange={event => editMetadata('difficulty', event.currentTarget.value ? Number(event.currentTarget.value) : null)}>
             <option value="">Non évaluée</option>
@@ -158,7 +160,7 @@
       <h3>{STEP_LABELS.pictos}</h3>
       <span class="forge-prep-state" data-state={states.pictos}>{STATE_LABELS[states.pictos]}</span>
     </header>
-    <p>Étape 1 : Gemini traduit chaque capacité et le totem en concepts de l'ontologie V0.4, sans voir aucune icône. Étape 2 : picto_model choisit un pictogramme par capacité, sans doublon, à partir de ces seuls concepts. Ils s'affichent en mode « Pictogrammes » sur le site.</p>
+    <p>Étape 1 : Gemini traduit chaque capacité et le totem en concepts de l'ontologie V0.4, sans voir aucune icône. Étape 2 : picto_model choisit un pictogramme par capacité, sans doublon, à partir de ces seuls concepts. {creature ? 'Ils remplacent les pictogrammes choisis par défaut sur la page du bestiaire et la fiche PDF.' : 'Ils s\'affichent en mode « Pictogrammes » sur le site.'}</p>
     <button type="button" class="button" disabled={busy !== '' || states.pictos === 'none'} onclick={findPictos}>
       {busy === 'pictos' ? 'Recherche…' : pictos ? 'Relancer' : 'Trouver les pictogrammes'}
     </button>

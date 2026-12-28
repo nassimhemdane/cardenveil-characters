@@ -194,7 +194,22 @@ supprimer le fichier rétablit la fiche d'origine. Nom, tier, niveau et PV sont 
 inutilisable est ignorée au build avec un avertissement ; si elle ne tient pas sur une page A4, elle est
 publiée sans PDF.
 
-## Préparation pour le site (éditeur de personnage de la Forge)
+L'éditeur de créature a la même section « Préparation pour le site » que celui des personnages (ci-dessous).
+Le résumé, la difficulté et les pictogrammes validés vont dans `web/bestiaire/preparation.json`, à part de la
+fiche native ; un pictogramme est retrouvé par le nom de sa capacité. Republier sans les refaire les conserve.
+
+### Profil abstrait d'une créature
+
+`web/atelier-app/src/forge/rules/distribution.js` déduit trois niveaux, chacun modifiable :
+
+1. **Puissance** : par équivalent joueur, 200 PV, 20d6 de dégâts par round et 1,5 d'économie d'action.
+2. **Répartition** : jauge résistance ↔ dégâts (de −50 à +50 %), puis nombre d'Actions, Bonus Actions et Réactions.
+3. **Budget de dégâts** par utilisation, 70 % sur les Actions par défaut ; A × bA + BA × bBA + ½ × R × bR = budget.
+
+L'état est dans `abstract.repartition` (absent : rien n'est automatique, cas des fiches existantes). Une valeur
+saisie à la main est fixée (`manuel`) et le reste se recalcule autour ; la vider la rend au calcul.
+
+## Préparation pour le site (éditeurs de la Forge)
 
 La dernière section de l'éditeur, « Préparation pour le site », propose trois outils facultatifs ;
 la fenêtre « Publier sur le site » signale par une alerte ce qui n'est pas fait ou est à refaire

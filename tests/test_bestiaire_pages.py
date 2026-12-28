@@ -173,3 +173,24 @@ def test_forge_publications_join_or_replace_without_blocking_the_site(tmp_path, 
     assert result[target["id"]]["identity"]["nom"] == "Ogre"
     assert result[target["id"]]["identity"]["nomSource"] == target["identity"]["nomSource"]
     assert result[target["id"]]["portrait"]
+
+
+def test_forge_preparation_shows_on_the_page_but_not_in_the_native_sheet(tmp_path, module):
+    """Summary and pictograms come from preparation.json; a renamed capacity gets the default icon."""
+    from bestiary_pdf import cards
+
+    npc, entry, original = next(item for item in module.load_ng() if len(item[0]["capacities"]) > 1)
+    first, second = npc["capacities"][:2]
+    icon = "/pictos/bank/" + sorted((ROOT / "web/public/pictos/bank").glob("*.svg"))[0].name
+    source = tmp_path / "preparation.json"
+    source.write_text(json.dumps({npc["id"]: {
+        "metadata": {"loreSummary": "Une <bête>.", "gameplaySummary": "Elle charge.", "difficulty": 1.5},
+        "pictos": {"1": {"name": first["name"], "icon": icon}, "2": {"name": "Ancien nom", "icon": icon}}}}), encoding="utf-8")
+    native = json.dumps(original)
+    [(ready, card, kept)] = module.apply_preparation([(npc, entry, original)], source)
+    page = module.detail_body(ready, card)
+    assert "Une &lt;bête&gt;." in page and "Façon de combattre" in page and "1,5 / 5" in page
+    assert page.count(icon) == 1 and card["resume"] == "Une <bête>."
+    assert card["capacites"][0]["icon"] == icon and card["capacites"][1]["icon"] == module.icon_url(second)
+    assert any(block[2] and block[2].name == Path(icon).name for block in cards(ready))
+    assert json.dumps(kept) == native and "picto" not in first

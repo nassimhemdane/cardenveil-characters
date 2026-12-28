@@ -292,3 +292,66 @@ test('ChatGPT : fiche envoyée sans images embarquées, images remises au retour
   const replaced = restoreImages({ portrait: '/assets/x.png' }, { portrait: big });
   assert.equal(replaced.portrait, '/assets/x.png', 'une image choisie par ChatGPT est gardée');
 });
+
+// Créatures : mêmes étapes que les personnages, résumé et pictogrammes rangés à côté de la fiche native.
+import { candidates } from '../src/forge/store/publish.js';
+import { createNpc } from '../src/forge/model/npc.js';
+import { createRecord } from '../src/forge/model/records.js';
+import { publicId } from '../src/forge/store/prep.js';
+
+const wolf = () => {
+  const npc = createNpc({ name: 'Loup' });
+  Object.assign(npc.identity, { tier: 2, niveau: 3 });
+  npc.derived.pvMax = 60;
+  npc.capacities = [{ name: 'Morsure', description: 'Mord.', usage: 'Action', cost: { color: 'red', total: 2 }, damage: [{ mode: 'DB', value: 2.5, damageType: 'perforant' }], save: { skill: 'athletisme', dc: 15, effectOnSuccess: 'Rien.' } }];
+  return npc;
+};
+
+test('créature : entrées lisibles pour Gemini, empreinte insensible aux dégâts et au DC', () => {
+  const [bite] = annotationInput(wolf(), 'loup').items;
+  assert.equal(bite.value, '2.5 DB perforant');
+  assert.equal(bite.save, 'athletisme — DC 15 — réussite : Rien.');
+  const record = { ...createRecord({ kind: 'creature' }), sheet: wolf(), origin: { type: 'site', key: 'creature:loup' } };
+  assert.equal(publicId(record), 'loup');
+  record.prep = { pictos: { signature: signatures.pictos(record.sheet), mapping: {} } };
+  record.sheet.capacities[0].save.dc = 18;
+  record.sheet.capacities[0].damage[0].value = 4;
+  assert.equal(stepState(record, STEPS.PICTOS), 'done');
+  const [candidate] = candidates([{ ...record, origin: null }], new Map(), 'creature');
+  assert.match(candidate.alerts.join(' '), /Résumé et difficulté non générés/);
+});
+
+test('créature : consigne propre au bestiaire, sans classe', async () => {
+  let system;
+  const gemini = async (url, init) => {
+    system = JSON.parse(init.body).systemInstruction.parts[0].text;
+    const text = JSON.stringify({ loreSummary: 'Un loup.', gameplaySummary: 'Il mord.', difficulty: 1, creator: '', class: ['Mage'] });
+    return new Response(JSON.stringify({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text }] } }] }));
+  };
+  const result = await (await aiApi(post('/api/forge-ai', { task: 'metadata', sheet: wolf() }), ENV, gemini)).json();
+  assert.match(system, /CRÉATURE jouée par le MJ/);
+  assert.deepEqual([result.metadata.loreSummary, result.metadata.class, result.vocabulary], ['Un loup.', [], []]);
+});
+
+test('/api/publish : préparation d’une créature écrite à part, sans perdre celle déjà publiée', async () => {
+  const pictos = { 1: { name: 'Morsure', icon: '/pictos/bank/lorc--fangs.svg', badge: null, credit: 'fangs — lorc' } };
+  const metadata = { loreSummary: 'Un loup.', gameplaySummary: '', difficulty: 1, creator: '', class: [] };
+  let tree;
+  const fetchImpl = async (url, init = {}) => {
+    const path = url.replace('https://api.github.com/repos/owner/repo', '');
+    const json = value => new Response(JSON.stringify(value));
+    if (path === '/git/ref/heads/main') return json({ object: { sha: 'c'.repeat(40) } });
+    if (path.startsWith('/git/commits/')) return json({ sha: 'c'.repeat(40), tree: { sha: 't' } });
+    if (path.startsWith('/contents/web/bestiaire/preparation.json')) return json({ content: Buffer.from(JSON.stringify({ loup: { metadata }, ours: { metadata } })).toString('base64') });
+    if (path.startsWith('/contents/')) return new Response('{}', { status: 404 });
+    if (path === '/git/trees') tree = JSON.parse(init.body).tree;
+    return json({ sha: 'e'.repeat(40) });
+  };
+  const item = { id: 'loup', mode: 'overwrite', name: 'Loup', npc: wolf() };
+  await publishApi(post('/api/publish', { items: [{ ...item, pictos }] }), ENV, fetchImpl);
+  assert.deepEqual(tree.map(entry => entry.path), ['web/bestiaire/forge/loup.json', 'web/bestiaire/preparation.json']);
+  assert.deepEqual(JSON.parse(tree[1].content), { loup: { metadata, pictos }, ours: { metadata } });
+  assert.ok(!tree[0].content.includes('/pictos/bank/'));
+  await publishApi(post('/api/publish', { items: [item] }), ENV, fetchImpl);
+  assert.equal(tree.length, 1, 'rien à préparer : le fichier n’est pas touché');
+});

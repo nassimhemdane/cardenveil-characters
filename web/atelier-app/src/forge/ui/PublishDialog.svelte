@@ -77,8 +77,8 @@
       await status(password);
       rememberPassword(password);
       const items = selected.map(row => {
-        if (creature) return { kind, sheet: $state.snapshot(row.record.sheet), id: row.id, mode: modeOf(row), name: row.name };
         const extras = publishExtras($state.snapshot(row.record));
+        if (creature) return { kind, sheet: $state.snapshot(row.record.sheet), id: row.id, mode: modeOf(row), name: row.name, ...extras };
         return {
           sheet: $state.snapshot(row.record.sheet), id: row.id, mode: modeOf(row), name: row.name,
           catalog: extras.metadata ?? published.get(row.id)?.catalog ?? null, ...extras,
