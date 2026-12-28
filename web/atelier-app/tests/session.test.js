@@ -56,3 +56,16 @@ test('Nimbri split is allowed without another draw but never exceeds hand cap', 
   const full=reduce(g,{type:'SPLIT_CARD',cardId:g.players[ACTOR].hand[0].id});
   assert.equal(full.players[ACTOR].hand.length,3);
 });
+test('GM split ignores race and hand limit, floors values and never goes below 1', () => {
+  const split=(value,options={})=>{
+    let g=reduce(freshGame(),{type:'GIVE_CARDS',mode:'specific',cards:[{suit:'♥',value}]});
+    return reduce(g,{type:'SPLIT_CARD',cardId:g.players[ACTOR].hand[0].id,...options}).players[ACTOR].hand;
+  };
+  assert.deepEqual(split('J',{free:true}).map(c=>[c.value,c.suit,c.numericValue+1]),[['5','♥',5],['5','♥',5]]);
+  assert.deepEqual(split('A',{free:true}).map(c=>c.value),['7','7']);
+  assert.deepEqual(split('3',{free:true}).map(c=>[c.value,c.numericValue+1]),[['1',1],['1',1]]);
+  assert.equal(split('J').length,1);
+  let g=reduce(freshGame(),{type:'GIVE_CARDS',mode:'specific',cards:['8','9','K'].map(value=>({suit:'♠',value}))});
+  g=reduce(g,{type:'SPLIT_CARD',cardId:g.players[ACTOR].hand[2].id,free:true});
+  assert.deepEqual(g.players[ACTOR].hand.map(c=>c.value),['8','9','6','6']);
+});

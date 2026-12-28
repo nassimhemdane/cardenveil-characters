@@ -264,17 +264,15 @@ function AtelierHand({limit}:{limit:number}){
   const frame=React.useRef<HTMLIFrameElement>(null);
   function postLimit(){frame.current?.contentWindow?.postMessage({type:"initiative-limit",limit},location.origin);}
   React.useEffect(postLimit,[limit]);
-  const [paid,setPaid]=React.useState("");
   const [height,setHeight]=React.useState(58);
   React.useEffect(()=>{
     function receive(event:MessageEvent){
       if(event.origin!==location.origin||event.source!==frame.current?.contentWindow)return;
-      if(event.data?.type==="initiative-paid"){setPaid(event.data.message);window.setTimeout(()=>setPaid(""),3500);return;}
       if(event.data?.type!=="atelier-hand-height"||!Number.isFinite(event.data.height))return;
       setHeight(Math.max(42,Math.min(420,event.data.height+2)));
     }
     window.addEventListener("message",receive);
     return ()=>window.removeEventListener("message",receive);
   },[]);
-  return <>{paid && <small role="status" className="cv-receipt">{paid}</small>}<iframe onLoad={postLimit} ref={frame} className="initiative-hand" style={{height}} title="Main de cartes de l’atelier" src="/atelier/?cardsOnly=1"/></>;
+  return <iframe onLoad={postLimit} ref={frame} className="initiative-hand" style={{height}} title="Main de cartes de l’atelier" src="/atelier/?cardsOnly=1"/>;
 }

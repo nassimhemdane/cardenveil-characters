@@ -35,7 +35,13 @@ test("initiative saisie, tour commun sur la moyenne et annulation de la dépense
   expect(d.StatBlock().Cardenveil.effectiveTurn).toBe(1);
   const log=new EventLog();
   const restore=encounter.checkpoint();
-  payAfterRoll(a,{usage:"Action"});
+  const hand=document.createElement("iframe");
+  hand.className="initiative-hand";
+  document.body.append(hand);
+  const post=jest.spyOn(hand.contentWindow!,"postMessage");
+  payAfterRoll(a,{usage:"Action",cost:{total:5,color:"red"}});
+  expect(post).not.toHaveBeenCalled();
+  hand.remove();
   log.AddEvent("Action",restore);
   expect(a.StatBlock().Cardenveil.actionEconomy.action).toBe(0);
   log.UndoLast();

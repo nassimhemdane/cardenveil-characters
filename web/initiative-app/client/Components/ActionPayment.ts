@@ -1,6 +1,7 @@
 import { Combatant } from "../Combatant/Combatant";
 
-export function payAfterRoll(actor:Combatant, ability:any, paymentId?:string) {
+// Spend the action economy only: the GM discards cards by hand.
+export function payAfterRoll(actor:Combatant, ability:any) {
   if (!actor) return "";
   const block = actor.StatBlock();
   const creature = block.Cardenveil;
@@ -19,10 +20,5 @@ export function payAfterRoll(actor:Combatant, ability:any, paymentId?:string) {
     economy[key] = Math.max(0,available-count);
   }
   actor.StatBlock({...block,Cardenveil:{...creature,actionEconomy:economy}});
-  const payment = ability.cost;
-  if (payment?.total>0 && !creature.playerCharacter) {
-    document.querySelector<HTMLIFrameElement>(".initiative-hand")?.contentWindow?.postMessage(
-      {type:"initiative-pay",paymentId,amount:payment.total,color:payment.color},location.origin);
-  }
   return missing ? " · hors réserve" : "";
 }

@@ -374,14 +374,10 @@ export function NativeCapacity({
             Math.max(0, -advantage)
           );
       const restore = !only && actor?.Encounter?.checkpoint?.();
-      const paymentId = actor ? actor.Id + "-" + Date.now() : "";
-      const cost = only ? "" : payAfterRoll(actor, ability,paymentId);
+      const cost = only ? "" : payAfterRoll(actor, ability);
       const total = Math.floor(rolls.reduce((sum, roll) => sum + roll.total, 0));
       setResult("");
-      log?.(`**${creature.identity.name} — ${ability.name || "Capacité"}** · ${ability.usage || ""}${rolls.length ? " · " + total : ""}${cost}`, restore ? ()=>{
-        restore();
-        document.querySelector<HTMLIFrameElement>(".initiative-hand")?.contentWindow?.postMessage({type:"initiative-refund",paymentId},location.origin);
-      }:undefined);
+      log?.(`**${creature.identity.name} — ${ability.name || "Capacité"}** · ${ability.usage || ""}${rolls.length ? " · " + total : ""}${cost}`, restore || undefined);
       if (!rolls.length)
         display.show({
           label: String(ability.name || "Capacité"),

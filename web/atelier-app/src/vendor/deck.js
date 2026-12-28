@@ -981,16 +981,16 @@ export function applyAction(state, action) {
       // hand into two equal halves (11 → 5 + 5), once per explicit draw and
       // with no time limit (issue #15). The remainder is lost, as the rule says.
       const p = state.players[action.playerId];
-      if (!p || p.race !== 'nimbri' || p.pendingHalfling) return { state, log: null };
+      if (!p || (p.race !== 'nimbri' && !action.free) || p.pendingHalfling) return { state, log: null };
       // No cooldown: the rule's "once per round" is managed at the table
       // (issue #15). The draw is the only gate.
-      if (p.hand.length >= handCap(p)) return { state, log: null };
+      // `free`: the GM hand in Initiative, with no race or hand-limit gate.
+      if (!action.free && p.hand.length >= handCap(p)) return { state, log: null };
       const card = p.hand.find(c => c.id === action.cardId);
       if (!card) return { state, log: null };
-      const half = Math.floor(faceValue(card) / 2);
-      // A value of 2 or less cannot be halved into a playable card.
-      if (half < 2) return { state, log: null };
-      const value = VALUES[half - 2];
+      // The rule sets a minimum of 1, a value that only exists on split cards.
+      const half = Math.max(1, Math.floor(faceValue(card) / 2));
+      const value = half === 1 ? '1' : VALUES[half - 2];
       const first = makeCard(card.suit, value, 's');
       const second = makeCard(card.suit, value, 's');
       const hand = p.hand.flatMap(c => (c.id === card.id ? [first, second] : [c]));

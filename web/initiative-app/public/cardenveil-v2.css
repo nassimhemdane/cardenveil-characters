@@ -96,7 +96,6 @@ body#tracker .cv-last{display:block;width:100%;text-align:left;font-size:11px;pa
 .cv-share input{min-width:165px;flex:1}
 #playerview__container[data-offline]::before{content:attr(data-offline);display:block;text-align:center;padding:8px;background:#ffe4ba;color:#522309}
 body#tracker .cv-return{display:none}
-body#tracker .cv-receipt{font-size:12px;color:var(--agilite)}
 body#tracker .v2-combat-controls{flex-wrap:wrap}
 body#tracker :is(button,[role=button]):focus-visible{outline:2px solid var(--agilite);outline-offset:1px}
 @media(min-width:801px){body#tracker .right-column{order:3!important}}

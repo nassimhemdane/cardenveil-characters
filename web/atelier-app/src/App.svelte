@@ -1,5 +1,4 @@
 <script>
-  import {choosePayment} from './initiativeHand.js';
   import menuTemplate from '../../navigation.html?raw';
   import '../../navigation.css';
   const siteMenu = menuTemplate.replace('__CURRENT__', '/atelier/')
@@ -29,37 +28,12 @@
   const cardsOnly=new URLSearchParams(location.search).has('cardsOnly');
   // Limit this view only, including any race and spirit bonuses.
   let initiativeLimit=$state(6);
-  const receipts = new Map();
   onMount(()=>{
     if(!cardsOnly)return;
     const listen = event=>{
       if(event.origin!==location.origin || event.source!==parent)return;
-      const {type,limit,amount,color,paymentId}=event.data||{};
+      const {type,limit}=event.data||{};
       if(type==='initiative-limit' && Number.isInteger(limit) && limit>0 && limit<=52) initiativeLimit=limit;
-      if(!game || !paymentId || offline)return;
-      if(type==='initiative-pay'){
-        const cards=choosePayment(player,amount,color);
-        if(!cards.length){
-          parent.postMessage({type:'initiative-paid',message:'Cartes insuffisantes'},location.origin);
-          return;
-        }
-        let next=JSON.parse(JSON.stringify(game));
-        for(const card of cards)next=reduce(next,{type:'DISCARD',cardId:card.id});
-        if(next.players[ACTOR].hand.length!==player.hand.length-cards.length)return;
-        receipts.set(paymentId,JSON.parse(JSON.stringify(cards)));
-        if(receipts.size>100)receipts.delete(receipts.keys().next().value);
-        persist(next);
-        parent.postMessage({type:'initiative-paid',message:cards.map(c=>c.value+c.suit).join(' ')},location.origin);
-      }
-      if(type==='initiative-refund' && receipts.has(paymentId)){
-        const next=JSON.parse(JSON.stringify(game));
-        for(const card of receipts.get(paymentId)){
-          const i=next.discard.findIndex(c=>c.id===card.id);
-          if(i>=0)next.players[ACTOR].hand.push(...next.discard.splice(i,1));
-        }
-        receipts.delete(paymentId);
-        persist(next);
-      }
     };
     window.addEventListener('message',listen);
     return ()=>window.removeEventListener('message',listen);
@@ -98,10 +72,12 @@
     if (offline || !game) return;
     const copy=JSON.parse(JSON.stringify(game));
     if(cardsOnly) copy.players[ACTOR]=initiativePlayer(copy.players[ACTOR]);
-    const next = reduce(copy, action);
+    // The GM hand may split any card, even when that exceeds the hand limit.
+    const split = cardsOnly && action.type==='SPLIT_CARD';
+    const next = reduce(copy, split ? {...action,free:true} : action);
     if(cardsOnly){
       const updated=next.players[ACTOR];
-      if(updated.hand.length>initiativeLimit && updated.hand.length>player.hand.length)return;
+      if(!split && updated.hand.length>initiativeLimit && updated.hand.length>player.hand.length)return;
       updated.maxHandSize=player.maxHandSize;
     }
     if (JSON.stringify(next) === JSON.stringify(game)) { error = 'Action indisponible : vérifiez les cartes, les jetons et la limite de main.'; return; }
@@ -241,7 +217,7 @@
   {/if}
 </main>
 {#if ready && handVisible}
-<div bind:this={dockNode} class="hand-dock" class:is-folded={folded} aria-label="Main flottante"><PluginHand disabled={offline} player={cardsOnly?initiativePlayer(player):player} {game} {selected} {folded} {pick} {dispatch} onfold={() => folded=!folded} ontoken={(key,mode)=>{if(mode==='combat')dispatch({type:'SPEND_TOKEN',token:key});else if(key==='social')beginExchange();else if(key==='agilite'){agility=true;if(!selectedCard)error='Sélectionnez une carte pour choisir une enseigne.';}else dispatch({type:key==='force'?'DRAW_FORCE':'USE_ESPRIT'});}} onreorder={(fromId,toId)=>{const from=player.hand.findIndex(c=>c.id===fromId),to=player.hand.findIndex(c=>c.id===toId);if(from<0||to<0||from===to)return;const next=JSON.parse(JSON.stringify(game));const [card]=next.players[ACTOR].hand.splice(from,1);next.players[ACTOR].hand.splice(to,0,card);persist(next);}} /></div>
+<div bind:this={dockNode} class="hand-dock" class:is-folded={folded} aria-label="Main flottante"><PluginHand disabled={offline} gmHand={cardsOnly} player={cardsOnly?initiativePlayer(player):player} {game} {selected} {folded} {pick} {dispatch} onfold={() => folded=!folded} ontoken={(key,mode)=>{if(mode==='combat')dispatch({type:'SPEND_TOKEN',token:key});else if(key==='social')beginExchange();else if(key==='agilite'){agility=true;if(!selectedCard)error='Sélectionnez une carte pour choisir une enseigne.';}else dispatch({type:key==='force'?'DRAW_FORCE':'USE_ESPRIT'});}} onreorder={(fromId,toId)=>{const from=player.hand.findIndex(c=>c.id===fromId),to=player.hand.findIndex(c=>c.id===toId);if(from<0||to<0||from===to)return;const next=JSON.parse(JSON.stringify(game));const [card]=next.players[ACTOR].hand.splice(from,1);next.players[ACTOR].hand.splice(to,0,card);persist(next);}} /></div>
 {/if}
 {#if ready}<nav class="edge-tools" aria-label="Outils flottants">
   <button style={`left:12px;right:auto;top:${navBottom+12}px`} class="edge-toggle initiative-toggle" aria-label={initiativeVisible?'Masquer Initiative':'Afficher Initiative'} title={initiativeVisible?'Masquer Initiative':'Afficher Initiative'} aria-pressed={initiativeVisible} aria-expanded={initiativeVisible} aria-controls="initiative-player-panel" onclick={()=>setInitiativeVisible(!initiativeVisible)}><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 3v18M3 9h18M3 15h18M12 6h5M12 12h5M12 18h5"/></svg></button>

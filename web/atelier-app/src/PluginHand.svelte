@@ -1,7 +1,7 @@
 <script>
   import CardFace from './shared/CardFace.svelte';
   import {handCap,maxTokensFor,fatiguePenaltyFor} from './vendor/deck.js';
-  let {player,game,selected,folded,pick,dispatch,onfold,ontoken,onreorder,disabled=false,combatMode=false,selectedCards=null,paymentSuit=null,paymentCost=null,minimal=false}=$props();
+  let {player,game,selected,folded,pick,dispatch,onfold,ontoken,onreorder,disabled=false,combatMode=false,selectedCards=null,paymentSuit=null,paymentCost=null,minimal=false,gmHand=false}=$props();
   let tokensOpen=$state(false),scheme=$state('classic'),hovered=$state(null),dragId=$state(null);
   const names={force:'Force',agilite:'Agilité',esprit:'Esprit',social:'Social'};
   const colors={force:'#b34c43',agilite:'#397a42',esprit:'#2d6499',social:'#765496'};
@@ -41,9 +41,9 @@
   </div>
   {/if}
   {#if !minimal}<div class="plugin-bar">
-    <div class="plugin-bar-left"><button onclick={onfold}>{folded?'🃏 Afficher':'🃏 Replier'}</button>{#if selected&&player.race==='nimbri'}<button title="Diviser la carte" onclick={()=>dispatch({type:'SPLIT_CARD',cardId:selected})}>✂</button>{/if}{#if game.pendingExchanges?.length}<span title="Échange en attente">⏳</span>{/if}</div>
+    <div class="plugin-bar-left"><button onclick={onfold}>{folded?'🃏 Afficher':'🃏 Replier'}</button>{#if gmHand}<button class="split-card" title="Couper la carte sélectionnée en deux moitiés de même enseigne" disabled={disabled||!player.hand.some(c=>c.id===selected)} onclick={()=>dispatch({type:'SPLIT_CARD',cardId:selected})}>✂ Couper</button>{:else if selected&&player.race==='nimbri'}<button title="Diviser la carte" onclick={()=>dispatch({type:'SPLIT_CARD',cardId:selected})}>✂</button>{/if}{#if game.pendingExchanges?.length}<span title="Échange en attente">⏳</span>{/if}</div>
     <div class="plugin-bar-center"><button class="plugin-draw" title="Piocher une carte" disabled={drawBlocked} onclick={()=>dispatch({type:'DRAW'})}>{player.pendingHalfling?'Choix en cours…':full?`Pleine ${player.hand.length}/${handCap(player)}`:`Piocher ${player.hand.length}/${handCap(player)}`}{#if player.spiritBounds>0}<span> ✦×{player.spiritBounds}</span>{/if}</button><button class="scheme-toggle" title="Changer les couleurs des cartes" onclick={()=>scheme=scheme==='classic'?'color':'classic'}>🎨</button>{#if player.race==='tieffelin'&&player.tieflingDrawEligible}<button title="Pioche Tieffelin" disabled={full} onclick={()=>dispatch({type:'DRAW_SPADE'})}>♠</button>{/if}</div>
-    <div class="plugin-bar-right"><button class="token-chip token-grid" title="Tokens — Carte et Combat" aria-expanded={tokensOpen} onclick={()=>tokensOpen=!tokensOpen}><span>🎟</span>{#each Object.keys(names) as key}<span style={`color:${colors[key]}`}>{player.tokens[key]}</span>{/each}</button></div>
+    <div class="plugin-bar-right">{#if !gmHand}<button class="token-chip token-grid" title="Tokens — Carte et Combat" aria-expanded={tokensOpen} onclick={()=>tokensOpen=!tokensOpen}><span>🎟</span>{#each Object.keys(names) as key}<span style={`color:${colors[key]}`}>{player.tokens[key]}</span>{/each}</button>{/if}</div>
   </div>
   {/if}
   {#if combatMode&&selected&&!paymentSuit&&!minimal}
