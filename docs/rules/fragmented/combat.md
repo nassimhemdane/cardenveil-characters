@@ -161,7 +161,7 @@ Dans cette section, nous allons présenter une idée générale des actions poss
 3. **Ruée:** Augmantez votre vitesse de déplacement de moitié, vous permet un troisième mouvement durant le round.
 4. **Imprégnation** : Imprégnez une **arme** ou un **projectile** avec un **consommable**. Si une **source élémentaire** est à portée, utilisez-la pour imprégner votre arme et ajoutez votre **Mod Nature-Survie** en dégâts élémentaires à votre prochaine attaque.
 5. **Échange d’Equipement** : Alterner entre deux armes ou équipements.
-6. **Stabilisation :** En Action Bonus, relevez un allié inconscient. Il revient à **1 PV**, conserve son niveau de Fatigue et uniquement les ressources qu’il n’avait pas déjà dépensées ce round. La Stabilisation ne renouvelle aucune ressource.
+6. **Stabilisation :** En Action Bonus, relevez un allié inconscient. Il revient à **1 PV**, conserve son niveau de Fatigue et uniquement les ressources qu’il n’avait pas déjà dépensées ce round. La Stabilisation ne renouvelle aucune ressource. Si la capacité qui affecte un allié le permet, la Stabilisation peut aussi lui offrir une **nouvelle [sauvegarde](/regles/sauvegardes/#sauvegardes-repetees)** contre son effet persistant.
 7. **Poussée**: Repoussez une créature de **5m,** contestation de vos jets d’**athlétisme**.
 8. **Planque :** **Hors de vue** ou **obscurci**, faites un jet de **Discrétion** contre la **Perception passive la plus élevée** des ennemis à moins de **20 m**. Sans ennemi à cette distance, la réussite est automatique. L’environnement peut donner un avantage ou un désavantage.
     - **Bénéfices** : aucun ennemi ne peut vous cibler directement ; **avantage** à vos attaques et à vos sauvegardes contre les zones.

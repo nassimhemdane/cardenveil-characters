@@ -89,7 +89,7 @@ When you are the target of an ability, make a **saving throw using the appropria
 - **Reduced Cost**: *(The cost after reduction for the player using the ability, based on their special abilities or totem. For example: 9 if the reduction is 3.)*
 - **Ability Suit**: *(The suit of cards needed to activate the ability. For example: "Diamonds", "Spades", "Hearts", or "Clubs".)*
 
-If the save is not written, infer it as follows: **Athletics** for physical control, including an AOE; otherwise **Acrobatics** for an AOE; **Insight** for a psychic effect; **Arcana** for a magical effect. Athletics takes priority for physical control in an AOE.
+If the save is not written, infer it as follows: **Athletics** for physical control; **Arcana** for magical control; **Insight** for a psychic effect; **Resilience** for an effect that strains the body or the will. These four saves take priority over **Acrobatics**, including in an AOE: Acrobatics is used for an AOE when no other save applies. See [Saving throws](/regles/sauvegardes/).
 
 ---
 

@@ -23,6 +23,7 @@ DESCRIPTIONS = {
     "narration": "Aspects, objectifs, interactions et flashbacks.",
     "fiche-mj": "Le déroulé du combat, la main du MJ et les conditions sur une seule fiche.",
     "interference": "Comment le MJ résout deux actions simultanées qui se gênent ou se contredisent.",
+    "sauvegardes": "Compétences, seuil, conséquences et sauvegardes répétées.",
     "glossaire": "Ciblage, zones d’effet, déplacements et discrétion, avec un index alphabétique.",
     "progression": "Règles optionnelles de progression, d’XP et d’évolution du pool.",
 }

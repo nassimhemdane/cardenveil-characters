@@ -90,16 +90,18 @@ Un index pour retrouver un terme, puis les règles complètes de ciblage, de zon
 | [Résistance](/regles/combat/#resistances-et-vulnerabilites) | Mineure : désavantage aux attaques de ce type. Majeure : dégâts divisés par deux. |
 | [Ruée](/regles/glossaire/#mouvement) | Bonus Action : +50 % de mouvement et une troisième intervention de déplacement. |
 | [Saut](/regles/glossaire/#deplacements-speciaux) | Déplacement aérien entre un point de départ et un point d’arrivée. |
-| [Sauvegarde](/regles/capacites/#sauvegarde-des-capacites) | d20 + Mod. compétence, à comparer au seuil de la capacité. |
+| [Sauvegarde](/regles/sauvegardes/) | d20 + Mod. compétence, à comparer au seuil de la capacité. |
+| [Seuil de sauvegarde](/regles/sauvegardes/#seuil-de-sauvegarde) | Caractéristique d’incantation, plus le surcoût pour un PJ. À atteindre ou dépasser. |
 | [Silence](/regles/combat/#alterations-magiques-spirituelles) | Aucune capacité verbale ou incantatoire. Ne peut pas parler. |
 | [Simultanéité](/regles/interference/#simultaneite) | Interférence : les effets compatibles s’appliquent tous entièrement. |
 | [Sommeil](/regles/combat/#blocages-totaux) | Inconscient. Réveil sur des dégâts ou par un allié. |
 | [Soutien](/regles/combat/#reactions) | Réaction : avantage à l’attaque d’un allié dans la zone de contrôle. |
 | [Sphère](/regles/glossaire/#types-de-zones) | Zone en trois dimensions, de 5 m ou 10 m de diamètre. |
-| [Stabilisation](/regles/combat/#actions-bonus) | Bonus Action : ramène un allié inconscient à 1 PV. |
+| [Stabilisation](/regles/combat/#actions-bonus) | Bonus Action : ramène un allié inconscient à 1 PV, ou lui offre une nouvelle sauvegarde si la capacité subie le permet. |
 | [Stun](/regles/combat/#blocages-totaux) | Conscient, mais incapable d’agir, de bouger, de parler ou de réagir. |
 | [Survol](/regles/glossaire/#deplacements-speciaux) | Déplacement aérien plus lent, pendant lequel il est possible d’agir. |
 | [Téléportation](/regles/glossaire/#deplacements-speciaux) | Changement de position sans trajet intermédiaire. |
+| [Volonté](/regles/sauvegardes/#volonte) | Sauvegarde de Résilience pour maintenir sa concentration. |
 | [Vulnérabilité](/regles/combat/#resistances-et-vulnerabilites) | Mineure : avantage aux attaques de ce type. Majeure : dégâts doublés. |
 | [Vulnérable](/regles/combat/#alterations-magiques-spirituelles) | Dégâts subis doublés, physiques ou magiques selon l’état. |
 | [Zone bénéfique](/regles/glossaire/#zones-benefiques) | N’affecte que les créatures alliées, sans sauvegarde. |

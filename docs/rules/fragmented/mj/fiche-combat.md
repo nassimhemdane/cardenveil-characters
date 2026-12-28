@@ -60,10 +60,11 @@
 | Si la fiche ne précise rien | Sauvegarde | Réussite |
 |---|---|---|
 | Contrôle physique, même en zone | Athlétisme | ½ dégâts, aucun contrôle |
+| Contrôle magique / psychique, même en zone | Arcanes / Perspicacité | ½ dégâts, effet évité |
+| Organisme / volonté, même en zone | Résilience | ½ dégâts, effet évité |
 | Autre zone | Acrobaties | ½ dégâts |
-| Magie / mental | Arcanes / Perspicacité | ½ dégâts, effet évité |
 
-**Échec** → effet complet. Sans sauvegarde indiquée ni déductible, aucun jet. Échec volontaire possible sauf en Perspicacité.
+**Échec** → effet complet. Sans sauvegarde indiquée ni déductible, aucun jet. Échec volontaire possible sauf en Perspicacité. Règles complètes : [Jets de sauvegarde](/regles/sauvegardes/).
 
 ### 🛡️ Encaisser
 
@@ -97,7 +98,7 @@ Seules les Actions commencées sous l’effet comptent. Toute durée ou sortie s
 | Événement | Résolution |
 |---|---|
 | Nouveau coup ou dégât périodique à 0 PV | Résilience ≥ moitié des dégâts, arrondie à l’inférieur. Échec → +1 Fatigue. |
-| Stabilisation par un allié | L’allié dépense sa BA. Retour à 1 PV, Fatigue conservée, aucune ressource renouvelée. |
+| Stabilisation par un allié | L’allié dépense sa BA. Retour à 1 PV, Fatigue conservée, aucune ressource renouvelée. Si une capacité le permet, la Stabilisation offre aussi une nouvelle sauvegarde contre son effet persistant. |
 | Soin | Reprise de conscience avec les PV rendus. |
 | Relevage autonome | Dépenser son Action même en cas d’échec. Résilience ≥ **10** à 1 Fatigue ou **15** à 2. Réussite → 1 PV. |
 

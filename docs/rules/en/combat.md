@@ -159,7 +159,7 @@ In this section, we will present a general idea of possible actions during a rou
 3. **Dash**: Increase your movement speed by half, allowing you a third movement during the round.
 4. **Imbue**: Imbue a **weapon** or **projectile** with a **consumable.** If an **elemental source** is within range (e.g., fire, toxic substances, etc.), use it to imbue your weapon and add **Nature-Survival Mod** in elemental damage to your next attack.
 5. **Equipment Swap**: Alternate between two weapons or equipment.
-6. **Stabilization**: As a Bonus Action, revive an unconscious ally. They return to **1 HP**, keep their Fatigue level, and retain only resources they had not already spent this round. Stabilization does not refresh any resource.
+6. **Stabilization**: As a Bonus Action, revive an unconscious ally. They return to **1 HP**, keep their Fatigue level, and retain only resources they had not already spent this round. Stabilization does not refresh any resource. If the ability affecting an ally allows it, Stabilization can also grant them a **new [save](/regles/sauvegardes/#sauvegardes-repetees)** against its persistent effect.
 7. **Push**: Push back a creature by **5m**, contested by your **Athletics** rolls.
 8. **Hide**: While **out of sight** or **obscured**, make a **Stealth** roll against the **highest passive Perception** among enemies within **20 m**. With no enemy in that range, you succeed automatically. The environment may grant advantage or disadvantage.
     - **Benefits**: no enemy can target you directly; you have **advantage** on your attacks and on your saving throws against zones.

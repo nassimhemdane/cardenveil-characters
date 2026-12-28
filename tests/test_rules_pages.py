@@ -47,7 +47,7 @@ def test_rules_build_and_links(tmp_path, monkeypatch):
     monkeypatch.syspath_prepend(str(ROOT / "web"))
     module = importlib.import_module("rules_pages")
     module.build_rules(ROOT, tmp_path)
-    assert len(module.CHAPTERS) == 11
+    assert len(module.CHAPTERS) == 12
     assert module.CHAPTERS[0][1] == "reference-rapide"
     assert {chapter[0] for chapter in module.CHAPTERS} == {"Règles générales", "Campagne — optionnel", "Règles pour MJ"}
     progression = next(chapter for chapter in module.CHAPTERS if chapter[1] == "progression")
@@ -56,9 +56,9 @@ def test_rules_build_and_links(tmp_path, monkeypatch):
     active = {chapter[1] for chapter in module.CHAPTERS}
     assert active == {"reference-rapide", "systeme-de-base", "creation", "races",
                       "progression", "combat", "capacites", "narration", "glossaire", "fiche-mj",
-                      "interference"}
+                      "interference", "sauvegardes"}
     pages = list((tmp_path / "regles").rglob("index.html"))
-    assert len(pages) == 20  # Eleven chapters, home, eight compatibility redirects.
+    assert len(pages) == 21  # Twelve chapters, home, eight compatibility redirects.
     for path in pages:
         source = path.read_text("utf-8")
         parser = Links()
@@ -153,7 +153,7 @@ def test_source_text_is_not_rewritten(tmp_path, monkeypatch):
     manifest = json.loads((snapshot / "manifest.json").read_text("utf-8"))
     players = [d for d in manifest["documents"].values() if d.get("audience") != "mj"]
     assert len(players) == 8
-    assert set(manifest["documents"]) - {"fiche-mj", "interference"} == {
+    assert set(manifest["documents"]) - {"fiche-mj", "interference", "sauvegardes"} == {
         key for key, d in manifest["documents"].items() if d.get("audience") != "mj"}
     assert not (snapshot / "Partie MJ.md").exists()
     for key, source in manifest["documents"].items():

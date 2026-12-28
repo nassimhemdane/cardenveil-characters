@@ -89,7 +89,7 @@ Quand vous êtes la cible d’une capacité, faites un **jet de sauvegarde avec 
 - **Coût réduit** : *(Le coût après réduction pour le joueur qui utilise la capacité, en fonction de ses capacités spéciales ou de son totem. Par exemple : 9 si la réduction est de 3.)*
 - **Couleur de la capacité** : *(La couleur des cartes nécessaires pour activer la capacité. Par exemple : "Carreaux", "Piques", "Cœurs", ou "Trèfles".)*
 
-Si la sauvegarde n’est pas écrite, déduisez-la ainsi : **Athlétisme** pour un contrôle physique, y compris en AOE ; sinon **Acrobaties** pour une AOE ; **Perspicacité** pour un effet psychique ; **Arcanes** pour un effet magique. Athlétisme est prioritaire pour un contrôle physique en AOE.
+Si la sauvegarde n’est pas écrite, déduisez-la ainsi : **Athlétisme** pour un contrôle physique ; **Arcanes** pour un contrôle magique ; **Perspicacité** pour un effet psychique ; **Résilience** pour un effet qui éprouve l’organisme ou la volonté. Ces quatre sauvegardes priment sur les **Acrobaties**, y compris en AOE : les Acrobaties servent pour une AOE lorsqu’aucune autre ne s’applique. Voir [Jets de sauvegarde](/regles/sauvegardes/).
 
 ---
 
