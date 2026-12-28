@@ -34,7 +34,7 @@
 |---|---|
 | **Avant** le PNJ | Action, BA ou Mouvement seul. **1d20 + Initiative > seuil du PNJ**. Égalité au PNJ, sauf arbitrage du MJ. |
 | **En réaction** | Dès le déclencheur, sans initiative ni déplacement, sauf indication contraire. |
-| **En même temps** | **Précipitation**. Dépenser la Réaction, même en cas d’échec. Initiative avec avantage. Si le seuil est dépassé, résoudre simultanément l’Action et/ou la BA avec celle du PNJ. |
+| **En même temps** | **Précipitation**. Dépenser la Réaction, même en cas d’échec. Initiative avec avantage. Si le seuil est dépassé, résoudre simultanément l’Action et/ou la BA avec celle du PNJ. En cas de conflit : [Interférence](/regles/interference/). |
 | **Avant un danger sans PNJ** | Le MJ fixe le seuil selon la situation. |
 
 - **Échec ordinaire** → rien de dépensé. Attendre un autre PNJ pour retenter. Plusieurs PJ qui interviennent ensemble choisissent leur ordre.

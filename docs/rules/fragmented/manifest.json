@@ -19,7 +19,7 @@
     "combat": {
       "source": "Action et Combat.md",
       "file": "combat.md",
-      "sha256": "c5848988740cd3eb1670e23fc73dcf004f5e6e4f2cbf85b4ada1ffd2ed3727f2"
+      "sha256": "940a1b26a017835bb66b4c26e93d6b851eed1963d5a2749e14edb0407fa41354"
     },
     "capacites": {
       "source": "Totem, Capacités & Cartes 2b01af51d01280ceaa0fdcf7544cf212.md",
@@ -39,13 +39,20 @@
     "glossaire": {
       "source": "Cardenveil_Glossaire.md",
       "file": "glossaire.md",
-      "sha256": "9a874146583b8c20c8dbcb97fc759a26cc1628ca37e1b1d8e3835687e1dfcb8c",
+      "sha256": "38aa4c0ae453aa40d36df82c425986ab265d75883f00239de89501646ad356f8",
       "language": "fr"
     },
     "fiche-mj": {
       "source": "Cardenveil_Fiche_MJ.md",
       "file": "mj/fiche-combat.md",
-      "sha256": "5a911211bf9330418d680403b9dc049996e30e625abcf33e18c4e92559f8eecc",
+      "sha256": "bf915fd6762022710a7e60cb13411cba14f48aac763f9f638c0dc0f394da9631",
+      "audience": "mj",
+      "language": "fr"
+    },
+    "interference": {
+      "source": "Cardenveil_Interference.md",
+      "file": "mj/interference.md",
+      "sha256": "0d9cc1cb732f9107aeff3595d1c832701b869540775d6cdd719da60a68597263",
       "audience": "mj",
       "language": "fr"
     }

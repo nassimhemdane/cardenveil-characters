@@ -47,7 +47,7 @@ def test_rules_build_and_links(tmp_path, monkeypatch):
     monkeypatch.syspath_prepend(str(ROOT / "web"))
     module = importlib.import_module("rules_pages")
     module.build_rules(ROOT, tmp_path)
-    assert len(module.CHAPTERS) == 10
+    assert len(module.CHAPTERS) == 11
     assert module.CHAPTERS[0][1] == "reference-rapide"
     assert {chapter[0] for chapter in module.CHAPTERS} == {"Règles générales", "Campagne — optionnel", "Règles pour MJ"}
     progression = next(chapter for chapter in module.CHAPTERS if chapter[1] == "progression")
@@ -55,9 +55,10 @@ def test_rules_build_and_links(tmp_path, monkeypatch):
     assert progression[4] == "campagne/progression.md"
     active = {chapter[1] for chapter in module.CHAPTERS}
     assert active == {"reference-rapide", "systeme-de-base", "creation", "races",
-                      "progression", "combat", "capacites", "narration", "glossaire", "fiche-mj"}
+                      "progression", "combat", "capacites", "narration", "glossaire", "fiche-mj",
+                      "interference"}
     pages = list((tmp_path / "regles").rglob("index.html"))
-    assert len(pages) == 19  # Ten chapters, home, eight compatibility redirects.
+    assert len(pages) == 20  # Eleven chapters, home, eight compatibility redirects.
     for path in pages:
         source = path.read_text("utf-8")
         parser = Links()
@@ -152,7 +153,7 @@ def test_source_text_is_not_rewritten(tmp_path, monkeypatch):
     manifest = json.loads((snapshot / "manifest.json").read_text("utf-8"))
     players = [d for d in manifest["documents"].values() if d.get("audience") != "mj"]
     assert len(players) == 8
-    assert set(manifest["documents"]) - {"fiche-mj"} == {
+    assert set(manifest["documents"]) - {"fiche-mj", "interference"} == {
         key for key, d in manifest["documents"].items() if d.get("audience") != "mj"}
     assert not (snapshot / "Partie MJ.md").exists()
     for key, source in manifest["documents"].items():
@@ -231,3 +232,16 @@ def test_glossary_index_is_sorted_and_keeps_floor_rounding(tmp_path, monkeypatch
         assert '<div class="rule-document" lang="fr" data-keep-language>' in page
         for anchor in ("planque", "analyse", "invisibilite", "friendly-fire", "chute"):
             assert f'id="{anchor}"' in page
+
+
+def test_interference_page_embeds_its_figures(tmp_path, monkeypatch):
+    """The GM decision chapter opens with the flowchart and keeps figures out of search."""
+    monkeypatch.syspath_prepend(str(ROOT / "web"))
+    module = importlib.import_module("rules_pages")
+    module.build_rules(ROOT, tmp_path)
+    page = (tmp_path / "regles/interference/index.html").read_text("utf-8")
+    assert page.count('<figure class="rule-figure') == 4 and "![[" not in page
+    assert page.index("rule-flow") < page.index('id="quand-y-a-t-il-interference"')
+    index = json.loads((tmp_path / "regles/search.json").read_text("utf-8"))
+    entries = [entry for entry in index if entry["url"].startswith("/regles/interference/")]
+    assert entries and not any("Destination A" in entry["text"] for entry in entries)

@@ -94,7 +94,7 @@ A special Reaction allowing action **during** an NPC's action.
 
 - Initiative roll (often with advantage according to Rush rules).
 - **Success** → the player's Action **and/or** Bonus Action **directly confront** that of the NPC.
-- Both actions are resolved **simultaneously**, according to the GM.
+- Both actions are resolved **simultaneously**, according to the GM and the [Interference](/regles/interference/) rules.
 - Can include **Movement**, → **within the limit of two segments, or three with the Dash Bonus Action, and the total Movement budget for the round.**
 
 ### 2.2 Player Phase

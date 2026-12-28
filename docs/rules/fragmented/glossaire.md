@@ -33,8 +33,10 @@ Un index pour retrouver un terme, puis les règles complètes de ciblage, de zon
 | [Chute](/regles/glossaire/#chute) | Au-delà de la hauteur sans dégâts : 1d10 par mètre, sur toute la hauteur. |
 | [Ciblage (Réaction)](/regles/combat/#reactions) | Réaction : se focaliser sur un ennemi pour avoir avantage à un tir ultérieur. |
 | [Concentration](/regles/capacites/#concentration) | Prolonge une seule capacité. Peut être perdue en subissant des dégâts. |
+| [Conciliation](/regles/interference/#conciliation) | Interférence : compromis qui atténue les effets entravés, en général de moitié. |
 | [Condition](/regles/combat/#conditions-negatives) | État négatif, d’une durée de 1 round par défaut. |
 | [Cône](/regles/glossaire/#types-de-zones) | Zone de 5 m ou 10 m de longueur, ouverte à 90°. |
+| [Confrontation](/regles/interference/#confrontation) | Interférence : jets de compétence opposés pour départager des effets incompatibles. |
 | [Coordination](/regles/combat/#reactions) | Réaction : offrir une Réaction immédiate ou une nouvelle sauvegarde à un allié. |
 | [Créature alliée](/regles/glossaire/#designer-une-cible) | Un allié du lanceur ou le lanceur lui-même. |
 | [Créature ennemie](/regles/glossaire/#designer-une-cible) | Ennemie selon l’intention du lanceur au lancement. |
@@ -61,6 +63,7 @@ Un index pour retrouver un terme, puis les règles complètes de ciblage, de zon
 | [Immobilisé](/regles/glossaire/#deplacement-force) | Aucun déplacement volontaire. Les déplacements forcés restent possibles. |
 | [Immunité](/regles/combat/#resistances-et-vulnerabilites) | Les dégâts de ce type sont réduits à 0. |
 | [Imprégnation](/regles/combat/#actions-bonus) | Bonus Action : imprègne une arme ou un projectile. |
+| [Interférence](/regles/interference/) | Méthode du MJ pour résoudre deux actions simultanées dont les effets interagissent. |
 | [Intervention](/regles/glossaire/#mouvement) | Moment du round où une créature agit ou se déplace. |
 | [Invisible](/regles/glossaire/#invisibilite) | État qui gêne les attaques ennemies et facilite la Planque. |
 | [Lévité](/regles/combat/#mobilite-et-espace) | Suspendu, sans déplacement libre. Avantage aux attaques reçues. |
@@ -89,6 +92,7 @@ Un index pour retrouver un terme, puis les règles complètes de ciblage, de zon
 | [Saut](/regles/glossaire/#deplacements-speciaux) | Déplacement aérien entre un point de départ et un point d’arrivée. |
 | [Sauvegarde](/regles/capacites/#sauvegarde-des-capacites) | d20 + Mod. compétence, à comparer au seuil de la capacité. |
 | [Silence](/regles/combat/#alterations-magiques-spirituelles) | Aucune capacité verbale ou incantatoire. Ne peut pas parler. |
+| [Simultanéité](/regles/interference/#simultaneite) | Interférence : les effets compatibles s’appliquent tous entièrement. |
 | [Sommeil](/regles/combat/#blocages-totaux) | Inconscient. Réveil sur des dégâts ou par un allié. |
 | [Soutien](/regles/combat/#reactions) | Réaction : avantage à l’attaque d’un allié dans la zone de contrôle. |
 | [Sphère](/regles/glossaire/#types-de-zones) | Zone en trois dimensions, de 5 m ou 10 m de diamètre. |

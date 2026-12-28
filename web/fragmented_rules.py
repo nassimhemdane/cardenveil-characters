@@ -10,7 +10,10 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote
 
-from rules_pages import CHAPTERS, language_mark, shell, slug
+from rules_pages import CHAPTERS, RULES_ROOT, language_mark, shell, slug
+
+
+FIGURES = RULES_ROOT / 'assets/figures'
 
 
 class Text(HTMLParser):
@@ -73,7 +76,7 @@ class Markdown:
                 route = self.links.get(path.removesuffix('.md'))
                 if route:
                     url = route + ('#' + slug(anchor) if anchor else '')
-                elif destination.startswith(('/regles/', 'https://', 'http://')):
+                elif destination.startswith(('#', '/regles/', 'https://', 'http://')):
                     url = destination
                 else:
                     url = ''
@@ -119,8 +122,13 @@ class Markdown:
             if not line or re.fullmatch(r'#{1,6}\s*', line):
                 index += 1
                 continue
+            figure = re.fullmatch(r'!\[\[([a-z0-9-]+)\.html\]\]', line)
             heading = re.match(r'^(#{1,6})\s+(.+)', line)
-            if heading:
+            if figure:
+                # Diagrams are trusted files authored in this repository, never HTML from the Markdown.
+                result.append((FIGURES / f'{figure[1]}.html').read_text(encoding='utf-8').strip())
+                index += 1
+            elif heading:
                 result.append(self.heading(heading[2], min(6, max(2, len(heading[1]) + self.offset))))
                 index += 1
             elif re.fullmatch(r'(?:-{3,}|\*{3,}|_{3,})', line):
@@ -241,6 +249,7 @@ def search_sections(body: str, title: str, key: str, source: str) -> list[dict]:
     for section in re.split(r'(?=<h[2-6]\b)', body):
         heading = re.search(r'<h[2-6][^>]*id="([^"]+)"[^>]*>(.*?)</h[2-6]>', section, re.S)
         section = re.sub(r'<a class="source-cite".*?</a>', '', section)
+        section = re.sub(r'<figure class="rule-figure.*?</figure>', '', section, flags=re.S)
         text = Text(section).value
         if text:
             label = Text(re.sub(r'<a class="source-cite".*?</a>', '', heading[2])).value if heading else title

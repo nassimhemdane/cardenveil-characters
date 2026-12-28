@@ -96,7 +96,7 @@ Une Réaction spéciale permettant d’agir **pendant** l’action d’un PNJ.
 
 - Jet d’initiative (souvent avec avantage selon les règles de Précipitation).
 - **Réussite** → l’Action **et/ou** la Bonus Action du joueur se **confrontent directement** à celle du PNJ.
-- Les deux actions sont résolues **simultanément**, selon le MJ.
+- Les deux actions sont résolues **simultanément**, selon le MJ et les règles d’[Interférence](/regles/interference/).
 - Peut inclure du **Mouvement**, → **dans la limite de deux segments, ou trois avec l’Action Bonus Ruée, et du budget total de Mouvement du round.**
 
 ### 2.2 Phase Joueurs
