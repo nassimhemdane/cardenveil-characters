@@ -15,32 +15,37 @@ import { AbilityCheckResult } from "../Rules/Rules";
 interface InitiativePromptComponentProps {
   playerCharacters: Combatant[];
   nonPlayerCharacters: Combatant[];
+  title: string;
 }
 
 function InitiativePromptComponent(props: InitiativePromptComponentProps) {
   return (
     <div className="roll-initiative">
       <div className="roll-initiative__header">
-        <h4>Roll Initiative</h4>
+        <h4>{props.title}</h4>
         <SubmitButton />
       </div>
-      <InitiativeSide
-        combatants={props.playerCharacters}
-        sideLabel="PC"
-        sideClassName="playercharacters"
-      />
-      <InitiativeSide
-        combatants={props.nonPlayerCharacters}
-        sideLabel="Enemy"
-        sideClassName="nonplayercharacters"
-      />
+      {props.playerCharacters.length > 0 && (
+        <InitiativeSide
+          combatants={props.playerCharacters}
+          sideLabel="PJ"
+          sideClassName="playercharacters"
+        />
+      )}
+      {props.nonPlayerCharacters.length > 0 && (
+        <InitiativeSide
+          combatants={props.nonPlayerCharacters}
+          sideLabel="PNJ"
+          sideClassName="nonplayercharacters"
+        />
+      )}
     </div>
   );
 }
 
 function InitiativeSide(props: {
   combatants: Combatant[];
-  sideLabel: "PC" | "Enemy";
+  sideLabel: "PJ" | "PNJ";
   sideClassName: string;
 }) {
   const { setValues, values } = useFormikContext<InitiativeModel>();
@@ -56,12 +61,12 @@ function InitiativeSide(props: {
         )}
       </ul>
       {rerolledType ? (
-        <span className="roll-initiative__did-reroll">{`Rerolled with ${rerolledType}.`}</span>
+        <span className="roll-initiative__did-reroll">{`Relancé avec ${rerolledType === "advantage" ? "avantage" : "désavantage"}.`}</span>
       ) : (
         <div className="roll-initiative__buttons">
           <Button
             fontAwesomeIcon="star"
-            tooltip={`Reroll ${props.sideLabel} initiative with advantage`}
+            tooltip={`Relancer les ${props.sideLabel} avec avantage`}
             onClick={() => {
               rerollInitiative(
                 props.combatants,
@@ -74,7 +79,7 @@ function InitiativeSide(props: {
           />
           <Button
             fontAwesomeIcon="exclamation-triangle"
-            tooltip={`Reroll ${props.sideLabel} initiative with disadvantage`}
+            tooltip={`Relancer les ${props.sideLabel} avec désavantage`}
             onClick={() => {
               rerollInitiative(
                 props.combatants,
@@ -180,7 +185,8 @@ type InitiativeModel = {
 
 export function InitiativePrompt(
   combatants: Combatant[],
-  startEncounter: () => void
+  startEncounter: () => void,
+  title = "Lancer l’initiative"
 ): PromptProps<InitiativeModel> {
   const groups = [];
 
@@ -219,6 +225,7 @@ export function InitiativePrompt(
       <InitiativePromptComponent
         playerCharacters={playerCharacters}
         nonPlayerCharacters={nonPlayerCharacters}
+        title={title}
       />
     ),
     initialValues: preRolledInitiatives,

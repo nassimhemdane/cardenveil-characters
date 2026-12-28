@@ -44,7 +44,7 @@ describe("PlayerView State", () => {
     expect(combatantHP0.HealthState).toEqual("defeated");
   });
 
-  test("Player View is only updated if next combatant is visible", () => {
+  test("Player View is only updated if next combatant is visible", async () => {
     const visibleCombatant1 = addCombatantFromStatBlock(encounter);
     visibleCombatant1.Initiative(20);
     const visibleCombatant2 = addCombatantFromStatBlock(encounter);
@@ -57,15 +57,15 @@ describe("PlayerView State", () => {
     let playerViewState = encounter.GetPlayerView();
     expect(playerViewState.ActiveCombatantId).toEqual(visibleCombatant1.Id);
 
-    encounter.EncounterFlow.NextTurn(jest.fn());
+    await encounter.EncounterFlow.NextTurn(jest.fn());
     playerViewState = encounter.GetPlayerView();
     expect(playerViewState.ActiveCombatantId).toEqual(visibleCombatant2.Id);
 
-    encounter.EncounterFlow.NextTurn(jest.fn());
+    await encounter.EncounterFlow.NextTurn(jest.fn());
     playerViewState = encounter.GetPlayerView();
     expect(playerViewState.ActiveCombatantId).toEqual(visibleCombatant2.Id);
 
-    encounter.EncounterFlow.NextTurn(jest.fn());
+    await encounter.EncounterFlow.NextTurn(jest.fn());
     playerViewState = encounter.GetPlayerView();
     expect(playerViewState.ActiveCombatantId).toEqual(visibleCombatant1.Id);
   });

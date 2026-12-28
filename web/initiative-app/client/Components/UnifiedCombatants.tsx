@@ -7,6 +7,10 @@ import { LibrariesContext } from "../Library/Libraries";
 import { DefinitionEditor } from "./StructuredData";
 import { NpcToStatBlock } from "../Importers/CardenveilNpcImporter";
 import { LibraryReferencePanes } from "../Library/ReferencePane/LibraryReferencePanes";
+/** Search ignores case and accents: « boite » finds « Dans la Boîte ». */
+const plain = (value: string) =>
+  value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase();
+
 export function UnifiedCombatants({ tracker }: { tracker: TrackerViewModel }) {
   const members=useSubscription(tracker.Encounter.Combatants);
   const [quantity,setQuantity]=React.useState(1);
@@ -18,7 +22,27 @@ export function UnifiedCombatants({ tracker }: { tracker: TrackerViewModel }) {
     [json, setJson] = React.useState(
       '{"templateId":"cardenveil-npc","identity":{"nom":"Nouveau PNJ"}}'
     );
+  // Sheets published since the page was opened: reload when the panel opens or the tab comes back.
+  const refresh = React.useRef(libraries.RefreshPublished);
+  refresh.current = libraries.RefreshPublished;
+  React.useEffect(() => {
+    let open = true;
+    const reload = async () => {
+      if (document.visibilityState === "hidden") return;
+      const failed = await refresh.current();
+      if (open && failed.length)
+        setError(`Chargement impossible : ${failed.join(", ")}. Rouvrez ce panneau pour réessayer.`);
+    };
+    reload();
+    document.addEventListener("visibilitychange", reload);
+    return () => {
+      open = false;
+      document.removeEventListener("visibilitychange", reload);
+    };
+  }, []);
   const seen = new Set<string>();
+  const rowKey = (entry: { kind: string; listing: { Origin: string; Meta: () => { Id: string } } }) =>
+    `${entry.kind}:${entry.listing.Origin === "server" ? "site" : "local"}:${entry.listing.Meta().Id}`;
   const rows = [
     ...libraries.PersistentCharacters.GetAllListings().map(listing => ({
       listing,
@@ -29,7 +53,8 @@ export function UnifiedCombatants({ tracker }: { tracker: TrackerViewModel }) {
       kind: "npc"
     }))
   ].filter(entry => {
-    const key = entry.kind + ":" + entry.listing.Meta().Id;
+    // A local copy never hides the published sheet that has the same id.
+    const key = rowKey(entry);
     if (seen.has(key)) return false;
     seen.add(key);
     return true;
@@ -172,14 +197,14 @@ export function UnifiedCombatants({ tracker }: { tracker: TrackerViewModel }) {
               .filter(
                 entry =>
                   (filter === "all" || entry.kind === filter) &&
-                  `${entry.listing.Meta().Name} ${
-                    entry.listing.Meta().SearchHint || ""
-                  }`
-                    .toLocaleLowerCase()
-                    .includes(search.toLocaleLowerCase())
+                  plain(
+                    `${entry.listing.Meta().Name} ${
+                      entry.listing.Meta().SearchHint || ""
+                    }`
+                  ).includes(plain(search.trim()))
               )
               .map(entry => (
-                <div key={`${entry.kind}-${entry.listing.Meta().Id}`}>
+                <div key={rowKey(entry)}>
                   {(entry.listing.Meta() as any).ImageURL && <img className="initiative-thumb" loading="lazy" src={(entry.listing.Meta() as any).ImageURL} alt=""/>}
                   <span>
                     <b>{entry.listing.Meta().Name}</b>

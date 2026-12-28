@@ -19,6 +19,12 @@ export interface Library<T extends Listable> {
     source: ListingOrigin,
     mapLinkResponse?: (statBlockData: any) => T
   ) => void;
+  /** Replaces every listing of a published collection by its current content. */
+  ReplaceCollection: (
+    collection: string,
+    newListingMetas: ListingMeta[],
+    mapLinkResponse?: (statBlockData: any) => T
+  ) => void;
   DeleteListing: (id: string) => Promise<void>;
   SaveNewListing: (newListable: T) => Promise<Listing<T>>;
   SaveEditedListing: (
@@ -92,6 +98,23 @@ export function useLibrary<T extends Listable>(
         ...currentListings,
         ...newListingMetas.map(
           m => new Listing<T>(m, source, undefined, mapLinkResponse)
+        )
+      ]);
+    },
+    [setListings]
+  );
+
+  const ReplaceCollection = React.useCallback(
+    (
+      collection: string,
+      newListingMetas: ListingMeta[],
+      mapLinkResponse?: (statBlockData: any) => T
+    ) => {
+      setListings(currentListings => [
+        ...currentListings.filter(l => l.Collection !== collection),
+        ...newListingMetas.map(
+          m =>
+            new Listing<T>(m, "server", undefined, mapLinkResponse, collection)
         )
       ]);
     },
@@ -252,6 +275,7 @@ export function useLibrary<T extends Listable>(
 
   return {
     AddListings,
+    ReplaceCollection,
     DeleteListing,
     SaveNewListing,
     SaveEditedListing,

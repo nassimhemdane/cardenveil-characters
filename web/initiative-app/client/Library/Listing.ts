@@ -20,7 +20,9 @@ export class Listing<T extends Listable> {
     private listingMeta: ListingMeta,
     public Origin: ListingOrigin,
     value?: T,
-    private mapLinkResponse?: (statBlockData: any) => T
+    private mapLinkResponse?: (statBlockData: any) => T,
+    /** Published collection this listing belongs to, so a refresh can replace it. */
+    public Collection?: string
   ) {
     if (value) {
       this.value(value);

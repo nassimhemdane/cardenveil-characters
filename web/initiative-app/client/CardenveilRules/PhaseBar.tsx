@@ -19,6 +19,6 @@ export function CardenveilPhaseBar({ encounter }: { encounter: Encounter }) {
     <button type="button" onClick={encounter.Undo} disabled={!canUndo} title="Ctrl+Z">Annuler</button>
     <button type="button" onClick={encounter.Redo} disabled={!canRedo} title="Ctrl+Y">Rétablir</button>
     <button type="button" onClick={encounter.EncounterFlow.PreviousTurn}>Phase précédente</button>
-    <button type="button" onClick={encounter.EncounterFlow.NextCardenveilPhase}>Phase suivante</button>
+    <button type="button" onClick={() => encounter.EncounterFlow.NextCardenveilPhase()}>Phase suivante</button>
   </div>;
 }

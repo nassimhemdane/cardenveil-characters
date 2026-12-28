@@ -21,7 +21,16 @@ describe("AutoRerollInitiativeOption", () => {
     return encounter;
   };
 
-  test("Default", () => {
+  test("Default prompts at each new round", () => {
+    const promptReroll = jest.fn();
+    runEncounter(promptReroll);
+    expect(promptReroll).toBeCalledTimes(1);
+  });
+
+  test("No", () => {
+    InitializeTestSettings({
+      Rules: { AutoRerollInitiative: AutoRerollInitiativeOption.No }
+    });
     const promptReroll = jest.fn();
     runEncounter(promptReroll);
     expect(promptReroll).not.toBeCalled();

@@ -2,7 +2,11 @@ import * as ko from "knockout";
 import * as _ from "lodash";
 import * as Mousetrap from "mousetrap";
 
-import { getDefaultSettings, Settings } from "../../common/Settings";
+import {
+  AutoRerollInitiativeOption,
+  getDefaultSettings,
+  Settings
+} from "../../common/Settings";
 import { Command } from "../Commands/Command";
 import { LegacySynchronousLocalStore } from "../Utility/LegacySynchronousLocalStore";
 
@@ -85,6 +89,13 @@ export function UpdateSettings(oldSettings: any): Settings {
   if (_.get(oldSettings, "PreloadedStatBlockSources.wotc-srd")) {
     updatedSettings.PreloadedStatBlockSources["srd-2024"] = true;
     updatedSettings.PreloadedStatBlockSources["wotc-srd"] = false;
+  }
+
+  // The former default ("No") was stored in every browser: switch it once, later choices are kept.
+  if (!_.get(oldSettings, "Cardenveil.RoundRerollDefaulted")) {
+    if (updatedSettings.Rules.AutoRerollInitiative === AutoRerollInitiativeOption.No)
+      updatedSettings.Rules.AutoRerollInitiative = AutoRerollInitiativeOption.Prompt;
+    updatedSettings.Cardenveil.RoundRerollDefaulted = true;
   }
 
   return updatedSettings;

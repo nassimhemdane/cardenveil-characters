@@ -105,6 +105,8 @@ export interface Settings {
     NegativeFormula: string;
     LegendaryBreaks: string;
     MultiplierRounding: string;
+    /** False or absent: settings saved before the per-round reroll prompt became the default. */
+    RoundRerollDefaulted: boolean;
   };
   PreloadedStatBlockSources: Record<string, boolean | undefined>;
   PreloadedSpellSources: Record<string, boolean | undefined>;
@@ -121,7 +123,7 @@ export function getDefaultSettings(): Settings {
       AllowNegativeHP: false,
       AutoCheckConcentration: true,
       AutoGroupInitiative: AutoGroupInitiativeOption.None,
-      AutoRerollInitiative: AutoRerollInitiativeOption.No
+      AutoRerollInitiative: AutoRerollInitiativeOption.Prompt
     },
     TrackerView: {
       DarkMode: false,
@@ -166,6 +168,7 @@ export function getDefaultSettings(): Settings {
       CustomFields: []
     },
     Cardenveil: {
+      RoundRerollDefaulted: true,
       DiceDisplay: "simple",
       Language: "fr",
       AcMode: CardenveilRuleOptions.AcMode.ReferenceOnly,

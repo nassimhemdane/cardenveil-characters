@@ -17,9 +17,11 @@ export function CombatControls({ tracker }: { tracker: TrackerViewModel }) {
   const [ui, update] = useInitiativeUi();
   const flow = tracker.Encounter.EncounterFlow;
   const advance = async (phaseOnly=false) => {
+    if(flow.AwaitingReroll())return;
     const restore=tracker.Encounter.checkpoint();
-    if(phaseOnly)flow.NextCardenveilPhase();
-    else if(state==="active")await flow.NextTurn(async()=>{});
+    const prompt=tracker.EncounterCommander.PromptRoundInitiative;
+    if(phaseOnly)await flow.NextCardenveilPhase(prompt);
+    else if(state==="active")await flow.NextTurn(prompt);
     else flow.StartEncounter();
     tracker.EventLog.AddEvent(`R${flow.CombatTimer.ElapsedRounds()} · ${flow.CardenveilPhase()==="gm"?"MJ":"Joueurs"} · ${flow.ActiveCombatant()?.DisplayName() || "—"}`,restore);
   };

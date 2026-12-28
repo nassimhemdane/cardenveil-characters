@@ -66,7 +66,7 @@ describe("Encounter", () => {
     expect(encounter.EncounterFlow.State()).toBe("inactive");
   });
 
-  test("NextTurn changes the active combatant and will return to the top of the initiative order", () => {
+  test("NextTurn changes the active combatant and will return to the top of the initiative order", async () => {
     const combatant1 = addCombatantFromStatBlock(encounter);
     const combatant2 = addCombatantFromStatBlock(encounter);
     combatant1.Initiative(10);
@@ -77,18 +77,18 @@ describe("Encounter", () => {
     expect(encounter.EncounterFlow.ActiveCombatant()).toBe(
       encounter.Combatants()[0]
     );
-    encounter.EncounterFlow.NextTurn(promptReroll);
+    await encounter.EncounterFlow.NextTurn(promptReroll);
     expect(encounter.EncounterFlow.ActiveCombatant()).toBe(
       encounter.Combatants()[1]
     );
-    encounter.EncounterFlow.NextTurn(promptReroll);
+    await encounter.EncounterFlow.NextTurn(promptReroll);
     expect(encounter.EncounterFlow.ActiveCombatant()).toBe(
       encounter.Combatants()[0]
     );
-    expect(promptReroll).not.toHaveBeenCalled();
+    expect(promptReroll).toHaveBeenCalledTimes(1);
   });
 
-  test("Display post-combat stats produces reasonable results", () => {
+  test("Display post-combat stats produces reasonable results", async () => {
     jest.useFakeTimers();
 
     for (let i = 0; i < 2; i++) {
@@ -101,7 +101,7 @@ describe("Encounter", () => {
 
     for (let i = 0; i < 5; i++) {
       jest.advanceTimersByTime(60 * 1000);
-      encounter.EncounterFlow.NextTurn(jest.fn());
+      await encounter.EncounterFlow.NextTurn(jest.fn());
     }
 
     expect(

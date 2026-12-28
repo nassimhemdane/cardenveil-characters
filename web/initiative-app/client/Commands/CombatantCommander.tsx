@@ -147,7 +147,7 @@ export class CombatantCommander {
         this.tracker.Encounter.EncounterFlow.ActiveCombatant();
       while (combatantsToRemove.some(c => c.Combatant === activeCombatant)) {
         await this.tracker.Encounter.EncounterFlow.NextTurn(
-          this.tracker.EncounterCommander.RerollInitiative
+          this.tracker.EncounterCommander.PromptRoundInitiative
         );
         activeCombatant =
           this.tracker.Encounter.EncounterFlow.ActiveCombatant();

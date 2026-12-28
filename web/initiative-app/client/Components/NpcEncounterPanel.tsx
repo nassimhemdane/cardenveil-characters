@@ -126,7 +126,9 @@ export function NpcEncounterPanel({ tracker }: { tracker: TrackerViewModel }) {
             type="button"
             onClick={() =>
               state === "active"
-                ? encounter.EncounterFlow.NextCardenveilPhase()
+                ? encounter.EncounterFlow.NextCardenveilPhase(
+                    tracker.EncounterCommander.PromptRoundInitiative
+                  )
                 : encounter.EncounterFlow.StartEncounter()
             }
           >

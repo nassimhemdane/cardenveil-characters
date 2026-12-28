@@ -23,6 +23,8 @@ export class EncounterFlow {
   public CardenveilPhase: KnockoutObservable<"gm" | "players"> = ko.observable<
     "gm" | "players"
   >("gm");
+  /** True while the new-round initiative prompt is open: the round waits for it. */
+  public AwaitingReroll = ko.observable(false);
   public CardenveilActedCombatantIds = ko.observableArray<string>([]);
   private cardenveilPhaseHistory: Array<{
     phase: "gm" | "players";
@@ -91,10 +93,11 @@ export class EncounterFlow {
 
   public NextTurn = async (promptRerollInitiative: () => Promise<void>) => {
     if (this.isCardenveilEncounter()) {
-      this.nextCardenveilTurn();
+      await this.nextCardenveilTurn(promptRerollInitiative);
       this.TurnTimer.Reset();
       return;
     }
+    if (this.AwaitingReroll()) return;
     const activeCombatant = this.ActiveCombatant();
 
     this.durationTags
@@ -109,13 +112,8 @@ export class EncounterFlow {
     let nextIndex = this.encounter.Combatants().indexOf(activeCombatant) + 1;
     if (nextIndex >= this.encounter.Combatants().length) {
       nextIndex = 0;
-      const autoRerollOption = CurrentSettings().Rules.AutoRerollInitiative;
-      if (autoRerollOption == AutoRerollInitiativeOption.Prompt) {
-        await promptRerollInitiative();
-      }
-      if (autoRerollOption == AutoRerollInitiativeOption.Automatic) {
-        this.rerollInitiativeWithoutPrompt();
-      }
+      const reroll = this.rerollForNewRound(promptRerollInitiative);
+      if (reroll && !(await reroll)) return;
       this.CombatTimer.IncrementCombatRounds();
       this.resetCardenveilActions();
       this.tickCardenveilEffects("global-round");
@@ -219,14 +217,55 @@ export class EncounterFlow {
     this.cardenveilPhaseHistory = [];
   };
 
+  /** Combatants that roll initiative: Cardenveil player characters choose their own order instead. */
+  public InitiativeRollers = () =>
+    this.encounter
+      .Combatants()
+      .filter(combatant => !combatant.StatBlock().Cardenveil?.playerCharacter);
+
+  /**
+   * Applies the "reroll at each round" option. Returns null when there is nothing to wait for, otherwise
+   * a promise telling whether the round may still advance (false if the encounter changed meanwhile).
+   */
+  private rerollForNewRound = (
+    prompt?: () => Promise<void>
+  ): Promise<boolean> | null => {
+    if (this.State() !== "active") return null;
+    const option = CurrentSettings().Rules.AutoRerollInitiative;
+    if (option == AutoRerollInitiativeOption.Automatic)
+      this.rerollInitiativeWithoutPrompt();
+    if (option != AutoRerollInitiativeOption.Prompt || !prompt) return null;
+    const round = this.CombatTimer.ElapsedRounds();
+    const phase = this.CardenveilPhase();
+    this.AwaitingReroll(true);
+    return (async () => {
+      try {
+        await prompt();
+      } finally {
+        this.AwaitingReroll(false);
+      }
+      return (
+        this.State() === "active" &&
+        this.CombatTimer.ElapsedRounds() === round &&
+        this.CardenveilPhase() === phase
+      );
+    })();
+  };
+
   private rerollInitiativeWithoutPrompt = () => {
-    const combatants = this.encounter.Combatants();
+    const combatants = this.InitiativeRollers();
     combatants.forEach(c => c.Initiative(c.GetInitiativeRoll().finalValue));
     this.encounter.SortByInitiative(false);
   };
 
-  public NextCardenveilPhase = () => {
-    if (!this.isCardenveilEncounter()) return;
+  public NextCardenveilPhase = async (
+    promptRerollInitiative?: () => Promise<void>
+  ) => {
+    if (!this.isCardenveilEncounter() || this.AwaitingReroll()) return;
+    if (this.CardenveilPhase() === "players") {
+      const reroll = this.rerollForNewRound(promptRerollInitiative);
+      if (reroll && !(await reroll)) return;
+    }
     this.rememberCardenveilPhase();
     const nextPhase = this.CardenveilPhase() === "gm" ? "players" : "gm";
     if (nextPhase === "gm") {
@@ -338,12 +377,15 @@ export class EncounterFlow {
     else this.ActiveCombatant(null);
   };
 
-  private nextCardenveilTurn = () => {
+  private nextCardenveilTurn = async (
+    promptRerollInitiative?: () => Promise<void>
+  ) => {
+    if (this.AwaitingReroll()) return;
     const next = this.phaseCombatants().find(
       combatant => !this.CardenveilActedCombatantIds().includes(combatant.Id)
     );
     if (next) this.switchActiveCombatant(next, true);
-    else this.NextCardenveilPhase();
+    else await this.NextCardenveilPhase(promptRerollInitiative);
   };
 
   public ActivateCardenveilCombatant = (combatant: Combatant) => {

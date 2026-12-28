@@ -84,14 +84,37 @@ export class EncounterCommander {
 
   private ShowInitiativePrompt = (): Promise<void> => {
     return new Promise<void>(done => {
+      const flow = this.tracker.Encounter.EncounterFlow;
       this.tracker.PromptQueue.Add(
-        InitiativePrompt(this.tracker.Encounter.Combatants(), () => {
-          this.tracker.Encounter.EncounterFlow.StartEncounter();
+        InitiativePrompt(flow.InitiativeRollers(), () => {
+          // Restarting an active Cardenveil encounter would replay the start of a turn.
+          if (flow.State() === "active" && flow.isCardenveilEncounter())
+            this.tracker.Encounter.SortByInitiative(true);
+          else flow.StartEncounter();
           done();
         })
       );
     });
   };
+
+  /** New-round prompt. Closing it keeps the current initiatives; the round advances either way. */
+  public PromptRoundInitiative = (): Promise<void> =>
+    new Promise<void>(done => {
+      const encounter = this.tracker.Encounter;
+      const rollers = encounter.EncounterFlow.InitiativeRollers();
+      if (!rollers.length) return done();
+      this.tracker.PromptQueue.Add({
+        ...InitiativePrompt(
+          rollers,
+          () => {
+            encounter.SortByInitiative(true);
+            done();
+          },
+          `Initiative · round ${encounter.EncounterFlow.CombatTimer.ElapsedRounds() + 1}`
+        ),
+        onDismiss: done
+      });
+    });
 
   public StartEncounter = (): boolean => {
     if (this.tracker.Encounter.Combatants().length == 0) {
@@ -337,8 +360,9 @@ export class EncounterCommander {
       });
     }
 
+    if (this.tracker.Encounter.EncounterFlow.AwaitingReroll()) return false;
     const restore=this.tracker.Encounter.checkpoint();
-    await this.tracker.Encounter.EncounterFlow.NextTurn(this.RerollInitiative);
+    await this.tracker.Encounter.EncounterFlow.NextTurn(this.PromptRoundInitiative);
 
     const turnStartCombatant =
       this.tracker.Encounter.EncounterFlow.ActiveCombatant();

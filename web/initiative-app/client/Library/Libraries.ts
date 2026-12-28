@@ -65,11 +65,14 @@ export interface Libraries {
   StatBlocks: Library<StatBlock>;
   Encounters: Library<SavedEncounter>;
   Spells: Library<Spell>;
+  /** Reloads everything the site and the Forge publish; resolves with the collections that failed. */
+  RefreshPublished: () => Promise<string[]>;
 }
 
 function dummyLibrary<T extends Listable>(): Library<T> {
   return {
     AddListings: () => {},
+    ReplaceCollection: () => {},
     DeleteListing: () => Promise.resolve(),
     GetAllListings: () => [],
     GetOrCreateListingById: () => Promise.resolve(null),
@@ -83,7 +86,8 @@ export const LibrariesContext = React.createContext<Libraries>({
   StatBlocks: dummyLibrary(),
   Encounters: dummyLibrary(),
   PersistentCharacters: dummyLibrary(),
-  Spells: dummyLibrary()
+  Spells: dummyLibrary(),
+  RefreshPublished: () => Promise.resolve([])
 });
 
 export function useLibraries(
@@ -145,16 +149,15 @@ export function useLibraries(
     StatBlocks,
     PersistentCharacters,
     Encounters,
-    Spells
+    Spells,
+    RefreshPublished: () => refreshPublished(StatBlocks, PersistentCharacters)
   };
 
   React.useEffect(() => {
     preloadSpells(Spells, settings);
     preloadStatBlocks(StatBlocks, settings);
-    preloadCardenveilCharacters(PersistentCharacters);
     preloadCardenveilTemplates(StatBlocks);
-    preloadCardenveilBestiary(StatBlocks);
-    preloadForge(StatBlocks, PersistentCharacters);
+    libraries.RefreshPublished();
 
     getAccountOrSampleCharacters(
       accountClient,
@@ -167,16 +170,30 @@ export function useLibraries(
   return libraries;
 }
 
+async function refreshPublished(
+  statBlocks: Library<StatBlock>,
+  persistentCharacters: Library<PersistentCharacter>
+): Promise<string[]> {
+  const loaded = await Promise.all([
+    preloadCardenveilCharacters(persistentCharacters),
+    preloadCardenveilBestiary(statBlocks),
+    preloadForge(statBlocks, persistentCharacters)
+  ]);
+  return ["personnages", "bestiaire", "Forge"].filter((_name, i) => !loaded[i]);
+}
+
 async function preloadCardenveilCharacters(
   persistentCharacters: Library<PersistentCharacter>
 ) {
   try {
     const response = await axios.get<ListingMeta[]>(`${env.BaseUrl}/data/cardenveil-characters/index.json`);
-    persistentCharacters.AddListings(response.data, "server", source =>
+    persistentCharacters.ReplaceCollection("site", response.data, source =>
       PersistentCharacter.Initialize(CardenveilCharacterToStatBlock(source))
     );
+    return true;
   } catch (error) {
     console.warn(`Problem loading Cardenveil characters: ${error}`);
+    return false;
   }
 }
 
@@ -189,13 +206,15 @@ async function preloadCardenveilTemplates(statBlocks: Library<StatBlock>) {
   }
 }
 
-/** The 48 converted SRD creatures, published by the site build as native `cardenveil-npc` JSON. */
+/** Every creature of the Bestiaire page, published by the site build as native `cardenveil-npc` JSON. */
 async function preloadCardenveilBestiary(statBlocks: Library<StatBlock>) {
   try {
     const response = await axios.get<ListingMeta[]>(`${env.BaseUrl}/data/bestiaire/index.json`);
-    statBlocks.AddListings(response.data, "server", source => NpcToStatBlock(source));
+    statBlocks.ReplaceCollection("bestiaire", response.data, source => NpcToStatBlock(source));
+    return true;
   } catch (error) {
     console.warn(`Problem loading Cardenveil bestiary: ${error}`);
+    return false;
   }
 }
 
@@ -208,19 +227,19 @@ async function preloadForge(
     const records = await Promise.all((await listForgeRecords()).map(lightenForTracker));
     const creatures = records.filter(record => record.kind === "creature");
     const characters = records.filter(record => record.kind !== "creature");
-    if (creatures.length)
-      statBlocks.AddListings(forgeListings(creatures), "server", source =>
-        NpcToStatBlock(source)
-      );
-    if (characters.length)
-      persistentCharacters.AddListings(
-        forgeListings(characters),
-        "server",
-        source =>
-          PersistentCharacter.Initialize(CardenveilCharacterToStatBlock(source))
-      );
+    statBlocks.ReplaceCollection("forge", forgeListings(creatures), source =>
+      NpcToStatBlock(source)
+    );
+    persistentCharacters.ReplaceCollection(
+      "forge",
+      forgeListings(characters),
+      source =>
+        PersistentCharacter.Initialize(CardenveilCharacterToStatBlock(source))
+    );
+    return true;
   } catch (error) {
     console.warn(`Problem loading Forge sheets: ${error}`);
+    return false;
   }
 }
 
