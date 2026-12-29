@@ -58,8 +58,10 @@
   "autres": []
  },
  "directive": {
-  "description": "Rencontre pour 3 PJ. Utilisez une seule variante de P1. Une fois Trobio vaincu, ouvrez la fiche Trobio P2 Duo.",
-  "prioritesCiblage": [],
+  "description": "Rencontre pour 3 PJ. Utilisez une seule variante de P1. À 0 PV, Trobio revient à 250 PV en P2 et son jumeau entre en scène. Les combos C1 à C3 sont réservés à la P2 et se résolvent une seule fois pour les deux artistes.",
+  "prioritesCiblage": [
+   "Attaque la cible qui lui paraît la plus intéressante."
+  ],
   "conditionsDefaite": "À 0 PV, Trobio revient en phase 2 et son jumeau entre en scène."
  },
  "passives": {
@@ -76,7 +78,7 @@
    },
    {
     "nom": "Dernier acte",
-    "description": "À 0 PV, passez à la fiche P2 Duo. Trobio revient à 250 PV et son jumeau entre à 250 PV. Remplacez les ruptures restantes par une nouvelle réserve commune de 3."
+    "description": "À 0 PV, passez en P2 avec cette fiche et celle du Jumeau de Trobbio. Trobio revient à 250 PV et son jumeau entre à 250 PV. Remplacez les ruptures restantes par une nouvelle réserve commune de 3."
    }
   ]
  },
@@ -87,10 +89,10 @@
    "name": "Boules de fumée toxique",
    "description": "12d6 toxique. AOE. Portée 20 m, rayon 3 m. Sauvegarde AGI, DD 18.",
    "usage": "Action",
-   "code": "R2",
+   "code": "R1",
    "categorie": "Assaut",
    "cost": {
-    "total": 5,
+    "total": 2,
     "color": "red"
    },
    "resourceCost": {
@@ -112,17 +114,17 @@
    },
    "concentration": false,
    "portee": "20 m",
-   "nature": null
+   "nature": "degats"
   },
   {
    "id": "5-bombes-souterraines",
    "name": "Bombes souterraines",
    "description": "16d6 feu. AOE. Portée 20 m, rayon 4 m. Sauvegarde AGI, DD 18.",
    "usage": "Action",
-   "code": "R3",
+   "code": "R2",
    "categorie": "Assaut",
    "cost": {
-    "total": 9,
+    "total": 5,
     "color": "red"
    },
    "resourceCost": {
@@ -144,12 +146,12 @@
    },
    "concentration": false,
    "portee": "20 m",
-   "nature": null
+   "nature": "degats"
   },
   {
    "id": "5-rotation-tourbillonnante",
    "name": "Rotation tourbillonnante",
-   "description": "10d6 tranchant. AOE de rayon 5 m autour de Trobio. Sauvegarde AGI, DD 20. Repousse de 3 m en cas d'échec.",
+   "description": "6d6 tranchant. AOE de rayon 5 m autour de Trobio. Sauvegarde AGI, DD 20. Repousse de 3 m en cas d'échec.",
    "usage": "Action",
    "code": "R1",
    "categorie": "Assaut",
@@ -165,7 +167,7 @@
    "damage": [
     {
      "mode": "VB",
-     "value": 10,
+     "value": 6,
      "damageType": "tranchant"
     }
    ],
@@ -175,17 +177,17 @@
     "effectOnSuccess": "Moitié des dégâts et annule les conditions associées."
    },
    "concentration": false,
-   "nature": null
+   "nature": "soft-cc"
   },
   {
    "id": "5-vol",
    "name": "Vol",
    "description": "Effectue un déplacement aérien de 15 m. Trobio peut rester en l'air à la fin de son déplacement.",
    "usage": "Bonus Action",
-   "code": "N2",
+   "code": "N1",
    "categorie": "Manœuvre",
    "cost": {
-    "total": 5,
+    "total": 2,
     "color": "black"
    },
    "resourceCost": {
@@ -196,7 +198,7 @@
    "damage": [],
    "save": null,
    "concentration": false,
-   "nature": null
+   "nature": "utilitaire"
   },
   {
    "id": "5-illusion-de-foule",
@@ -217,7 +219,7 @@
    "damage": [],
    "save": null,
    "concentration": false,
-   "nature": null
+   "nature": "protection"
   },
   {
    "id": "5-petit-chant",
@@ -248,12 +250,34 @@
     "effectOnSuccess": "Moitié des dégâts et annule les conditions associées."
    },
    "concentration": false,
-   "nature": null
+   "nature": "degats"
   },
   {
    "id": "5-manipulation-des-lumieres",
    "name": "Manipulation des lumières",
-   "description": "Lorsqu'un joueur attaque Trobio, celui-ci réduit la visibilité pendant 1 round. Les attaques dans la zone affectée subissent un désavantage.",
+   "description": "Lorsqu’un joueur attaque Trobio, celui-ci réduit la visibilité dans une zone de 5 m de diamètre pendant 1 round. Les attaques dans cette zone subissent un désavantage.",
+   "usage": "Réaction",
+   "code": "N1",
+   "categorie": "Manœuvre",
+   "cost": {
+    "total": 2,
+    "color": "black"
+   },
+   "resourceCost": {
+    "actions": 0,
+    "bonusActions": 0,
+    "reactions": 1
+   },
+   "damage": [],
+   "save": null,
+   "concentration": false,
+   "trigger": "Lorsqu'un joueur attaque Trobio, celui-ci réduit la visibilité pendant 1 round",
+   "nature": "protection"
+  },
+  {
+   "id": "5-disparition-par-trappe",
+   "name": "Disparition par trappe",
+   "description": "Lorsqu’il est ciblé par une attaque ou se trouve dans la zone d’une attaque de zone, Trobio disparaît et réapparaît par une trappe située à 10 m maximum. Une attaque ciblée est annulée s’il sort de sa portée. Pour une attaque de zone, Trobio échappe à l’effet s’il quitte la zone. S’il y reste, les dégâts que cette attaque lui inflige sont divisés par deux.",
    "usage": "Réaction",
    "code": "N3",
    "categorie": "Manœuvre",
@@ -269,30 +293,8 @@
    "damage": [],
    "save": null,
    "concentration": false,
-   "trigger": "Lorsqu'un joueur attaque Trobio, celui-ci réduit la visibilité pendant 1 round",
-   "nature": null
-  },
-  {
-   "id": "5-disparition-par-trappe",
-   "name": "Disparition par trappe",
-   "description": "Lorsqu'il est ciblé par une attaque, Trobio disparaît et réapparaît par une trappe située à 10 m maximum. L'attaque est annulée uniquement si Trobio sort de sa portée.",
-   "usage": "Réaction",
-   "code": "N2",
-   "categorie": "Manœuvre",
-   "cost": {
-    "total": 5,
-    "color": "black"
-   },
-   "resourceCost": {
-    "actions": 0,
-    "bonusActions": 0,
-    "reactions": 1
-   },
-   "damage": [],
-   "save": null,
-   "concentration": false,
-   "trigger": "Lorsqu'il est ciblé par une attaque, Trobio disparaît et réapparaît par une trappe située à 10 m maximum",
-   "nature": null
+   "trigger": "Trobio est ciblé par une attaque ou se trouve dans la zone d’une attaque de zone.",
+   "nature": "protection"
   },
   {
    "id": "trobio-at-1",
@@ -320,7 +322,7 @@
    "concentration": false,
    "portee": "Contact",
    "description": "Frappez une cible au contact. Inflige 9d6 dégâts contondants.",
-   "nature": null
+   "nature": "degats"
   },
   {
    "id": "trobio-at-2",
@@ -348,7 +350,7 @@
    "concentration": false,
    "portee": "Contact",
    "description": "Frappez une cible au contact. Inflige 5d6 dégâts contondants.",
-   "nature": null
+   "nature": "degats"
   },
   {
    "id": "trobio-at-3",
@@ -377,7 +379,101 @@
    "portee": "Contact",
    "description": "Lorsqu’une créature provoque une attaque d’opportunité, frappez-la au contact. Inflige 3d6 dégâts contondants.",
    "trigger": "Une créature provoque une attaque d’opportunité.",
-   "nature": null
+   "nature": "degats"
+  },
+  {
+   "id": "7-c1-chant-strident-simultane",
+   "name": "C1 : Chant strident simultané",
+   "description": "P2 uniquement. 21d6 psychique. AOE de rayon 10 m centrée sur le point médian entre les deux artistes. Sauvegarde de Perspicacité DD 20 (Social du Jumeau). Peut briser du verre. Consomme Petit chant et Chant et chute d'objets. Coût : 1 Bonus Action de Trobio et 1 Action du jumeau.\nLes artistes doivent être présents à 10 m ou moins l’un de l’autre. Payer 9 une seule fois avec la main commune et cocher les capacités et ressources des deux artistes.",
+   "usage": "Bonus Action",
+   "code": "R3",
+   "categorie": "Assaut",
+   "cost": {
+    "total": 9,
+    "color": "red"
+   },
+   "resourceCost": {
+    "actions": 0,
+    "bonusActions": 1,
+    "reactions": 0
+   },
+   "damage": [
+    {
+     "mode": "VB",
+     "value": 21,
+     "damageType": "psychique"
+    }
+   ],
+   "save": {
+    "skill": "perspicacite",
+    "dc": 20,
+    "effectOnSuccess": "Moitié des dégâts et annule les conditions associées."
+   },
+   "concentration": false,
+   "nature": "degats"
+  },
+  {
+   "id": "7-c2-cyclone-aerien",
+   "name": "C2 : Cyclone aérien",
+   "description": "P2 uniquement. 14d6 tranchant. AOE de rayon 10 m centrée sur le point médian entre les deux artistes. Sauvegarde de Athlétisme DD 20 (Agilité du Jumeau). Attire de 3 m vers le centre en cas d'échec. Consomme Rotation tourbillonnante et Danse tourbillonnante. Coût : 1 Action de chaque artiste.\nLes artistes doivent être présents à 10 m ou moins l’un de l’autre. Payer 9 une seule fois avec la main commune et cocher les capacités et ressources des deux artistes.",
+   "usage": "Action",
+   "code": "R3",
+   "categorie": "Assaut",
+   "cost": {
+    "total": 9,
+    "color": "red"
+   },
+   "resourceCost": {
+    "actions": 1,
+    "bonusActions": 0,
+    "reactions": 0
+   },
+   "damage": [
+    {
+     "mode": "VB",
+     "value": 14,
+     "damageType": "tranchant"
+    }
+   ],
+   "save": {
+    "skill": "athletisme",
+    "dc": 20,
+    "effectOnSuccess": "Moitié des dégâts et annule les conditions associées."
+   },
+   "concentration": false,
+   "nature": "soft-cc"
+  },
+  {
+   "id": "7-c3-obscurite-et-pics",
+   "name": "C3 : Obscurité et pics",
+   "description": "P2 uniquement. Se déclenche lorsqu'un joueur se déplace dans la zone concernée. 8d6 perçant. AOE de rayon 5 m centrée sur le joueur déclencheur. Sauvegarde de Acrobaties DD 18 (Esprit du Jumeau). La zone est plongée dans l'obscurité pendant 1 round. Consomme Manipulation des lumières et Apparition de pics. Coût : 1 Réaction de Trobio et 1 Action du jumeau.\nLes artistes doivent être présents à 10 m ou moins l’un de l’autre. Payer 9 une seule fois avec la main commune et cocher les capacités et ressources des deux artistes.",
+   "usage": "Réaction",
+   "code": "N3",
+   "categorie": "Manœuvre",
+   "cost": {
+    "total": 9,
+    "color": "black"
+   },
+   "resourceCost": {
+    "actions": 0,
+    "bonusActions": 0,
+    "reactions": 1
+   },
+   "damage": [
+    {
+     "mode": "VB",
+     "value": 8,
+     "damageType": "perçant"
+    }
+   ],
+   "save": {
+    "skill": "acrobaties",
+    "dc": 18,
+    "effectOnSuccess": "Moitié des dégâts et annule les conditions associées."
+   },
+   "concentration": false,
+   "trigger": "Se déclenche lorsqu'un joueur se déplace dans la zone concernée",
+   "nature": "soft-cc"
   }
  ],
  "phases": [],
@@ -390,13 +486,13 @@
   "budgetVitalite": 250,
   "budgetOffensif": {
    "global": 45,
-   "action": null,
-   "bonusAction": null,
-   "reaction": null
+   "action": 12,
+   "bonusAction": 7,
+   "reaction": 4
   },
   "equilibrageAuto": false
  },
  "narrative": {},
- "notes": "## 1. Profil abstrait\n\n| Paramètre | P1 A · Solo | P1 B · Solo | P2 · Duo |\n|---|---:|---:|---:|\n| PV de Trobio | 200 | 250 | 250 |\n| PV du jumeau | — | — | 250 |\n| Budget offensif par round | 45d6 | 45d6 | 70d6 partagés |\n| Actions | 3 | 3 | 3 chacun |\n| Bonus Actions | 1 | 1 | 1 chacun |\n| Réactions | 1 | 1 | 1 chacun |\n| Pioche par round | 3 | 3 | 3 chacun |\n| Ruptures légendaires | 3 | 3 | 3 partagées |\n\n**Vitalité totale** — 700 PV avec la variante A, 750 PV avec la variante B. Les PV sont définitifs, sans déduction pour les protections ou les esquives. Les deux variantes utilisent exactement le même répertoire.\n\n**Budget offensif** — Les valeurs sont des cibles par round. Chaque AOE compte une seule fois, quel que soit le nombre de cibles. Aucune restriction supplémentaire au premier round. Le duo puise dans un budget commun sans répartition fixe entre les artistes. Les coûts R/N déterminent l’accès aux capacités. Les dés inscrits dans chaque capacité restent inchangés.\n\n**Exemple en P1** — Boules de fumée toxique (12d6) + Bombes souterraines (16d6) + Rotation tourbillonnante (10d6) + Petit chant (7d6) atteignent **45d6** en 3 Actions et 1 Bonus Action, si la main permet de tout payer.\n\n## 2. Suivi du combat\n\n| Phase | Trobio | Jumeau | Ruptures à cocher |\n|---|---|---|---|\n| P1 A | ____ / 200 PV | — | ☐ ☐ ☐ |\n| P1 B | ____ / 250 PV | — | ☐ ☐ ☐ |\n| P2 | ____ / 250 PV | ____ / 250 PV | ☐ ☐ ☐ en commun |\n\n- **Rupture légendaire** — Dépenser une rupture pour annuler une condition subie par l’artiste concerné. Les ruptures inutilisées de P1 sont perdues au changement de phase.\n- **Passage en P2** — Ouvrir une nouvelle réserve de trois ruptures. Conserver le répertoire de Trobio, ajouter le jumeau et débloquer les combos.\n- **Premier artiste vaincu en P2** — Le survivant poursuit le combat avec ses capacités individuelles, ses propres ressources et les ruptures communes restantes. Les combos disparaissent. Sa contribution à la prochaine pioche est de 3 cartes.\n- **Décor** — Les éléments du décor sont réservés aux artistes.\n\n## 3. Cartes et résolution\n\n| Famille | Niveau 1 | Niveau 2 | Niveau 3 |\n|---|---|---|---|\n| 🔴 Manœuvre | R1 · 2 | R2 · 5 | R3 · 9 |\n| ⚫ Assaut | N1 · 2 | N2 · 5 | N3 · 9 |\n\n- **Main commune du MJ** — Au début du round, avant la pioche, défausser les cartes excédant deux fois le nombre réel de PJ, soit 6 pour 3 PJ. Piocher ensuite 3 cartes par artiste présent, soit 6 pour le duo.\n- **Paiement** — Dépenser une ou plusieurs cartes de la couleur indiquée dont la somme atteint au moins le coût. Une AT ne coûte aucune carte et consomme l’Action indiquée.\n- **Disponibilité** — Toutes les capacités individuelles sont disponibles dès le début de la phase de leur artiste. Chacune peut servir une fois par round, seule ou dans un combo. Les deux artistes suivent leurs utilisations séparément.\n- **Durées** — Dans les textes d’origine reproduits ci-dessous, lire « 1 tour » comme « 1 round » et « fin de son tour » comme « fin du round ».\n- **AOE** — Aucun Miss ni critique. Une sauvegarde réussie divise les dégâts par deux et annule les conditions associées. Pour les effets sans dégâts, appliquer le résultat indiqué dans la capacité.\n- **Sauvegardes** — AGI désigne l’Agilité et ESP l’Esprit. Conserver les DD indiqués pour chaque capacité.\n\n## 4. Caractéristiques communes aux deux artistes\n\n| Force | Agilité | Esprit | Social |\n|---:|---:|---:|---:|\n| 12 | 20 | 18 | 24 |\n\n**Budget de caractéristiques** — 12 + 20 + 18 + 24 = 74 points, soit 45 + 29.\n\n| Statistique | Valeur par artiste |\n|---|---|\n| Armure | 2 |\n| Mouvement | Marche de 15 m |\n| Initiative | +10, sans avantage |\n| Seuil de perception | 14 (10 + 4 en Esprit) |\n| Seuil de Miss | 1 pour les attaques DB |\n| Résistance | Toxique, intensité non précisée |\n| Vulnérabilité | Feu, mineure |\n| Immunités aux dégâts et aux états | Aucune indiquée |\n| Ressources par round | 3 Actions · 1 Bonus Action · 1 Réaction · Pioche (3) |\n\n## 8. Notes de conversion pour le MJ\n\n- **Capacités** — Les noms et les descriptions reprennent mot pour mot les fichiers TrobioP1.txt et TrobioP2.txt. Les étiquettes AT, R et N précisent leur coût dans le nouveau système.\n- **Ancienne règle de critique** — Les fiches indiquaient un seuil de 3 et une règle spéciale sur le premier dé des attaques ciblées. Dans le nouveau système, seules les attaques DB peuvent critiquer, sur le maximum du dé. Le répertoire fourni ne comporte aucune attaque DB ciblée.\n- **Applaudissements** — Le jumeau ne dispose d’aucun jet d’attaque explicite dans ce répertoire. L’avantage reste inscrit tel quel et ne modifie pas les sauvegardes des PJ.\n- **Manipulation des lumières** — La fiche ne précise pas les dimensions de la zone. La position des trappes dépend également du décor.\n- **Données absentes** — Les sources ne spécifient ni taille, ni espèce, ni zone de contrôle, ni arme, ni compétence maîtrisée, ni sens particulier, ni totem, ni capacité hors combat distincte, ni récompense.\n\nNomenclature Forge — Rouge R = Assaut, noir N = Manœuvre. Les codes, couleurs et coûts du document sont conservés.\n\n### Attaques gratuites\n\nAT = ⌊0,75 × budget unitaire⌋. Pour dimensionner les AT de Trobio, le repère est de 45d6, soit 3 × 12 + 7 + 0,5 × 4 (Action, Bonus Action et Réaction). Il conserve les mêmes AT en P2.",
- "updatedAt": "2026-12-24T18:18:19.007Z"
+ "notes": "## 1. Profil abstrait\n\n| Paramètre | P1 A · Solo | P1 B · Solo | P2 · Duo |\n|---|---:|---:|---:|\n| PV de Trobio | 200 | 250 | 250 |\n| PV du jumeau | — | — | 250 |\n| Budget offensif de Trobio | 45d6 | 45d6 | 45d6 |\n| Budget offensif du Jumeau | — | — | 25d6 |\n| Budget offensif total par round | 45d6 | 45d6 | 70d6 |\n| Actions | 3 | 3 | 3 chacun |\n| Bonus Actions | 1 | 1 | 1 chacun |\n| Réactions | 1 | 1 | 1 chacun |\n| Pioche par round | 3 | 3 | 3 chacun |\n| Ruptures légendaires | 3 | 3 | 3 partagées |\n\n**Vitalité totale** — 700 PV avec la variante A, 750 PV avec la variante B. Les PV sont définitifs, sans déduction pour les protections ou les esquives. Les deux variantes utilisent exactement le même répertoire.\n\n**Budget offensif** — Les valeurs sont des cibles par round. Chaque AOE compte une seule fois, quel que soit le nombre de cibles. Aucune restriction supplémentaire au premier round. En P2, les budgets individuels de 45d6 et 25d6 donnent un budget total de 70d6. Les coûts R/N déterminent l’accès aux capacités. Les dégâts des capacités sont exprimés en valeur brute (VB).\n\n**Exemple en P1** — Boules de fumée toxique (12d6) + Bombes souterraines (16d6) + Rotation tourbillonnante (6d6) + Petit chant (7d6) atteignent **41d6** en 3 Actions et 1 Bonus Action, si la main permet de tout payer.\n\n## 2. Suivi du combat\n\n| Phase | Trobio | Jumeau | Ruptures à cocher |\n|---|---|---|---|\n| P1 A | ____ / 200 PV | — | ☐ ☐ ☐ |\n| P1 B | ____ / 250 PV | — | ☐ ☐ ☐ |\n| P2 | ____ / 250 PV | ____ / 250 PV | ☐ ☐ ☐ en commun |\n\n- **Rupture légendaire** — Dépenser une rupture pour annuler une condition subie par l’artiste concerné. Les ruptures inutilisées de P1 sont perdues au changement de phase.\n- **Passage en P2** — Ouvrir une nouvelle réserve de trois ruptures. Conserver le répertoire de Trobio, ajouter le jumeau et débloquer les combos.\n- **Premier artiste vaincu en P2** — Le survivant poursuit le combat avec ses capacités individuelles, ses propres ressources et les ruptures communes restantes. Les combos disparaissent. Sa contribution à la prochaine pioche est de 3 cartes.\n- **Décor** — Les éléments du décor sont réservés aux artistes.\n\n## 3. Cartes et résolution\n\n| Famille | Niveau 1 | Niveau 2 | Niveau 3 |\n|---|---|---|---|\n| 🔴 Manœuvre | R1 · 2 | R2 · 5 | R3 · 9 |\n| ⚫ Assaut | N1 · 2 | N2 · 5 | N3 · 9 |\n\n- **Main commune du MJ** — Au début du round, avant la pioche, défausser les cartes excédant deux fois le nombre réel de PJ, soit 6 pour 3 PJ. Piocher ensuite 3 cartes par artiste présent, soit 6 pour le duo.\n- **Paiement** — Dépenser une ou plusieurs cartes de la couleur indiquée dont la somme atteint au moins le coût. Une AT ne coûte aucune carte et consomme l’Action indiquée.\n- **Disponibilité** — Toutes les capacités individuelles sont disponibles dès le début de la phase de leur artiste. Chacune peut servir une fois par round, seule ou dans un combo. Les deux artistes suivent leurs utilisations séparément.\n- **Durées** — Dans les textes d’origine reproduits ci-dessous, lire « 1 tour » comme « 1 round » et « fin de son tour » comme « fin du round ».\n- **AOE** — Aucun Miss ni critique. Une sauvegarde réussie divise les dégâts par deux et annule les conditions associées. Pour les effets sans dégâts, appliquer le résultat indiqué dans la capacité.\n- **Sauvegardes** — Utiliser la compétence et le DD indiqués pour la capacité. Les DD des capacités du Jumeau et des combos sont fixés par son Social, son Esprit ou son Agilité. Dans les capacités P1 de Trobio, AGI désigne l’Agilité et ESP l’Esprit.\n\n## 4. Caractéristiques des deux artistes\n\n| Artiste | Force | Agilité | Esprit | Social | Points utilisés |\n|---|---:|---:|---:|---:|---:|\n| Trobio | 12 | 20 | 18 | 24 | 74 |\n| Jumeau de Trobbio | 12 | 20 | 18 | 20 | 70 |\n\n**Budget de caractéristiques** — 74 points par artiste au niveau 29 (45 + 29).\n\n| Statistique | Valeur par artiste |\n|---|---|\n| Armure | 2 |\n| Mouvement | Marche de 15 m |\n| Initiative | +10, sans avantage |\n| Seuil de perception | 14 (10 + 4 en Esprit) |\n| Seuil de Miss | 1 pour les attaques DB |\n| Résistance | Toxique, intensité non précisée |\n| Vulnérabilité | Feu, mineure |\n| Immunités aux dégâts et aux états | Aucune indiquée |\n| Ressources par round | 3 Actions · 1 Bonus Action · 1 Réaction · Pioche (3) |\n\n## 7. 🎭 Combos · P2 uniquement\n\n**Prérequis** — Les deux artistes doivent être présents, à **10 m ou moins** l’un de l’autre. Vérifier la disponibilité des deux capacités et des ressources indiquées avant de déclarer le combo.\n\n**Paiement retenu pour cette adaptation** — Payer une seule fois le coût R3 ou N3 du combo avec la main commune. Dépenser les ressources des deux artistes et marquer les deux capacités comme utilisées pour le round. Aucun coût de carte individuel ne s’ajoute. Pour les dégâts, additionner les budgets unitaires des deux ressources consommées, puis multiplier par le rang et la part offensive de l’effet. Une capacité déjà utilisée empêche le combo correspondant pendant ce round.\n\n| Combo | Trobio | Jumeau | Cartes |\n|---|---|---|---|\n| C1 · Chant strident simultané | BA · Petit chant | Action · Chant et chute d'objets | 🔴 9 |\n| C2 · Cyclone aérien | Action · Rotation tourbillonnante | Action · Danse tourbillonnante | 🔴 9 |\n| C3 · Obscurité et pics | Réaction · Manipulation des lumières | Action · Apparition de pics | ⚫ 9 |\n\n\n\n## 8. Notes de conversion pour le MJ\n\n- **Capacités** — Les noms et les descriptions reprennent mot pour mot les fichiers TrobioP1.txt et TrobioP2.txt. Les étiquettes AT, R et N précisent leur coût dans le nouveau système.\n- **Ancienne règle de critique** — Les fiches indiquaient un seuil de 3 et une règle spéciale sur le premier dé des attaques ciblées. Dans le nouveau système, seules les attaques DB peuvent critiquer, sur le maximum du dé. Le répertoire fourni ne comporte aucune attaque DB ciblée.\n- **Applaudissements** — Le jumeau ne dispose d’aucun jet d’attaque explicite dans ce répertoire. L’avantage reste inscrit tel quel et ne modifie pas les sauvegardes des PJ.\n- **Manipulation des lumières** — La zone mesure 5 m de diamètre. La position des trappes dépend du décor.\n- **Données absentes** — Les sources ne spécifient ni taille, ni espèce, ni zone de contrôle, ni arme, ni compétence maîtrisée, ni sens particulier, ni totem, ni capacité hors combat distincte, ni récompense.\n\nNomenclature Forge — Rouge R = Assaut, noir N = Manœuvre. Les codes, couleurs et coûts du document sont conservés.\n\n### Attaques gratuites\n\nPour les AT, la Forge applique ×0,75 au budget unitaire, puis arrondit la valeur brute au d6 entier le plus proche. Pour dimensionner les AT de Trobio, le repère est de 45d6, soit 3 × 12 + 7 + 0,5 × 4 (Action, Bonus Action et Réaction). Il conserve les mêmes AT en P2.",
+ "updatedAt": "2026-12-29T23:27:17.099Z"
 }
