@@ -18,11 +18,12 @@
   ],
   "characters": {
     "afreaux-shaufeois": {
-      "loreSummary": "Afreaux Shaufeois est un Haut Elfe chercheur en linguistique magique, marqué par des cicatrices dues à l'étude de savoirs interdits et perçu comme un expert intimidant.",
-      "gameplaySummary": "Ce personnage utilise des runes de zone et des capacités arcaniques élémentaires pour manipuler le champ de bataille, infliger des dégâts et appliquer des malédictions.",
-      "difficulty": 3,
+      "loreSummary": "Afreaux Shaufeois est un chercheur en linguistique arcanique haut elfe, marqué par une cicatrice au visage, qui cherche à percer les mystères des arcanes de son monde.",
+      "gameplaySummary": "Ce personnage utilise un totem élémentaire et une rune de zone pour manipuler les réalités, infliger des dégâts arcaniques et contrôler le champ de bataille via des capacités de mobilité et de défense.",
+      "difficulty": 3.5,
       "creator": "",
       "class": [
+        "Sorcier",
         "Mage"
       ]
     },

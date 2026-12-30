@@ -7,69 +7,69 @@
   "afreaux-shaufeois": {
    "1": {
     "name": "Rebuttal",
-    "icon": "/pictos/gi/delapouite--barrier.svg",
+    "icon": "/pictos/bank/lorc--spiked-fence.svg",
     "badge": "/pictos/badges/user.svg",
-    "credit": "barrier — delapouite, game-icons.net (CC BY 3.0)"
+    "credit": "spiked fence — lorc, game-icons.net (CC BY 3.0)"
    },
    "2": {
     "name": "Leyline",
-    "icon": "/pictos/gi/lorc--rune-stone.svg",
+    "icon": "/pictos/bank/noto--rune-perth-fate.svg",
     "badge": "/pictos/badges/circle-plus.svg",
-    "credit": "rune stone — lorc, game-icons.net (CC BY 3.0)"
+    "credit": "Rune Perthro — The Noto Project Authors, Noto (OFL 1.1)"
    },
    "3": {
     "name": "Erase",
-    "icon": "/pictos/gi/delapouite--blindfold.svg",
+    "icon": "/pictos/bank/delapouite--blindfold.svg",
     "badge": "/pictos/badges/zap.svg",
     "credit": "blindfold — delapouite, game-icons.net (CC BY 3.0)"
    },
    "4": {
     "name": "Xenoglocy",
-    "icon": "/pictos/gi/delapouite--bolt-spell-cast.svg",
+    "icon": "/pictos/bank/delapouite--bolt-spell-cast.svg",
     "badge": "/pictos/badges/crosshair.svg",
     "credit": "bolt spell cast — delapouite, game-icons.net (CC BY 3.0)"
    },
    "5": {
     "name": "Arcane II",
-    "icon": "/pictos/gi/lorc--extraction-orb.svg",
+    "icon": "/pictos/bank/lorc--extraction-orb.svg",
     "badge": "/pictos/badges/circle-dashed.svg",
     "credit": "extraction orb — lorc, game-icons.net (CC BY 3.0)"
    },
    "6": {
     "name": "Arcane I",
-    "icon": "/pictos/gi/lorc--unstable-projectile.svg",
+    "icon": "/pictos/bank/noto--comet-star.svg",
     "badge": null,
-    "credit": "unstable projectile — lorc, game-icons.net (CC BY 3.0)"
+    "credit": "Comète astrologique — The Noto Project Authors, Noto (OFL 1.1)"
    },
    "7": {
     "name": "Polyglot",
-    "icon": "/pictos/gi/willdabeast--chain-lightning.svg",
+    "icon": "/pictos/bank/willdabeast--chain-lightning.svg",
     "badge": "/pictos/badges/circle-dashed.svg",
     "credit": "chain lightning — willdabeast, game-icons.net (CC BY 3.0)"
    },
    "8": {
     "name": "Between the lines",
-    "icon": "/pictos/gi/lorc--worried-eyes.svg",
+    "icon": "/pictos/bank/lorc--worried-eyes.svg",
     "badge": "/pictos/badges/zap.svg",
     "credit": "worried eyes — lorc, game-icons.net (CC BY 3.0)"
    },
    "9": {
     "name": "Enochian",
-    "icon": "/pictos/gi/cathelineau--witch-face.svg",
+    "icon": "/pictos/bank/armoria--cross-ankh.svg",
     "badge": "/pictos/badges/arrow-big-down.svg",
-    "credit": "witch face — cathelineau, game-icons.net (CC BY 3.0)"
+    "credit": "Croix ansée — Azgaar, Armoria (CC0 1.0)"
    },
    "10": {
     "name": "Transpose",
-    "icon": "/pictos/gi/lorc--teleport.svg",
+    "icon": "/pictos/bank/lorc--teleport.svg",
     "badge": "/pictos/badges/user.svg",
     "credit": "teleport — lorc, game-icons.net (CC BY 3.0)"
    },
    "totem": {
     "name": "Totem du paradoxe élémentaire",
-    "icon": "/pictos/gi/delapouite--fire-gem.svg",
+    "icon": "/pictos/bank/noto--alchemical-symbol-for-bismuth-ore.svg",
     "badge": "/pictos/badges/arrow-big-up.svg",
-    "credit": "fire gem — delapouite, game-icons.net (CC BY 3.0)"
+    "credit": "Bismuth — The Noto Project Authors, Noto (OFL 1.1)"
    }
   },
   "agaric": {
@@ -2931,57 +2931,57 @@
   "nickolaj": {
    "1": {
     "name": "La Courbe",
-    "icon": "/pictos/gi/delapouite--hiking.svg",
+    "icon": "/pictos/bank/delapouite--hiking.svg",
     "badge": "/pictos/badges/brain.svg",
     "credit": "hiking — delapouite, game-icons.net (CC BY 3.0)"
    },
    "2": {
     "name": "La Retouche",
-    "icon": "/pictos/gi/delapouite--pencil-brush.svg",
+    "icon": "/pictos/bank/delapouite--pencil-brush.svg",
     "badge": "/pictos/badges/brain.svg",
     "credit": "pencil brush — delapouite, game-icons.net (CC BY 3.0)"
    },
    "3": {
     "name": "Coup de Pinceau",
-    "icon": "/pictos/gi/lorc--harpoon-chain.svg",
+    "icon": "/pictos/bank/lorc--harpoon-chain.svg",
     "badge": null,
     "credit": "harpoon chain — lorc, game-icons.net (CC BY 3.0)"
    },
    "4": {
     "name": "Apothéose",
-    "icon": "/pictos/gi/lorc--mine-explosion.svg",
+    "icon": "/pictos/bank/lorc--mine-explosion.svg",
     "badge": "/pictos/badges/zap.svg",
     "credit": "mine explosion — lorc, game-icons.net (CC BY 3.0)"
    },
    "5": {
     "name": "Interlude",
-    "icon": "/pictos/gi/lorc--teleport.svg",
+    "icon": "/pictos/bank/lorc--teleport.svg",
     "badge": "/pictos/badges/zap.svg",
     "credit": "teleport — lorc, game-icons.net (CC BY 3.0)"
    },
    "6": {
     "name": "Le Premier Rôle",
-    "icon": "/pictos/gi/lucasms--cloak.svg",
+    "icon": "/pictos/bank/lucasms--cloak.svg",
     "badge": "/pictos/badges/users.svg",
     "credit": "cloak — lucasms, game-icons.net (CC BY 3.0)"
    },
    "7": {
     "name": "Hystérie",
-    "icon": "/pictos/gi/lorc--worried-eyes.svg",
+    "icon": "/pictos/bank/lorc--worried-eyes.svg",
     "badge": "/pictos/badges/zap.svg",
     "credit": "worried eyes — lorc, game-icons.net (CC BY 3.0)"
    },
    "8": {
     "name": "La Prise",
-    "icon": "/pictos/gi/delapouite--musical-notes.svg",
+    "icon": "/pictos/bank/delapouite--musical-notes.svg",
     "badge": "/pictos/badges/circle-dashed.svg",
     "credit": "musical notes — delapouite, game-icons.net (CC BY 3.0)"
    },
    "totem": {
     "name": "Grand Œuvre",
-    "icon": "/pictos/gi/delapouite--theater-curtains.svg",
+    "icon": "/pictos/bank/fluent--performing-arts.svg",
     "badge": null,
-    "credit": "theater curtains — delapouite, game-icons.net (CC BY 3.0)"
+    "credit": "Masques de comédie — Microsoft, Fluent Emoji (MIT)"
    }
   },
   "noegwang-ryong": {
@@ -4106,7 +4106,7 @@
    "1": {
     "name": "Enracinement du Goliath",
     "icon": "/pictos/bank/delapouite--pull.svg",
-    "badge": "/pictos/badges/skull.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
     "credit": "pull — delapouite, game-icons.net (CC BY 3.0)"
    },
    "2": {
@@ -4117,15 +4117,15 @@
    },
    "3": {
     "name": "Bastion du Totem",
-    "icon": "/pictos/bank/delapouite--barrier.svg",
+    "icon": "/pictos/bank/lorc--moebius-triangle.svg",
     "badge": "/pictos/badges/zap.svg",
-    "credit": "barrier — delapouite, game-icons.net (CC BY 3.0)"
+    "credit": "moebius triangle — lorc, game-icons.net (CC BY 3.0)"
    },
    "4": {
     "name": "Absorption environnementale",
-    "icon": "/pictos/bank/lorc--energy-breath.svg",
+    "icon": "/pictos/bank/darkzaitzev--smoke-bomb.svg",
     "badge": "/pictos/badges/arrow-big-up.svg",
-    "credit": "energy breath — lorc, game-icons.net (CC BY 3.0)"
+    "credit": "smoke bomb — darkzaitzev, game-icons.net (CC BY 3.0)"
    },
    "totem": {
     "name": "Totem de la jungle",
