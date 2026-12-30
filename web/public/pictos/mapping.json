@@ -1187,55 +1187,55 @@
   "dan-xiao": {
    "1": {
     "name": "Immortalité",
-    "icon": "/pictos/gi/lorc--life-in-the-balance.svg",
+    "icon": "/pictos/bank/lorc--life-in-the-balance.svg",
     "badge": "/pictos/badges/zap.svg",
     "credit": "life in the balance — lorc, game-icons.net (CC BY 3.0)"
    },
    "2": {
     "name": "Contre",
-    "icon": "/pictos/gi/delapouite--direction-signs.svg",
+    "icon": "/pictos/bank/delapouite--direction-signs.svg",
     "badge": "/pictos/badges/zap.svg",
     "credit": "direction signs — delapouite, game-icons.net (CC BY 3.0)"
    },
    "3": {
     "name": "Lame sanguine",
-    "icon": "/pictos/gi/caro-asercion--blender.svg",
+    "icon": "/pictos/bank/pinhead--spouted-oil-lamp-with-flame.svg",
     "badge": "/pictos/badges/brain.svg",
-    "credit": "blender — caro-asercion, game-icons.net (CC BY 3.0)"
+    "credit": "Lampe à huile — Pinhead, Pinhead Map Icons (CC0 1.0)"
    },
    "4": {
     "name": "Explosion sanguine",
-    "icon": "/pictos/gi/lorc--mine-explosion.svg",
+    "icon": "/pictos/bank/lorc--mine-explosion.svg",
     "badge": "/pictos/badges/circle-dashed.svg",
     "credit": "mine explosion — lorc, game-icons.net (CC BY 3.0)"
    },
    "5": {
     "name": "Ascension",
-    "icon": "/pictos/gi/sbed--falling.svg",
+    "icon": "/pictos/bank/phosphor--person-simple-tai-chi.svg",
     "badge": "/pictos/badges/arrow-big-down.svg",
-    "credit": "falling — sbed, game-icons.net (CC BY 3.0)"
+    "credit": "Posture martiale — Phosphor Icons, Phosphor (MIT)"
    },
    "6": {
     "name": "Embrasement aveuglant",
-    "icon": "/pictos/gi/delapouite--blindfold.svg",
+    "icon": "/pictos/bank/delapouite--blindfold.svg",
     "badge": "/pictos/badges/zap.svg",
     "credit": "blindfold — delapouite, game-icons.net (CC BY 3.0)"
    },
    "7": {
     "name": "Survol",
-    "icon": "/pictos/gi/lorc--feathered-wing.svg",
+    "icon": "/pictos/bank/lorc--feathered-wing.svg",
     "badge": "/pictos/badges/arrow-big-up.svg",
     "credit": "feathered wing — lorc, game-icons.net (CC BY 3.0)"
    },
    "8": {
     "name": "Terreur sanguine",
-    "icon": "/pictos/gi/lorc--worried-eyes.svg",
+    "icon": "/pictos/bank/lorc--worried-eyes.svg",
     "badge": "/pictos/badges/brain.svg",
     "credit": "worried eyes — lorc, game-icons.net (CC BY 3.0)"
    },
    "totem": {
     "name": "Bloodflame",
-    "icon": "/pictos/gi/skoll--blood.svg",
+    "icon": "/pictos/bank/skoll--blood.svg",
     "badge": "/pictos/badges/arrow-big-up.svg",
     "credit": "blood — skoll, game-icons.net (CC BY 3.0)"
    }
