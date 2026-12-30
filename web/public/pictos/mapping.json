@@ -4189,6 +4189,130 @@
     "badge": null,
     "credit": "gift trap — lorc, game-icons.net (CC BY 3.0)"
    }
+  },
+  "aamarante": {
+   "1": {
+    "name": "Prise prédatrice",
+    "icon": "/pictos/bank/lorc--grab.svg",
+    "badge": "/pictos/badges/hourglass.svg",
+    "credit": "grab — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Jardin envoûtant",
+    "icon": "/pictos/bank/lorc--flowers.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "flowers — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Racines sanguinaires",
+    "icon": "/pictos/bank/delapouite--herbs-bundle.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "herbs bundle — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Arachnophobia",
+    "icon": "/pictos/bank/delapouite--flying-beetle.svg",
+    "badge": "/pictos/badges/hourglass.svg",
+    "credit": "flying beetle — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Bouclier d’ailes",
+    "icon": "/pictos/bank/fluent--wing.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "Aile — Microsoft, Fluent Emoji (MIT)"
+   },
+   "6": {
+    "name": "As du camouflage",
+    "icon": "/pictos/bank/lorc--hidden.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "hidden — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Aiguille cruelle",
+    "icon": "/pictos/bank/lorc--triple-needle.svg",
+    "badge": "/pictos/badges/arrow-big-up.svg",
+    "credit": "triple needle — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Paradoxe quantique",
+    "icon": "/pictos/bank/lorc--evil-minion.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "evil minion — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "9": {
+    "name": "Eclosion monstrueuse",
+    "icon": "/pictos/bank/phylopic--death-s-head-moth.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "Sphinx tête-de-mort — Andy Wilson, PhyloPic (CC0 1.0)"
+   },
+   "totem": {
+    "name": "Objets quantiques",
+    "icon": "/pictos/bank/pinhead--spouted-oil-lamp-with-flame.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "Lampe à huile — Pinhead, Pinhead Map Icons (CC0 1.0)"
+   }
+  },
+  "piiter": {
+   "1": {
+    "name": "Survol",
+    "icon": "/pictos/bank/lorc--winged-leg.svg",
+    "badge": "/pictos/badges/user.svg",
+    "credit": "winged leg — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "2": {
+    "name": "Altération du momentum",
+    "icon": "/pictos/bank/lorc--carillon.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "carillon — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "3": {
+    "name": "Invocation de la Bell Beast",
+    "icon": "/pictos/bank/cathelineau--fomorian.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "fomorian — cathelineau, game-icons.net (CC BY 3.0)"
+   },
+   "4": {
+    "name": "Onde sonore",
+    "icon": "/pictos/bank/lorc--ringing-bell.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "ringing bell — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "5": {
+    "name": "Attraction sonore",
+    "icon": "/pictos/bank/delapouite--pull.svg",
+    "badge": "/pictos/badges/circle-dashed.svg",
+    "credit": "pull — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "6": {
+    "name": "Pluie de cloches",
+    "icon": "/pictos/bank/lorc--raining.svg",
+    "badge": "/pictos/badges/brain.svg",
+    "credit": "raining — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "7": {
+    "name": "Lancer et rappel de l’arme",
+    "icon": "/pictos/bank/lorc--spear-hook.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "spear hook — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "8": {
+    "name": "Déviation sonore",
+    "icon": "/pictos/bank/lorc--bell-shield.svg",
+    "badge": "/pictos/badges/zap.svg",
+    "credit": "bell shield — lorc, game-icons.net (CC BY 3.0)"
+   },
+   "9": {
+    "name": "Régénération sonore",
+    "icon": "/pictos/bank/delapouite--caduceus.svg",
+    "badge": "/pictos/badges/hourglass.svg",
+    "credit": "caduceus — delapouite, game-icons.net (CC BY 3.0)"
+   },
+   "totem": {
+    "name": "Cloche d’alerte",
+    "icon": "/pictos/bank/pinhead--bell.svg",
+    "badge": "/pictos/badges/circle-plus.svg",
+    "credit": "Cloche — Pinhead, Pinhead Map Icons (CC0 1.0)"
+   }
   }
  }
 }
