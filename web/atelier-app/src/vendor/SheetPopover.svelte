@@ -9,6 +9,7 @@
   import ActionDiamonds from './ActionDiamonds.svelte';
   import StatTiles from '../shared/StatTiles.svelte';
   import AttackControls from '../shared/AttackControls.svelte';
+  import { attackWeaponsFor } from '../shared/racialAttacks.js';
   import {
     STAT_COLORS,
     STAT_LABELS,
@@ -240,32 +241,7 @@
   let capCount = $derived(
     Math.max(1, Math.min(999, Math.round(capMult * capModValue)))
   );
-  /**
-   * Racial natural weapons: always available for the attack roll without being
-   * an inventory entry (the Khajeet's claws). Marked equipped + main hand so
-   * pickAttackWeapon treats them like a weapon; they are appended LAST so an
-   * actually equipped main-hand weapon stays the default and the claws are the
-   * fallback when nothing is equipped.
-   */
-  const RACIAL_ATTACKS = /** @type {{[key: string]: Object}} */ ({
-    khajeet: {
-      nom: 'Griffes',
-      de: '1d6',
-      degats: 'tranchant',
-      proprietes: 'Finesse, Légère, Naturelle',
-      icon: '🐾',
-      bonus: '',
-      equipped: true,
-      hand: 'main',
-      racial: true,
-    },
-  });
-
-  let attackWeapons = $derived.by(() => {
-    const weapons = sheet?.weapons ?? [];
-    const racial = RACIAL_ATTACKS[String(normalizeRaceName(sheet?.identity?.race) ?? '')];
-    return racial ? [...weapons, racial] : weapons;
-  });
+  let attackWeapons = $derived(attackWeaponsFor(sheet));
   let equippedWeapons = $derived(pickAttackWeapon(attackWeapons).equipped);
 
   // restore last-used settings once the sheet is loaded

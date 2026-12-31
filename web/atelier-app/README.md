@@ -19,6 +19,24 @@ Depuis ce dossier : `npm ci`, `npm test`, `npm run build`. Servir ensuite
 `web/public` avec le serveur habituel du site. Le développement Vite est possible,
 mais le catalogue `/data/characters.json` nécessite le serveur du site.
 
+## Mode téléphone
+
+Sur un téléphone seulement (écran tactile de 600 px de large au plus, ou de 500 px
+de haut au plus en paysage), l'Atelier propose « Passer en mode téléphone ».
+`src/phone/` remplace alors la page par une coque plein écran à cinq onglets :
+Main, Dés, Combat, Fiche et Menu (import JSON/ZIP, catalogue, journal, sortie).
+Moteur, sauvegarde et fiche sont ceux de l'Atelier ; la map de jeu n'y figure pas.
+Le choix est mémorisé sur l'appareil. Safari sur iPhone n'a pas d'API plein écran
+pour les pages : la coque y remplit la fenêtre, la barre du navigateur reste visible.
+Le geste Retour ferme d'abord le panneau ouvert, puis revient à la Main ; défausse,
+cristallisation, division et jeton de combat s'annulent pendant 8 secondes.
+`sw.js`, généré au build depuis `src/phone/sw.template.js`, garde l'Atelier, les dés
+et les images du personnage hors connexion ; les pages restent prises sur le réseau
+en priorité. Le catalogue affiche les vignettes de `web/build.py` (`thumbnails.json`),
+ou les portraits complets si Pillow manque. Le manifeste et les icônes sont dans `public/phone/`.
+Après un build, `npm run test:phone-browser` déroule le parcours et contrôle six
+formats ; `PHONE_SHOTS=<dossier>` enregistre une capture de chaque écran.
+
 Les composants et le moteur dans `src/vendor` proviennent du dépôt MIT
 `smuglilgoat/cardenveil-owlbear`, commit `48dc5a21b339c2fa081710ab6128ed0bfd316fa3`.
 Ils sont conservés ici pour que le déploiement ne dépende pas du clone imbriqué.

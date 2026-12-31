@@ -5,6 +5,7 @@ from __future__ import annotations
 import base64
 import binascii
 import hashlib
+import io
 import json
 import re
 import shutil
@@ -27,6 +28,7 @@ PUBLIC = WEB / "public"
 DATA = PUBLIC / "data"
 ASSETS = PUBLIC / "assets"
 DOWNLOADS = PUBLIC / "downloads"
+THUMBNAIL_SIZE = 132  # 44 px on screen, sharp on 3x phones
 # The 48 editorial NPC conversions stay untouched in the passation folder; the build reads them in place.
 BESTIARY = ROOT / "StatBlocGeneration" / "Cardenveil_Passation_Codex"
 BESTIARY_SOURCE = BESTIARY / "02_bestiaire_et_convertisseur" / "sortie"
@@ -67,6 +69,29 @@ def _copy_asset(
     if actual is None:
         return ""
     return _write_versioned_asset(member, archive.read(actual))
+
+
+def _write_thumbnail(character_id: str, portrait: str) -> str:
+    """Small square portrait for the phone catalogue ("" when it cannot be made)."""
+    if not portrait:
+        return ""
+    try:
+        from PIL import Image, ImageOps, UnidentifiedImageError
+    except ImportError:  # Pillow is optional: the catalogue then shows the full portrait.
+        return ""
+    try:
+        with Image.open(PUBLIC / portrait.lstrip("/")) as image:
+            # Same framing as the page: full width, aligned on the top.
+            thumbnail = ImageOps.fit(
+                image.convert("RGBA"), (THUMBNAIL_SIZE, THUMBNAIL_SIZE),
+                Image.Resampling.LANCZOS, centering=(0.5, 0),
+            )
+    except (OSError, UnidentifiedImageError) as error:
+        print(f"Vignette ignorée pour {character_id} : {error}")
+        return ""
+    output = io.BytesIO()
+    thumbnail.save(output, "WEBP", quality=80, method=6)
+    return _write_versioned_asset(f"assets/{character_id}/thumb.webp", output.getvalue())
 
 
 def _prune_stale_pictos(characters: list[dict[str, object]]) -> None:
@@ -147,6 +172,12 @@ def build() -> None:
         shutil.copy2(source, DOWNLOADS / source.name)
 
     _prune_stale_pictos(characters)
+    # Kept apart from characters.json, whose entries are imported as character sheets.
+    thumbnails = {c["id"]: _write_thumbnail(c["id"], c["portrait"]) for c in characters}
+    (DATA / "thumbnails.json").write_text(
+        json.dumps({key: url for key, url in thumbnails.items() if url}, separators=(",", ":")),
+        encoding="utf-8",
+    )
     (DATA / "characters.json").write_text(
         json.dumps(characters, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",

@@ -7,12 +7,16 @@
   import CharacterSheet from './vendor/CharacterSheet.svelte';
   import PluginHand from './PluginHand.svelte';
   import DiceOverlay from './DiceOverlay.svelte';
+  import {Smartphone} from '@lucide/svelte';
   import InitiativeOverlay from './InitiativeOverlay.svelte';
   import CompactBubble from './CompactBubble.svelte';
   import VirtualTable from './VirtualTable.svelte';
+  import PhoneMode from './phone/PhoneMode.svelte';
+  import {watchPhone,rememberedChoice,rememberChoice,openFullscreen,prepareInstall,installed} from './phone/phoneMode.js';
+  import {importSheetArchive} from './vendor/sheetAssets.js';
   import {roll3D} from './diceService.js';
   import { RACES, SUITS_INFO, handCap, maxTokensFor, fatiguePenaltyFor, drawNormal } from './vendor/deck.js';
-  import { createEmptyCharacterSheet, importCharacterSheet, saveCharacterSheet, tokensFromStats, effectiveStats, computeDerived, normalizeRaceName } from './vendor/characterSheet.js';
+  import { createEmptyCharacterSheet, importCharacterSheet, saveCharacterSheet, tokensFromStats, effectiveStats, computeDerived, normalizeRaceName, racePvBonus, weaponTagInfo } from './vendor/characterSheet.js';
   import { runAttack, weaponFlags } from './vendor/attackRoll.js';
   import { read, write, listen } from './storage.js';
   import { ACTOR, PARTNER, freshGame, reduce, rest } from './session.js';
@@ -24,8 +28,12 @@
   let player = $derived(game?.players?.[ACTOR]), cap = $derived(player ? maxTokensFor(player) : {});
   let selectedCard = $derived(player ? [...player.hand, ...player.crystallized].find(c => c.id === selected) : null);
   let pendingExchange = $derived(game?.pendingExchanges?.[0]);
+  let phoneCapable = $state(false), phoneWanted = $state(rememberedChoice()||installed());
+  let phone = $derived(phoneCapable && phoneWanted);
   let sequence = Promise.resolve();
   const cardsOnly=new URLSearchParams(location.search).has('cardsOnly');
+  onMount(()=>cardsOnly?undefined:watchPhone(matches=>{phoneCapable=matches;if(matches)prepareInstall();}));
+  function setPhone(on){phoneWanted=on;rememberChoice(on);if(on)openFullscreen();}
   // Limit this view only, including any race and spirit bonuses.
   let initiativeLimit=$state(6);
   onMount(()=>{
@@ -69,7 +77,8 @@
     sequence = sequence.catch(() => {}).then(() => write('game', snapshot)).then(() => saved = 'Enregistré sur cet appareil').catch(e => { error = `Sauvegarde impossible : ${e.message}. Gardez cet onglet ouvert.`; saved = 'Non enregistré'; });
   }
   function dispatch(action) {
-    if (offline || !game) return;
+    // The phone mode has its own offline copy: everything it does is local.
+    if ((offline && !phone) || !game) return;
     const copy=JSON.parse(JSON.stringify(game));
     if(cardsOnly) copy.players[ACTOR]=initiativePlayer(copy.players[ACTOR]);
     // The GM hand may split any card, even when that exceeds the hand limit.
@@ -136,15 +145,31 @@
     try { const res = await fetch('/data/characters.json'); if (!res.ok) throw new Error('Catalogue indisponible'); catalogue = await res.json(); }
     catch(e) { error = e.message; } finally { loading = false; }
   }
+  // Phone loads: a sheet without current HP starts at full health instead of 0.
+  async function installSheet(load) {
+    try {
+      await load();
+      const d = sheet.derived;
+      if (d.pvActuels === '' || d.pvActuels == null) await saveCharacterSheet(ACTOR,'local',{...sheet,derived:{...d,pvActuels:(Number(d.pvMax)||0)+racePvBonus(sheet)}});
+      dispatch({type:'SYNC_TOKENS',tokens:tokensFromStats(effectiveStats(sheet)),counts:sheet.resources?.tokens});
+      revision++; error = ''; return true;
+    } catch(e) { error = e instanceof SyntaxError ? 'Ce fichier n’est pas une fiche Cardenveil (.rpsheet.json ou .zip).' : e.message; return false; }
+  }
+  const openCharacter = character => installSheet(() => importCharacterSheet(ACTOR,'local',JSON.stringify(character)));
+  const importFile = file => installSheet(async () => {
+    const buffer = await file.arrayBuffer(), [p,k] = new Uint8Array(buffer);
+    // Phones may rename downloads: trust the ZIP signature rather than the extension.
+    await (p === 0x50 && k === 0x4b ? importSheetArchive(ACTOR,'local',buffer) : importCharacterSheet(ACTOR,'local',new TextDecoder().decode(buffer)));
+  });
   async function openCatalogueCharacter() {
     const character = catalogue.find(c => c.id === catalogueId); if (!character) { error = 'Sélectionnez un personnage du catalogue.'; return; }
     if (sheet?.identity?.nom && !confirm('Remplacer la fiche locale par ce personnage ? La main actuelle est conservée.')) return;
     try { await importCharacterSheet(ACTOR,'local',JSON.stringify(character)); dispatch({type:'SYNC_TOKENS',tokens:tokensFromStats(effectiveStats(sheet)),counts:sheet.resources?.tokens}); revision++; showCatalogue = false; error = ''; }
     catch(e) { error = e.message; }
   }
-  async function reset() {
-    if (!confirm('Effacer la fiche, les cartes, les jetons et le journal de ce bac à sable ?')) return;
-    try { await sequence; game = freshGame(); await write('game',game); await saveCharacterSheet(ACTOR,'local',createEmptyCharacterSheet()); selected = null; attackResult = null; revision++; error = ''; }
+  async function reset(ask = true) {
+    if (ask && !confirm('Effacer la fiche, les cartes, les jetons et le journal de ce bac à sable ?')) return;
+    try { await sequence; game = freshGame(); await write('game',game); await saveCharacterSheet(ACTOR,'local',createEmptyCharacterSheet()); selected = null; attackResult = null; revision++; error = ''; return true; }
     catch(e) { error = e.message; }
   }
   function giveCard() {
@@ -170,28 +195,39 @@
   async function doRest() {
     try {
       const next = rest(game,restKind,restDiscard);
-      const d = sheet.derived, maximum = Number(d.pvMax) || 0;
+      const d = sheet.derived, maximum = (Number(d.pvMax) || 0) + racePvBonus(sheet);
       await saveCharacterSheet(ACTOR,'local',{...sheet,derived:{...d,pvActuels:restKind === 'long' ? maximum : Math.min(maximum,(Number(d.pvActuels)||0)+Math.floor(maximum/2)),fatigue:next.players[ACTOR].fatigue}});
       persist(next); restKind = ''; restDiscard = [];
     } catch(e) { error = e.message; }
   }
-  async function attack(weapon) {
+  function reorder(fromId,toId){const from=player.hand.findIndex(c=>c.id===fromId),to=player.hand.findIndex(c=>c.id===toId);if(from<0||to<0||from===to)return;const next=JSON.parse(JSON.stringify(game));const [card]=next.players[ACTOR].hand.splice(from,1);next.players[ACTOR].hand.splice(to,0,card);persist(next);}
+  // pause: time to read each throw before the next; summary: show the damage breakdown at the end.
+  async function attack(weapon,{finesse,amplitude=false,pause=0,summary=false}={}) {
     if(attackBusy)return;
     attackBusy=true;
     try {
-      const result = await runAttack({...weapon,seuilMiss:computeDerived(sheet).seuilMiss},effectiveStats(sheet),{race:player.race,bonus:computeDerived(sheet).bonusAttaque,advantage:Number(advantage),engagement:Number(engagement)},async(count,sides,keep)=>{
+      const result = await runAttack({...weapon,seuilMiss:computeDerived(sheet).seuilMiss},effectiveStats(sheet),{race:player.race,bonus:computeDerived(sheet).bonusAttaque,advantage:Number(advantage),engagement:Number(engagement),finesse,amplitude},async(count,sides,keep)=>{
         const result=await roll3D({label:`Attaque : ${weapon.nom}`,formula:`${count}d${sides}`,playerId:ACTOR,diceSpec:[{count,sides}],modifier:0,keep:keep==='max'?'high':keep==='min'?'low':'',staged:true,zoomCrit:true,noCrit:weaponFlags(weapon,player.race).brute,critFrom:player.race==='gobelin'?sides-1:undefined});
+        if(pause)await new Promise(resolve=>setTimeout(resolve,pause));
         return result.rolls;
       });
       if (!result) throw new Error('Dé d’arme invalide.');
       attackResult = result;
+      if(summary){
+        const rolls=result.stages.flatMap(s=>s.dice);
+        roll3D({label:`Attaque : ${weapon.nom}`,formula:`${result.stages[0].pool}d${result.sides}`,playerId:ACTOR,rolls,diceTypes:rolls.map(()=>result.sides),total:result.total,breakdown:result.breakdown,noCrit:result.brute,critFrom:result.critFrom,tags:weaponTagInfo(weapon).map(t=>t.label).join(', ')}).catch(()=>{});
+      }
       dispatch({type:'USE_CAPACITY',capacityName:`Attaque : ${weapon.nom}`,formula:weapon.de,total:result.total,rolls:result.stages?.flatMap(s => s.dice) ?? []});
     } catch(e) { error = e.message; } finally {attackBusy=false;}
   }
 </script>
 
+{#if phone && ready}
+<PhoneMode {game} {player} {sheet} {offline} {saved} {revision} {dispatch} {selected} {pick} {reorder} restore={persist} {beginExchange} {pendingExchange} {finishExchange} rest={kind=>{restKind=kind;return doRest();}} {attack} {attackBusy} {attackResult} {catalogue} {loading} {loadCatalogue} {openCharacter} {importFile} reset={()=>reset(false)} onexit={()=>setPhone(false)} bind:error bind:exchangeCard bind:restDiscard bind:advantage bind:engagement />
+{:else}
 <header bind:this={headerNode} class="sandbox-header" id="cv-navigation">{@html siteMenu}</header>
 <main class="sandbox">
+  {#if phoneCapable}<button class="phone-launch" onclick={()=>setPhone(true)}><Smartphone size={24} strokeWidth={1.7}/><span><strong>Passer en mode téléphone</strong><small>Cartes, dés et fiche en plein écran</small></span></button>{/if}
   <details class="target-accordion"><summary><strong>Options d’affichage</strong></summary><div class="target-content"><label><input type="checkbox" checked={initiativeVisible} onchange={event=>setInitiativeVisible(event.currentTarget.checked)}> Afficher la vue joueurs Initiative en superposition</label></div></details>
   {#if error}<div class="notice error" role="alert">{error}<button onclick={() => error = ''} aria-label="Fermer le message">×</button></div>{/if}
   {#if offline}<div class="notice" role="status">Vous êtes hors connexion. La dernière main est conservée ; les commandes reprendront au retour du réseau.</div>{/if}
@@ -217,12 +253,13 @@
   {/if}
 </main>
 {#if ready && handVisible}
-<div bind:this={dockNode} class="hand-dock" class:is-folded={folded} aria-label="Main flottante"><PluginHand disabled={offline} gmHand={cardsOnly} player={cardsOnly?initiativePlayer(player):player} {game} {selected} {folded} {pick} {dispatch} onfold={() => folded=!folded} ontoken={(key,mode)=>{if(mode==='combat')dispatch({type:'SPEND_TOKEN',token:key});else if(key==='social')beginExchange();else if(key==='agilite'){agility=true;if(!selectedCard)error='Sélectionnez une carte pour choisir une enseigne.';}else dispatch({type:key==='force'?'DRAW_FORCE':'USE_ESPRIT'});}} onreorder={(fromId,toId)=>{const from=player.hand.findIndex(c=>c.id===fromId),to=player.hand.findIndex(c=>c.id===toId);if(from<0||to<0||from===to)return;const next=JSON.parse(JSON.stringify(game));const [card]=next.players[ACTOR].hand.splice(from,1);next.players[ACTOR].hand.splice(to,0,card);persist(next);}} /></div>
+<div bind:this={dockNode} class="hand-dock" class:is-folded={folded} aria-label="Main flottante"><PluginHand disabled={offline} gmHand={cardsOnly} player={cardsOnly?initiativePlayer(player):player} {game} {selected} {folded} {pick} {dispatch} onfold={() => folded=!folded} ontoken={(key,mode)=>{if(mode==='combat')dispatch({type:'SPEND_TOKEN',token:key});else if(key==='social')beginExchange();else if(key==='agilite'){agility=true;if(!selectedCard)error='Sélectionnez une carte pour choisir une enseigne.';}else dispatch({type:key==='force'?'DRAW_FORCE':'USE_ESPRIT'});}} onreorder={reorder} /></div>
 {/if}
 {#if ready}<nav class="edge-tools" aria-label="Outils flottants">
   <button style={`left:12px;right:auto;top:${navBottom+12}px`} class="edge-toggle initiative-toggle" aria-label={initiativeVisible?'Masquer Initiative':'Afficher Initiative'} title={initiativeVisible?'Masquer Initiative':'Afficher Initiative'} aria-pressed={initiativeVisible} aria-expanded={initiativeVisible} aria-controls="initiative-player-panel" onclick={()=>setInitiativeVisible(!initiativeVisible)}><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 3v18M3 9h18M3 15h18M12 6h5M12 12h5M12 18h5"/></svg></button>
   <button style={`bottom:${handVisible?dockHeight+24:20}px`} class="edge-toggle hand-toggle" aria-label={handVisible?'Masquer la main':'Afficher la main'} title={handVisible?'Masquer la main':'Afficher la main'} aria-pressed={handVisible} onclick={()=>handVisible=!handVisible}><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="8" y="5" width="12" height="16" rx="2"/><path d="M6 18 2 4a2 2 0 0 1 1.4-2.4L12 0"/><path d="m14 9 3 3-3 3-3-3z"/></svg></button>
   <button style={`top:${navBottom+12}px`} class="edge-toggle compact-toggle" aria-label={compactEnabled?'Masquer le compact':'Afficher le compact'} title={compactEnabled?'Masquer le compact':'Afficher le compact'} aria-pressed={compactEnabled} onclick={()=>compactEnabled=!compactEnabled}><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="8" r="2.5"/><path d="M8 15c0-4 8-4 8 0M8 18h8"/></svg></button>
 </nav><CompactBubble enabled={compactEnabled} onAction={dispatch} />{/if}
+{/if}
 <DiceOverlay />
-{#if initiativeVisible}<InitiativeOverlay top={navBottom+12} onclose={()=>setInitiativeVisible(false)} />{/if}
+{#if initiativeVisible && !phone}<InitiativeOverlay top={navBottom+12} onclose={()=>setInitiativeVisible(false)} />{/if}

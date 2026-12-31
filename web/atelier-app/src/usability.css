@@ -66,3 +66,7 @@
 .native-compact-window .compact-scroll>.native-compact[data-folded=true]{min-height:40px}
 .native-compact-window .compact-favorites{flex:none;overflow:visible;min-height:0}
 .native-compact-window .compact-grip{position:sticky;top:0;z-index:5}
+
+/* Entry point of the phone mode, only rendered on phones. */
+.phone-launch{width:calc(100% - 90px);min-height:60px;display:flex;align-items:center;gap:14px;margin:0 40px 14px 50px;padding:10px 16px;border:1px solid #222;border-radius:10px;background:#222;color:#fff;text-align:left}
+.phone-launch span{display:grid;gap:2px}.phone-launch strong{font-size:15px}.phone-launch small{font-size:12px;color:#dfe5da}

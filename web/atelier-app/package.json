@@ -9,6 +9,7 @@
     "pretest": "npm run build:mcp",
     "test": "node --test tests/*.test.js",
     "test:browser": "node tests/browser.mjs",
+    "test:phone-browser": "node tests/phone-browser.mjs",
     "test:forge-browser": "node tests/forge-browser.mjs",
     "test:combat": "node --test tests/combat.test.js",
     "test:combat-browser": "node tests/combat-browser.mjs",
