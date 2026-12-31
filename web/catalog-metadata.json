@@ -698,6 +698,25 @@
       "class": [
         "Guerrier"
       ]
+    },
+    "aamarante": {
+      "loreSummary": "Aamarante est une assassin-espionne issue d'un royaume matriarcal de fées-insectes, fière et confiante dans ses capacités.",
+      "gameplaySummary": "Ce personnage utilise des mécaniques de manipulation d'objets quantiques, d'illusions et de contrôle de zone pour entraver ses ennemis et se déplacer furtivement.",
+      "difficulty": 4.5,
+      "creator": "",
+      "class": [
+        "Roublard"
+      ]
+    },
+    "piiter": {
+      "loreSummary": "Piiter est un ancien guerrier légendaire de Pharloom, un homme-insecte scarabée qui aspire désormais à une retraite paisible tout en étant célébré comme un héros.",
+      "gameplaySummary": "Ce personnage utilise une cloche magique et une lance pour manipuler le champ de bataille, invoquer des créatures, infliger des dégâts sonores et soutenir ses alliés.",
+      "difficulty": 4,
+      "creator": "",
+      "class": [
+        "Mage",
+        "Invocateur"
+      ]
     }
   }
 }
